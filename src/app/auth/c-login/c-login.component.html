@@ -1,0 +1,53 @@
+<div class="container">
+    <div class="row w-full lg:w-3">
+        <div class="surface-card p-4  shadow-2 border-round">
+
+            <div class="text-center mb-5">
+                <!-- <img src="assets/layout/images/logo_login.png" alt="Image" height="100" class="mb-3"> -->
+                <div class="text-900 text-3xl font-medium mb-3">Acceso</div>
+                <div class="text-900 text-3xl font-medium mb-3">ZenWare</div>
+            </div>
+            <form [formGroup]="frmDatos" class="login" autocomplete="off">
+                <div class="p-fluid p-formgrid grid">
+                    <div class="field col-12">
+                        <span class="p-input-icon-left">
+                            <i class="pi pi-user"></i>
+                            <input id="email1" type="text" pInputText formControlName="nombreUsuario"
+                                placeholder="Usuario" (keyup.enter)="validarLogin()">
+                        </span>
+                        <!-- <ng-container
+                            *ngIf="frmDatos.get('nombreUsuario')?.touched &&frmDatos.get('nombreUsuario')?.errors?.['required']">
+                            <small class="JP-invalid">Ingrese Usuario</small>
+                        </ng-container> -->
+                    </div>
+                    <div class="field col-12">
+                        <span class="p-input-icon-left">
+                            <i class="pi pi-lock"></i>
+                            <input id="password1" type="password" pInputText formControlName="clave" placeholder="Clave"
+                                (keyup.enter)="validarLogin()">
+                        </span>
+                        <!-- <ng-container
+                            *ngIf="frmDatos.get('clave')?.touched && frmDatos.get('clave')?.errors?.['required']">
+                            <small class="JP-invalid">Ingrese Clave</small>
+                        </ng-container> -->
+                    </div>
+                </div>
+            </form>
+            <div class="mt-3" [ngStyle]="{'display': 'flex', 'justify-content': 'center'}">
+                <button pButton pRipple class="btn-login"
+                    [ngStyle]="{'color':'rgb(255, 255, 255)', 'background-color':'rgb(34, 49, 63)', 'border':'transparent'}"
+                    label="Iniciar Sesión" icon="pi pi-arrow-circle-right" iconPos="right" [loading]="isLoading"
+                    (click)="validarLogin()" [disabled]="frmDatos.invalid"></button>
+            </div>
+
+        </div>
+
+    </div>
+    <div class="row">
+        <div class="mt-3" [ngStyle]="{'display': 'flex', 'justify-content': 'center', 'color':'white'}">
+            <span>{{ 2023 }} ©ZenWare</span>
+        </div>
+    </div>
+</div>
+
+<p-toast></p-toast>
