@@ -2,6 +2,7 @@ import { Component, OnDestroy, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { Subscription } from 'rxjs';
+import { LayoutService } from 'src/app/@core/service/app.layout.service';
 
 @Component({
   selector: 'app-c-login',
@@ -12,10 +13,12 @@ export class CLoginComponent implements OnInit, OnDestroy {
   $listSubcription: Subscription[] = [];
   frmDatos!: FormGroup;
   isLoading: boolean = false;
+  rememberMe: boolean = false;
 
   constructor(
     private fb: FormBuilder,
     protected router: Router,
+    private layoutService: LayoutService
   ) {}
 
   ngOnInit(): void {
@@ -39,5 +42,8 @@ export class CLoginComponent implements OnInit, OnDestroy {
     this.router.navigate(['/pages/dashboard'])
   }
 
+	get dark(): boolean {
+		return this.layoutService.config.colorScheme !== 'light';
+	}
 
 }

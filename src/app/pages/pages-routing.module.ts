@@ -11,6 +11,11 @@ const routes: Routes = [
         path: 'dashboard',
         loadChildren: () => import('./dashboard/dashboard.module').then(m => m.DashboardModule),
         data: { breadcrumb: 'Dashboard' }        
+      },
+      {
+        path: 'kanban',
+        loadChildren: () => import('./kanban/kanban.module').then(m => m.KanbanAppModule),
+        data: { breadcrumb: 'KanBan' }        
       }
     ]
   }
