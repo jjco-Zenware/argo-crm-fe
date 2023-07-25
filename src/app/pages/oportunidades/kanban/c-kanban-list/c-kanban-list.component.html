@@ -1,6 +1,7 @@
-<div class="card  md:w-25rem  overflow-hidden">
-    <div class="flex justify-content-between align-items-center w-full  h-3rem">
-        <p-inplace #inplace [closable]="true" closeIcon="pi pi-check" styleClass="h-auto" (onActivate)="focus()">
+<div class="card md:w-25rem overflow-hidden">
+    <div class="flex justify-content-between w-full h-3rem border-round">
+        <span class="text-900 font-semibold mt-3 pl-2 text-lg" tooltipPosition="top">{{list.title}}</span>
+        <!--<p-inplace #inplace [closable]="true" closeIcon="pi pi-check" styleClass="h-auto" (onActivate)="focus()">
             <ng-template pTemplate="display">
                 <span class="block text-900 font-semibold mt-4 pl-2 text-lg"  pTooltip="Click to edit" style="word-break: break-word;" tooltipPosition="top">{{list.title}}</span>
             </ng-template>
@@ -11,12 +12,12 @@
         <div>
             <button pButton pRipple type="button" icon="pi pi-ellipsis-h" class="p-button-rounded p-button-text p-button-secondary" (click)="menu.toggle($event)"></button>
             <p-menu #menu [model]="menuItems" [popup]="true"></p-menu>
-        </div>
+        </div>-->
     </div>
     <div [id]="list.listId" class="flex flex-column gap-5 overflow-y-auto  mt-4 scrollable kanban-list" cdkDropList (cdkDropListDropped)="dropCard($event)" (cdkDropListEntered)="insertHeight($event)" (cdkDropListExited)="removeHeight($event)" [cdkDropListData]="list.cards" [cdkDropListConnectedTo]="listIds" #listEl style="min-height:2rem">
         <c-kanban-card *ngFor="let card of list.cards" [card]="card" [listId]="list.listId" (click)="onCardClick($event, card)" cdkDrag cdkDragHandle [cdkDragDisabled]="isMobileDevice"></c-kanban-card>
     </div>
     <div class="px-4 mb-3 w-full mt-4 flex">
-        <button pButton pRipple label="New Card" icon="pi pi-plus font-semibold" class="py-3 justify-content-center font-semibold w-full border-round" (click)="insertCard()"></button>
+        <button pButton pRipple label="Nueva Oportunidad" icon="pi pi-plus font-semibold" class="py-3 justify-content-center font-semibold w-full border-round" (click)="insertCard()" *ngIf="list.listId === '1'"></button>
     </div>
-</div> 
+</div>
