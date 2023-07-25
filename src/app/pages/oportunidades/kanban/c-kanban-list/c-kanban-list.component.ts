@@ -34,32 +34,32 @@ export class CKanbanListComponent implements OnInit {
     ngOnInit(): void {
         this.isMobileDevice = this.kanbanService.isMobileDevice();
 
-        this.menuItems = [
-            {
-                label: 'List actions', items: [
-                    { separator: true },
-                    { label: 'Copy list', command: () => this.onCopy(this.list) },
-                    { label: 'Remove list', command: () =>  {
-                        if (this.list.listId) {
-                            this.onDelete(this.list.listId)
-                        }
-                    }},
-                ]
-            }
-        ];
+        // this.menuItems = [
+        //     {
+        //         label: 'List actions', items: [
+        //             { separator: true },
+        //             { label: 'Copy list', command: () => this.onCopy(this.list) },
+        //             { label: 'Remove list', command: () =>  {
+        //                 if (this.list.listId) {
+        //                     this.onDelete(this.list.listId)
+        //                 }
+        //             }},
+        //         ]
+        //     }
+        // ];
     }
 
-    toggleSidebar() {
-        this.parent.sidebarVisible = true;
-    }
+    // toggleSidebar() {
+    //     this.parent.sidebarVisible = true;
+    // }
 
-    onDelete(id: string) {
-        this.kanbanService.deleteList(id);
-    }
+    // onDelete(id: string) {
+    //     this.kanbanService.deleteList(id);
+    // }
 
-    onCopy(list: KanbanList) {
-        this.kanbanService.copyList(list);
-    }
+    // onCopy(list: KanbanList) {
+    //     this.kanbanService.copyList(list);
+    // }
 
     onCardClick(event: Event, card: KanbanCard) {
         const eventTarget = event.target as HTMLElement;
@@ -73,14 +73,19 @@ export class CKanbanListComponent implements OnInit {
 
     insertCard() {
         if (this.list.listId) {
+            console.log('Insertar...');
+            console.log(this.list.listId);
             this.kanbanService.addCard(this.list.listId);
         }
     }
 
     dropCard(event: CdkDragDrop<KanbanCard[]>): void {
+        console.log(event.container.data);
         if (event.previousContainer === event.container) {
+            console.log('mover...');
             moveItemInArray(event.container.data, event.previousIndex, event.currentIndex);
         } else {
+            console.log('transferir...');
             transferArrayItem(event.previousContainer.data, event.container.data, event.previousIndex, event.currentIndex);
         }
     }
