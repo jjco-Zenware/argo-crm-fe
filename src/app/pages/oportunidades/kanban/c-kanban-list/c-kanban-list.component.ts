@@ -4,7 +4,7 @@ import { MenuItem } from 'primeng/api';
 import { CKanbanAppComponent } from '../c-kanban.component';
 import { KanbanService } from '../service/kanban.service';
 import { CdkDragDrop, moveItemInArray, transferArrayItem } from '@angular/cdk/drag-drop';
-import { KanbanList, KanbanCard } from '../../models/interfaces/kanban-interface';
+import { KanbanList, KanbanCard } from 'src/app/pages/models/interfaces/kanban-interface';
 
 @Component({
     selector: 'c-kanban-list',

@@ -39,7 +39,7 @@ export class CLoginComponent implements OnInit, OnDestroy {
   }
 
   validarLogin(): void {
-    this.router.navigate(['/pages/dashboard'])
+    this.router.navigate(['/pages/oportunidades/dashboard'])
   }
 
 	get dark(): boolean {

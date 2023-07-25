@@ -52,6 +52,7 @@ import { AvatarGroupModule } from 'primeng/avatargroup';
 import { ChipsModule } from 'primeng/chips';
 import { InplaceModule } from 'primeng/inplace';
 import { OverlayPanelModule } from 'primeng/overlaypanel';
+import { SliderModule } from 'primeng/slider';
 
 @NgModule({
   declarations: [],
@@ -105,7 +106,8 @@ import { OverlayPanelModule } from 'primeng/overlaypanel';
     AvatarGroupModule,
     ChipsModule,
     InplaceModule,
-    OverlayPanelModule
+    OverlayPanelModule,
+    SliderModule
   ],
   exports: [
     RadioButtonModule,
@@ -156,7 +158,8 @@ import { OverlayPanelModule } from 'primeng/overlaypanel';
     AvatarGroupModule,
     ChipsModule,
     InplaceModule,
-    OverlayPanelModule
+    OverlayPanelModule,
+    SliderModule
   ],
   providers: [ConfirmationService, MessageService],
 })

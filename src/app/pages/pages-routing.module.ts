@@ -8,14 +8,14 @@ const routes: Routes = [
     component: CPagesComponent,
     children: [
       {
-        path: 'dashboard',
-        loadChildren: () => import('./dashboard/dashboard.module').then(m => m.DashboardModule),
+        path: 'oportunidades',
+        loadChildren: () => import('./oportunidades/oportunidades.module').then(m => m.OportunidadesModule),
         data: { breadcrumb: 'Dashboard' }        
       },
       {
-        path: 'kanban',
-        loadChildren: () => import('./kanban/kanban.module').then(m => m.KanbanAppModule),
-        data: { breadcrumb: 'KanBan' }        
+        path: 'configuracion',
+        loadChildren: () => import('./configuracion/configuracion.module').then(m => m.ConfiguracionModule),
+        data: { breadcrumb: 'Configuracion' }        
       }
     ]
   }

@@ -12,15 +12,32 @@ export class AppMenuComponent implements OnInit {
     ngOnInit() {
         this.model = [
             {
-                label: 'Dashboard',
+                label: 'Oportunidades',
                 icon: 'pi pi-home',
-                routerLink: ['/pages/dashboard']
+                items: [
+                    {
+                        label: 'Dashboard',
+                        icon: 'pi pi-check-square',
+                        routerLink: ['/pages/oportunidades/dashboard']
+                    },
+                    {
+                        label: 'KanBan',
+                        icon: 'pi pi-th-large',
+                        routerLink: ['/pages/oportunidades/kanban']
+                    }
+                ]
             },
             {
-                label: 'KanBan',
-                icon: 'pi pi-th-large',
-                routerLink: ['/pages/kanban']
-            }
+                label: 'Configuración',
+                icon: 'pi pi-home',
+                items: [
+                    {
+                        label: 'Notificaciones',
+                        icon: 'pi pi-check-square',
+                        routerLink: ['/pages/configuracion/notificaciones']
+                    }
+                ]
+            },
         ];
     }
 }

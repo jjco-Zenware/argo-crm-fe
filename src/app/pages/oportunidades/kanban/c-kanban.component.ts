@@ -3,7 +3,7 @@ import { Component, OnInit, OnDestroy } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { CdkDragDrop, moveItemInArray } from '@angular/cdk/drag-drop';
 import { KanbanService } from './service/kanban.service';
-import { KanbanList } from '../models/interfaces/kanban-interface';
+import { KanbanList } from 'src/app/pages/models/interfaces/kanban-interface';
 
 @Component({
     selector: 'app-c-kanban',

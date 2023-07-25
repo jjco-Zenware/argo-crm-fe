@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { BehaviorSubject, Subject } from 'rxjs';
-import { KanbanList, KanbanCard } from '../../models/interfaces/kanban-interface';
+import { KanbanList, KanbanCard } from 'src/app/pages/models/interfaces/kanban-interface';
 //import { KanbanCard, KanbanList } from 'src/app/demo/api/kanban';
 
 @Injectable()
