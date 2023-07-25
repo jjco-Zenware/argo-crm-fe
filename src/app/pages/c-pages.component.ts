@@ -1,6 +1,7 @@
 import {
     ChangeDetectorRef,
     Component,
+    OnInit,
     Renderer2,
     ViewChild,
 } from '@angular/core';
@@ -16,7 +17,7 @@ import { AppTopbarComponent } from '../@core/topbar/app.topbar.component';
     templateUrl: './c-pages.component.html',
     styleUrls: ['./c-pages.component.scss'],
 })
-export class CPagesComponent {
+export class CPagesComponent implements OnInit  {
     overlayMenuOpenSubscription: Subscription;
     topbarMenuOpenSubscription: Subscription;
     menuProfileOpenSubscription: Subscription;
@@ -254,5 +255,32 @@ export class CPagesComponent {
         if (this.menuOutsideClickListener) {
             this.menuOutsideClickListener();
         }
+    }
+    
+    ngOnInit(): void {
+        this.changeTopbarTheme('lightblue')        
+        this.changeTheme('blue')
+        /*
+        this.changeTheme(this.layoutService.config.componentTheme)
+        this.changeTopbarTheme(this.layoutService.config.topbarTheme)
+        */
+    }
+
+    changeTheme(theme: string) {
+        const themeLink = <HTMLLinkElement>(
+            document.getElementById('theme-link')
+        );
+        const newHref = themeLink
+            .getAttribute('href')!
+            .replace(this.layoutService.config.componentTheme, theme);
+        this.layoutService.replaceThemeLink(newHref, () => {
+            this.layoutService.config.componentTheme = theme;
+            this.layoutService.onConfigUpdate();
+        });
+    }
+
+    changeTopbarTheme(theme:string) {
+        this.layoutService.config.topbarTheme = theme;
+        this.layoutService.onConfigUpdate();
     }
 }

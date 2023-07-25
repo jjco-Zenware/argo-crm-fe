@@ -162,7 +162,7 @@ export class AppConfigComponent implements OnInit {
         this.layoutService.onColorSchemeChange(colorScheme);
     }
 
-    changeTheme(theme: string) {
+    changeTheme(theme: string) {        
         const themeLink = <HTMLLinkElement>document.getElementById('theme-link');
         const newHref = themeLink.getAttribute('href')!.replace(this.layoutService.config.componentTheme, theme);
         this.layoutService.replaceThemeLink(newHref, () => {
