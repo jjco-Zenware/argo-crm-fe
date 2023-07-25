@@ -8,7 +8,7 @@
     </div>
     <div *ngIf="card.description" style="word-break: break-word" class="text-700">{{card.description}}</div>
     <p-progressBar *ngIf="card.taskList.tasks.length" [value]="card.progress" [showValue]="false" [style]="{'height':'.5rem'}"></p-progressBar>
-    
+
     <div class="flex align-items-center justify-content-between flex-column md:flex-row gap-4 md:gap-0">
         <p-avatarGroup>
             <p-avatar *ngFor="let assignee of card.assignees | slice:0:3" image="assets/demo/images/avatar/{{assignee.image}}" shape="circle" styleClass="border-2 surface-border"></p-avatar>

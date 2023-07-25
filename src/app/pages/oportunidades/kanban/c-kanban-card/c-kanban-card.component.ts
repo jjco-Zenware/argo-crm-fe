@@ -31,22 +31,25 @@ export class CKanbanCardComponent implements OnDestroy {
     }
 
     onDelete() {
+        console.log('Eliminar Oportunidad...', this.card.id, this.listId);
         this.kanbanService.deleteCard(this.card.id, this.listId);
     }
 
     onCopy() {
+        console.log('Copiar Oportunidad...', this.card.id, this.listId);
         this.kanbanService.copyCard(this.card, this.listId);
     }
 
     onMove(listId: string) {
+        console.log('Mover Oportunidad...', this.card, listId, this.listId);
         this.kanbanService.moveCard(this.card, listId, this.listId);
     }
 
     generateMenu(subMenu: any[]) {
         this.menuItems = [
-            { label: 'Copy card', command: () => this.onCopy() },
-            { label: 'Move card', items: subMenu },
-            { label: 'Delete card', command: () => this.onDelete() }
+            { label: 'Copiar Oportunidad', command: () => this.onCopy() },
+            { label: 'Mover Oportunidad', items: subMenu },
+            { label: 'Eliminar Oportunidad', command: () => this.onDelete() }
         ];
     }
 

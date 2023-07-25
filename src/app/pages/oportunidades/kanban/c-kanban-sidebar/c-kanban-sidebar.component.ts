@@ -16,7 +16,7 @@ import { MemberService } from '../service/member.service';
     styleUrls: ['./c-kanban-sidebar.component.scss'],
 })
 export class CKanbanSidebarComponent implements OnDestroy {
-    card: KanbanCard = {id:'' ,taskList: {title: 'Untitled Task List', tasks: []}};
+    card: KanbanCard = {id:'' ,taskList: {title: 'Lista de tareas sin título', tasks: []}};
 
     formValue!: any; //KanbanCard;
 
@@ -133,7 +133,7 @@ export class CKanbanSidebarComponent implements OnDestroy {
     resetForm() {
         this.formValue = {
             id: '',
-            taskList: { title: 'Untitled Task List', tasks: [] },
+            taskList: { title: 'Lista de tareas sin título', tasks: [] },
         };
     }
 
@@ -146,7 +146,7 @@ export class CKanbanSidebarComponent implements OnDestroy {
             let id = this.kanbanService.generateId();
             this.formValue = {
                 ...this.formValue,
-                taskList: { id: id, title: 'Untitled Task List', tasks: [] },
+                taskList: { id: id, title: 'Lista de tareas sin título', tasks: [] },
             };
         }
     }
