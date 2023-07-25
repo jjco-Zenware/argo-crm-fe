@@ -27,6 +27,7 @@ export class CPagesComponent implements OnInit  {
     menuProfileOutsideClickListener: any;
     @ViewChild(AppSidebarComponent) appSidebar!: AppSidebarComponent;
     @ViewChild(AppTopbarComponent) appTopbar!: AppTopbarComponent;
+    //scales: number[] = [12,13,14,15,16];
 
     constructor(
         private menuService: MenuService,
@@ -260,6 +261,8 @@ export class CPagesComponent implements OnInit  {
     ngOnInit(): void {
         this.changeTopbarTheme('lightblue')        
         this.changeTheme('blue')
+
+        this.applyScale();
         /*
         this.changeTheme(this.layoutService.config.componentTheme)
         this.changeTopbarTheme(this.layoutService.config.topbarTheme)
@@ -282,5 +285,13 @@ export class CPagesComponent implements OnInit  {
     changeTopbarTheme(theme:string) {
         this.layoutService.config.topbarTheme = theme;
         this.layoutService.onConfigUpdate();
+    }
+
+    get scale(): number {
+        return this.layoutService.config.scale;
+    }
+
+    applyScale() {
+        document.documentElement.style.fontSize = this.scale + 'px';
     }
 }
