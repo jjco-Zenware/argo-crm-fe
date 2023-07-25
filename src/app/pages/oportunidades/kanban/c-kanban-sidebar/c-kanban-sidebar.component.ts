@@ -1,13 +1,10 @@
 import { Component, OnDestroy, ViewChild, ElementRef } from '@angular/core';
-import { KanbanCard, Comment, ListName, Task } from 'src/app/pages/models/interfaces/kanban-interface';
-//import { Member } from 'src/app/demo/api/member';
+import { KanbanCard, Comment, ListName, Task } from '@interfaces';
 import { CKanbanAppComponent } from '../c-kanban.component';
-//import { MemberService } from 'src/app/demo/service/member.service';
 import { Subscription } from 'rxjs';
 import { MenuItem } from 'primeng/api';
 import { KanbanService } from '../service/kanban.service';
-//import { KanbanCard, ListName, Task } from '../../models/interfaces/kanban-interface';
-import { Member } from 'src/app/pages/models/interfaces/member-interface';
+import { Member } from '@interfaces';
 import { MemberService } from '../service/member.service';
 
 @Component({

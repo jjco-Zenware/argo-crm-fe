@@ -1,7 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { Member } from 'src/app/pages/models/interfaces/member-interface';
-//import { Member } from '../../models/interfaces/member-interface';
+import { Member } from '@interfaces';
 
 @Injectable({
     providedIn: 'root',

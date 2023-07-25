@@ -1,3 +1,24 @@
+export interface Country {
+    name?: string;
+    code?: string;
+}
+
+export interface Representative {
+    name?: string;
+    image?: string;
+}
+
+export interface Customer {
+    id?: number;
+    name?: string;
+    country?: Country;
+    company?: string;
+    date?: string;
+    status?: string;
+    activity?: number;
+    representative?: Representative;
+}
+
 export interface KanbanCard {
     id: string;
     title?: string;
@@ -45,4 +66,10 @@ export interface Task {
 export interface Assignee {
     name: string;
     image: string;
+}
+
+export interface Member {
+    id?: number;
+    name?: string;
+    image?: string;
 }

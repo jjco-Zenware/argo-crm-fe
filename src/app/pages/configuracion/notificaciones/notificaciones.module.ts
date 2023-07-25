@@ -4,7 +4,7 @@ import { CommonModule } from '@angular/common';
 import { NotificacionesRoutingModule } from './notificaciones-routing.module';
 import { CNotificacionesComponent } from './c-notificaciones/c-notificaciones.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { SharedprimeNgModule } from 'src/app/@primeng/sharedprimeng.module';
+import { SharedprimeNgModule } from '@primeNgModule';
 import { CNotificacionDatoComponent } from './c-notificacion-dato/c-notificacion-dato.component';
 
 

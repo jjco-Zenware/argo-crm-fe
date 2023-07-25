@@ -22,7 +22,14 @@
     "lib": [
       "ES2022",
       "dom"
-    ]
+    ],
+    "paths": {
+      "@primeNgModule":["src/app/@primeng/sharedprimeng.module"],
+      "@apiVariables":["src/app/pages/@models/apiVariables"],
+      "@interfaces":["src/app/pages/@models/interfaces"],
+      "@clases":["src/app/pages/@models/clases"],
+      "@enums":["src/app/pages/@models/enums"]
+    }
   },
   "angularCompilerOptions": {
     "enableI18nLegacyMessageIdFormat": false,
