@@ -4,22 +4,22 @@
             <div class="px-4 py-6 border-bottom-1 surface-border flex align-items-center justify-content-between h-4rem">
                 <p-inplace #inplace [closable]="true" closeIcon="pi pi-check" styleClass="h-3rem" (onActivate)="focus(1)" styleClass="white-space-nowrap">
                     <ng-template pTemplate="display">
-                        <span class="block text-900 font-semibold text-lg pl-2" pTooltip="Click to edit">{{formValue.title ? formValue.title : 'Untitled'}}</span>
+                        <span class="block text-900 font-semibold text-lg pl-2" pTooltip="Click para Editar">{{formValue.title ? formValue.title : 'Untitled'}}</span>
                     </ng-template>
                     <ng-template pTemplate="content">
                         <input #inputTitle type="text" name="title" [(ngModel)]="formValue.title" pInputText class="w-13rem sm:w-18rem h-3rem text-900 text-lg" (keydown.enter)="inplace.deactivate()">
                     </ng-template>
                 </p-inplace>
                 <div class="flex">
-                    <button pButton pRipple type="button" icon="pi pi-cog" class="p-button-rounded p-button-text p-button-secondary" pTooltip="card actions" tooltipPosition="left" (click)="op.toggle($event)"></button>
-                    <button pButton pRipple type="button" icon="pi pi-times" class="p-button-rounded p-button-text p-button-secondary" (click)="close()"></button>
+                    <button pButton pRipple type="button" icon="pi pi-cog text-700" class="p-button-rounded p-button-text " pTooltip="Acciones" tooltipPosition="left" (click)="op.toggle($event)"></button>
+                    <button pButton pRipple type="button" icon="pi pi-times text-700" class="p-button-rounded p-button-text " (click)="close()"></button>
                     <p-overlayPanel #op>
                         <ng-template pTemplate>
                             <div class="grid grid-nogutter flex-column gap-5 w-15rem">
-                                <div class="col-12 flex flex-column">
+                                <!-- <div class="col-12 flex flex-column">
                                     <span class="text-900 font-semibold block w-full border-bottom-1 surface-border pb-3 mb-2">Mover a...</span>
                                     <span pRipple class="text-700 block p-2 cursor-pointer hover:surface-ground select-none border-round" *ngFor="let list of listNames" (click)="onMove(list.listId || '')">{{list.title}}</span>
-                                </div>
+                                </div> -->
                                 <div class="col-12 flex flex-column">
                                     <span class="text-900 font-semibold block w-full border-bottom-1 surface-border pb-3 mb-2">Tareas</span>
                                     <span pRipple class="text-700 block p-2 cursor-pointer hover:surface-ground select-none border-round" (click)="addTaskList()">Crear una Lista de Tareas</span>
@@ -76,9 +76,22 @@
                     <ul *ngIf="formValue.taskList?.tasks?.length !== 0" class="list-none p-4 flex flex-column gap-3 surface-ground surface-border border-1 border-round">
                         <li class="flex align-items-start gap-3" *ngFor="let task of formValue.taskList?.tasks;let i=index">
                             <p-checkbox [name]="task.text + i" [(ngModel)]="task.completed" [binary]="true" [inputId]="task.text" (onChange)="calculateProgress()"></p-checkbox>
-                            <span style="word-break: break-all;" [ngClass]="{'text-600 line-through': task.completed, 'text-900': !task.completed}">
+                            <!-- <span style="word-break: break-all;" [ngClass]="{'text-600 line-through': task.completed, 'text-900': !task.completed}">
                                 {{task.text}}
-                            </span>
+                            </span> -->
+                            <p-inplace #inplace3 [closable]="true" closeIcon="pi pi-check" styleClass="h-3rem" styleClass="white-space-nowrap" (onActivate)="focus(3)">
+                                <ng-template pTemplate="display">
+                                    <span class="justify-content-between text-900" pTooltip="Click para Editar" [ngClass]="{'text-900 line-through': task.completed, 'text-900': !task.completed}">
+                                        {{task.text}}
+                                    </span>
+                                </ng-template>
+                                <ng-template pTemplate="content">
+                                    <input #inputTaskList type="text" [value]="task.text" name="text" [(ngModel)]="task.text" pInputText class="w-30rem h-3rem text-900 text-lg" (keydown.enter)="inplace3.deactivate()">
+                                </ng-template>
+                            </p-inplace>
+                            <div class="flex justify-content-end w-full">
+                                <button pRipple pButton type="button" icon="pi pi-trash text-700" pTooltip="Eliminar Tarea" tooltipPosition="left" class="p-button-rounded p-button-text mb-3 mr-2" (click)="removeTask(i)"></button>
+                            </div>
                         </li>
                     </ul>
                 </div>
