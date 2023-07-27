@@ -1,4 +1,4 @@
-import { Component, OnDestroy, ViewChild, ElementRef } from '@angular/core';
+import { Component, OnDestroy, ViewChild, ElementRef, Output, EventEmitter } from '@angular/core';
 import { KanbanCard, Comment, ListName, Task } from '@interfaces';
 import { CKanbanAppComponent } from '../c-kanban.component';
 import { Subscription } from 'rxjs';
@@ -48,6 +48,10 @@ export class CKanbanSidebarComponent implements OnDestroy {
     @ViewChild('inputTitle') inputTitle!: ElementRef;
 
     @ViewChild('inputTaskListTitle') inputTaskListTitle!: ElementRef;
+
+    @ViewChild('inputTaskList') inputTaskList!: ElementRef;
+
+    @Output() TaskList = new EventEmitter<any>();
 
     constructor(
         public parent: CKanbanAppComponent,
@@ -150,13 +154,33 @@ export class CKanbanSidebarComponent implements OnDestroy {
 
     addTask(event: Event) {
         event.preventDefault();
+
         if (this.taskContent.trim().length > 0) {
+            //console.log('Agregar Tarea...', this.taskContent.trim().length);
             this.newTask = { text: this.taskContent, completed: false };
             this.formValue.taskList?.tasks.unshift(this.newTask);
             this.taskContent = '';
+            console.log('Nueva Tarea...', this.formValue.taskList);
             this.calculateProgress();
         }
     }
+
+    removeTask(index:number) {
+        console.log('Eliminar Tarea...', index);
+
+        this.formValue.taskList[index];
+        this.TaskList.emit(this.formValue.taskList);
+
+        this.calculateProgress();
+
+
+    }
+
+    //  RemoveElementFromArray(element: number) {
+    //     this.formValue.taskList.forEach((value,index)=>{
+    //         if(value==element) this.formValue.taskList.splice(index,1);
+    //     });
+    // }
 
     focus(arg: number) {
         if (arg == 1) {
@@ -171,9 +195,16 @@ export class CKanbanSidebarComponent implements OnDestroy {
                 1
             );
         }
+        if (arg == 3) {
+            this.timeout = setTimeout(
+                () => this.inputTaskList.nativeElement.focus(),
+                1
+            );
+        }
     }
 
     calculateProgress() {
+        console.log('Cálculo...');
         if (this.formValue.taskList) {
             let completed = this.formValue.taskList.tasks.filter(
                 (t: { completed: any; }) => t.completed

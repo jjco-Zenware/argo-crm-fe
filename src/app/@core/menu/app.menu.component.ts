@@ -29,11 +29,11 @@ export class AppMenuComponent implements OnInit {
             },
             {
                 label: 'Configuración',
-                icon: 'pi pi-home',
+                icon: 'pi pi-file',
                 items: [
                     {
                         label: 'Notificaciones',
-                        icon: 'pi pi-check-square',
+                        icon: 'pi pi-bell',
                         routerLink: ['/pages/configuracion/notificaciones']
                     }
                 ]

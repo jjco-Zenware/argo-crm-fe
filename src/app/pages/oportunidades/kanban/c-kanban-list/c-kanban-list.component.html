@@ -18,6 +18,6 @@
         <c-kanban-card *ngFor="let card of list.cards" [card]="card" [listId]="list.listId" (click)="onCardClick($event, card)" cdkDrag cdkDragHandle [cdkDragDisabled]="isMobileDevice"></c-kanban-card>
     </div>
     <div class="px-4 mb-3 w-full mt-4 flex">
-        <button pButton pRipple label="Nueva Oportunidad" icon="pi pi-plus font-semibold" class="py-3 justify-content-center font-semibold w-full border-round" (click)="insertCard()" *ngIf="list.listId === '1'"></button>
+        <button pButton pRipple label="Nueva Oportunidad" icon="pi pi-plus font-semibold" class="py-3 justify-content-center font-semibold w-full border-round" (click)="insertCard()" *ngIf="list.listId === '0' || list.listId === '1'"></button>
     </div>
 </div>

@@ -38,8 +38,8 @@ export class LayoutService {
     config: AppConfig = {
         ripple: true,
         inputStyle: 'outlined',
-        //menuMode: 'slim',
-        menuMode: 'drawer',
+        menuMode: 'slim',
+        //menuMode: 'drawer',
         colorScheme: 'light',
         componentTheme: 'indigo',
         scale: 12,
@@ -68,7 +68,7 @@ export class LayoutService {
     private topbarMenuOpen = new Subject<any>();
 
     private menuProfileOpen = new Subject<any>();
-    
+
     configUpdate$ = this.configUpdate.asObservable();
 
     overlayOpen$ = this.overlayOpen.asObservable();
@@ -186,6 +186,6 @@ export class LayoutService {
             }
             this.onConfigUpdate();
         });
-        
+
     }
 }
