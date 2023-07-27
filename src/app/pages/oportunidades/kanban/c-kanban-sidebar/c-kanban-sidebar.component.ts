@@ -175,7 +175,15 @@ export class CKanbanSidebarComponent implements OnDestroy {
         this.TaskList.emit(this.formValue.taskList);
 
         this.calculateProgress();
+
+
     }
+
+    //  RemoveElementFromArray(element: number) {
+    //     this.formValue.taskList.forEach((value,index)=>{
+    //         if(value==element) this.formValue.taskList.splice(index,1);
+    //     });
+    // }
 
     focus(arg: number) {
         if (arg == 1) {
