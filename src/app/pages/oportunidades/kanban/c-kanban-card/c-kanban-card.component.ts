@@ -3,7 +3,7 @@ import { MenuItem } from 'primeng/api';
 //import { KanbanCard } from 'src/app/demo/api/kanban';
 import { KanbanService } from '../service/kanban.service';
 import { Subscription } from 'rxjs';
-import { KanbanCard } from 'src/app/pages/models/interfaces/kanban-interface';
+import { KanbanCard } from '@interfaces';
 
 @Component({
     selector: 'c-kanban-card',

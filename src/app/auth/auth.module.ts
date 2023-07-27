@@ -5,7 +5,7 @@ import { AuthRoutingModule } from './auth-routing.module';
 import { CLoginComponent } from './c-login/c-login.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { HttpClientModule } from '@angular/common/http';
-import { SharedprimeNgModule } from '../@primeng/sharedprimeng.module';
+import { SharedprimeNgModule } from '@primeNgModule';
 
 
 @NgModule({

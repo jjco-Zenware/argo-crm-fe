@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { DialogService } from 'primeng/dynamicdialog';
-import { Customer, Representative } from 'src/app/pages/models/interfaces/customer';
 import { CNotificacionDatoComponent } from '../c-notificacion-dato/c-notificacion-dato.component';
+import { Customer, Representative } from '@interfaces';
 
 @Component({
   selector: 'app-c-notificaciones',

@@ -6,7 +6,7 @@ import { CKanbanSidebarComponent } from './c-kanban-sidebar/c-kanban-sidebar.com
 import { CKanbanCardComponent } from './c-kanban-card/c-kanban-card.component';
 import { FormsModule } from '@angular/forms';
 import { KanbanService } from './service/kanban.service';
-import { SharedprimeNgModule } from 'src/app/@primeng/sharedprimeng.module';
+import { SharedprimeNgModule } from '@primeNgModule';
 import { CKanbanListComponent } from './c-kanban-list/c-kanban-list.component';
 import { MemberService } from './service/member.service';
 

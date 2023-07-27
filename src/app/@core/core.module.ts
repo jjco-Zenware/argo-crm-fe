@@ -13,7 +13,7 @@ import { AppMenuComponent } from './menu/app.menu.component';
 import { AppRightMenuComponent } from './right-menu/app.rightmenu.component';
 import { AppSidebarComponent } from './sidebar/app.sidebar.component';
 import { AppTopbarComponent } from './topbar/app.topbar.component';
-import { SharedprimeNgModule } from '../@primeng/sharedprimeng.module';
+import { SharedprimeNgModule } from '@primeNgModule';
 
 @NgModule({
     declarations: [
