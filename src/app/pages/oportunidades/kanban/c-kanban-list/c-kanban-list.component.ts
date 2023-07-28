@@ -65,7 +65,7 @@ export class CKanbanListComponent implements OnInit {
         const eventTarget = event.target as HTMLElement;
         if (!(eventTarget.classList.contains('p-button-icon') || eventTarget.classList.contains('p-trigger'))) {
             if (this.list.listId) {
-                this.kanbanService.onCardSelect(card, this.list.listId);
+                //this.kanbanService.onCardSelect(card, this.list.listId);
             }
             this.parent.sidebarVisible = true;
         }
@@ -75,7 +75,8 @@ export class CKanbanListComponent implements OnInit {
         if (this.list.listId) {
             console.log('Insertar...');
             console.log(this.list.listId);
-            this.kanbanService.addCard(this.list.listId);
+            //this.kanbanService.addCard(this.list.listId);
+            
         }
     }
 

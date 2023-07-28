@@ -28,7 +28,9 @@
       "@apiVariables":["src/app/pages/@models/apiVariables"],
       "@interfaces":["src/app/pages/@models/interfaces"],
       "@clases":["src/app/pages/@models/clases"],
-      "@enums":["src/app/pages/@models/enums"]
+      "@enums":["src/app/pages/@models/enums"],
+      "@constantes":["src/app/pages/@models/constantes"],
+      "@localStorage":["src/app/services/localStorage.service"]
     }
   },
   "angularCompilerOptions": {

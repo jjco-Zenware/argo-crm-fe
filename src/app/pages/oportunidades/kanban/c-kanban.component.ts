@@ -3,6 +3,8 @@ import { Subscription } from 'rxjs';
 import { CdkDragDrop, moveItemInArray } from '@angular/cdk/drag-drop';
 import { KanbanService } from './service/kanban.service';
 import { KanbanList } from '@interfaces';
+import { MessageService } from 'primeng/api';
+import { constantesApp } from '@constantes';
 
 @Component({
     selector: 'app-c-kanban',
@@ -10,18 +12,18 @@ import { KanbanList } from '@interfaces';
     styleUrls: ['./c-kanban.component.scss'],
 })
 export class CKanbanAppComponent implements OnInit, OnDestroy {
+    $listSubcription: Subscription[] = [];
     sidebarVisible: boolean = false;
     lists: KanbanList[] = [];
     listIds: string[] = [];
-    subscription = new Subscription();
     style!: HTMLStyleElement;
     isMobileDevice: boolean = false;
 
-    constructor(private kanbanService: KanbanService) {
-        this.subscription = this.kanbanService.lists$.subscribe(data => {
-            this.lists = data;
-            this.listIds = this.lists.map(l => l.listId || '');
-        });
+    constructor(
+        private messageService: MessageService,
+        private kanbanService: KanbanService,
+    ) {
+        this.getKanbanList();
     }
 
     ngOnInit() {
@@ -29,12 +31,22 @@ export class CKanbanAppComponent implements OnInit, OnDestroy {
         this.isMobileDevice = this.kanbanService.isMobileDevice();
     }
 
+    ngOnDestroy(): void {
+        //this.subscription.unsubscribe();
+        if (this.$listSubcription != null) {
+                this.$listSubcription.forEach((sub) => {
+                sub.unsubscribe();
+            });
+        }
+        document.head.removeChild(this.style);
+    }
+
     toggleSidebar() {
         this.sidebarVisible = true;
     }
 
     addList() {
-        this.kanbanService.addList();
+        //this.kanbanService.addList();
     }
 
     dropList(event: CdkDragDrop<KanbanList[]>) {
@@ -59,8 +71,31 @@ export class CKanbanAppComponent implements OnInit, OnDestroy {
         document.head.appendChild(this.style);
     }
 
-    ngOnDestroy(): void {
-        this.subscription.unsubscribe();
-        document.head.removeChild(this.style);
+    getKanbanList(){
+        const objeto = {
+            nombreUsuario: "",
+            clave: "",
+            idusuario: 1
+          }
+        const $kanbanList = this.kanbanService.kanbanList(objeto)
+            .subscribe({
+                next: (rpta:any) => {
+                    this.lists = rpta.kanban;
+                    this.listIds = this.lists.map(l => l.listId || '');
+                },
+                error:(err)=>{
+                    console.error('error : ',err)
+                    this.messageService.clear();
+                    this.messageService.add({
+                        severity: 'error',
+                        summary: 'Error',
+                        detail: constantesApp._mensajes.msgErrorGenerico
+                    })
+                },
+                complete:() => { }
+            });
+        this.$listSubcription.push($kanbanList)
     }
+
+
 }

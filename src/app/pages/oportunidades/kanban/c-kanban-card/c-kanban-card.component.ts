@@ -1,4 +1,4 @@
-import { Component, Input, OnDestroy } from '@angular/core';
+import { Component, Input, OnDestroy, OnInit } from '@angular/core';
 import { MenuItem } from 'primeng/api';
 //import { KanbanCard } from 'src/app/demo/api/kanban';
 import { KanbanService } from '../service/kanban.service';
@@ -9,21 +9,33 @@ import { KanbanCard } from '@interfaces';
     selector: 'c-kanban-card',
     templateUrl: './c-kanban-card.component.html'
 })
-export class CKanbanCardComponent implements OnDestroy {
-
+export class CKanbanCardComponent implements OnInit, OnDestroy {
+    $listSubcription: Subscription[] = [];
     @Input() card!: KanbanCard;
 
     @Input() listId!: string;
 
     menuItems: MenuItem[] = [];
 
-    subscription: Subscription;
+    //subscription: Subscription;
 
     constructor(private kanbanService: KanbanService) {
-        this.subscription = this.kanbanService.lists$.subscribe(data => {
+        /*this.subscription = this.kanbanService.lists$.subscribe(data => {
             let subMenu = data.map(d => ({ id: d.listId, label: d.title, command: () => this.onMove(d.listId) }));
             this.generateMenu(subMenu);
-        })
+        })*/
+    }
+
+    
+    ngOnInit() { }
+
+    ngOnDestroy() {
+        //this.subscription.unsubscribe();
+        if (this.$listSubcription != null) {
+            this.$listSubcription.forEach((sub) => {
+            sub.unsubscribe();
+        });
+    }
     }
 
     parseDate(dueDate: string) {
@@ -32,17 +44,17 @@ export class CKanbanCardComponent implements OnDestroy {
 
     onDelete() {
         console.log('Eliminar Oportunidad...', this.card.id, this.listId);
-        this.kanbanService.deleteCard(this.card.id, this.listId);
+        //this.kanbanService.deleteCard(this.card.id, this.listId);
     }
 
     onCopy() {
         console.log('Copiar Oportunidad...', this.card.id, this.listId);
-        this.kanbanService.copyCard(this.card, this.listId);
+        //this.kanbanService.copyCard(this.card, this.listId);
     }
 
     onMove(listId: string) {
         console.log('Mover Oportunidad...', this.card, listId, this.listId);
-        this.kanbanService.moveCard(this.card, listId, this.listId);
+        //this.kanbanService.moveCard(this.card, listId, this.listId);
     }
 
     generateMenu(subMenu: any[]) {
@@ -59,7 +71,5 @@ export class CKanbanCardComponent implements OnDestroy {
         return `${completed} / ${total}`;
     }
 
-    ngOnDestroy() {
-        this.subscription.unsubscribe();
-    }
+
 }

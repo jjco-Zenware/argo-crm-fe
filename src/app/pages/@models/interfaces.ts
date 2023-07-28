@@ -1,3 +1,28 @@
+export interface I_loginUsuario {
+    nombreUsuario: string;
+    clave: string;
+}
+
+export interface I_respuestaLogin {
+    estado: boolean;
+    mensaje: string;
+    respuestaData: I_rptaDataLogin;
+}
+
+export interface I_rptaDataLogin {
+    nombreUsuario: string;
+    esAdmin: boolean;
+    perfil: number;
+    token: string;
+    login: string;
+}
+
+export interface I_respuestaGeneral {
+    estado: boolean;
+    mensaje: string;
+    respuestaData: any;
+}
+
 export interface Country {
     name?: string;
     code?: string;
