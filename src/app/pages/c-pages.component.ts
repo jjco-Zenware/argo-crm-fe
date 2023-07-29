@@ -11,6 +11,8 @@ import { MenuService } from '../@core/app.menu.service';
 import { LayoutService } from '../@core/service/app.layout.service';
 import { AppSidebarComponent } from '../@core/sidebar/app.sidebar.component';
 import { AppTopbarComponent } from '../@core/topbar/app.topbar.component';
+import { constantesLocalStorage } from '@constantes';
+import { LocalStorageService } from '@localStorage';
 
 @Component({
     selector: 'app-c-pages',
@@ -34,8 +36,12 @@ export class CPagesComponent implements OnInit  {
         public layoutService: LayoutService,
         public renderer: Renderer2,
         public router: Router,
-        private cd: ChangeDetectorRef
+        private cd: ChangeDetectorRef,
+        private localStorageService: LocalStorageService
     ) {
+        constantesLocalStorage.nombreUsuario = localStorageService.obtenerUsuario();
+        constantesLocalStorage.login = localStorageService.obtenerDataGeneral().login;
+        
         this.hideMenuProfile();
         this.overlayMenuOpenSubscription =
             this.layoutService.overlayOpen$.subscribe(() => {

@@ -17,7 +17,7 @@ export class TokenInterceptor implements HttpInterceptor {
 
   intercept(request: HttpRequest<any>, next: HttpHandler):
     Observable<HttpEvent<any>> {
-      const token= this.localStorageService.obtenerToken();
+      const token= this.localStorageService.obtenerToken();      
       if(token){
         request=request.clone({
           headers:request.headers.set("Authorization","Bearer "+token)

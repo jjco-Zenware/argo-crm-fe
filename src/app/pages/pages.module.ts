@@ -6,6 +6,8 @@ import { CPagesComponent } from './c-pages.component';
 import { CoreModule } from '../@core/core.module';
 import { AppConfigModule } from '../@core/config/app.config.module';
 import { DialogService } from 'primeng/dynamicdialog';
+import { HTTP_INTERCEPTORS } from '@angular/common/http';
+import { TokenInterceptor } from '../services/token-interceptor';
 
 
 @NgModule({
@@ -19,7 +21,13 @@ import { DialogService } from 'primeng/dynamicdialog';
     AppConfigModule
   ],
   providers: [
-    DialogService
+    DialogService,
+    {
+      provide: HTTP_INTERCEPTORS,
+      useClass: TokenInterceptor,
+      multi: true
+    },
   ]
+  
 })
 export class PagesModule { }

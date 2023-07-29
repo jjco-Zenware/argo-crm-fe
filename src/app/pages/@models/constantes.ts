@@ -17,8 +17,6 @@ export const constantesApp = {
 
 export const constantesLocalStorage:I_rptaDataLogin = {
   nombreUsuario: "",
-  esAdmin: false, 
-  perfil: 0,
   token: "",
   login: ""
 }

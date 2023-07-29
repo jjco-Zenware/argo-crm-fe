@@ -11,8 +11,6 @@ export interface I_respuestaLogin {
 
 export interface I_rptaDataLogin {
     nombreUsuario: string;
-    esAdmin: boolean;
-    perfil: number;
     token: string;
     login: string;
 }

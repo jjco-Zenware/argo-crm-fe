@@ -6,6 +6,7 @@ import { CLoginComponent } from './c-login/c-login.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { HttpClientModule } from '@angular/common/http';
 import { SharedprimeNgModule } from '@primeNgModule';
+import { AuthService } from './auth.service';
 
 
 @NgModule({
@@ -19,6 +20,9 @@ import { SharedprimeNgModule } from '@primeNgModule';
     FormsModule,
     ReactiveFormsModule,
     SharedprimeNgModule
+  ],
+  providers:[
+    AuthService
   ]
 })
 export class AuthModule { }

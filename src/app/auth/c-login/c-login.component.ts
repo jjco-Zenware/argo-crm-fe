@@ -3,6 +3,10 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { LayoutService } from 'src/app/@core/service/app.layout.service';
+import { AuthService } from '../auth.service';
+import { MessageService } from 'primeng/api';
+import { constantesApp } from '@constantes';
+import { LocalStorageService } from '@localStorage';
 
 @Component({
   selector: 'app-c-login',
@@ -18,7 +22,10 @@ export class CLoginComponent implements OnInit, OnDestroy {
   constructor(
     private fb: FormBuilder,
     protected router: Router,
-    private layoutService: LayoutService
+    private layoutService: LayoutService,
+    private messageService: MessageService,
+    private authService: AuthService,
+    private localStorage: LocalStorageService
   ) {}
 
   ngOnInit(): void {
@@ -33,13 +40,41 @@ export class CLoginComponent implements OnInit, OnDestroy {
 
   createFrm() {
     this.frmDatos = this.fb.group({
-      nombreUsuario: [{value:null, disabled:false}, [Validators.required]],
-      clave: [{value:null, disabled:false}, [Validators.required]],
+      loginUser: [{value:null, disabled:false}, [Validators.required]],
+      claveUser: [{value:null, disabled:false}, [Validators.required]],
     });
   }
 
   validarLogin(): void {
-    this.router.navigate(['/pages/oportunidades/dashboard'])
+    //this.router.navigate(['/pages/oportunidades/dashboard'])
+    const $validausuario = this.authService.validausuario(this.frmDatos.getRawValue())
+      .subscribe({
+        next: (rpta:any) => {
+          if(rpta.estado != 1){
+            this.isLoading = false;
+            this.messageService.clear();
+            this.messageService.add({
+              severity: 'error',
+              summary: 'Acceso denegado',
+              detail: rpta.mensaje
+            })
+            return;
+          };
+          this.localStorage.setearLocalStorage(rpta); 
+          this.router.navigate(['/pages/oportunidades/dashboard'])
+        },
+        error:(err)=>{
+          console.error('error : ',err)
+          this.messageService.clear();
+          this.messageService.add({
+            severity: 'error',
+            summary: 'Error',
+            detail: constantesApp._mensajes.msgErrorGenerico
+          })
+        },
+        complete:() => { }
+      });
+    this.$listSubcription.push($validausuario)
   }
 
 	get dark(): boolean {

@@ -22,11 +22,13 @@ export class LocalStorageService {
   }
 
   obtenerUsuario(): string {
-    return this.obtenerDataGeneral().nombreUsuario??'';
+    //return this.obtenerDataGeneral().nombreUsuario??'';
+    return 'ZenWare';
   }
 
   obtenerLogin(): string {
-    return this.obtenerDataGeneral().login??'';
+    //return this.obtenerDataGeneral().login??'';
+    return 'ZenWare';
   }
 
   obtenerToken():string {
