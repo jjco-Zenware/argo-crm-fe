@@ -46,17 +46,17 @@ export class CKanbanCardComponent implements OnInit, OnDestroy {
 
     onDelete() {
         console.log('Eliminar Oportunidad...', this.card.id, this.listId);
-        this.kanbanService.deleteCard(this.card.id, this.listId);
+        //this.kanbanService.deleteCard(this.card.id, this.listId);
     }
 
     onCopy() {
         console.log('Copiar Oportunidad...', this.card.id, this.listId);
-        this.kanbanService.copyCard(this.card, this.listId);
+        //this.kanbanService.copyCard(this.card, this.listId);
     }
 
     onMove(listId: string) {
         console.log('Mover Oportunidad...', this.card, listId, this.listId);
-        this.kanbanService.moveCard(this.card, listId, this.listId);
+        //this.kanbanService.moveCard(this.card, listId, this.listId);
     }
 
     generateMenu(subMenu: any[]) {
