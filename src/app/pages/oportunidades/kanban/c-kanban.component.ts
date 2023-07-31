@@ -25,6 +25,11 @@ export class CKanbanAppComponent implements OnInit, OnDestroy {
         private kanbanService: KanbanService,
     ) {
         this.getKanbanList();
+        const $lists = this.kanbanService.lists$.subscribe(data => {
+            this.lists = data;
+            this.listIds = this.lists.map(l => l.listId || '');
+        });
+        this.$listSubcription.push($lists)
     }
 
     ngOnInit() {

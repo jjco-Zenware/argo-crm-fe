@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { BehaviorSubject, Subject } from 'rxjs';
+import { BehaviorSubject, Subject, tap } from 'rxjs';
 import { KanbanList, KanbanCard } from '@interfaces';
 import { constantesApiWeb } from '@apiVariables';
 
@@ -8,6 +8,53 @@ import { constantesApiWeb } from '@apiVariables';
 export class KanbanService {
 
     private _lists: KanbanList[] = [];
+    private lists = new BehaviorSubject<KanbanList[]>(this._lists);
+    private listNames = new Subject<any[]>();
+    lists$ = this.lists.asObservable();
+    private selectedCard = new Subject<KanbanCard>();
+    private selectedListId = new Subject<string>();
+    selectedCard$ = this.selectedCard.asObservable();
+    selectedListId$ = this.selectedListId.asObservable();
+    listNames$ = this.listNames.asObservable();
+
+    constructor(private http: HttpClient) { }
+
+    isMobileDevice() {
+        return (/iPad|iPhone|iPod/.test(navigator.userAgent)) || (/(android)/i.test(navigator.userAgent));
+    }
+
+    private updateLists(data: any[]) {
+        console.log("updateLists : ", data);
+        
+        this._lists = data;
+        let small = data.map(l => ({listId: l.listId, title: l.title}));
+
+        this.listNames.next(small)
+        this.lists.next(data);
+    }
+
+    kanbanList(objeto:any) {
+        const url = `${constantesApiWeb.kanbanList}`;
+          return  this.http
+          .post<KanbanList>(url, objeto)
+          .pipe(
+            tap((data: any) => {
+                this.updateLists(data.kanban);
+              }),
+            );
+    }
+
+    addCard(listId: string) {
+        const cardId = '';
+        const title = "Untitled card";
+        const newCard = {id: cardId, title: title, description: '', progress: '', assignees: [], attachments: 0, comments: [], startDate: '', dueDate: '', completed: false, taskList: {title:'Untitled Task List', tasks: []}};
+
+        let lists = [];
+        lists = this._lists.map(l => l.listId === listId ? ({...l, cards: [...l.cards || [], newCard]}) : l);
+        this.updateLists(lists);
+    }
+
+    /*private _lists: KanbanList[] = [];
 
     private selectedCard = new Subject<KanbanCard>();
 
@@ -145,5 +192,5 @@ export class KanbanService {
 
     isMobileDevice() {
         return (/iPad|iPhone|iPod/.test(navigator.userAgent)) || (/(android)/i.test(navigator.userAgent));
-    }
+    }*/
 }

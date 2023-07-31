@@ -118,16 +118,16 @@ export class CKanbanSidebarComponent implements OnDestroy {
     onSave(event: any) {
         event.preventDefault();
         this.card = { ...this.formValue };
-        this.kanbanService.updateCard(this.card, this.listId);
+        //this.kanbanService.updateCard(this.card, this.listId);
         this.close();
     }
 
     onMove(listId: string) {
-        this.kanbanService.moveCard(this.formValue, listId, this.listId);
+        //this.kanbanService.moveCard(this.formValue, listId, this.listId);
     }
 
     onDelete() {
-        this.kanbanService.deleteCard(this.formValue?.id || '', this.listId);
+        //this.kanbanService.deleteCard(this.formValue?.id || '', this.listId);
         this.parent.sidebarVisible = false;
         this.resetForm();
     }
@@ -145,11 +145,11 @@ export class CKanbanSidebarComponent implements OnDestroy {
         if (!this.showTaskContainer) {
             return;
         } else if (!this.formValue.taskList) {
-            let id = this.kanbanService.generateId();
+            /*let id = this.kanbanService.generateId();
             this.formValue = {
                 ...this.formValue,
                 taskList: { id: id, title: 'Lista de tareas sin título', tasks: [] },
-            };
+            };*/
         }
     }
 
