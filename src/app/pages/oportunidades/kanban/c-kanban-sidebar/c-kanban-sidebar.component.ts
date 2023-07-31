@@ -15,7 +15,7 @@ import { MemberService } from '../service/member.service';
 export class CKanbanSidebarComponent implements OnDestroy {
     card: KanbanCard = {id:'' ,taskList: {title: 'Lista de tareas sin título', tasks: []}};
 
-    formValue!: any; //KanbanCard;
+    formValue!: KanbanCard;
 
     listId: string = '';
 
@@ -39,11 +39,11 @@ export class CKanbanSidebarComponent implements OnDestroy {
 
     listNames: ListName[] = [];
 
-    /*cardSubscription: Subscription;
+    cardSubscription: Subscription;
 
     listSubscription: Subscription;
 
-    listNameSubscription: Subscription;*/
+    listNameSubscription: Subscription;
 
     @ViewChild('inputTitle') inputTitle!: ElementRef;
 
@@ -62,7 +62,7 @@ export class CKanbanSidebarComponent implements OnDestroy {
             .getMembers()
             .then((members) => (this.assignees = members));
 
-        /*this.cardSubscription = this.kanbanService.selectedCard$.subscribe(
+        this.cardSubscription = this.kanbanService.selectedCard$.subscribe(
             (data) => {
                 this.card = data;
                 this.formValue = { ...data };
@@ -73,13 +73,13 @@ export class CKanbanSidebarComponent implements OnDestroy {
         );
         this.listNameSubscription = this.kanbanService.listNames$.subscribe(
             (data) => (this.listNames = data)
-        );*/
+        );
     }
 
     ngOnDestroy() {
-        /*this.cardSubscription.unsubscribe();
+        this.cardSubscription.unsubscribe();
         this.listSubscription.unsubscribe();
-        this.listNameSubscription.unsubscribe();*/
+        this.listNameSubscription.unsubscribe();
         clearTimeout(this.timeout);
     }
 
@@ -89,7 +89,8 @@ export class CKanbanSidebarComponent implements OnDestroy {
     }
 
     filterAssignees(event: any) {
-        let filtered: any[]=[]; //Member[] = [];
+        //let filtered: any[]=[]; //Member[] = [];
+        let filtered: Member[] = [];
         let query = event.query;
 
         for (let i = 0; i < this.assignees.length; i++) {
@@ -117,16 +118,16 @@ export class CKanbanSidebarComponent implements OnDestroy {
     onSave(event: any) {
         event.preventDefault();
         this.card = { ...this.formValue };
-        //this.kanbanService.updateCard(this.card, this.listId);
+        this.kanbanService.updateCard(this.card, this.listId);
         this.close();
     }
 
     onMove(listId: string) {
-        //this.kanbanService.moveCard(this.formValue, listId, this.listId);
+        this.kanbanService.moveCard(this.formValue, listId, this.listId);
     }
 
     onDelete() {
-        //this.kanbanService.deleteCard(this.formValue?.id || '', this.listId);
+        this.kanbanService.deleteCard(this.formValue?.id || '', this.listId);
         this.parent.sidebarVisible = false;
         this.resetForm();
     }
@@ -144,11 +145,11 @@ export class CKanbanSidebarComponent implements OnDestroy {
         if (!this.showTaskContainer) {
             return;
         } else if (!this.formValue.taskList) {
-            /*let id = this.kanbanService.generateId();
+            let id = this.kanbanService.generateId();
             this.formValue = {
                 ...this.formValue,
                 taskList: { id: id, title: 'Lista de tareas sin título', tasks: [] },
-            };*/
+            };
         }
     }
 
@@ -168,7 +169,7 @@ export class CKanbanSidebarComponent implements OnDestroy {
     removeTask(index:number) {
         console.log('Eliminar Tarea...', index);
 
-        this.formValue.taskList[index];
+        //this.formValue.taskList[index];
         this.TaskList.emit(this.formValue.taskList);
 
         this.calculateProgress();

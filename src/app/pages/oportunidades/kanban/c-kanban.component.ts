@@ -18,6 +18,7 @@ export class CKanbanAppComponent implements OnInit, OnDestroy {
     listIds: string[] = [];
     style!: HTMLStyleElement;
     isMobileDevice: boolean = false;
+    subscription: any;
 
     constructor(
         private messageService: MessageService,
@@ -32,7 +33,7 @@ export class CKanbanAppComponent implements OnInit, OnDestroy {
     }
 
     ngOnDestroy(): void {
-        //this.subscription.unsubscribe();
+        this.subscription.unsubscribe();
         if (this.$listSubcription != null) {
                 this.$listSubcription.forEach((sub) => {
                 sub.unsubscribe();
@@ -63,7 +64,7 @@ export class CKanbanAppComponent implements OnInit, OnDestroy {
                 .layout-content {
                     width: 100%;
                 }
-                
+
                 .layout-topbar {
                     width: 100%;
                 }

@@ -6,59 +6,16 @@ import { constantesApiWeb } from '@apiVariables';
 
 @Injectable()
 export class KanbanService {
-    
-    constructor(private http: HttpClient) { }
-
-    isMobileDevice() {
-        return (/iPad|iPhone|iPod/.test(navigator.userAgent)) || (/(android)/i.test(navigator.userAgent));
-    }
-
-    kanbanList(objeto: any) {
-        const url = `${constantesApiWeb.kanbanList}`;
-        return this.http.post<KanbanList>(url, objeto);
-    }
-
-    /*generateId() {
-        let text = "";
-        let possible = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
-
-        for (var i = 0; i < 5; i++) {
-            text += possible.charAt(Math.floor(Math.random() * possible.length));
-        }
-
-        return text;
-    }
 
     private _lists: KanbanList[] = [];
-
-    private lists = new BehaviorSubject<KanbanList[]>(this._lists);
-
-    private listNames = new Subject<any[]>();
-
-    addCard(listId: string) {
-        const cardId = this.generateId();
-        const title = "Untitled card";
-        const newCard = {id: cardId, title: title, description: '', progress: '', assignees: [], attachments: 0, comments: [], startDate: '', dueDate: '', completed: false, taskList: {title:'Untitled Task List', tasks: []}};
-
-        let lists = [];
-        lists = this._lists.map(l => l.listId === listId ? ({...l, cards: [...l.cards || [], newCard]}) : l);
-        this.updateLists(lists);
-    }
-
-    private updateLists(data: any[]) {
-        this._lists = data;
-        let small = data.map(l => ({listId: l.listId, title: l.title}));
-
-        this.listNames.next(small)
-        this.lists.next(data);
-    }*/
-
-    /*
 
     private selectedCard = new Subject<KanbanCard>();
 
     private selectedListId = new Subject<string>();
 
+    private lists = new BehaviorSubject<KanbanList[]>(this._lists);
+
+    private listNames = new Subject<any[]>();
 
     lists$ = this.lists.asObservable();
 
@@ -68,31 +25,46 @@ export class KanbanService {
 
     listNames$ = this.listNames.asObservable();
 
-    constructor(private http: HttpClient) {
-        this.http.get<any>('assets/demo/data/kanban.json')
-        .toPromise()
-        .then(res => res.data as KanbanList[])
-        .then(data => {
-            this.updateLists(data);
-        });
+    constructor(private http: HttpClient) { }
+
+    kanbanList(objeto: any) {
+        const url = `${constantesApiWeb.kanbanList}`;
+        return this.http.post<KanbanList>(url, objeto);
     }
 
-
+    private updateLists(data: any[]) {
+        this._lists = data;
+        let small = data.map(l => ({listId: l.listId, title: l.title}));
+        console.log("DATA",data);
+        this.listNames.next(small)
+        this.lists.next(data);
+    }
 
     addList() {
-       const listId = this.generateId();
-        const title = "Untitled List";
-        const newList = {
-            listId: listId,
-            title: title,
-            cards:[]
-        };
+        const listId = this.generateId();
+         const title = "Untitled List";
+         const newList = {
+             listId: listId,
+             title: title,
+             cards:[]
+         };
 
-        this._lists.push(newList);
-        this.lists.next(this._lists);
+         this._lists.push(newList);
+         this.lists.next(this._lists);
+     }
+
+    addCard(listId: string) {
+        const cardId = this.generateId();
+        const title = "Untitled card";
+        const newCard = {id: cardId, title: title, description: '', progress: '', assignees: [], attachments: 0, comments: [], startDate: '', dueDate: '', completed: false, taskList: {title:'Untitled Task List', tasks: []}};
+
+        console.log("nuevo card",newCard);
+        let lists = [];
+        lists = this._lists.map(l => l.listId === listId ? ({...l, cards: [...l.cards || [], newCard]}) : l);
+
+        console.log("nuevo lista",lists);
+        this.updateLists(lists);
     }
-
-
 
     updateCard(card: KanbanCard, listId: string) {
         let lists = this._lists.map(l => l.listId === listId ? ({...l, cards: l.cards.map(c => c.id === card.id ? {...card} : c)}) : l);
@@ -160,6 +132,18 @@ export class KanbanService {
         this.selectedListId.next(listId);
     }
 
-    */
+    generateId() {
+        let text = "";
+        let possible = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
 
+        for (var i = 0; i < 5; i++) {
+            text += possible.charAt(Math.floor(Math.random() * possible.length));
+        }
+
+        return text;
+    }
+
+    isMobileDevice() {
+        return (/iPad|iPhone|iPod/.test(navigator.userAgent)) || (/(android)/i.test(navigator.userAgent));
+    }
 }

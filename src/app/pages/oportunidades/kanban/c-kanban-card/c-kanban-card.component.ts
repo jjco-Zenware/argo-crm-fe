@@ -10,27 +10,29 @@ import { KanbanCard } from '@interfaces';
     templateUrl: './c-kanban-card.component.html'
 })
 export class CKanbanCardComponent implements OnInit, OnDestroy {
+
     $listSubcription: Subscription[] = [];
+
     @Input() card!: KanbanCard;
 
     @Input() listId!: string;
 
     menuItems: MenuItem[] = [];
 
-    //subscription: Subscription;
+    subscription: Subscription;
 
     constructor(private kanbanService: KanbanService) {
-        /*this.subscription = this.kanbanService.lists$.subscribe(data => {
+        this.subscription = this.kanbanService.lists$.subscribe(data => {
             let subMenu = data.map(d => ({ id: d.listId, label: d.title, command: () => this.onMove(d.listId) }));
             this.generateMenu(subMenu);
-        })*/
+        })
     }
 
-    
+
     ngOnInit() { }
 
     ngOnDestroy() {
-        //this.subscription.unsubscribe();
+        this.subscription.unsubscribe();
         if (this.$listSubcription != null) {
             this.$listSubcription.forEach((sub) => {
             sub.unsubscribe();
@@ -44,17 +46,17 @@ export class CKanbanCardComponent implements OnInit, OnDestroy {
 
     onDelete() {
         console.log('Eliminar Oportunidad...', this.card.id, this.listId);
-        //this.kanbanService.deleteCard(this.card.id, this.listId);
+        this.kanbanService.deleteCard(this.card.id, this.listId);
     }
 
     onCopy() {
         console.log('Copiar Oportunidad...', this.card.id, this.listId);
-        //this.kanbanService.copyCard(this.card, this.listId);
+        this.kanbanService.copyCard(this.card, this.listId);
     }
 
     onMove(listId: string) {
         console.log('Mover Oportunidad...', this.card, listId, this.listId);
-        //this.kanbanService.moveCard(this.card, listId, this.listId);
+        this.kanbanService.moveCard(this.card, listId, this.listId);
     }
 
     generateMenu(subMenu: any[]) {
