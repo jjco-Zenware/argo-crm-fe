@@ -7,5 +7,10 @@ const controllerCRM: string = webApi+'Crm';
 
 export const constantesApiWeb = {
     validausuario: controllerLogin + '/validausuario',
-    kanbanList: controllerCRM + '/Kanban',
+    kanbanList: controllerCRM + '/kanbanlista',
+    kanbanCard: controllerCRM + '/oportunidadprc',
+    kanbanCardLista: controllerCRM + '/oportunidadlistaprc',
+
+    kanbanListaClientes: controllerCRM + '/personalist/',
+    kanbanListaMonedas: controllerCRM + '/monedalist',
 }

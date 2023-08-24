@@ -1,10 +1,11 @@
 import { Component, OnInit, Input, ElementRef, ViewChild } from '@angular/core';
-import { MenuItem } from 'primeng/api';
+import { ConfirmationService, MenuItem, MessageService } from 'primeng/api';
 //import { KanbanCard, KanbanList } from 'src/app/demo/api/kanban';
 import { CKanbanAppComponent } from '../c-kanban.component';
 import { KanbanService } from '../service/kanban.service';
 import { CdkDragDrop, moveItemInArray, transferArrayItem } from '@angular/cdk/drag-drop';
 import { KanbanList, KanbanCard } from '@interfaces';
+import { constantesApp } from '@constantes';
 
 @Component({
     selector: 'c-kanban-list',
@@ -29,7 +30,13 @@ export class CKanbanListComponent implements OnInit {
 
     @ViewChild('listEl') listEl!: ElementRef;
 
-    constructor(public parent: CKanbanAppComponent, private kanbanService: KanbanService) { }
+    selectedKanbanCards: KanbanCard[] = [];
+
+    constructor(public parent: CKanbanAppComponent,
+        private kanbanService: KanbanService,
+        private messageService: MessageService,
+        private confirmationService: ConfirmationService,
+        ) { }
 
     ngOnInit(): void {
         this.isMobileDevice = this.kanbanService.isMobileDevice();
@@ -65,7 +72,7 @@ export class CKanbanListComponent implements OnInit {
         const eventTarget = event.target as HTMLElement;
         if (!(eventTarget.classList.contains('p-button-icon') || eventTarget.classList.contains('p-trigger'))) {
             if (this.list.listId) {
-                //this.kanbanService.onCardSelect(card, this.list.listId);
+                this.kanbanService.onCardSelect(card, this.list.listId);
             }
             this.parent.sidebarVisible = true;
         }
@@ -76,20 +83,59 @@ export class CKanbanListComponent implements OnInit {
             console.log('Insertar...');
             console.log('Insertar...', this.list);
             this.kanbanService.addCard(this.list.listId);
-
         }
     }
 
     dropCard(event: CdkDragDrop<KanbanCard[]>): void {
-        console.log(event.container.data);
+
+        //console.log(event.container.data, 'previous: ',event.previousIndex, 'current: ', event.currentIndex);
+        // this.selectedKanbanCards = event.container.data;
+        // console.log('selectedKanbanCards : ', this.selectedKanbanCards);
+        //console.log(event.currentIndex);
+
         if (event.previousContainer === event.container) {
-            console.log('mover...');
             moveItemInArray(event.container.data, event.previousIndex, event.currentIndex);
         } else {
-            console.log('transferir...');
+            //console.log('Id de la Lista : ',event.container.id);
             transferArrayItem(event.previousContainer.data, event.container.data, event.previousIndex, event.currentIndex);
+
+            let lstData = event.container.data;
+            for (let i = 0; i < lstData.length; i++) {
+                if (i === event.currentIndex) {
+
+                    // console.log('actual: ', event.currentIndex);
+                    // console.log('total: ', lstData.length);
+                    // console.log('Invocación al servicio para grabar: ');
+                    // console.log('ID Card: ', lstData[i].id);
+                    //this.actualizarCard(lstData[i], event.container.id);
+
+                    //this.kanbanService.updateCardLista(lstData[i].id, event.container.id);
+                    const $updateCard = this.kanbanService.updateCardLista(lstData[i].id, event.container.id)
+                    .subscribe({
+                        next: (rpta:any) => {
+                        console.log("rpta updateCardLista : ", rpta);
+                        },
+                        error:(err)=>{
+                            console.error('error : ',err)
+                            this.messageService.clear();
+                            this.messageService.add({
+                                severity: 'error',
+                                summary: 'Error',
+                                detail: constantesApp._mensajes.msgErrorGenerico
+                            })
+                        },
+                        complete:() => {
+                            console.log("rpta updateCardLista complete ");
+                        }
+                    });
+                }
+            }
         }
     }
+
+    // actualizarCard(objeto: any, listId: string) {
+    //     this.kanbanService.updateCard(objeto, listId);
+    // }
 
     focus() {
         this.timeout = setTimeout(() => this.inputEl.nativeElement.focus(), 1);

@@ -31,7 +31,7 @@
                     <i class="pi pi-key"></i>
                     <input type="password" class="w-full" formControlName="claveUser" pInputText placeholder="Contraseña" />
                 </span>
-                <button pButton pRipple class="w-full my-3 px-3" style="background-color: #03A9F4" label="LOGIN" (click)="validarLogin()"></button>
+                <button pButton pRipple class="w-full my-3 px-3" style="background-color: #03A9F4" label="Iniciar Sesión" [loading]="isLoading" (click)="validarLogin()"></button>
             </div>
         </form>
         </div>

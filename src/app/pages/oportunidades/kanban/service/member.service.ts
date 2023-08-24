@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { Member } from '@interfaces';
+import { Contacto, Member } from '@interfaces';
 
 @Injectable({
     providedIn: 'root',
@@ -11,6 +11,20 @@ export class MemberService {
 
     getMembers() {
         return this.http.get<any>('assets/demo/data/members.json')
+            .toPromise()
+            .then(res => res.data as Member[])
+            .then(data => data);
+    }
+
+    getContactos() {
+        return this.http.get<any>('assets/demo/data/contac.json')
+            .toPromise()
+            .then(res => res.data as Contacto[])
+            .then(data => data);
+    }
+
+    getClientes() {
+        return this.http.get<any>('assets/demo/data/clientes.json')
             .toPromise()
             .then(res => res.data as Member[])
             .then(data => data);

@@ -47,6 +47,7 @@ export class CLoginComponent implements OnInit, OnDestroy {
 
   validarLogin(): void {
     //this.router.navigate(['/pages/oportunidades/dashboard'])
+    this.isLoading = true;
     const $validausuario = this.authService.validausuario(this.frmDatos.getRawValue())
       .subscribe({
         next: (rpta:any) => {
@@ -60,7 +61,8 @@ export class CLoginComponent implements OnInit, OnDestroy {
             })
             return;
           };
-          this.localStorage.setearLocalStorage(rpta); 
+          this.localStorage.setearLocalStorage(rpta);
+          this.isLoading = false;
           this.router.navigate(['/pages/oportunidades/dashboard'])
         },
         error:(err)=>{

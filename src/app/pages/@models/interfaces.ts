@@ -46,25 +46,33 @@ export interface KanbanCard {
     id: string;
     title?: string;
     description?: string;
-    progress?: number;
-    assignees?: Assignee[];
-    attachments?: number;
-    comments?: Comment[];
     startDate?: string;
     dueDate?: string;
     completed?: boolean;
-    priority?: Object;
+    progress?: number;
+    idcliente?:number;
+    assignees?: Assignees[];
+    comments?: Comments[];
+    contactos?: Contacto[];
+    priority?: object;
+    attachments?: number;
     taskList: TaskList;
+    monto?: number;
+    idlista?: number;
+    razonsocial?: string;
+    simbmoneda?: string;
+    idmoneda?:number;
 }
 
 export interface KanbanList {
+    //listId: number;
     listId: string;
     title?: string;
     cards: KanbanCard[];
 }
 
-export interface Comment {
-    id?: string;
+export interface Comments {
+    idcomentario?: string;
     name: string;
     image?: string;
     text: string;
@@ -73,20 +81,24 @@ export interface Comment {
 export interface ListName {
     listId?: string;
     title: string;
+    card: KanbanCard[];
 }
 
 export interface TaskList {
     id?: string;
     title: string;
-    tasks: Task[];
+    tasks: Tasks[];
 }
 
-export interface Task {
+export interface Tasks {
+    idtarea: number;
     text: string;
     completed: boolean;
+    fechafin: string;
 }
 
-export interface Assignee {
+export interface Assignees {
+    idasignado: number;
     name: string;
     image: string;
 }
@@ -96,3 +108,31 @@ export interface Member {
     name?: string;
     image?: string;
 }
+
+export interface Priority {
+    color?: string;
+    title?: string;
+}
+
+export interface Contacto {
+    idcontacto?: number;
+    nombreContacto?: string;
+    cargo?: string;
+    email?: string;
+    telefono?: string;
+    image?: string;
+}
+
+export interface Cliente {
+    idcliente: number;
+    razonsocial?: string;
+}
+
+export interface Moneda {
+    idmoneda: number;
+    desmoneda?: string;
+    simbmoneda?: string;
+}
+
+
+

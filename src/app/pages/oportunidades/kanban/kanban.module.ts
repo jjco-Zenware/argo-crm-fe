@@ -4,7 +4,7 @@ import { KanbanAppRoutingModule } from './kanban-routing.module';
 import { CKanbanAppComponent } from './c-kanban.component';
 import { CKanbanSidebarComponent } from './c-kanban-sidebar/c-kanban-sidebar.component';
 import { CKanbanCardComponent } from './c-kanban-card/c-kanban-card.component';
-import { FormsModule } from '@angular/forms';
+import { FormsModule, ReactiveFormsModule  } from '@angular/forms';
 import { KanbanService } from './service/kanban.service';
 import { SharedprimeNgModule } from '@primeNgModule';
 import { CKanbanListComponent } from './c-kanban-list/c-kanban-list.component';
@@ -15,7 +15,8 @@ import { MemberService } from './service/member.service';
         CommonModule,
         FormsModule,
         KanbanAppRoutingModule,
-        SharedprimeNgModule
+        SharedprimeNgModule,
+        ReactiveFormsModule
     ],
     declarations: [
         CKanbanAppComponent,

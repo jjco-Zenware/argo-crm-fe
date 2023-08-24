@@ -181,20 +181,16 @@
                         "title": "Tasklist",
                         "tasks" : [
                             {
+                                "idtarea": 1,
                                 "text": "Lorem ipsum dolor sit amet",
-                                "completed": false
+                                "completed": false,
+                                "fechafin": "2023-08-18"
                             },
                             {
+                                "idtarea": 2,
                                 "text": "Consectetur adipiscing elit",
-                                "completed": true
-                            },
-                            {
-                                "text": "Lorem ipsum dolor sit amet",
-                                "completed": false
-                            },
-                            {
-                                "text": "Consectetur adipiscing elit",
-                                "completed": true
+                                "completed": true,
+                                "fechafin": "2023-08-26"
                             }
                         ]
                     }
@@ -223,24 +219,7 @@
                     "taskList" : {
                         "id" : "2341",
                         "title": "Tasklist",
-                        "tasks" : [
-                            {
-                                "text": "Lorem ipsum dolor sit amet",
-                                "completed": false
-                            },
-                            {
-                                "text": "Consectetur adipiscing elit",
-                                "completed": true
-                            },
-                            {
-                                "text": "Lorem ipsum dolor sit amet",
-                                "completed": false
-                            },
-                            {
-                                "text": "Consectetur adipiscing elit",
-                                "completed": false
-                            }
-                        ]
+                        "tasks" : []
                     }
                 }
 
@@ -270,24 +249,7 @@
                     "taskList" : {
                         "id" : "123",
                         "title": "Tasklist",
-                        "tasks" : [
-                            {
-                                "text": "Lorem ipsum dolor sit amet",
-                                "completed": false
-                            },
-                            {
-                                "text": "Consectetur adipiscing elit",
-                                "completed": true
-                            },
-                            {
-                                "text": "Lorem ipsum dolor sit amet",
-                                "completed": false
-                            },
-                            {
-                                "text": "Consectetur adipiscing elit",
-                                "completed": true
-                            }
-                        ]
+                        "tasks" : [ ]
                     }
                 },
                 {
@@ -314,24 +276,7 @@
                     "taskList" : {
                         "id" : "2341",
                         "title": "Tasklist",
-                        "tasks" : [
-                            {
-                                "text": "Lorem ipsum dolor sit amet",
-                                "completed": false
-                            },
-                            {
-                                "text": "Consectetur adipiscing elit",
-                                "completed": true
-                            },
-                            {
-                                "text": "Lorem ipsum dolor sit amet",
-                                "completed": false
-                            },
-                            {
-                                "text": "Consectetur adipiscing elit",
-                                "completed": false
-                            }
-                        ]
+                        "tasks" : [  ]
                     }
                 },
                 {
@@ -358,24 +303,7 @@
                     "taskList" : {
                         "id" : "2341",
                         "title": "Tasklist",
-                        "tasks" : [
-                            {
-                                "text": "Lorem ipsum dolor sit amet",
-                                "completed": false
-                            },
-                            {
-                                "text": "Consectetur adipiscing elit",
-                                "completed": true
-                            },
-                            {
-                                "text": "Lorem ipsum dolor sit amet",
-                                "completed": false
-                            },
-                            {
-                                "text": "Consectetur adipiscing elit",
-                                "completed": false
-                            }
-                        ]
+                        "tasks" : []
                     }
                 }
 
@@ -405,24 +333,7 @@
                     "taskList" : {
                         "id" : "123",
                         "title": "Tasklist",
-                        "tasks" : [
-                            {
-                                "text": "Lorem ipsum dolor sit amet",
-                                "completed": false
-                            },
-                            {
-                                "text": "Consectetur adipiscing elit",
-                                "completed": true
-                            },
-                            {
-                                "text": "Lorem ipsum dolor sit amet",
-                                "completed": false
-                            },
-                            {
-                                "text": "Consectetur adipiscing elit",
-                                "completed": true
-                            }
-                        ]
+                        "tasks" : [ ]
                     }
                 },
                 {
@@ -449,24 +360,7 @@
                     "taskList" : {
                         "id" : "2341",
                         "title": "Tasklist",
-                        "tasks" : [
-                            {
-                                "text": "Lorem ipsum dolor sit amet",
-                                "completed": false
-                            },
-                            {
-                                "text": "Consectetur adipiscing elit",
-                                "completed": true
-                            },
-                            {
-                                "text": "Lorem ipsum dolor sit amet",
-                                "completed": false
-                            },
-                            {
-                                "text": "Consectetur adipiscing elit",
-                                "completed": false
-                            }
-                        ]
+                        "tasks" : []
                     }
                 },
                 {
@@ -493,24 +387,7 @@
                     "taskList" : {
                         "id" : "2341",
                         "title": "Tasklist",
-                        "tasks" : [
-                            {
-                                "text": "Lorem ipsum dolor sit amet",
-                                "completed": false
-                            },
-                            {
-                                "text": "Consectetur adipiscing elit",
-                                "completed": true
-                            },
-                            {
-                                "text": "Lorem ipsum dolor sit amet",
-                                "completed": false
-                            },
-                            {
-                                "text": "Consectetur adipiscing elit",
-                                "completed": false
-                            }
-                        ]
+                        "tasks" : [  ]
                     }
                 },
                 {
@@ -537,24 +414,7 @@
                     "taskList" : {
                         "id" : "2341",
                         "title": "Tasklist",
-                        "tasks" : [
-                            {
-                                "text": "Lorem ipsum dolor sit amet",
-                                "completed": false
-                            },
-                            {
-                                "text": "Consectetur adipiscing elit",
-                                "completed": true
-                            },
-                            {
-                                "text": "Lorem ipsum dolor sit amet",
-                                "completed": false
-                            },
-                            {
-                                "text": "Consectetur adipiscing elit",
-                                "completed": false
-                            }
-                        ]
+                        "tasks" : [ ]
                     }
                 }
 
@@ -584,24 +444,7 @@
                     "taskList" : {
                         "id" : "123",
                         "title": "Tasklist",
-                        "tasks" : [
-                            {
-                                "text": "Lorem ipsum dolor sit amet",
-                                "completed": false
-                            },
-                            {
-                                "text": "Consectetur adipiscing elit",
-                                "completed": true
-                            },
-                            {
-                                "text": "Lorem ipsum dolor sit amet",
-                                "completed": false
-                            },
-                            {
-                                "text": "Consectetur adipiscing elit",
-                                "completed": true
-                            }
-                        ]
+                        "tasks" : [ ]
                     }
                 },
                 {
@@ -628,24 +471,7 @@
                     "taskList" : {
                         "id" : "2341",
                         "title": "Tasklist",
-                        "tasks" : [
-                            {
-                                "text": "Lorem ipsum dolor sit amet",
-                                "completed": false
-                            },
-                            {
-                                "text": "Consectetur adipiscing elit",
-                                "completed": true
-                            },
-                            {
-                                "text": "Lorem ipsum dolor sit amet",
-                                "completed": false
-                            },
-                            {
-                                "text": "Consectetur adipiscing elit",
-                                "completed": false
-                            }
-                        ]
+                        "tasks" : [ ]
                     }
                 },
                 {
@@ -672,24 +498,7 @@
                     "taskList" : {
                         "id" : "2341",
                         "title": "Tasklist",
-                        "tasks" : [
-                            {
-                                "text": "Lorem ipsum dolor sit amet",
-                                "completed": false
-                            },
-                            {
-                                "text": "Consectetur adipiscing elit",
-                                "completed": true
-                            },
-                            {
-                                "text": "Lorem ipsum dolor sit amet",
-                                "completed": false
-                            },
-                            {
-                                "text": "Consectetur adipiscing elit",
-                                "completed": false
-                            }
-                        ]
+                        "tasks" : [ ]
                     }
                 },
                 {
@@ -716,24 +525,7 @@
                     "taskList" : {
                         "id" : "2341",
                         "title": "Tasklist",
-                        "tasks" : [
-                            {
-                                "text": "Lorem ipsum dolor sit amet",
-                                "completed": false
-                            },
-                            {
-                                "text": "Consectetur adipiscing elit",
-                                "completed": true
-                            },
-                            {
-                                "text": "Lorem ipsum dolor sit amet",
-                                "completed": false
-                            },
-                            {
-                                "text": "Consectetur adipiscing elit",
-                                "completed": false
-                            }
-                        ]
+                        "tasks" : [ ]
                     }
                 }
 

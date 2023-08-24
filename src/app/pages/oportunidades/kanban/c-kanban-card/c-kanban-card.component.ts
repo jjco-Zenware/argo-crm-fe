@@ -1,5 +1,5 @@
 import { Component, Input, OnDestroy, OnInit } from '@angular/core';
-import { MenuItem } from 'primeng/api';
+import { ConfirmationService, MenuItem } from 'primeng/api';
 //import { KanbanCard } from 'src/app/demo/api/kanban';
 import { KanbanService } from '../service/kanban.service';
 import { Subscription } from 'rxjs';
@@ -7,10 +7,9 @@ import { KanbanCard } from '@interfaces';
 
 @Component({
     selector: 'c-kanban-card',
-    templateUrl: './c-kanban-card.component.html'
+    templateUrl: './c-kanban-card.component.html',
 })
 export class CKanbanCardComponent implements OnInit, OnDestroy {
-
     $listSubcription: Subscription[] = [];
 
     @Input() card!: KanbanCard;
@@ -21,57 +20,84 @@ export class CKanbanCardComponent implements OnInit, OnDestroy {
 
     subscription: Subscription;
 
-    constructor(private kanbanService: KanbanService) {
-        this.subscription = this.kanbanService.lists$.subscribe(data => {
-            let subMenu = data.map(d => ({ id: d.listId, label: d.title, command: () => this.onMove(d.listId) }));
+    constructor(private kanbanService: KanbanService,
+        private confirmationService: ConfirmationService) {
+        this.subscription = this.kanbanService.lists$.subscribe((data) => {
+            let subMenu = data.map((d) => ({
+                id: d.listId,
+                label: d.title,
+                //command: () => this.onMove(d.listId),
+            }));
             this.generateMenu(subMenu);
-        })
+        });
     }
 
-
-    ngOnInit() { }
+    ngOnInit() {}
 
     ngOnDestroy() {
         this.subscription.unsubscribe();
         if (this.$listSubcription != null) {
             this.$listSubcription.forEach((sub) => {
-            sub.unsubscribe();
-        });
-    }
+                sub.unsubscribe();
+            });
+        }
     }
 
     parseDate(dueDate: string) {
-        return new Date(dueDate).toDateString().split(' ').slice(1, 3).join(' ');
+        //console.log(dueDate);
+        let mes = dueDate.substring(3,5);
+        let dia = dueDate.substring(0,2);
+        let anio = dueDate.substring(6,10);
+
+        let fecha = mes+'/'+dia+'/'+anio;
+        //console.log(fecha);
+        return new Date(fecha)
+            .toDateString()
+            .split(' ')
+            .slice(1, 3)
+            .join(' ');
+    }
+
+    eliminarCard() {
+        this.confirmationService.confirm({
+            key: 'confirm1',
+            header: 'Confirmación',
+            //target: event.target || new EventTarget,
+            message: '¿Estás seguro de Eliminar la Oportunidad '+ '<b>'+this.card.title +'</b>'+ '?',
+            icon: 'pi pi-exclamation-triangle text-yellow-500 text-6xl',
+            accept: () => {
+                this.onDelete();
+            }
+        });
     }
 
     onDelete() {
-        console.log('Eliminar Oportunidad...', this.card.id, this.listId);
-        //this.kanbanService.deleteCard(this.card.id, this.listId);
+        this.kanbanService.deleteCard(this.card.id, this.listId);
     }
 
     onCopy() {
         console.log('Copiar Oportunidad...', this.card.id, this.listId);
-        //this.kanbanService.copyCard(this.card, this.listId);
+        this.kanbanService.copyCard(this.card, this.listId);
     }
 
     onMove(listId: string) {
         console.log('Mover Oportunidad...', this.card, listId, this.listId);
-        //this.kanbanService.moveCard(this.card, listId, this.listId);
+        this.kanbanService.moveCard(this.card, listId, this.listId);
     }
 
-    generateMenu(subMenu: any[]) {
+    generateMenu(subMenu: any) {
         this.menuItems = [
             { label: 'Copiar Oportunidad', command: () => this.onCopy() },
             { label: 'Mover Oportunidad', items: subMenu },
-            { label: 'Eliminar Oportunidad', command: () => this.onDelete() }
+            { label: 'Eliminar Oportunidad', command: () => this.eliminarCard() },
         ];
     }
 
     generateTaskInfo() {
         let total = this.card.taskList.tasks.length;
-        let completed = this.card.taskList.tasks.filter(t => t.completed).length;
+        let completed = this.card.taskList.tasks.filter(
+            (t) => t.completed
+        ).length;
         return `${completed} / ${total}`;
     }
-
-
 }
