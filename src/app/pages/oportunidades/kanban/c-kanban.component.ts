@@ -1,5 +1,5 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
-import { Subscription } from 'rxjs';
+import { Component, OnInit, OnDestroy, Input } from '@angular/core';
+import { Subscription, map, tap } from 'rxjs';
 import { CdkDragDrop, moveItemInArray } from '@angular/cdk/drag-drop';
 import { KanbanService } from './service/kanban.service';
 import { KanbanList } from '@interfaces';
@@ -19,17 +19,30 @@ export class CKanbanAppComponent implements OnInit, OnDestroy {
     style!: HTMLStyleElement;
     isMobileDevice: boolean = false;
     subscription: any;
+    actualizarK?: string;
 
     constructor(
         private messageService: MessageService,
         private kanbanService: KanbanService,
     ) {
         this.getKanbanList();
-        const $lists = this.kanbanService.lists$.subscribe(data => {
-            this.lists = data;
-            this.listIds = this.lists.map(l => l.listId || '');
-        });
-        this.$listSubcription.push($lists)
+         const $lists = this.kanbanService.lists$.subscribe(data => {
+             this.lists = data;
+             this.listIds = this.lists.map(l => l.listId || '');
+         });
+         this.$listSubcription.push($lists)
+    }
+
+    actualizarKanban(mensaje: string){
+        if (mensaje === "0") {
+            this.getKanbanList();
+        }
+    }
+
+    blockedDocument: boolean = false;
+
+    setSpinner(valor: boolean) {
+    this.blockedDocument = valor;
     }
 
     ngOnInit() {
@@ -78,6 +91,7 @@ export class CKanbanAppComponent implements OnInit, OnDestroy {
     }
 
     getKanbanList(){
+        this.setSpinner(true);
         const objeto = {
             nombreUsuario: "",
             clave: "",
@@ -86,11 +100,14 @@ export class CKanbanAppComponent implements OnInit, OnDestroy {
         const $kanbanList = this.kanbanService.kanbanList(objeto)
             .subscribe({
                 next: (rpta:any) => {
-                    this.lists = rpta.kanban;
+                    this.setSpinner(false);
+                    console.log("rpta : ", rpta);
+                    this.lists = rpta.listas;
                     this.listIds = this.lists.map(l => l.listId || '');
                 },
                 error:(err)=>{
-                    console.error('error : ',err)
+                    this.setSpinner(false);
+                    //console.error('error : ',err)
                     this.messageService.clear();
                     this.messageService.add({
                         severity: 'error',

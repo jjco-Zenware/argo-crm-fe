@@ -1,10 +1,10 @@
-<p-sidebar *ngIf="formValue" #sidebar [(visible)]="parent.sidebarVisible" position="right" [baseZIndex]="10000" styleClass="w-full md:w-8 lg:w-6 xl:w-5" [showCloseIcon]="false">
+<p-sidebar *ngIf="formValue" #sidebar [closeOnEscape]="false" [dismissible]="false" [(visible)]="parent.sidebarVisible" position="right" [baseZIndex]="10000" styleClass="w-full md:w-8 lg:w-6 xl:w-5" [showCloseIcon]="true">
     <ng-template pTemplate="content">
         <form (submit)="onSave($event)">
             <div class="px-4 py-6 border-bottom-1 surface-border flex align-items-center justify-content-between h-4rem">
-                <p-inplace #inplace [closable]="true" closeIcon="pi pi-check" styleClass="h-3rem" (onActivate)="focus(1)" styleClass="white-space-nowrap">
+                <p-inplace #inplace [closable]="true" closeIcon="pi pi-check" styleClass="h-3rem" (onActivate)="focus(1)" styleClass="white-space-normal">
                     <ng-template pTemplate="display">
-                        <span class="block text-900 font-semibold text-lg pl-2" pTooltip="Click para Editar">{{formValue.title ? formValue.title : 'Untitled'}}</span>
+                        <span class="block text-900 font-semibold text-lg pl-2" pTooltip="Click para Editar">{{formValue.title ? formValue.title : 'Oportunidad sin título'}}</span>
                     </ng-template>
                     <ng-template pTemplate="content">
                         <input #inputTitle type="text" name="title" [(ngModel)]="formValue.title" pInputText class="w-13rem sm:w-18rem h-3rem text-900 text-lg" (keydown.enter)="inplace.deactivate()">
@@ -29,29 +29,68 @@
                     </p-overlayPanel>
                 </div>
             </div>
-            <div class="grid grid-nogutter gap-5 pt-5 flex-wrap flex-1 flex flex-column">
-                <div class="col-12 field px-5">
-                    <label for="start" class="block text-900 font-semibold">Descripción</label>
-                    <textarea id="description" name="description" type="text" pInputTextarea [rows]="5" [(ngModel)]="formValue.description" style="resize: none" class="w-full"></textarea>
+            <div class="grid grid-nogutter gap-5 pt-5 flex-wrap flex-1 flex flex-column -mb-3">
+
+                <div class="col-12 field px-5 -mb-3">
+                    <label for="start" class="text-900 font-semibold">Cliente</label>
+
+                     <span class="p-fluid">
+                        <p-dropdown [options]="Clientes" [(ngModel)]="formValue.idcliente" placeholder="Seleccionar Cliente" optionLabel="razonsocial"
+                        [showClear]="true" [ngModelOptions]="{standalone: true}" optionValue="idcliente" [disabled]="disabledCli"></p-dropdown>
+                    </span>
                 </div>
-                <div class="col-12 px-5 flex gap-5">
+                <div class="col-12 field px-5 -mb-3 grid">
+                    <div class="px-3">
+                        <label for="start" class="block text-900 font-semibold">Moneda</label>
+                        <div class="mt-1">
+                            <p-dropdown [options]="Monedas" [(ngModel)]="formValue.idmoneda" optionLabel="simbmoneda"
+                            [ngModelOptions]="{standalone: true}" optionValue="idmoneda" ></p-dropdown>
+                            <!-- <p-dropdown [options]="dropdownItems" optionLabel="name" class="w-11rem"></p-dropdown> -->
+                        </div>
+                    </div>
+                    <div class="flex-1">
+                        <label for="start" class="block text-900 font-semibold ">Monto</label>
+                        <p-inputNumber class="mt-1" [(ngModel)]="formValue.monto" locale="es-PE" mode="decimal" [minFractionDigits]="2" name="monto"></p-inputNumber>
+                    </div>
+                    <!-- <div>
+                        <label for="start" class="block text-900 font-semibold">Fecha de Inicio</label>
+                        <span class="p-input-icon-left">
+                            <i class="pi pi-clock z-1" style="left: 1.5rem;"></i>
+                            <p-calendar name="startDate" [appendTo]="sidebar" dateFormat="yy-mm-dd" [showTime]="false" [required]="true" inputId="start" inputStyleClass="pl-7 cursor-pointer" styleClass="mt-1" [(ngModel)]="formValue.startDate"></p-calendar>
+                        </span>
+                    </div>
+                    <div class="justify-content-end" style="left: 1.5rem;">
+                        <label for="due" class="block text-900 font-semibold">Fecha de Vencimiento</label>
+                        <span class="p-input-icon-left">
+                            <i class="pi pi-clock z-1" style="left: 1.5rem;"></i>
+                            <p-calendar name="endDate" [appendTo]="sidebar" dateFormat="yy-mm-dd"  [showTime]="false" [required]="true" inputId="due" inputStyleClass="pl-7 cursor-pointer" styleClass="mt-1" [(ngModel)]="formValue.dueDate"></p-calendar>
+                        </span>
+                    </div> -->
+                </div>
+                <div class="col-12 field px-5 -mb-3">
+                    <label for="start" class="block text-900 font-semibold ">Descripción</label>
+                    <textarea id="description" name="description" type="text" pInputTextarea [rows]="4" [(ngModel)]="formValue.description" style="resize: none" class="w-full"></textarea>
+                </div>
+                <div class="col-12 px-5 flex gap-5 -mb-3 block">
                     <div class="flex flex-column field w-full">
                         <label for="start" class="block text-900 font-semibold">Fecha de Inicio</label>
                         <span class="p-input-icon-left w-full" style="height: 3.5rem;">
                             <i class="pi pi-clock z-1" style="left: 1.5rem;"></i>
-                            <p-calendar name="startDate" [appendTo]="sidebar" dateFormat="yy-mm-dd" [showTime]="false" [required]="true" inputId="start" inputStyleClass="w-full pl-7 text-900 font-semibold" styleClass="w-full" [inputStyle]="{'height':'3.5rem'}" [(ngModel)]="formValue.startDate"></p-calendar>
+                            <p-calendar name="startDate" [appendTo]="sidebar" dataType="string" dateFormat="dd/mm/yy" [showTime]="false" [showIcon]="true" [required]="true" inputId="start"
+                            inputStyleClass="w-full pl-7 cursor-pointer" styleClass="w-full" [inputStyle]="{'height':'3.5rem'}" [(ngModel)]="formValue.startDate"></p-calendar>
                         </span>
                     </div>
                     <div class="flex flex-column field w-full">
                         <label for="due" class="block text-900 font-semibold">Fecha de Vencimiento</label>
                         <span class="p-input-icon-left w-full" style="height: 3.5rem;">
                             <i class="pi pi-clock z-1" style="left: 1.5rem;"></i>
-                            <p-calendar name="endDate" [appendTo]="sidebar" dateFormat="yy-mm-dd"  [showTime]="false" [required]="true" inputId="due" inputStyleClass="w-full pl-7 text-900 font-semibold" styleClass="w-full" [inputStyle]="{'height':'3.5rem'}" [(ngModel)]="formValue.dueDate"></p-calendar>
+                            <p-calendar name="endDate" [appendTo]="sidebar" dateFormat="dd/mm/yy" [showTime]="false" [showIcon]="true" [required]="true" inputId="due"
+                            inputStyleClass="w-full pl-7 cursor-pointer" styleClass="w-full" [inputStyle]="{'height':'3.5rem'}" [(ngModel)]="formValue.dueDate"></p-calendar>
                         </span>
                     </div>
                 </div>
 
-                <div *ngIf="formValue.taskList.tasks.length || showTaskContainer" class="col-12 flex flex-column px-5">
+                <div *ngIf="formValue.taskList.tasks.length || showTaskContainer" class="col-12 flex flex-column px-5 -mb-5">
                     <div class="flex justify-content-between mb-3">
                         <span class="text-900 font-semibold">Progreso</span>
                         <span class="text-900 font-semibold">{{formValue.progress}}%</span>
@@ -59,9 +98,9 @@
                     <p-progressBar name="progress" [value]="formValue.progress" [showValue]="false"></p-progressBar>
                 </div>
 
-                <div *ngIf="formValue.taskList.tasks.length || showTaskContainer" class="col-12 flex flex-column px-5">
-                    <div class="h-4rem -mb-4">
-                        <span class="block text-900 font-semibold text-lg mt-3" tooltipPosition="left">Tareas</span>
+                <div *ngIf="formValue.taskList.tasks.length || showTaskContainer" class="col-12 flex flex-column px-5 -mb-3">
+                    <div class="h-4rem -mb-5">
+                        <span class="block text-900 font-semibold text-lg mt-3 h-3rem" tooltipPosition="left">Tareas</span>
                         <!--<p-inplace #inplace2 [closable]="true" closeIcon="pi pi-check" styleClass="h-4rem" (onActivate)="focus(2)">
                             <ng-template pTemplate="display">
                                 <span class="block text-900 font-semibold text-lg mt-3" pTooltip="Click to edit" tooltipPosition="left">{{formValue.taskList.title}}</span>
@@ -73,36 +112,68 @@
                     </div>
                     <textarea type="text" pInputTextarea name="taskContent" [(ngModel)]="taskContent" style="resize: none" class="w-full mt-4" placeholder="Agregar Tarea" (keydown.enter)="addTask($event)"></textarea>
 
-                    <ul *ngIf="formValue.taskList?.tasks?.length !== 0" class="list-none p-4 flex flex-column gap-3 surface-ground surface-border border-1 border-round">
-                        <li class="flex align-items-start gap-3" *ngFor="let task of formValue.taskList?.tasks;let i=index">
+                    <ul *ngIf="formValue.taskList?.tasks?.length !== 0" class="list-none p-4 flex flex-column gap-3 surface-border border-1 border-round">
+                        <li class="flex w-full align-items-start gap-3 h-3rem" *ngFor="let task of formValue.taskList?.tasks;let i=index">
+
                             <p-checkbox [name]="task.text + i" [(ngModel)]="task.completed" [binary]="true" [inputId]="task.text" (onChange)="calculateProgress()"></p-checkbox>
+
                             <!-- <span style="word-break: break-all;" [ngClass]="{'text-600 line-through': task.completed, 'text-900': !task.completed}">
                                 {{task.text}}
                             </span> -->
-                            <p-inplace #inplace3 [closable]="true" closeIcon="pi pi-check" styleClass="h-3rem" styleClass="white-space-nowrap" (onActivate)="focus(3)">
-                                <ng-template pTemplate="display">
-                                    <span class="justify-content-between text-900" pTooltip="Click para Editar" [ngClass]="{'text-900 line-through': task.completed, 'text-900': !task.completed}">
-                                        {{task.text}}
-                                    </span>
-                                </ng-template>
-                                <ng-template pTemplate="content">
-                                    <input #inputTaskList type="text" [value]="task.text" name="text" [(ngModel)]="task.text" pInputText class="w-30rem h-3rem text-900 text-lg" (keydown.enter)="inplace3.deactivate()">
-                                </ng-template>
-                            </p-inplace>
-                            <div class="flex justify-content-end w-full">
-                                <button pRipple pButton type="button" icon="pi pi-trash text-700" pTooltip="Eliminar Tarea" tooltipPosition="left" class="p-button-rounded p-button-text mb-3 mr-2" (click)="removeTask(i)"></button>
+                            <div class="w-full flex-column">
+                                <p-inplace #inplace3 [closable]="true" closeIcon="pi pi-check" styleClass="h-3rem" (onActivate)="focus(3)" styleClass="white-space-nowrap">
+                                    <ng-template pTemplate="display">
+                                        <span style="white-space: pre-line" pTooltip="Click para Editar" [ngClass]="{'text-600 line-through': task.completed, 'text-900': !task.completed}">
+                                            {{task.text}}
+                                        </span>
+                                    </ng-template>
+                                    <ng-template pTemplate="content">
+                                        <input #inputTaskList type="text" [value]="task.text" name="text" [(ngModel)]="task.text" pInputText class="w-30rem h-3rem text-900 text-lg" (keydown.enter)="inplace3.deactivate()">
+                                    </ng-template>
+                                </p-inplace>
+                            </div>
+                            <div class="flex -mt-2">
+                                <span class="p-input-icon-left surface-ground" style="height: 3rem;">
+                                    <i class="pi pi-clock z-1" pTooltip="Fecha final de Tarea" tooltipPosition="left" style="left: 2.5rem;"></i>
+                                    <p-calendar [name]="task.fechafin + i" dataType="string" dateFormat="mm/dd/yy" [showTime]="false" [required]="true" [inputId]="task.fechafin" inputStyleClass="w-full pl-7 text-600 border-0 cursor-pointer" styleClass="w-full" [inputStyle]="{'height':'3rem'}" [(ngModel)]="task.fechafin"></p-calendar>
+                                </span>
+                            </div>
+                            <div class="flex mb-3">
+                                <button pRipple pButton type="button" icon="pi pi-trash text-700" pTooltip="Eliminar Tarea" tooltipPosition="left" class="p-button-rounded p-button-text mr-2 -mt-2" (click)="removeTask(i)"></button>
                             </div>
                         </li>
                     </ul>
                 </div>
 
-                <div class="col-12 flex flex-column field px-5">
+                <div class="col-12 flex flex-column field px-5 -mb-3">
                     <label for="assignees" class="block text-900 font-semibold mb-3">Asignar</label>
-                    <p-autoComplete [appendTo]="sidebar" name="assignees" [(ngModel)]="formValue.assignees" [suggestions]="filteredAssignees" (completeMethod)="filterAssignees($event)" field="name" [multiple]="true" [showEmptyMessage]="true" emptyMessage="No results found" placeholder="Choose assignees" [inputStyle]="{'height': '2.5rem'}">
+                    <p-autoComplete [appendTo]="sidebar" name="assignees" [(ngModel)]="formValue.assignees" [suggestions]="filteredAssignees" (completeMethod)="filterAssignees($event)" field="name" [multiple]="true" [showEmptyMessage]="true" emptyMessage="No se han encontrado resultados" placeholder="Elegir Asignados" [inputStyle]="{'height': '2.5rem'}">
                         <ng-template let-assignee pTemplate="selectedItem">
                             <div class="flex align-items-center gap-3 border-round">
-                                <img src="assets/demo/images/avatar/{{assignee.image}}" [alt]="assignee.name" class="h-2rem w-2rem border-2 border-circle surface-border mr-2">
+                                <img src="assets/demo/images/avatar/{{assignee.image}}" [alt]="assignee.name" (click)="op1.toggle($event)" class="h-2rem w-2rem border-2 border-circle surface-border mr-2 cursor-pointer">
                                 <span class="text-900">{{assignee.name}}</span>
+                                <p-overlayPanel #op1 >
+                                        <div class="flex">
+                                            <img src="assets/demo/images/avatar/{{assignee.image}}" [alt]="assignee.name" class="h-3rem w-3rem border-2 border-circle surface-border mr-2">
+                                            <div style="margin-left: 10px;">
+                                                <span class="text-900 font-semibold">{{assignee.name}}</span>
+                                                <br>
+                                                <span>Gerente Financiero</span>
+                                            </div>
+                                        </div>
+                                        <br>
+                                        <div class="flex align-items-center text-900">
+                                            <i class="pi pi-phone font-semibold" style="left: 3.5rem; margin-left: 15px;"></i>
+                                            <span style="margin-left: 10px;">993 050 988</span>
+                                        </div>
+                                        <br>
+                                        <div class="flex align-items-center text-900">
+                                            <i class="pi pi-envelope font-semibold" style="left: 1.5rem; margin-left: 15px;"></i>
+                                            <span style="margin-left: 10px;">democorreo@mail.com</span>
+                                        </div>
+                                        <br>
+
+                                </p-overlayPanel>
                             </div>
                         </ng-template>
                         <ng-template let-assignee pTemplate="item">
@@ -114,6 +185,53 @@
                     </p-autoComplete>
                 </div>
 
+                 <div class="col-12 flex flex-column field px-5 -mb-3">
+                    <div class="flex">
+                        <label for="contac" class="block text-900 font-semibold mb-3">Contactos</label>
+                         <i class="pi pi-plus cursor-pointer" style="margin-left: 10px;" pTooltip="Agregar Contacto" tooltipPosition="right" (click)="changeHeaderTitle(1, $event);"></i>
+                    </div>
+                    <p-autoComplete [appendTo]="sidebar" name="contacs" [(ngModel)]="formValue.contactos" [suggestions]="filteredContac" (completeMethod)="filterContac($event)"
+                        [multiple]="true" [showEmptyMessage]="true" emptyMessage="No se han encontrado resultados" placeholder="Elegir Contactos" [inputStyle]="{'height': '2.5rem'}">
+                        <ng-template let-contac pTemplate="selectedItem">
+                            <div class="flex align-items-center gap-3 border-round">
+                                <img src="assets/demo/images/avatar/{{contac.image}}" [alt]="contac.nombreContacto" (click)="op2.toggle($event)" class="h-2rem w-2rem border-2 border-circle surface-border mr-2 cursor-pointer">
+                                <span class="text-900">{{contac.nombreContacto}}</span>
+                                <p-overlayPanel #op2 >
+                                    <div>
+                                        <div class="flex">
+                                            <img src="assets/demo/images/avatar/{{contac.image}}" [alt]="contac.nombreContacto" class="h-3rem w-3rem border-2 border-circle surface-border mr-2">
+                                            <div >
+                                                <span class="text-900 font-semibold">{{contac.nombreContacto}}</span>
+                                                <br>
+                                                <span>{{contac.cargo}}</span>
+                                            </div>
+                                        </div>
+                                        <br>
+                                        <div class="flex align-items-center text-900">
+                                            <i class="pi pi-phone font-semibold" style="left: 3.5rem; margin-left: 15px;"></i>
+                                            <span style="margin-left: 10px;">{{contac.telefono}}</span>
+                                        </div>
+                                        <br>
+                                        <div class="flex align-items-center text-900">
+                                            <i class="pi pi-envelope font-semibold" style="left: 1.5rem; margin-left: 15px;"></i>
+                                            <span style="margin-left: 10px;">d{{contac.email}}</span>
+                                        </div>
+                                        <br><br>
+                                        <div class="flex justify-content-end">
+                                            <i class="pi pi-pencil cursor-pointer" pTooltip="Editar Contacto" tooltipPosition="left" (click)="op2.hide(); changeHeaderTitle(2, contac);"></i>
+                                        </div>
+                                      </div>
+                                </p-overlayPanel>
+                            </div>
+                        </ng-template>
+                        <ng-template let-contac pTemplate="item">
+                            <div class="flex align-items-center border-round">
+                                <img src="assets/demo/images/avatar/{{contac.image}}" [alt]="contac.nombreContacto" class="h-2rem w-2rem border-2 border-circle surface-border mr-2">
+                                <span class="text-900">{{contac.nombreContacto}}</span>
+                            </div>
+                        </ng-template>
+                    </p-autoComplete>
+                </div>
                 <div class="col-12 flex flex-column row-gap-4 px-5 mb-6">
                     <span class="block text-900 font-semibold">Comentarios</span>
                     <div class="flex align-items-center">
@@ -135,9 +253,46 @@
             </div>
             <div class="flex w-full justify-content-end border-top-1 surface-border py-5 px-5 gap-3">
                 <button pButton pRipple type="button" icon="pi pi-paperclip" class="p-button-outlined p-button-secondary surface-border text-900 w-3rem h-3rem"></button>
-                <button pButton pRipple type="button" icon="pi pi-trash" class="p-button-outlined p-button-secondary surface-border text-900 w-3rem h-3rem" (click)="onDelete()"></button>
-                <button pButton pRipple type="submit" icon="pi pi-check" label="Guardar" class="p-button-primary h-3rem"></button>
+                <button pButton pRipple type="button" icon="pi pi-trash" class="p-button-outlined p-button-secondary surface-border text-900 w-3rem h-3rem" (click)="eliminarCard($event)"></button>
+                <button pButton pRipple type="submit" icon="pi pi-save" label="Grabar" class="p-button-primary h-3rem"></button>
             </div>
         </form>
+        <p-dialog [(visible)]="display" [modal]="true" [closeOnEscape]="false" showEffect="fade" [style]="{width: '20vw'}" [breakpoints]="{'960px': '75vw'}">
+            <p-header class="text-900 font-semibold"> {{ headerTitle }} </p-header>
+
+                <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+                    <div class="p-fluid py-4 border-bottom-1 border-top-1 surface-border mb-3">
+                        <div class="mb-3">
+                            <label for="start">Nombre</label>
+                            <span [hidden]="true"> {{ IdContacto }} </span>>
+                            <input pInputText type="text" formControlName="nombreContacto" id="nombreContacto"/>
+                            <p class="text-red-600" *ngIf="submitted && f.nombreContacto.errors">* Debe ingresar Nombre</p>
+
+                        </div>
+                        <div class="mb-3">
+                            <label for="email">Email</label>
+                            <input pInputText type="email" formControlName="email" id="email" class="bg-white"/>
+                            <div *ngIf="submitted && f.email.errors" class="text-red-600">
+                            <div *ngIf="f.email.errors.required">Debe ingresar Email</div>
+                                <div *ngIf="f.email.errors.email">El correo electrónico no es válido</div>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label htmlFor="cel1">Celular</label>
+                            <input pInputText type="text" formControlName="telefono" id="telefono" class="bg-white"/>
+                            <p class="text-red-600" *ngIf="submitted && f.telefono.errors">* Debe ingresar Celular</p>
+                        </div>
+                        <div class=" mb-3">
+                            <label htmlFor="age1">Cargo</label>
+                            <input pInputText id="age1" type="text" formControlName="cargo" id="cargo"/>
+                            <p class="text-red-600" *ngIf="submitted && f.cargo.errors">* Debe ingresar Cargo</p>
+                        </div>
+                    </div>
+                    <div class="flex justify-content-end">
+                        <button pButton icon="pi pi-check" label="Guardar" type="submit" class="p-button-primary"></button>
+                    </div>
+                </form>
+
+        </p-dialog>
     </ng-template>
 </p-sidebar>
