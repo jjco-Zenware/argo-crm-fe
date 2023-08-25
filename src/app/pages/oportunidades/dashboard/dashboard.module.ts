@@ -5,16 +5,24 @@ import { DashboardRoutingModule } from './dashboard-routing.module';
 import { CDashboardComponent } from './c-dashboard.component';
 import { SharedprimeNgModule } from '@primeNgModule';
 import { CanvasJSAngularChartsModule } from '@canvasjs/angular-charts';
+import { CTareaComponent } from './c-tarea/c-tarea.component';
+import { ReactiveFormsModule } from '@angular/forms';
+import { HttpClientModule } from '@angular/common/http';
+import { DashboardService } from './dashboard.service';
 
 @NgModule({
   declarations: [
     CDashboardComponent,
+    CTareaComponent,
   ],
   imports: [
     CommonModule,
     DashboardRoutingModule,
     SharedprimeNgModule,
-    CanvasJSAngularChartsModule
-  ]
+    CanvasJSAngularChartsModule,
+    ReactiveFormsModule,
+    HttpClientModule
+  ],
+  providers: [DashboardService]
 })
 export class DashboardModule { }
