@@ -32,6 +32,12 @@ export class CKanbanListComponent implements OnInit {
 
     selectedKanbanCards: KanbanCard[] = [];
 
+    blockedDocument: boolean = false;
+
+    setSpinner(valor: boolean) {
+    this.blockedDocument = valor;
+    }
+
     constructor(public parent: CKanbanAppComponent,
         private kanbanService: KanbanService,
         private messageService: MessageService,
@@ -72,9 +78,43 @@ export class CKanbanListComponent implements OnInit {
         const eventTarget = event.target as HTMLElement;
         if (!(eventTarget.classList.contains('p-button-icon') || eventTarget.classList.contains('p-trigger'))) {
             if (this.list.listId) {
-                this.kanbanService.onCardSelect(card, this.list.listId);
+                this.setSpinner(true);
+                //card.id = this.list.listId;
+                //this.kanbanService.onCardSelect(card, this.list.listId);
+                let idoportunidad = card.id;
+                this.kanbanService.onCardSeleccionar(idoportunidad, this.list.listId).subscribe({
+                    next: (rpta: any) => {
+                        this.setSpinner(false);
+                    console.info('onCardSeleccionar : ', rpta);
+                    //this.assignees = rpta;
+                    this.parent.sidebarVisible = true;
+
+                    if (!rpta.estado) {
+                        this.messageService.clear();
+                        this.messageService.add({
+                        severity: 'info',
+                        summary: 'Info Usuarios',
+                        detail: constantesApp._mensajes.msgErrorGenerico,
+                        });
+                        return;
+                    }
+
+                    },
+                    error: (err) => {
+                        this.setSpinner(false);
+                    console.info('error : ', err);
+                    this.messageService.clear();
+                    this.messageService.add({
+                        severity: 'error',
+                        summary: 'Error',
+                        detail: constantesApp._mensajes.msgErrorGenerico,
+                    });
+                    },
+                    complete: () => {
+                    },
+                });
             }
-            this.parent.sidebarVisible = true;
+
         }
     }
 

@@ -8,6 +8,7 @@ import { AppConfigModule } from '../@core/config/app.config.module';
 import { DialogService } from 'primeng/dynamicdialog';
 import { HTTP_INTERCEPTORS } from '@angular/common/http';
 import { TokenInterceptor } from '../services/token-interceptor';
+import { MessageService } from 'primeng/api';
 
 
 @NgModule({
@@ -27,7 +28,8 @@ import { TokenInterceptor } from '../services/token-interceptor';
       useClass: TokenInterceptor,
       multi: true
     },
+    MessageService
   ]
-  
+
 })
 export class PagesModule { }

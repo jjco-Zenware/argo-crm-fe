@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy, Input } from '@angular/core';
+import { Component, OnInit, OnDestroy, Input, EventEmitter, Output } from '@angular/core';
 import { Subscription, map, tap } from 'rxjs';
 import { CdkDragDrop, moveItemInArray } from '@angular/cdk/drag-drop';
 import { KanbanService } from './service/kanban.service';
@@ -12,6 +12,7 @@ import { constantesApp } from '@constantes';
     styleUrls: ['./c-kanban.component.scss'],
 })
 export class CKanbanAppComponent implements OnInit, OnDestroy {
+
     $listSubcription: Subscription[] = [];
     sidebarVisible: boolean = false;
     lists: KanbanList[] = [];
@@ -19,18 +20,18 @@ export class CKanbanAppComponent implements OnInit, OnDestroy {
     style!: HTMLStyleElement;
     isMobileDevice: boolean = false;
     subscription: any;
-    actualizarK?: string;
+    //actualizarK?: string;
 
     constructor(
         private messageService: MessageService,
         private kanbanService: KanbanService,
     ) {
         this.getKanbanList();
-         const $lists = this.kanbanService.lists$.subscribe(data => {
-             this.lists = data;
-             this.listIds = this.lists.map(l => l.listId || '');
-         });
-         this.$listSubcription.push($lists)
+        const $lists = this.kanbanService.lists$.subscribe(data => {
+            this.lists = data;
+            this.listIds = this.lists.map(l => l.listId || '');
+        });
+        this.$listSubcription.push($lists)
     }
 
     actualizarKanban(mensaje: string){
@@ -38,6 +39,11 @@ export class CKanbanAppComponent implements OnInit, OnDestroy {
             this.getKanbanList();
         }
     }
+
+    // actualizarKanbanLista(){
+    //     console.log("actualizarKanbanLista : ");
+    //     this.getKanbanList();
+    // }
 
     blockedDocument: boolean = false;
 
@@ -50,15 +56,15 @@ export class CKanbanAppComponent implements OnInit, OnDestroy {
         this.isMobileDevice = this.kanbanService.isMobileDevice();
     }
 
-    ngOnDestroy(): void {
-        this.subscription.unsubscribe();
-        if (this.$listSubcription != null) {
-                this.$listSubcription.forEach((sub) => {
-                sub.unsubscribe();
-            });
-        }
-        document.head.removeChild(this.style);
-    }
+    // ngOnDestroy(): void {
+    //     this.subscription.unsubscribe();
+    //     if (this.$listSubcription != null) {
+    //             this.$listSubcription.forEach((sub) => {
+    //             sub.unsubscribe();
+    //         });
+    //     }
+    //     document.head.removeChild(this.style);
+    // }
 
     toggleSidebar() {
         this.sidebarVisible = true;
@@ -101,13 +107,13 @@ export class CKanbanAppComponent implements OnInit, OnDestroy {
             .subscribe({
                 next: (rpta:any) => {
                     this.setSpinner(false);
-                    console.log("rpta : ", rpta);
+                    console.log("rpta service : ", rpta);
                     this.lists = rpta.listas;
                     this.listIds = this.lists.map(l => l.listId || '');
                 },
                 error:(err)=>{
                     this.setSpinner(false);
-                    //console.error('error : ',err)
+                    console.error('error : ',err)
                     this.messageService.clear();
                     this.messageService.add({
                         severity: 'error',
@@ -120,5 +126,7 @@ export class CKanbanAppComponent implements OnInit, OnDestroy {
         this.$listSubcription.push($kanbanList)
     }
 
-
+    ngOnDestroy(): void {
+        this.subscription?.unsubscribe();
+    }
 }

@@ -24,6 +24,11 @@ export class AppMenuComponent implements OnInit {
                         label: 'KanBan',
                         icon: 'pi pi-th-large',
                         routerLink: ['/pages/oportunidades/kanban']
+                    },
+                    {
+                        label: 'Oportunidades',
+                        icon: 'pi pi-list',
+                        routerLink: ['/pages/oportunidades/listaoportunidades']
                     }
                 ]
             },

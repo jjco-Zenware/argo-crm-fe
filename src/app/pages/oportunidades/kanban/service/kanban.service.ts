@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { BehaviorSubject, Subject, tap } from 'rxjs';
+import { BehaviorSubject, Subject, map, tap } from 'rxjs';
 import { KanbanList, KanbanCard } from '@interfaces';
 import { constantesApiWeb } from '@apiVariables';
 
@@ -47,17 +47,16 @@ export class KanbanService {
           .post<KanbanList>(url, objeto)
           .pipe(
             tap((data: any) => {
-                console.log("kanbanList : ", data);
-                //console.log("kanbanList : ", data.listas);
+                console.log("kanbanList 00 : ", data);
                 this.updateLists(data.listas);
               }),
             );
     }
 
     addCard(listId: string) {
-        const cardId = 0;
+        const cardId = "0";
         const title = "Oportunidad sin título";
-        const newCard = {id: cardId, title: title, idcliente: 0, description: '', monto: 0, progress: '', assignees: [], attachments: 0, comments: [], contactos:[], startDate: '', dueDate: '', completed: false, taskList: {title:'Untitled Task List', tasks: []}};
+        const newCard = {id: cardId, title: title, idcliente: 0, description: '', monto: 0, progress: 0, assignees: [], attachments: 0, comments: [], contactos:[], startDate: '', dueDate: '', completed: false, taskList: {title:'Untitled Task List', tasks: []}};
 
         let lists = [];
         lists = this._lists.map(l => l.listId === listId ? ({...l, cards: [...l.cards || [], newCard]}) : l);
@@ -134,19 +133,28 @@ export class KanbanService {
 
     deleteCard(cardId: string, listId: string) {
         console.log(cardId, listId);
-        let lists = [];
+        let objectParam ={
+            idoportunidad : cardId,
+            idlista: listId,
+            idusuario : 1
+        }
+        //console.log('Eliminando Oportunidad...', objectParam);
+        const url = `${constantesApiWeb.kanbanCardDelete}`;
+        //console.log("kanbanCardDelete : ", url);
+        return this.http.post<any>(url, objectParam)
+    }
 
+    deleteCardLista(cardId: string, listId: string) {
+        let lists = [];
+        /*Eliminando de la lista*/
         for (let i = 0; i < this._lists.length; i++) {
             let list = this._lists[i];
-            console.log(lists);
 
             if (list.listId === listId && list.cards) {
                 list.cards = list.cards.filter(c => c.id !== cardId);
             }
-
             lists.push(list);
         }
-
         this.updateLists(lists);
     }
 
@@ -179,10 +187,23 @@ export class KanbanService {
         }
     }
 
-    onCardSelect(card: KanbanCard, listId: string) {
-        console.log('ver card...',card);
-        this.selectedCard.next(card);
-        this.selectedListId.next(listId);
+    // onCardSelect(card: KanbanCard, listId: string) {
+    //     console.log('ver card...',card);
+    //     this.selectedCard.next(card);
+    //     this.selectedListId.next(listId);
+    // }
+
+    onCardSeleccionar(idportunidad:string, listId: string) {
+        const url = `${constantesApiWeb.kanbanOportunidadUno}${idportunidad}`;
+        return this.http.get<any>(url)
+        .pipe(
+            tap((data: any) => {
+                console.log("ver card... : ", data);
+                //console.log("kanbanList : ", data.listas);
+                    this.selectedCard.next(data);
+                    this.selectedListId.next(listId);
+              }),
+            );
     }
 
     generateId() {
@@ -197,13 +218,22 @@ export class KanbanService {
     }
 
     obtenerClientes(tipoRol:string) {
-    const url = `${constantesApiWeb.kanbanListaClientes}${tipoRol}`;
-    return this.http.get<any>(url);
+        const url = `${constantesApiWeb.kanbanListaClientes}${tipoRol}`;
+        return this.http.get<any>(url);
     }
 
     obtenerMonedas() {
-    const url = `${constantesApiWeb.kanbanListaMonedas}`;
-    return this.http.get<any>(url);
+        const url = `${constantesApiWeb.kanbanListaMonedas}`;
+        return this.http.get<any>(url);
     }
 
+    obtenerUsuarios() {
+        const url = `${constantesApiWeb.kanbanListaUsuarios}`;
+        return this.http.get<any>(url);
+    }
+
+    obtenerContactos() {
+        const url = `${constantesApiWeb.kanbanListaContactos}`;
+        return this.http.get<any>(url);
+    }
 }

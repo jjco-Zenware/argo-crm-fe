@@ -62,6 +62,10 @@ export interface KanbanCard {
     razonsocial?: string;
     simbmoneda?: string;
     idmoneda?:number;
+    nroasignados?: number;
+    nrocontactos?: number;
+    nrotareas?: number;
+    nroadjuntos?: number
 }
 
 export interface KanbanList {
@@ -72,7 +76,7 @@ export interface KanbanList {
 }
 
 export interface Comments {
-    idcomentario?: string;
+    idcomentario: number;
     name: string;
     image?: string;
     text: string;
@@ -109,6 +113,12 @@ export interface Member {
     image?: string;
 }
 
+export interface DialogConfig {
+    visible: boolean;
+    header?: string;
+    newTask?: boolean;
+}
+
 export interface Priority {
     color?: string;
     title?: string;
@@ -116,7 +126,7 @@ export interface Priority {
 
 export interface Contacto {
     idcontacto?: number;
-    nombreContacto?: string;
+    nombrecontacto?: string;
     cargo?: string;
     email?: string;
     telefono?: string;
@@ -133,6 +143,4 @@ export interface Moneda {
     desmoneda?: string;
     simbmoneda?: string;
 }
-
-
 
