@@ -2,7 +2,7 @@ import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { CPagesComponent } from './c-pages.component';
 
-const routes: Routes = [  
+const routes: Routes = [
   {
     path: '',
     component: CPagesComponent,
@@ -10,12 +10,12 @@ const routes: Routes = [
       {
         path: 'oportunidades',
         loadChildren: () => import('./oportunidades/oportunidades.module').then(m => m.OportunidadesModule),
-        data: { breadcrumb: 'Dashboard' }        
+        data: { breadcrumb: 'Dashboard' }
       },
       {
         path: 'configuracion',
         loadChildren: () => import('./configuracion/configuracion.module').then(m => m.ConfiguracionModule),
-        data: { breadcrumb: 'Configuracion' }        
+        data: { breadcrumb: 'Configuracion' }
       }
     ]
   }

@@ -1,9 +1,10 @@
-import { Component, Input, OnDestroy, OnInit } from '@angular/core';
-import { ConfirmationService, MenuItem } from 'primeng/api';
+import { Component, EventEmitter, Input, OnDestroy, OnInit, Output } from '@angular/core';
+import { ConfirmationService, MenuItem, MessageService } from 'primeng/api';
 //import { KanbanCard } from 'src/app/demo/api/kanban';
 import { KanbanService } from '../service/kanban.service';
 import { Subscription } from 'rxjs';
 import { KanbanCard } from '@interfaces';
+import { constantesApp } from '@constantes';
 
 @Component({
     selector: 'c-kanban-card',
@@ -19,8 +20,9 @@ export class CKanbanCardComponent implements OnInit, OnDestroy {
     menuItems: MenuItem[] = [];
 
     subscription: Subscription;
+    //@Output() actualizarKanbanList = new EventEmitter<string>();
 
-    constructor(private kanbanService: KanbanService,
+    constructor(private kanbanService: KanbanService,private messageService: MessageService,
         private confirmationService: ConfirmationService) {
         this.subscription = this.kanbanService.lists$.subscribe((data) => {
             let subMenu = data.map((d) => ({
@@ -72,7 +74,30 @@ export class CKanbanCardComponent implements OnInit, OnDestroy {
     }
 
     onDelete() {
-        this.kanbanService.deleteCard(this.card.id, this.listId);
+
+        const $updateCard = this.kanbanService.deleteCard(this.card.id, this.listId)
+            .subscribe({
+                next: (rpta:any) => {
+                   console.log("rpta delete------Card : ", rpta.resultProceso);
+                   if (rpta.resultProceso == "0"){
+                    console.log("resultProceso------Card : ", rpta.resultProceso);
+                    this.kanbanService.deleteCardLista(this.card.id, this.listId);
+                    //this.actualizarKanbanList.emit();
+                   }
+                },
+                error:(err)=>{
+                    console.error('error : ',err)
+                    this.messageService.clear();
+                    this.messageService.add({
+                        severity: 'error',
+                        summary: 'Error',
+                        detail: constantesApp._mensajes.msgErrorGenerico
+                    })
+                },
+                complete:() => {
+                    console.log("rpta delete-----Card complete ");
+                 }
+            });
     }
 
     onCopy() {

@@ -5,13 +5,19 @@ const routes: Routes = [
   {
     path: 'dashboard',
     loadChildren: () => import('./dashboard/dashboard.module').then(m => m.DashboardModule),
-    data: { breadcrumb: 'Dashboard' }        
+    data: { breadcrumb: 'Dashboard' }
   },
   {
     path: 'kanban',
     loadChildren: () => import('./kanban/kanban.module').then(m => m.KanbanAppModule),
-    data: { breadcrumb: 'KanBan' }        
+    data: { breadcrumb: 'KanBan' }
+  },
+  {
+    path: 'listaoportunidades',
+    loadChildren: () => import('./listaoportunidades/listaoportunidades.module').then(m => m.ListaoportunidadesModule),
+    data: { breadcrumb: 'listaoportunidades' }
   }
+
 ];
 
 @NgModule({

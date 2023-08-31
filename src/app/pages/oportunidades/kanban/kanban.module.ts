@@ -1,3 +1,4 @@
+import { ToastModule } from 'primeng/toast';
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { KanbanAppRoutingModule } from './kanban-routing.module';
@@ -9,6 +10,8 @@ import { KanbanService } from './service/kanban.service';
 import { SharedprimeNgModule } from '@primeNgModule';
 import { CKanbanListComponent } from './c-kanban-list/c-kanban-list.component';
 import { MemberService } from './service/member.service';
+import { MessageService } from 'primeng/api';
+
 
 @NgModule({
     imports: [
@@ -17,12 +20,13 @@ import { MemberService } from './service/member.service';
         KanbanAppRoutingModule,
         SharedprimeNgModule,
         ReactiveFormsModule
+
     ],
     declarations: [
         CKanbanAppComponent,
         CKanbanListComponent,
         CKanbanSidebarComponent,
-        CKanbanCardComponent
+        CKanbanCardComponent,
     ],
     exports: [
         CKanbanAppComponent,
@@ -30,6 +34,6 @@ import { MemberService } from './service/member.service';
         CKanbanSidebarComponent,
         CKanbanCardComponent
     ],
-    providers: [KanbanService, MemberService]
+    providers: [KanbanService, MemberService, MessageService]
 })
 export class KanbanAppModule { }

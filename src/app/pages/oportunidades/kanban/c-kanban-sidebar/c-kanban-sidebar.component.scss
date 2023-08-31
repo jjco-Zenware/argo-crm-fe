@@ -16,7 +16,7 @@
         .p-sidebar-header {
             display: none;
         }
-        
+
         .p-sidebar-content {
             padding: 0;
             display: flex;
@@ -26,4 +26,8 @@
             overflow: auto;
         }
     }
+
+    .myClass .p-datepicker {
+        left: -188px !important;
+       }
 }

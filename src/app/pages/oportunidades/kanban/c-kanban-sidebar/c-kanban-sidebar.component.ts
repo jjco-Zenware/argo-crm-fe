@@ -1,11 +1,11 @@
 import { Component, OnDestroy, ViewChild, ElementRef, Output, EventEmitter } from '@angular/core';
-import { KanbanCard, Comments, ListName, Tasks, Contacto, Cliente, Moneda } from '@interfaces';
+import { KanbanCard, Comments, ListName, Tasks, Contacto, Cliente, Moneda, Assignees } from '@interfaces';
 import { CKanbanAppComponent } from '../c-kanban.component';
 import { Subscription, isEmpty } from 'rxjs';
-import {  ConfirmationService, MenuItem, MessageService } from 'primeng/api';
+import {  ConfirmationService, MenuItem, Message, MessageService } from 'primeng/api';
 //import { ConfirmationService, MenuItem, MessageService } from 'primeng/api';
 import { KanbanService } from '../service/kanban.service';
-import { Member } from '@interfaces';
+//import { Member } from '@interfaces';
 import { MemberService } from '../service/member.service';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { constantesApp } from '@constantes';
@@ -18,72 +18,44 @@ import { constantesApp } from '@constantes';
 export class CKanbanSidebarComponent implements OnDestroy {
 
     @Output() actualizarKanban = new EventEmitter<string>();
-
     card: KanbanCard = {id:'0', monto: 0,/*idcliente:'',*/ taskList: {title: 'Lista de tareas sin título', tasks: []}};
-
     formValue!: KanbanCard;
-
     listId: string = '';
-
     headerTitle: string = '';
-
-    filteredAssignees: Member[] = [];
-
+    filteredAssignees: Assignees[] = [];
     filteredContac: Contacto[] = [];
-
-    assignees: Member[] = [];
-
+    assignees: Assignees[] = [];
     contacs: Contacto[] = [];
-
-    contacto: Contacto = {idcontacto: 0, nombreContacto: '', cargo: '',image:'', telefono:'' };
-
+    contacto: Contacto = {idcontacto: 0, nombrecontacto: '', cargo: '',image:'', telefono:'' };
     clientes: any[] = [];
-
     filteredClientes: any[] = [];
-
-    newComment: Comments = { /*id: '123',*/ name: 'Jane Cooper', text: '' };
-
+    newComment: Comments = { idcomentario:0, name: 'Juan José', text: '', image:'ivanmagalhaes.png' };
     newTask: Tasks = { idtarea:0, text: '', completed: false, fechafin: ''};
-
     comment: string = '';
-
     taskContent: string = '';
-
     timeout: any = null;
-
     showTaskContainer: boolean = false;
-
     menuItems: MenuItem[] = [];
-
     listNames: ListName[] = [];
-
     cardSubscription: Subscription;
-
     listSubscription: Subscription;
-
     //$listSubcription: Subscription[] = [];
-
     listNameSubscription: Subscription;
-
     display: boolean = false;
-
     disabledCli: boolean = false;
-
     Clientes: Cliente []=[];
-
     Monedas: Moneda []=[];
-
     selectedCliente: Cliente | undefined;
-
     //selectedCliente: any = null;
+    msgs1: Message[] = [];
 
     @ViewChild('inputTitle') inputTitle!: ElementRef;
-
     @ViewChild('inputTaskListTitle') inputTaskListTitle!: ElementRef;
-
     @ViewChild('inputTaskList') inputTaskList!: ElementRef;
 
     @Output() TaskList = new EventEmitter<any>();
+
+    blockedDocument: boolean = false;
 
     registerForm:any= FormGroup;
     submitted = false;
@@ -103,17 +75,23 @@ export class CKanbanSidebarComponent implements OnDestroy {
         private messageService: MessageService,
         private formBuilder: FormBuilder
     ) {
-        this.memberService
-            .getMembers()
-            .then((members) => (this.assignees = members));
+        // this.memberService
+        //     .getMembers()
+        //     .then((members) => (this.assignees = members));
 
-        this.memberService
-            .getContactos()
-            .then((members) => (this.contacs = members));
+        // this.memberService
+        //     .getContactos()
+        //     .then((members) => (this.contacs = members));
 
-        this.memberService
-            .getClientes()
-            .then((members) => (this.clientes = members));
+        // this.memberService
+        //     .getClientes()
+        //     .then((members) => (this.clientes = members));
+
+
+        this.listaAsignados();
+        this.listaClientes();
+        this.listaMonedas();
+        this.listaContactos();
 
         this.cardSubscription = this.kanbanService.selectedCard$.subscribe(
             (data) => {
@@ -132,6 +110,8 @@ export class CKanbanSidebarComponent implements OnDestroy {
         this.listNameSubscription = this.kanbanService.listNames$.subscribe(
             (data) => (this.listNames = data)
         );
+
+
     }
 
     // search(event: any) {
@@ -142,7 +122,7 @@ export class CKanbanSidebarComponent implements OnDestroy {
 
     get f() { return this.registerForm.controls; }
 
-    onSubmit() {
+    guardarContacto() {
 
         //event.preventDefault();
         this.submitted = true;
@@ -156,27 +136,30 @@ export class CKanbanSidebarComponent implements OnDestroy {
             console.log('Id Contacto',this.IdContacto);
 
             this.formValue?.contactos?.unshift(this.contacto ={
-                    nombreContacto : this.registerForm.value.nombreContacto,
-                    email : this.registerForm.value.email,
-                    telefono: this.registerForm.value.telefono,
-                    cargo:this.registerForm.value.cargo,
-                    image: "ivanmagalhaes.png",
-                });
+                idcontacto: this.IdContacto,
+                nombrecontacto : this.registerForm.value.nombrecontacto,
+                email : this.registerForm.value.email,
+                telefono: this.registerForm.value.telefono,
+                cargo:this.registerForm.value.cargo,
+                image: "ivanmagalhaes.png",
+            });
             this.display=false;
         }
     }
 
     ngOnInit() {
-        this.listaClientes();
-        this.listaMonedas();
 
         //Agregar validaciones de formulario
         this.registerForm = this.formBuilder.group({
-        nombreContacto: ['', [Validators.required]],
+        nombrecontacto: ['', [Validators.required]],
         email: ['', [Validators.required, Validators.email]],
         telefono: ['', [Validators.required]],
         cargo: ['', [Validators.required]],
         });
+      }
+
+      onSelect(event: any){
+        console.log( event );
       }
 
     ngOnDestroy() {
@@ -192,7 +175,7 @@ export class CKanbanSidebarComponent implements OnDestroy {
     }
 
     filterAssignees(event: any) {
-        let filtered: Member[] = [];
+        let filtered: Assignees[] = [];
         let query = event.query;
 
         for (let i = 0; i < this.assignees.length; i++) {
@@ -215,8 +198,8 @@ export class CKanbanSidebarComponent implements OnDestroy {
         for (let i = 0; i < this.contacs.length; i++) {
             let contac = this.contacs[i];
             if (
-                contac.nombreContacto &&
-                contac.nombreContacto.toLowerCase().indexOf(query.toLowerCase()) == 0
+                contac.nombrecontacto &&
+                contac.nombrecontacto.toLowerCase().indexOf(query.toLowerCase()) == 0
             ) {
                 filtered.push(contac);
             }
@@ -233,21 +216,27 @@ export class CKanbanSidebarComponent implements OnDestroy {
         }
     }
 
-
-
     onSave(event: any) {
+        event.preventDefault();
+        if (this.validarDatos())
+        {
+            console.log("errorMensaje : ", this.errorMensaje);
+            //alert(this.errorMensaje);
+            this.msgs1 = [
+                {severity: 'error', summary: 'Error', detail: this.errorMensaje}
+            ];
 
-        // if (this.validarDatos())
-        // {
-        //     console.log("errorMensaje : ", this.errorMensaje);
-        //     this.messageService.clear();
-        //     this.messageService.add({
-        //         severity: 'error',
-        //         summary: 'Error',
-        //         detail: this.errorMensaje
-        //     })
-        //     return;
-        // }
+            //this.messageService.add({severity: 'error', summary: 'Error Message', detail: this.errorMensaje });
+            //this.messageService.add({severity:'success', summary:'Service Message', detail:'Via MessageService'});
+
+            // this.messageService.clear();
+            // this.messageService.add({
+            //     severity: 'error',
+            //     summary: 'Error',
+            //     detail: this.errorMensaje
+            // })
+            return;
+        }
 
         let objectPriority ={
             color : "",
@@ -287,9 +276,29 @@ export class CKanbanSidebarComponent implements OnDestroy {
     }
 
     onDelete() {
-        this.kanbanService.deleteCard(this.formValue?.id || '0', this.listId);
-        this.parent.sidebarVisible = false;
-        this.resetForm();
+        console.log("this.card...",this.card);
+        const $updateCard = this.kanbanService.deleteCard(this.card.id , this.listId)
+            .subscribe({
+                next: (rpta:any) => {
+                   console.log("rpta deleteCard : ", rpta);
+                   if (rpta.resultProceso == "0"){
+                    this.actualizarKanban.emit(rpta.resultProceso);
+                   }
+                },
+                error:(err)=>{
+                    console.error('error : ',err)
+                    this.messageService.clear();
+                    this.messageService.add({
+                        severity: 'error',
+                        summary: 'Error',
+                        detail: constantesApp._mensajes.msgErrorGenerico
+                    })
+                },
+                complete:() => {
+                    console.log("rpta deleteCard complete ");
+                    this.close();
+                 }
+            });
     }
 
     eliminarCard(event: Event) {
@@ -323,20 +332,23 @@ export class CKanbanSidebarComponent implements OnDestroy {
             let id = this.kanbanService.generateId();
             this.formValue = {
                 ...this.formValue,
-                taskList: { id: id, title: 'Lista de tareas sin título', tasks: [] },
+                taskList: { id: id, title: 'Tareas', tasks: [] },
             };
         }
     }
 
     addTask(event: Event) {
         event.preventDefault();
+        let fecha = new Date();
+        let desdeStr = `${fecha.getDate()}/${('0'+(fecha.getMonth()+1)).slice(-2)}/${fecha.getFullYear()}`;
+
 
         if (this.taskContent.trim().length > 0) {
             //console.log('Agregar Tarea...', this.taskContent.trim().length);
-            this.newTask = { idtarea:0, text: this.taskContent, completed: false, fechafin:Date.now().toString() };
+            this.newTask = { idtarea:0, text: this.taskContent, completed: false, fechafin: desdeStr };
             this.formValue.taskList?.tasks.unshift(this.newTask);
             this.taskContent = '';
-            console.log('Nueva Tarea...', this.formValue.taskList);
+            console.log('Nueva Tarea...', this.newTask);
             this.calculateProgress();
         }
     }
@@ -378,16 +390,16 @@ export class CKanbanSidebarComponent implements OnDestroy {
         if (arg == 2) {
             this.headerTitle = "Editar Contacto";
             console.log(contac.idcontacto);
-            console.log(contac.nombreContacto);
+            console.log(contac.nombrecontacto);
             console.log(contac.email);
             console.log(contac.telefono);
             console.log(contac.cargo);
 
-            //this.registerForm.nombre = contac.nombreContacto;
+            //this.registerForm.nombre = contac.nombrecontacto;
 
             //this.registerForm.get('idcontacto').setValue(contac.idcontacto);
             this.IdContacto = contac.idcontacto;
-            this.registerForm.get('nombreContacto').setValue(contac.nombreContacto);
+            this.registerForm.get('nombrecontacto').setValue(contac.nombrecontacto);
             this.registerForm.get('email').setValue(contac.email);
             this.registerForm.get('telefono').setValue(contac.telefono);
             this.registerForm.get('cargo').setValue(contac.cargo);
@@ -470,6 +482,12 @@ export class CKanbanSidebarComponent implements OnDestroy {
                 _error = true;
            }
 
+           if (!_error && (this.formValue.monto === 0 || this.formValue.monto === null))
+            {
+                this.errorMensaje="Debe Ingresar Monto...";
+                _error = true;
+            }
+
            if (!_error && (this.formValue.description === "" || this.formValue.description === " "))
            {
                 this.errorMensaje="Debe Ingresar Descripción...!";
@@ -482,11 +500,7 @@ export class CKanbanSidebarComponent implements OnDestroy {
                 _error = true;
            }
 
-            /*if (!_error && this.formValue.monto === 0 || this.formValue.monto === null)
-            {
-                this.errorMensaje="Debe Ingresar Monto...";
-                _error = true;
-            }*/
+
 
            return _error;
          }
@@ -519,7 +533,6 @@ export class CKanbanSidebarComponent implements OnDestroy {
             });
             },
             complete: () => {
-            console.info('complete');
             },
         });
             //this.Clientes.push($listarClientes);
@@ -552,7 +565,68 @@ export class CKanbanSidebarComponent implements OnDestroy {
             });
             },
             complete: () => {
-            console.info('complete');
+            },
+        });
+    }
+
+    listaAsignados() {
+        this.kanbanService.obtenerUsuarios().subscribe({
+            next: (rpta: any) => {
+            console.info('next : ', rpta);
+            this.assignees = rpta;
+
+            if (!rpta.estado) {
+                this.messageService.clear();
+                this.messageService.add({
+                severity: 'info',
+                summary: 'Info Usuarios',
+                detail: constantesApp._mensajes.msgErrorGenerico,
+                });
+                return;
+            }
+
+            },
+            error: (err) => {
+            console.info('error : ', err);
+            this.messageService.clear();
+            this.messageService.add({
+                severity: 'error',
+                summary: 'Error',
+                detail: constantesApp._mensajes.msgErrorGenerico,
+            });
+            },
+            complete: () => {
+            },
+        });
+    }
+
+    listaContactos() {
+        this.kanbanService.obtenerContactos().subscribe({
+            next: (rpta: any) => {
+            console.info('next : ', rpta);
+            this.contacs = rpta;
+
+            if (!rpta.estado) {
+                this.messageService.clear();
+                this.messageService.add({
+                severity: 'info',
+                summary: 'Info Contactos',
+                detail: constantesApp._mensajes.msgErrorGenerico,
+                });
+                return;
+            }
+
+            },
+            error: (err) => {
+            console.info('error : ', err);
+            this.messageService.clear();
+            this.messageService.add({
+                severity: 'error',
+                summary: 'Error',
+                detail: constantesApp._mensajes.msgErrorGenerico,
+            });
+            },
+            complete: () => {
             },
         });
     }
