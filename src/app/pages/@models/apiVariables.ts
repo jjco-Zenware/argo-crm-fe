@@ -14,9 +14,13 @@ export const constantesApiWeb = {
 
     kanbanListaClientes: controllerCRM + '/personalist/',
     kanbanListaMonedas: controllerCRM + '/monedalist',
+  
     kanbanListaUsuarios: controllerCRM + '/usuariolist',
     kanbanListaContactos: controllerCRM + '/contactolist',
 
     kanbanOportunidadUno: controllerCRM + '/oportunidadtraeruno/',
     kanbanOportunidadListar: controllerCRM + '/oportunidadlist',
+
+    listaTareas: controllerCRM + '/dashboardtareaslist',
+    getDataFunnel: controllerCRM + '/oportunidadfunnnel1/',
 }

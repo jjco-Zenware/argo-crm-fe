@@ -1,27 +1,43 @@
-import { Component } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import { DashboardService } from './dashboard.service';
+import { constantesApp } from '@constantes';
+import { MessageService } from 'primeng/api';
 
 @Component({
-  selector: 'app-c-dashboard',
-  templateUrl: './c-dashboard.component.html',
-  styleUrls: ['./c-dashboard.component.scss']
+    selector: 'app-c-dashboard',
+    templateUrl: './c-dashboard.component.html',
+    styleUrls: ['./c-dashboard.component.scss'],
 })
-export class CDashboardComponent {
-  chartOptions = {
-	  animationEnabled: true,
-	  title: {
-		text: "Email Conversation Rate"
-	  },
-	  data: [{
-		type: "funnel",
-		indexLabel: "{name}: {y}",
-		valueRepresents: "area",
-		dataPoints: [
-		  { y: 10000, name: "Recieved Email" },
-		  { y: 2000, name: "Opened Email" },
-		  { y: 1500, name: "Visited Website" },
-		  { y: 500, name: "Added Product to Cart" },
-		  { y: 250, name: "Completed Purchase" }
-		]
-	  }]
-	}	
+export class CDashboardComponent implements OnInit, OnDestroy {
+    chartOptions = {};
+
+    constructor(
+        private messageService: MessageService,
+        private serviceDashboard: DashboardService
+    ) {}
+
+    ngOnInit(): void {
+        this.getDataFunnel();
+    }
+
+    ngOnDestroy(): void {}
+
+    getDataFunnel() {
+        const obtenerFunnel = this.serviceDashboard.obtenerFunnel(2).subscribe({
+            next: (rpta: any) => {
+                this.chartOptions = rpta[0];
+            },
+            error: (err) => {
+                console.error('error : ', err);
+                this.messageService.clear();
+                this.messageService.add({
+                    severity: 'error',
+                    summary: 'Error',
+                    detail: constantesApp._mensajes.msgErrorGenerico,
+                });
+            },
+            complete: () => {},
+        });
+        //this.listSubcription.push(obtenerFunnel)
+    }
 }
