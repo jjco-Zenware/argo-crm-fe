@@ -13,4 +13,9 @@ export class DashboardService {
     const url = `${constantesApiWeb.listaTareas}`;
       return  this.http.post<any>(url, objeto)
   }
+
+  obtenerFunnel(codigo:number) {
+    const url = `${constantesApiWeb.getDataFunnel}${codigo}`;
+      return  this.http.get<any>(url)
+  }
 }
