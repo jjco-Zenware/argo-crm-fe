@@ -54,7 +54,7 @@
         <button pButton pRipple label="New List" icon="pi pi-plus font-semibold"
             class="py-3 justify-content-center font-semibold w-full border-round" (click)="addList()"></button>
     </div>-->
-    <c-kanban-sidebar (actualizarKanban)="actualizarKanban($event)"></c-kanban-sidebar>
+    <c-kanban-sidebar (actualizarKanban)="actualizarKanban()"></c-kanban-sidebar>
     <p-confirmDialog header="Confirmation" key="confirm1" icon="pi pi-exclamation-triangle" [style]="{width: '450px'}"
         acceptButtonStyleClass="p-button p-button-info surface-border" rejectButtonStyleClass="p-button p-button-outlined surface-border text-900 "></p-confirmDialog>
 </div>

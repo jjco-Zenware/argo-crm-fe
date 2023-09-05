@@ -1,6 +1,7 @@
 <div class="card">
     <div class="text-900 font-semibold text-lg mt-5 mb-3 border-bottom-1 surface-border py-3">
         <span class="text-900 text-xl font-semibold">Listado de Oportunidades</span>
+
     </div>
       <ul class="list-none p-0 m-0">
         <li *ngFor="let task of cardList" class="flex flex-column gap-3 md:flex-row md:align-items-center p-2 border-bottom-1 surface-border">
@@ -12,12 +13,12 @@
             </div>
             <div class="flex flex-1 gap-3 flex-column sm:flex-row sm:justify-content-between">
                 <div class="flex align-items-center">
-                    <span *ngIf="task.nrotareas" class="flex align-items-center font-semibold mr-3"><i class="pi pi-check-square mr-2"></i>{{task.nrotareas}}</span>
-                    <span *ngIf="task.nroadjuntos" class="flex align-items-center font-semibold mr-3"><i class="pi pi-paperclip mr-2"></i>{{task.nroadjuntos}}</span>
+                    <span *ngIf="task.nrotareas" class="flex align-items-center font-semibold mr-3"><i class="pi pi-check-square mr-2" pTooltip="Tareas" tooltipPosition="left"></i>{{task.nrotareas}}</span>
+                    <span *ngIf="task.nroadjuntos" class="flex align-items-center font-semibold mr-3"><i class="pi pi-paperclip mr-2" pTooltip="Adjuntos" tooltipPosition="left"></i>{{task.nroadjuntos}}</span>
                     <span class="flex align-items-center font-semibold white-space-nowrap" *ngIf="task.startDate"><i class="pi pi-clock mr-2"></i>{{parseDate(task.startDate)}}</span>
                 </div>
                 <div class="flex align-items-center sm:justify-content-end">
-                    <p-avatarGroup styleClass="mr-3">
+                    <p-avatarGroup styleClass="mr-3" pTooltip="Asignados" tooltipPosition="left">
                         <p-avatar *ngFor="let member of task.assignees | slice:0:4" image="assets/demo/images/avatar/{{member.image}}" size="large" shape="circle"></p-avatar>
                         <p-avatar *ngIf="task && task.assignees && task.assignees.length > 4" label="+ {{task.assignees.length - 4}}" shape="circle" size="large" [style]="{'background-color':'#ffffff', 'color': '#212121', 'border':'2px solid var(--surface-border)'}"></p-avatar>
                     </p-avatarGroup>
@@ -26,9 +27,12 @@
                 </div>
             </div>
         </li>
+
     </ul>
 
-    <p-dialog [(visible)]="oporvisible" [modal]="true" [dismissableMask]="true" styleClass="mx-3 sm:mx-0 sm:w-full md:w-8 lg:w-4" contentStyleClass="border-round-bottom border-top-1 surface-border p-0">
+    <p-dialog [(visible)]="oporvisible" [modal]="true" [closeOnEscape]="false"
+        showEffect="fade" styleClass="mx-3 sm:mx-0 sm:w-full md:w-8 lg:w-4"
+        contentStyleClass="border-round-bottom border-top-1 surface-border p-0" [responsive]="true">
         <p-header class="text-900"> {{ headerTitle }} </p-header>
         <div class="p-4">
             <div class="grid p-fluid formgrid">
@@ -71,10 +75,9 @@
                     <label for="members" class="text-900 font-semibold">ASIGNADOS</label>
                     <ul class="list-none p-0 m-0">
                         <li *ngFor="let task of members" class="flex flex-column gap-3 md:flex-row md:align-items-center border-bottom-1 surface-border">
-                            <div class="flex align-items-center flex-1">
-                                <label for="task.id" style="word-break: break-word;" class="font-medium ml-2">{{task.name}}</label>
-                                <hr>
-                                <img src="assets/demo/images/avatar/{{task.image}}" [alt]="task.name" class="h-2rem w-2rem mr-2 ml-2">
+                            <div class="flex align-items-center flex-1 h-3rem w-3rem">
+                                <img src="assets/demo/images/avatar/{{task.image}}" [alt]="task.name" class="h-2rem w-2rem mr-2">
+                                <label for="task.id" style="word-break: break-word;" class="font-medium ml-2 flex">{{task.name}}</label>
                             </div>
                         </li>
                     </ul>

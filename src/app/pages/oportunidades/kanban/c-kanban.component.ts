@@ -34,10 +34,9 @@ export class CKanbanAppComponent implements OnInit, OnDestroy {
         this.$listSubcription.push($lists)
     }
 
-    actualizarKanban(mensaje: string){
-        if (mensaje === "0") {
-            this.getKanbanList();
-        }
+    actualizarKanban(){
+        console.log("actualizar getKanbanList :  ");
+        this.getKanbanList()
     }
 
     // actualizarKanbanLista(){
@@ -113,7 +112,7 @@ export class CKanbanAppComponent implements OnInit, OnDestroy {
                 },
                 error:(err)=>{
                     this.setSpinner(false);
-                    console.error('error : ',err)
+                    //console.error('error : ',err)
                     this.messageService.clear();
                     this.messageService.add({
                         severity: 'error',

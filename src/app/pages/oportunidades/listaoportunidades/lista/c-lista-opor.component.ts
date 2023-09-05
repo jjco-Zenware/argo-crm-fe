@@ -76,8 +76,8 @@ export class ClistaOporComponent implements OnInit {
         console.log('clickedTask',this.clickedTask);
         this.headerTitle =  this.clickedTask.title;
         this.desOportunidad = this.clickedTask.description;
-        this.iniOportunidad = this.clickedTask.startDate;
-        this.finOportunidad = this.clickedTask.dueDate;
+        this.iniOportunidad = this.clickedTask.dueDate;
+        this.finOportunidad = this.clickedTask.startDate;
         this.nomCliente = this.clickedTask.razonsocial;
         this.monto = this.clickedTask.monto;
         this.moneda = this.clickedTask.simbmoneda;

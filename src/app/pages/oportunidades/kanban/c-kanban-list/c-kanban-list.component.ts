@@ -75,44 +75,52 @@ export class CKanbanListComponent implements OnInit {
     // }
 
     onCardClick(event: Event, card: KanbanCard) {
+        console.log('card.id', card.id);
         const eventTarget = event.target as HTMLElement;
         if (!(eventTarget.classList.contains('p-button-icon') || eventTarget.classList.contains('p-trigger'))) {
-            if (this.list.listId) {
-                this.setSpinner(true);
-                //card.id = this.list.listId;
-                //this.kanbanService.onCardSelect(card, this.list.listId);
-                let idoportunidad = card.id;
-                this.kanbanService.onCardSeleccionar(idoportunidad, this.list.listId).subscribe({
-                    next: (rpta: any) => {
-                        this.setSpinner(false);
-                    console.info('onCardSeleccionar : ', rpta);
-                    //this.assignees = rpta;
-                    this.parent.sidebarVisible = true;
+            if (card.id == "0") {
+                if (this.list.listId) {
+                    this.kanbanService.onCardSelect(card, this.list.listId);
+                }
+                this.parent.sidebarVisible = true;
+            }else{
+                if (this.list.listId) {
+                    this.setSpinner(true);
+                    //card.id = this.list.listId;
+                    //this.kanbanService.onCardSelect(card, this.list.listId);
+                    let idoportunidad = card.id;
+                    this.kanbanService.onCardSeleccionar(idoportunidad, this.list.listId).subscribe({
+                        next: (rpta: any) => {
+                            this.setSpinner(false);
+                        //console.info('onCardSeleccionar : ', rpta);
+                        //this.assignees = rpta;
+                        this.parent.sidebarVisible = true;
 
-                    if (!rpta.estado) {
-                        this.messageService.clear();
-                        this.messageService.add({
-                        severity: 'info',
-                        summary: 'Info Usuarios',
-                        detail: constantesApp._mensajes.msgErrorGenerico,
-                        });
-                        return;
-                    }
+                        if (!rpta.estado) {
+                            this.messageService.clear();
+                            this.messageService.add({
+                            severity: 'info',
+                            summary: 'Info Usuarios',
+                            detail: constantesApp._mensajes.msgErrorGenerico,
+                            });
+                            return;
+                        }
 
-                    },
-                    error: (err) => {
-                        this.setSpinner(false);
-                    console.info('error : ', err);
-                    this.messageService.clear();
-                    this.messageService.add({
-                        severity: 'error',
-                        summary: 'Error',
-                        detail: constantesApp._mensajes.msgErrorGenerico,
+                        },
+                            error: (err) => {
+                                this.setSpinner(false);
+                            console.info('error : ', err);
+                            this.messageService.clear();
+                            this.messageService.add({
+                                severity: 'error',
+                                summary: 'Error',
+                                detail: constantesApp._mensajes.msgErrorGenerico,
+                            });
+                        },
+                            complete: () => {
+                        },
                     });
-                    },
-                    complete: () => {
-                    },
-                });
+                }
             }
 
         }

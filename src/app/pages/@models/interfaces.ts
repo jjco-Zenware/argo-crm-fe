@@ -73,6 +73,8 @@ export interface KanbanList {
     listId: string;
     title?: string;
     cards: KanbanCard[];
+    nroorden: number;
+    indvig: boolean;
 }
 
 export interface Comments {

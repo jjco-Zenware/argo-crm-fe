@@ -40,9 +40,30 @@ export class AppMenuComponent implements OnInit {
                         label: 'Notificaciones',
                         icon: 'pi pi-bell',
                         routerLink: ['/pages/configuracion/notificaciones']
+                    },
+                    {
+                        label: 'Kanban Lista',
+                        icon: 'pi pi-list',
+                        routerLink: ['/pages/configuracion/kanbanestados']
                     }
                 ]
             },
+            {
+                label: 'Mantenimiento',
+                icon: 'pi pi-wrench',
+                items: [
+                    {
+                        label: 'Clientes',
+                        icon: 'pi pi-user',
+                        routerLink: ['/pages/mantenimiento/clientes']
+                    },
+                    {
+                        label: 'Contactos',
+                        icon: 'pi pi-users',
+                        routerLink: ['/pages/mantenimiento/personas']
+                    }
+                ]
+            }
         ];
     }
 }
