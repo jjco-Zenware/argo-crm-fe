@@ -1,8 +1,86 @@
 <div class="card">
-    <div class="text-900 font-semibold text-lg mt-5 mb-3 border-bottom-1 surface-border py-3">
+    <div class="text-900 font-semibold text-lg mt-1 mb-3 border-bottom-1 surface-border py-3">
         <span class="text-900 text-xl font-semibold">Listado de Oportunidades</span>
     </div>
-      <ul class="list-none p-0 m-0">
+
+    <p-table #dt1 [value]="cardList" [rows]="10" [rowHover]="true" responsiveLayout="stack" [breakpoint]="'960px'" [tableStyle]="{'min-width': '50rem'}"
+        [paginator]="true" [showCurrentPageReport]="true" [resizableColumns]="true" [rowsPerPageOptions]="[10,25,50]" responsiveLayout="scroll"
+        currentPageReportTemplate="Mostrando {first} al {last} de {totalRecords} Registros">
+        <ng-template pTemplate="header" let-columns >
+            <tr>
+                <th class="surface-200">
+                    <div class="flex justify-content-between align-items-center ">
+                        Oportunudad
+                        <!-- <p-columnFilter type="text" field="name" display="menu"
+                            placeholder="Search by name"></p-columnFilter> -->
+                    </div>
+                </th>
+                <th style="width: 250px;" class="surface-200">
+                    <div class="flex justify-content-between align-items-center">
+                        Cliente
+                    </div>
+                </th>
+                <th style="width: 100px;" class="surface-200">
+                    <div class="flex justify-content-between align-items-center">
+                        Estado
+                    </div>
+                </th>
+                <th class="surface-200">
+                    <div class="flex justify-content-between align-items-center">
+                        Detalles
+                    </div>
+                </th>
+                <th style="width: 100px;" class="surface-200">
+                    <div class="flex justify-content-between align-items-center">
+
+                    </div>
+                </th>
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-data let-rowIndex="rowIndex">
+            <tr>
+                    <td>
+                    {{data.title | uppercase}}
+                </td>
+                <td>
+                    {{data.razonsocial | uppercase}}
+                </td>
+                <td>
+                    {{data.nomlista | uppercase}}
+                </td>
+                <td>
+                    <div class="flex align-items-center">
+                        <span *ngIf="data.nrotareas" pTooltip="Tareas" class="flex align-items-center font-semibold mr-3 text-blue-600"><i class="pi pi-check-square mr-2"></i>{{data.nrotareas}}</span>
+                        <span *ngIf="data.nroadjuntos" pTooltip="Adjuntos" class="flex align-items-center font-semibold mr-3 text-orange-600"><i class="pi pi-paperclip mr-2"></i>{{data.nroadjuntos}}</span>
+                        <span *ngIf="data.nroasignados" pTooltip="Asignados" class="flex align-items-center font-semibold mr-3 text-green-600"><i class="pi pi-users mr-2"></i>{{data.nroasignados}}</span>
+                        <span pTooltip="Fecha Final" class="flex align-items-center font-semibold white-space-nowrap" *ngIf="data.startDate"><i class="pi pi-clock mr-2"></i>{{parseDate(data.dueDate)}}</span>
+                    </div>
+                </td>
+                <td>
+                    <div class="flex align-items-center m:justify-content-end">
+                        <button pButton pRipple type="button" icon="pi pi-eye" pTooltip="ver Detalle" class="p-button-rounded p-button-text z-3 ml-auto sm:ml-0" (click)="onVer($event, data)"></button>
+                        <!-- <p-menu #menu [popup]="true" [model]="menuItems" styleClass="w-8rem"></p-menu> -->
+                    </div>
+                </td>
+                <td style="text-align: start;">
+                    <!-- <button pButton pRipple type="button" icon="pi pi-pencil" pTooltip="Editar" tooltipPosition="left" class="p-button-rounded p-button-text mr-2 -mt-2" (click)="EditarKanban(data)">
+                    </button> -->
+                </td>
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="emptymessage">
+            <tr>
+                <td colspan="8">No se encontraron registros.</td>
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="loadingbody">
+            <tr>
+                <td colspan="8">Cargando datos. Espere por favor.</td>8
+            </tr>
+        </ng-template>
+    </p-table>
+
+    <!-- <ul class="list-none p-0 m-0">
         <li *ngFor="let task of cardList" class="flex flex-column gap-3 md:flex-row md:align-items-center p-2 border-bottom-1 surface-border">
             <div class="flex align-items-center flex-1">
                 <label for="task.id" style="word-break: break-word;" class="font-medium ml-2">{{task.title | uppercase}}</label>
@@ -21,15 +99,14 @@
                         <p-avatar *ngFor="let member of task.assignees | slice:0:4" image="assets/demo/images/avatar/{{member.image}}" size="large" shape="circle"></p-avatar>
                         <p-avatar *ngIf="task && task.assignees && task.assignees.length > 4" label="+ {{task.assignees.length - 4}}" shape="circle" size="large" [style]="{'background-color':'#ffffff', 'color': '#212121', 'border':'2px solid var(--surface-border)'}"></p-avatar>
                     </p-avatarGroup>
-                    <button pButton pRipple type="button" icon="pi pi-ellipsis-v" class="p-button-rounded p-button-text z-3 ml-auto sm:ml-0" (click)="toggleMenu($event, task)"></button>
-                    <p-menu #menu [popup]="true" [model]="menuItems" styleClass="w-8rem"></p-menu>
+                    <button pButton pRipple type="button" pTooltip="ver Detalle" icon="pi pi-eye" class="p-button-rounded p-button-text z-3 ml-auto sm:ml-0" (click)="onVer($event, task)"></button>
                 </div>
             </div>
         </li>
-    </ul>
+    </ul> -->
 
-    <p-dialog [(visible)]="oporvisible" [modal]="true" [dismissableMask]="true" styleClass="mx-3 sm:mx-0 sm:w-full md:w-8 lg:w-4" contentStyleClass="border-round-bottom border-top-1 surface-border p-0">
-        <p-header class="text-900"> {{ headerTitle }} </p-header>
+    <p-dialog [(visible)]="oporvisible" [modal]="true" [closeOnEscape]="false" showEffect="fade" styleClass="mx-3 sm:mx-0 sm:w-full md:w-8 lg:w-4" contentStyleClass="border-round-bottom border-top-1 surface-border p-0">
+        <p-header class="text-900"> {{ headerTitle | uppercase }} </p-header>
         <div class="p-4">
             <div class="grid p-fluid formgrid">
                 <div class="col-12 field">
@@ -37,63 +114,59 @@
                     <div class="mr-2">
                         <span>{{desOportunidad}}</span>
                     </div>
-                    <!-- <p-editor [(ngModel)]="task.description" [style]="{'height':'150px'}"></p-editor> -->
                 </div>
                 <div class="col-12 field">
                     <label for="description" class="text-900 font-semibold">CLIENTE</label>
                     <div class="mr-2">
                         <span>{{nomCliente}}</span>
                     </div>
-                    <!-- <p-editor [(ngModel)]="task.description" [style]="{'height':'150px'}"></p-editor> -->
                 </div>
                 <div class="col-12 field">
                     <label for="description" class="text-900 font-semibold">MONTO</label>
                     <div class="mr-2">
                         <span>{{moneda}} {{monto | number: '3.2'}}</span>
                     </div>
-                    <!-- <p-editor [(ngModel)]="task.description" [style]="{'height':'150px'}"></p-editor> -->
                 </div>
                 <div class="col-6 field mt-0">
                     <label for="start" class="text-900 font-semibold">DESDE</label>
                     <div>
                         <span>{{iniOportunidad}}</span>
                     </div>
-                    <!-- <p-calendar appendTo="body" dateFormat="yy-mm-dd" [showTime]="false" inputId="start" placeholder="Start Date" [(ngModel)]="task.startDate"></p-calendar> -->
                 </div>
                 <div class="col-6 field mt-0">
                     <label for="end" class="text-900 font-semibold">HASTA</label>
                     <div>
                         <span>{{finOportunidad}}</span>
                     </div>
-                    <!-- <p-calendar appendTo="body" dateFormat="yy-mm-dd" [showTime]="false" inputId="end" placeholder="Due Date" [(ngModel)]="task.endDate"></p-calendar> -->
+                </div>
+                <div class="col-12 field" >
+                    <label for="members" class="text-900 font-semibold">TAREAS</label>
+                    <ul class="list-none p-0 m-0">
+                        <li *ngFor="let task of tareas" class="flex flex-column gap-3 md:flex-row md:align-items-center border-bottom-1 surface-border h-3rem ml-4">
+                            <div class="flex align-items-center flex-1">
+                                <i class="pi" [ngClass]="{ 'pi-check-square': task.completed, 'pi-stop': !task.completed }"></i>
+                                <label class="ml-2">{{task.text}}</label>
+                            </div>
+                            <div class="flex">
+                                <label class="ml-2">{{task.fechafin | date:'dd/MM/yyyy'}}</label>
+                            </div>
+
+                        </li>
+                    </ul>
                 </div>
                 <div class="col-12 field">
                     <label for="members" class="text-900 font-semibold">ASIGNADOS</label>
                     <ul class="list-none p-0 m-0">
                         <li *ngFor="let task of members" class="flex flex-column gap-3 md:flex-row md:align-items-center border-bottom-1 surface-border">
-                            <div class="flex align-items-center flex-1">
-                                <label for="task.id" style="word-break: break-word;" class="font-medium ml-2">{{task.name}}</label>
-                                <hr>
-                                <img src="assets/demo/images/avatar/{{task.image}}" [alt]="task.name" class="h-2rem w-2rem mr-2 ml-2">
+                            <div class="flex align-items-center flex-1 h-4rem">
+                                <img src="assets/demo/images/avatar/{{task.image}}" [alt]="task.name" class="h-3rem w-3rem ml-2">
+                                <label for="task.id" style="word-break: break-word;" class="ml-2">{{task.name}}</label>
                             </div>
                         </li>
                     </ul>
-                    <!-- <p-autoComplete appendTo="body" inputId="members" [suggestions]="members"  field="name" [multiple]="true" placeholder="Choose team members" [inputStyle]="{'height': '2.5rem'}">
-                        <ng-template let-member pTemplate="selectedItem">
-                            <div class="flex align-items-center">
-                                <img src="assets/demo/images/avatar/{{member.image}}" [alt]="member.name" class="h-2rem w-2rem mr-2">
-                                <span class="text-900 font-medium">{{member.name}}</span>
-                            </div>
-                        </ng-template>
-                        <ng-template let-member pTemplate="item">
-                            <div class="flex align-items-center border-round">
-                                <img src="assets/demo/images/avatar/{{member.image}}" [alt]="member.name" class="h-2rem w-2rem mr-2">
-                                <span class="text-900 font-medium">{{member.name}}</span>
-                            </div>
-                        </ng-template>
-                    </p-autoComplete> -->
                 </div>
             </div>
         </div>
     </p-dialog>
 </div>
+

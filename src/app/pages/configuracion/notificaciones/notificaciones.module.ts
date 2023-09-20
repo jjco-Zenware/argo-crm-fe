@@ -1,10 +1,10 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { SharedprimeNgModule } from '@primeNgModule';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 
 import { NotificacionesRoutingModule } from './notificaciones-routing.module';
 import { CNotificacionesComponent } from './c-notificaciones/c-notificaciones.component';
-import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { SharedprimeNgModule } from '@primeNgModule';
 import { CNotificacionDatoComponent } from './c-notificacion-dato/c-notificacion-dato.component';
 
 
@@ -17,7 +17,7 @@ import { CNotificacionDatoComponent } from './c-notificacion-dato/c-notificacion
     CommonModule,
     NotificacionesRoutingModule,
     ReactiveFormsModule,
-    FormsModule,    
+    FormsModule,
     SharedprimeNgModule,
   ]
 })

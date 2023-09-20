@@ -1,7 +1,7 @@
 <p-sidebar *ngIf="formValue" #sidebar [closeOnEscape]="false" [dismissible]="false" [(visible)]="parent.sidebarVisible" position="right" [baseZIndex]="10000" styleClass="w-full md:w-8 lg:w-6 xl:w-5" [showCloseIcon]="true">
     <ng-template pTemplate="content">
         <form (submit)="onSave($event)">
-            <p-messages [(value)]="msgs1" [enableService]="false"></p-messages>
+            <!-- <p-messages [(value)]="msgs1" [enableService]="false"></p-messages> -->
             <div class="px-4 py-6 border-bottom-1 surface-border flex align-items-center justify-content-between h-4rem">
                 <p-inplace #inplace [closable]="true" closeIcon="pi pi-check" styleClass="h-3rem" (onActivate)="focus(1)" styleClass="white-space-normal">
                     <ng-template pTemplate="display">
@@ -36,7 +36,7 @@
                     <label for="start" class="text-900 font-semibold">Cliente</label>
                      <span class="p-fluid">
                         <p-dropdown [options]="Clientes" [(ngModel)]="formValue.idcliente" placeholder="Seleccionar Cliente" optionLabel="razonsocial"
-                        [showClear]="true" [ngModelOptions]="{standalone: true}" optionValue="idcliente" [disabled]="disabledCli"></p-dropdown>
+                         [ngModelOptions]="{standalone: true}" optionValue="idcliente"  (onChange)="getContactos($event.value)" [disabled]="disabledCli"></p-dropdown>
                     </span>
 
                 </div>
@@ -46,27 +46,12 @@
                         <div class="mt-1">
                             <p-dropdown [options]="Monedas" [(ngModel)]="formValue.idmoneda" optionLabel="simbmoneda"
                             [ngModelOptions]="{standalone: true}" optionValue="idmoneda" ></p-dropdown>
-                            <!-- <p-dropdown [options]="dropdownItems" optionLabel="name" class="w-11rem"></p-dropdown> -->
                         </div>
                     </div>
                     <div class="flex-1">
                         <label for="start" class="block text-900 font-semibold ">Monto</label>
                         <p-inputNumber class="mt-1" [(ngModel)]="formValue.monto" locale="es-PE" mode="decimal" [minFractionDigits]="2" name="monto"></p-inputNumber>
                     </div>
-                    <!-- <div>
-                        <label for="start" class="block text-900 font-semibold">Fecha de Inicio</label>
-                        <span class="p-input-icon-left">
-                            <i class="pi pi-clock z-1" style="left: 1.5rem;"></i>
-                            <p-calendar name="startDate" [appendTo]="sidebar" dateFormat="yy-mm-dd" [showTime]="false" [required]="true" inputId="start" inputStyleClass="pl-7 cursor-pointer" styleClass="mt-1" [(ngModel)]="formValue.startDate"></p-calendar>
-                        </span>
-                    </div>
-                    <div class="justify-content-end" style="left: 1.5rem;">
-                        <label for="due" class="block text-900 font-semibold">Fecha de Vencimiento</label>
-                        <span class="p-input-icon-left">
-                            <i class="pi pi-clock z-1" style="left: 1.5rem;"></i>
-                            <p-calendar name="endDate" [appendTo]="sidebar" dateFormat="yy-mm-dd"  [showTime]="false" [required]="true" inputId="due" inputStyleClass="pl-7 cursor-pointer" styleClass="mt-1" [(ngModel)]="formValue.dueDate"></p-calendar>
-                        </span>
-                    </div> -->
                 </div>
                 <div class="col-12 field px-5 -mb-3">
                     <label for="start" class="block text-900 font-semibold ">Descripción</label>
@@ -196,8 +181,7 @@
                          <i class="pi pi-plus cursor-pointer" style="margin-left: 10px;" pTooltip="Agregar Contacto" tooltipPosition="right" (click)="changeHeaderTitle(1, $event);"></i>
                     </div>
                     <p-autoComplete [appendTo]="sidebar" name="contacs" [(ngModel)]="formValue.contactos" [suggestions]="filteredContac" (completeMethod)="filterContac($event)"
-                        [multiple]="true" [showEmptyMessage]="true" emptyMessage="No se han encontrado resultados" placeholder="Elegir Contactos" [inputStyle]="{'height': '2.5rem'}"
-                        (onSelect)="onSelect($event)">
+                        [multiple]="true" [showEmptyMessage]="true" emptyMessage="No se han encontrado resultados" placeholder="Elegir Contactos" [inputStyle]="{'height': '2.5rem'}">
                         <ng-template let-contac pTemplate="selectedItem">
                             <div class="flex align-items-center gap-3 border-round">
                                 <img src="assets/demo/images/avatar/{{contac.image}}" [alt]="contac.nombrecontacto" (click)="op2.toggle($event)" class="h-2rem w-2rem border-2 border-circle surface-border mr-2 cursor-pointer">
@@ -260,7 +244,7 @@
             <div class="flex w-full justify-content-end border-top-1 surface-border py-5 px-5 gap-3">
                 <button pButton pRipple type="button" icon="pi pi-paperclip" class="p-button-outlined p-button-secondary surface-border text-900 w-3rem h-3rem"></button>
                 <button pButton pRipple type="button" icon="pi pi-trash" class="p-button-outlined p-button-secondary surface-border text-900 w-3rem h-3rem" (click)="eliminarCard($event)"></button>
-                <button pButton pRipple type="submit" icon="pi pi-save" label="Grabar" class="p-button-primary h-3rem"></button>
+                <button pButton pRipple type="submit" [loading]="isLoading" icon="pi pi-save" label="Grabar" class="p-button-primary h-3rem"></button>
             </div>
         </form>
 
@@ -301,7 +285,7 @@
                 </form>
 
         </p-dialog>
+        <p-toast></p-toast>
     </ng-template>
 </p-sidebar>
-
 

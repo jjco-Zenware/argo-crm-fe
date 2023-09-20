@@ -113,7 +113,7 @@ export class CKanbanCardComponent implements OnInit, OnDestroy {
     generateMenu(subMenu: any) {
         this.menuItems = [
             { label: 'Copiar Oportunidad', command: () => this.onCopy() },
-            { label: 'Mover Oportunidad', items: subMenu },
+            //{ label: 'Mover Oportunidad', items: subMenu },
             { label: 'Eliminar Oportunidad', command: () => this.eliminarCard() },
         ];
     }

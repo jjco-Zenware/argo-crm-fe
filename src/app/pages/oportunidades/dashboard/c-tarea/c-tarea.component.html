@@ -18,44 +18,41 @@
     </div>
 </form>
 
-<p-table #dt1 [value]="listaTareas" [rows]="10" [rowHover]="true" styleClass="p-datatable-gridlines" [paginator]="true"
-    [showCurrentPageReport]="true" currentPageReportTemplate="Mostrando {first} a {last} de {totalRecords} registros"
-    [rowsPerPageOptions]="[10,25,50]" [globalFilterFields]="['descripcion','nombre','nroRuc','estado']"
-    responsiveLayout="scroll" selectionMode="single">
+<p-table #dt1 [value]="listaTareas" [rows]="10" [rowHover]="true" [paginator]="true"
+    [showCurrentPageReport]="true" [rowsPerPageOptions]="[10,25,50]" responsiveLayout="scroll" selectionMode="single"
+    currentPageReportTemplate="Mostrando {first} al {last} de {totalRecords} Registros">
     <ng-template pTemplate="header">
         <tr>
-            <th style="text-align: center; width: 3px;" class="column-adaptable">
-                <span style="font-weight:normal">Fecha Fin</span>
+            <th style="width: 300px;" class="surface-200">
+                Asunto
             </th>
-            <th style="text-align: center; width: 3px;" class="column-adaptable">
-                <span style="font-weight:normal">Asunto</span>
+            <th style="width: 300px;" class="surface-200">
+                Relacionado con
             </th>
-            <th style="text-align: center; width: 3px;" class="column-adaptable">
-                <span style="font-weight:normal">Estado</span>
+            <th style="width: 250px;" class="surface-200">
+                Nombre de Cliente
             </th>
-            <th style="text-align: center; width: 3px;" class="column-adaptable">
-                <span style="font-weight:normal">Prioridad</span>
+            <!-- <th class="surface-200">
+                Mejor hora para contactar
+            </th> -->
+            <th class="surface-200">
+                Fecha Fin
             </th>
-            <th style="text-align: center; width: 3px;" class="column-adaptable">
-                <span style="font-weight:normal;">Relacionado con</span>
-            </th>
-            <th style="text-align: center; width: 3px;" class="column-adaptable">
-                <span style="font-weight:normal;">Nombre de contacto</span>
-            </th>
-            <th style="text-align: center; width: 3px;" class="column-adaptable">
-                <span style="font-weight:normal;">Mejor hora para contactar</span>
+            <th class="surface-200">
+                Completo
             </th>
         </tr>
     </ng-template>
     <ng-template pTemplate="body" let-data let-rowIndex="rowIndex">
-        <tr [pSelectableRow]="data">
-            <td class="column-adaptable">{{data.fechafin }}</td>
-            <td class="column-adaptable">{{data.text | lowercase}}</td>
-            <td class="column-adaptable">{{data.estado}}</td>
-            <td class="column-adaptable">{{data.prioridad}}</td>
-            <td class="column-adaptable">{{data.oportunidad}}</td>
-            <td class="column-adaptable">{{data.cliente}}</td>
-            <td class="column-adaptable">{{data.horacontactar}}</td>
+        <tr>
+            <td >{{data.text | uppercase}}</td>
+            <td >{{data.oportunidad}}</td>
+            <td >{{data.cliente}}</td>
+            <!-- <td>{{data.horacontactar}}</td> -->
+            <td > {{data.fechafin | date:'dd/MM/yyyy'}}</td>
+            <td >
+                <i class="pi" [ngClass]="{ 'text-green-500 pi-thumbs-up': data.estado, 'text-red-500 pi-thumbs-down': !data.estado }"></i>
+            </td>
         </tr>
     </ng-template>
     <ng-template pTemplate="emptymessage">

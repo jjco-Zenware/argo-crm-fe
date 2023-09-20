@@ -5,7 +5,9 @@ import { OportunidadesRoutingModule } from './oportunidades-routing.module';
 
 
 @NgModule({
-  declarations: [],
+  declarations: [
+
+  ],
   imports: [
     CommonModule,
     OportunidadesRoutingModule

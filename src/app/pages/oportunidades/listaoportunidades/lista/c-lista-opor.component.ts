@@ -1,8 +1,6 @@
-import { Component, OnInit, Input, ViewChild, ChangeDetectionStrategy } from '@angular/core';
-import { MenuItem, MessageService } from 'primeng/api';
-import { Menu } from 'primeng/menu';
-import { TaskService } from '../service/task.service';
-import { Assignees, KanbanCard } from '@interfaces';
+import { Component, OnInit, Input, ChangeDetectionStrategy } from '@angular/core';
+import {  MessageService } from 'primeng/api';
+import {  KanbanCard } from '@interfaces';
 
 @Component({
     selector: 'app-task-list',
@@ -15,10 +13,6 @@ export class ClistaOporComponent implements OnInit {
 
     @Input() title!: string;
 
-    @ViewChild('menu') menu!: Menu;
-
-    menuItems: MenuItem[] = [];
-
     clickedTask!: KanbanCard;
     headerTitle: any;
     desOportunidad: any;
@@ -29,21 +23,17 @@ export class ClistaOporComponent implements OnInit {
     moneda: any;
     oporvisible: boolean = false;
     members: any;
+    tareas: any;
 
-    constructor(private taskService: TaskService, private messageService: MessageService) {
+    blockedDocument: boolean = false;
 
-     }
-
-    ngOnInit(): void {
-        this.menuItems = [
-            { label: 'Ver', icon: 'pi pi-eye', command: () => this.onVer() }
-        ];
+    setSpinner(valor: boolean) {
+    this.blockedDocument = valor;
     }
 
-    // parseDate(dueDate: string) {
-    //     let d = new Date(dueDate);
-    //     return d.toUTCString().split(' ').slice(1, 3).join(' ');
-    // }
+    constructor(private messageService: MessageService) {     }
+
+    ngOnInit(): void {    }
 
     parseDate(dueDate: string) {
         //console.log(dueDate);
@@ -60,30 +50,19 @@ export class ClistaOporComponent implements OnInit {
             .join(' ');
     }
 
-    handleDelete() {
-        //this.taskService.removeTask(this.clickedTask.id);
-    }
+    //handleDelete() {   }
 
-    toggleMenu(event: Event, task: KanbanCard) {
-        this.clickedTask = task;
-        this.menu.toggle(event);
-    }
-
-    onVer() {
-        // this.taskService.onTaskSelect(this.clickedTask);
-        // this.taskService.showDialog('Edit Task', false);
-
-        console.log('clickedTask',this.clickedTask);
-        this.headerTitle =  this.clickedTask.title;
-        this.desOportunidad = this.clickedTask.description;
-        this.iniOportunidad = this.clickedTask.startDate;
-        this.finOportunidad = this.clickedTask.dueDate;
-        this.nomCliente = this.clickedTask.razonsocial;
-        this.monto = this.clickedTask.monto;
-        this.moneda = this.clickedTask.simbmoneda;
-        this.members = this.clickedTask.assignees;
+    onVer(event: Event, data: KanbanCard) {
+        console.log('clickedTask', data);
+        this.headerTitle =  data.title;
+        this.desOportunidad = data.description;
+        this.iniOportunidad = data.startDate;
+        this.finOportunidad = data.dueDate;
+        this.nomCliente = data.razonsocial;
+        this.monto = data.monto;
+        this.moneda = data.simbmoneda;
+        this.members = data.assignees;
+        this.tareas = data.taskList;
         this.oporvisible=true;
     }
-
 }
-

@@ -18,4 +18,14 @@ export class DashboardService {
     const url = `${constantesApiWeb.getDataFunnel}${codigo}`;
       return  this.http.get<any>(url)
   }
+
+  listaTareasDia(objeto:any) {
+    const url = `${constantesApiWeb.listaTareasDia}`;
+      return  this.http.post<any>(url, objeto)
+  }
+
+  updateTareasDia(objeto:any) {
+    const url = `${constantesApiWeb.updateTareasDia}`;
+      return  this.http.post<any>(url, objeto)
+  }
 }
