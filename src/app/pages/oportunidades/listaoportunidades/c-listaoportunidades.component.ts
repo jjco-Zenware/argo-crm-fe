@@ -6,7 +6,8 @@ import { constantesApp } from '@constantes';
 import { MessageService } from 'primeng/api';
 
 @Component({
-  templateUrl: './c-listaoportunidades.component.html'
+  templateUrl: './c-listaoportunidades.component.html',
+  styleUrls: ['./c-listaoportunidades.component.scss']
 })
 
 export class ListaoportunidadesComponent implements OnDestroy{
@@ -14,6 +15,12 @@ export class ListaoportunidadesComponent implements OnDestroy{
     //subscription: Subscription;
 
     lstOportunidad: KanbanCard[] = [];
+
+    blockedDocument: boolean = false;
+
+    setSpinner(valor: boolean) {
+    this.blockedDocument = valor;
+    }
 
     constructor(private messageService: MessageService,private taskService: TaskService) {
         this.cargarOportunidades();
@@ -34,16 +41,19 @@ export class ListaoportunidadesComponent implements OnDestroy{
     }
 
     cargarOportunidades(){
+        this.setSpinner(true);
         const objeto = {
             idusuario: 1
           }
         this.taskService.OportunidadesLista(objeto)
             .subscribe({
                 next: (rpta:any) => {
+                    this.setSpinner(false);
                     //console.log("rpta OportunidadesLista : ", rpta);
                     this.categorize(rpta);
                 },
                 error:(err)=>{
+                    this.setSpinner(false);
                     console.error('error : ',err)
                     this.messageService.clear();
                     this.messageService.add({
@@ -52,7 +62,9 @@ export class ListaoportunidadesComponent implements OnDestroy{
                         detail: constantesApp._mensajes.msgErrorGenerico
                     })
                 },
-                complete:() => { }
+                complete:() => {
+                    this.setSpinner(false);
+                 }
             });
     }
 

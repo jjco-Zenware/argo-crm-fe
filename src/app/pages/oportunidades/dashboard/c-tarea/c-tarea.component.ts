@@ -63,6 +63,7 @@ export class CTareaComponent implements OnInit, OnDestroy {
     const $listaTareas = this.dashboardService.listaTareas(this.frmDatos.getRawValue())
       .subscribe({
         next: (rpta:any) => {
+            console.log('rpta listaTareas', rpta);
           this.listaTareas = rpta;
         },
         error:(err)=>{
@@ -74,7 +75,7 @@ export class CTareaComponent implements OnInit, OnDestroy {
             detail: constantesApp._mensajes.msgErrorGenerico
           })
         },
-        complete:() => { 
+        complete:() => {
           this.btnBuscar=false;
         }
       });

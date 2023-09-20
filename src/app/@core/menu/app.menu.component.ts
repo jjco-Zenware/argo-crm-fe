@@ -1,5 +1,6 @@
 import { OnInit } from '@angular/core';
 import { Component } from '@angular/core';
+import { MenuItem } from 'primeng/api';
 
 @Component({
     selector: 'app-menu',
@@ -8,6 +9,7 @@ import { Component } from '@angular/core';
 export class AppMenuComponent implements OnInit {
 
     model: any[] = [];
+    items!: MenuItem[];
 
     ngOnInit() {
         this.model = [
@@ -29,6 +31,11 @@ export class AppMenuComponent implements OnInit {
                         label: 'Oportunidades',
                         icon: 'pi pi-list',
                         routerLink: ['/pages/oportunidades/listaoportunidades']
+                    },
+                    {
+                        label: 'Tareas',
+                        icon: 'pi pi-check-square',
+                        routerLink: ['/pages/oportunidades/listatareas']
                     }
                 ]
             },
@@ -54,13 +61,13 @@ export class AppMenuComponent implements OnInit {
                 items: [
                     {
                         label: 'Clientes',
-                        icon: 'pi pi-user',
+                        icon: 'pi pi-users',
                         routerLink: ['/pages/mantenimiento/clientes']
                     },
                     {
                         label: 'Contactos',
                         icon: 'pi pi-users',
-                        routerLink: ['/pages/mantenimiento/personas']
+                        routerLink: ['/pages/mantenimiento/contactos']
                     }
                 ]
             }

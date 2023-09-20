@@ -1,11 +1,11 @@
 import { Component } from '@angular/core';
 import { ConfirmationService, MessageService } from 'primeng/api';
 import { DialogService } from 'primeng/dynamicdialog';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 
 import { KanbanList } from '@interfaces';
 import { constantesApp } from '@constantes';
 import { ListaKanbanService } from '../service/listakanban.service';
-import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 
 @Component({
   selector: 'app-c-kanbanestados',
@@ -24,10 +24,7 @@ export class CKanbanestadosComponent {
     data: any;
     listId:any;
 
-    errorKanban: Boolean = false;
-    errorOrden: Boolean = false;
-
-    isEditar: boolean = true;
+    //isEditar: boolean = true;
 
     constructor(
       public dialogService: DialogService,
@@ -40,7 +37,6 @@ export class CKanbanestadosComponent {
      }
 
     ngOnInit(): void {
-        //this.createFrm();
         //Agregar validaciones de formulario
         this.registerForm = this.fb.group({
             title: ['', [Validators.required]],
@@ -48,14 +44,7 @@ export class CKanbanestadosComponent {
             });
       }
 
-      get f() { return this.registerForm.controls; }
-
-    //createFrm() {
-    //     this.registerForm = this.fb.group({
-    //       title: new FormControl( this.data.title, [Validators.required]),
-    //       nroorden:  new FormControl( this.data.nroorden, [Validators.required])
-    //     });
-    //   }
+    get f() { return this.registerForm.controls; }
 
     getRegistro()  {
         this.submitted = false;
@@ -91,7 +80,7 @@ export class CKanbanestadosComponent {
           header: 'Confirmación',
           icon: 'pi pi-exclamation-triangle',
           accept: () => {
-            this.messageService.add({severity: 'error', summary: 'Error Message', detail: 'okokooko' });
+            this.messageService.add({severity: 'success', detail: "Operación exitosa" });
           },
         });
       }
@@ -107,54 +96,53 @@ export class CKanbanestadosComponent {
             this.registerForm.get('nroorden').setValue(data.nroorden);
 
         this.modalvisible = true;
-    // const ref = this.dialogService.open(CKanbanestadoDatoComponent, {
-    //   data: {
-    //     listId: data.listId,
-    //     idusuario: 1,
-    //     idtipoflujo: 1,
-    //     title: data.title,
-    //     nroorden: data.nroorden
-    //   },
-    //   header: 'Editar Kanban - ' + data.title,
-    //   width: '30%',
-    //   closable: true,
-    //   closeOnEscape: false
-    // });
+        // const ref = this.dialogService.open(CKanbanestadoDatoComponent, {
+        //   data: {
+        //     listId: data.listId,
+        //     idusuario: 1,
+        //     idtipoflujo: 1,
+        //     title: data.title,
+        //     nroorden: data.nroorden
+        //   },
+        //   header: 'Editar Kanban - ' + data.title,
+        //   width: '30%',
+        //   closable: true,
+        //   closeOnEscape: false
+        // });
 
-    // ref.onClose.subscribe((rpta: any) => {
-    //   console.log("alianza modal : ", rpta)
-    //   if (rpta)
-    //   {
-    //     this.messageService.add({
-    //       severity: rpta.severity,
-    //       detail: rpta.detail
-    //     });
-    //     lbProceso = true;
-    //     this.getData() ;
-    //   }
-    // });
-  }
-
-  guardar() {
-    this.submitted = true;
-    //console.log('lista antes', this.formValue.contactos);
-    // deténgase aquí si el formulario no es válido
-    if (this.registerForm.invalid) {
-        return;
+        // ref.onClose.subscribe((rpta: any) => {
+        //   console.log("alianza modal : ", rpta)
+        //   if (rpta)
+        //   {
+        //     this.messageService.add({
+        //       severity: rpta.severity,
+        //       detail: rpta.detail
+        //     });
+        //     lbProceso = true;
+        //     this.getData() ;
+        //   }
+        // });
     }
-    //Verdadero si todos los campos están llenos
-    if(this.submitted)
-    {
-        const objeto = {
-            idlista: this.listId,
-            idusuario: 1,
-            idtipoflujo: 1,
-            nomlista: this.registerForm.get('title')?.value.toString(),
-            nroorden: this.registerForm.get('nroorden')?.value ?? 0,
-        }
 
-        this.listaKanbanService.updateKanban(objeto)
-            .subscribe({
+    guardar() {
+        this.submitted = true;
+        // deténgase aquí si el formulario no es válido
+        if (this.registerForm.invalid) {
+            return;
+        }
+        //Verdadero si todos los campos están llenos
+        if(this.submitted)
+        {
+            const objeto = {
+                idlista: this.listId,
+                idusuario: 1,
+                idtipoflujo: 1,
+                nomlista: this.registerForm.get('title')?.value.toString(),
+                nroorden: this.registerForm.get('nroorden')?.value ?? 0,
+            }
+
+            this.listaKanbanService.updateKanban(objeto)
+                .subscribe({
                 next: (rpta:any) => {
                     console.log("rpta updateKanban : ", rpta);
                     if (rpta.procesoSwitch == 0){
@@ -172,66 +160,8 @@ export class CKanbanestadosComponent {
                         detail: constantesApp._mensajes.msgErrorGenerico
                     })
                 },
-                complete:() => {
-
-                    }
-            });
+                complete:() => {}
+                });
+        }
     }
-
-    // console.log('guardando...');
-    // let orden = this.registerForm.get('nroorden')?.value ;
-    // console.log('orden...', orden);
-    // if (!this.validar()) {
-    //       const objeto = {
-    //           idlista: this.listId,
-    //           idusuario: 1,
-    //           idtipoflujo: 1,
-    //           nomlista: this.registerForm.get('title')?.value.toString(),
-    //           nroorden: this.registerForm.get('nroorden')?.value ?? 0,
-    //       }
-
-    //       this.listaKanbanService.updateKanban(objeto)
-    //           .subscribe({
-    //               next: (rpta:any) => {
-    //                   console.log("rpta updateKanban : ", rpta);
-    //                   this.listaKanban = rpta;
-    //                   if (rpta.procesoSwitch == 0){
-    //                       console.log("rpta entro : ", rpta.procesoSwitch);
-
-    //                      }
-    //               },
-    //               error:(err)=>{
-    //                   console.error('error : ',err)
-    //                   this.messageService.clear();
-    //                   this.messageService.add({
-    //                       severity: 'error',
-    //                       summary: 'Error',
-    //                       detail: constantesApp._mensajes.msgErrorGenerico
-    //                   })
-    //               },
-    //               complete:() => {
-    //                }
-    //           });
-    //   }
-  }
-
-//   validar() {
-//     let bError = false;
-//     this.errorKanban = false;
-//     this.errorOrden = false;
-//     if( this.registerForm.get('title')?.value == null || this.registerForm.get('title')?.value == undefined
-//           ||  this.registerForm.get('title')?.value == "")
-//     {
-//       this.errorKanban = true;
-//       bError = true;
-//     }
-//     if( this.registerForm.get('nroorden')?.value == null || this.registerForm.get('nroorden')?.value == ""
-//     || this.registerForm.get('nroorden')?.value == undefined )
-//     {
-//       this.errorOrden = true;
-//       bError = true;
-//     }
-//     return bError;
-
-//   }
 }

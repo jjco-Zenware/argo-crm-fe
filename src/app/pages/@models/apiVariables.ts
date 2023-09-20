@@ -16,15 +16,24 @@ export const constantesApiWeb = {
     kanbanListaMonedas: controllerCRM + '/monedalist',
 
     kanbanListaUsuarios: controllerCRM + '/usuariolist',
-    kanbanListaContactos: controllerCRM + '/contactolist',
+    kanbanListaContactos: controllerCRM + '/contactolist/',
+    kanbanListaContactosOpor: controllerCRM + '/contactolistoportunidad/',
 
     kanbanOportunidadUno: controllerCRM + '/oportunidadtraeruno/',
     kanbanOportunidadListar: controllerCRM + '/oportunidadlist',
 
     listaTareas: controllerCRM + '/dashboardtareaslist',
     getDataFunnel: controllerCRM + '/oportunidadfunnnel1/',
+    listaTareasDia: controllerCRM + '/tarealistardashboard',
+    updateTareasDia: controllerCRM + '/tareaupd',
 
     Listakanban: controllerCRM + '/listakan',
     ListakanbanEdit: controllerCRM + '/listakanbanprc',
     TraerUnokanban: controllerCRM + '/listakanbantraeruno/',
+
+    /*Mantenimiento*/
+    //ListaContactos: controllerCRM + '/contactolist',
+    PrcContactos: controllerCRM + '/contactoprc/',
+    vigenciaContactos: controllerCRM + '/contactovigencia/',
+
 }

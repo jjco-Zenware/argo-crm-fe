@@ -9,6 +9,9 @@ import { CTareaComponent } from './c-tarea/c-tarea.component';
 import { ReactiveFormsModule } from '@angular/forms';
 import { HttpClientModule } from '@angular/common/http';
 import { DashboardService } from './dashboard.service';
+import { KnobModule } from 'primeng/knob';
+import { FormsModule } from '@angular/forms';
+
 
 @NgModule({
   declarations: [
@@ -21,7 +24,9 @@ import { DashboardService } from './dashboard.service';
     SharedprimeNgModule,
     CanvasJSAngularChartsModule,
     ReactiveFormsModule,
-    HttpClientModule
+    HttpClientModule,
+    KnobModule,
+    FormsModule
   ],
   providers: [DashboardService]
 })

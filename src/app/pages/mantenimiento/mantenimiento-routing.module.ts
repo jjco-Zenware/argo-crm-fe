@@ -8,8 +8,8 @@ const routes: Routes = [
     data: { breadcrumb: 'Clientes' }
   },
   {
-    path: 'personas',
-    loadChildren: () => import('./personas/personas.module').then(m => m.PersonasModule),
+    path: 'contactos',
+    loadChildren: () => import('./contactos/contactos.module').then(m => m.ContactosModule),
     data: { breadcrumb: 'Contactos' }
   }
 

@@ -65,7 +65,8 @@ export interface KanbanCard {
     nroasignados?: number;
     nrocontactos?: number;
     nrotareas?: number;
-    nroadjuntos?: number
+    nroadjuntos?: number;
+    nomlista?: string;
 }
 
 export interface KanbanList {
@@ -127,7 +128,8 @@ export interface Priority {
 }
 
 export interface Contacto {
-    idcontacto?: number;
+    idcontacto: number;
+    idcliente: number;
     nombrecontacto?: string;
     cargo?: string;
     email?: string;

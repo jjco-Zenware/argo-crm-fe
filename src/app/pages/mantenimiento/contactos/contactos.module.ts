@@ -3,23 +3,24 @@ import { CommonModule } from '@angular/common';
 import { SharedprimeNgModule } from '@primeNgModule';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 
-import { PersonasRoutingModule } from './personas-routing.module';
-import { PersonasComponent } from './c-personas.component';
+import { ContactosRoutingModule } from './contactos-routing.module';
+import { ContactosComponent } from './c-contactos.component';
+import { MantenimientoService } from '../service/mantenimiento.service';
 
 @NgModule({
     imports: [
         CommonModule,
-        PersonasRoutingModule,
+        ContactosRoutingModule,
         SharedprimeNgModule,
         ReactiveFormsModule,
         FormsModule,
       ],
     declarations: [
-        PersonasComponent
+        ContactosComponent
     ],
     exports: [
-        PersonasComponent
+        ContactosComponent
     ],
-    providers: []
+    providers: [MantenimientoService]
   })
-  export class PersonasModule { }
+  export class ContactosModule { }

@@ -1,11 +1,11 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
-import { PersonasComponent } from './c-personas.component'
+import { ContactosComponent } from './c-contactos.component'
 
 const routes: Routes = [
   {
     path:'',
-    component: PersonasComponent
+    component: ContactosComponent
   }
 ];
 
@@ -13,4 +13,4 @@ const routes: Routes = [
   imports: [RouterModule.forChild(routes)],
   exports: [RouterModule]
 })
-export class PersonasRoutingModule { }
+export class ContactosRoutingModule { }

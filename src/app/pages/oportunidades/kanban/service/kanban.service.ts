@@ -211,8 +211,9 @@ export class KanbanService {
         return this.http.get<any>(url);
     }
 
-    obtenerContactos() {
-        const url = `${constantesApiWeb.kanbanListaContactos}`;
+    obtenerContactos(idCliente:string) {
+        console.log('obtenerContactos-idCliente', idCliente);
+        const url = `${constantesApiWeb.kanbanListaContactosOpor}${idCliente}`;
         return this.http.get<any>(url);
     }
 

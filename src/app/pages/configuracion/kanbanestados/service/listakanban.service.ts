@@ -7,35 +7,17 @@ import { constantesApiWeb } from '@apiVariables';
 @Injectable()
 export class ListaKanbanService {
 
-    private _lists: KanbanList[] = [];
-    private lists = new BehaviorSubject<KanbanList[]>(this._lists);
-    private listNames = new Subject<any[]>();
-    lists$ = this.lists.asObservable();
+    //private _lists: KanbanList[] = [];
+   // private lists = new BehaviorSubject<KanbanList[]>(this._lists);
+    //private listNames = new Subject<any[]>();
+    //lists$ = this.lists.asObservable();
     //private selectedCard = new Subject<KanbanCard>();
-    private selectedListId = new Subject<string>();
+    //private selectedListId = new Subject<string>();
     //selectedCard$ = this.selectedCard.asObservable();
-    selectedListId$ = this.selectedListId.asObservable();
-    listNames$ = this.listNames.asObservable();
+    //selectedListId$ = this.selectedListId.asObservable();
+    //listNames$ = this.listNames.asObservable();
 
-    constructor(private http: HttpClient) {
-
-        // this.http.get<any>('assets/demo/data/kanban.json')
-        // .toPromise()
-        // .then(res => res.data as KanbanList[])
-        // .then(data => {
-        //     this.updateLists(data);
-        // });
-    }
-
-    private updateLists(data: any[]) {
-        console.log("updateLists : ", data);
-
-        this._lists = data;
-        let small = data.map(l => ({listId:l.listId, title: l.title, cards: l.cards}));
-        //console.log("small : ", small);
-        this.listNames.next(small)
-        this.lists.next(data);
-    }
+    constructor(private http: HttpClient) { }
 
     ListaKanban() {
         const url = `${constantesApiWeb.Listakanban}`;
@@ -43,7 +25,6 @@ export class ListaKanbanService {
     }
 
     updateKanban(objeto: any) {
-        //console.log('Registrando...', objectParam, 'IdLista', listId);
         const url = `${constantesApiWeb.ListakanbanEdit}`;
         console.log("updateKanban : ", url);
         return this.http.post<any>(url, objeto)
