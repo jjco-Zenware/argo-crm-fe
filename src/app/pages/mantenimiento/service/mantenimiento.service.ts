@@ -33,4 +33,20 @@ export class MantenimientoService {
         console.log("deleteContacto : ", url);
         return this.http.post<any>(url, objeto)
     }
+
+    ListaClientes(objeto: any) {
+        const url = `${constantesApiWeb.ListaClientes}`;
+        return this.http.post<any>(url, objeto)
+    }
+
+    prcClientes(objeto: any) {
+        console.log("prcClientes : ", objeto);
+        const url = `${constantesApiWeb.prcClientes}`;
+        return this.http.post<any>(url, objeto)
+    }
+
+    ListaPreventas() {
+        const url = `${constantesApiWeb.kanbanListaPreVenta}`;
+        return this.http.get<any>(url);
+    }
 }

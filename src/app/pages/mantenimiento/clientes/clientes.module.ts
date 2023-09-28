@@ -5,6 +5,9 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 
 import { ClienteRoutingModule } from './clientes-routing.module';
 import { ClientesComponent } from './c-clientes.component';
+import { MantenimientoService } from '../service/mantenimiento.service';
+
+
 
 @NgModule({
     imports: [
@@ -12,7 +15,7 @@ import { ClientesComponent } from './c-clientes.component';
         ClienteRoutingModule,
         SharedprimeNgModule,
         ReactiveFormsModule,
-        FormsModule,
+        FormsModule
       ],
     declarations: [
         ClientesComponent
@@ -20,6 +23,6 @@ import { ClientesComponent } from './c-clientes.component';
     exports: [
         ClientesComponent
     ],
-    providers: []
+    providers: [MantenimientoService]
   })
   export class ClientesModule { }

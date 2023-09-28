@@ -34,6 +34,9 @@ export class CKanbanListComponent implements OnInit {
 
     blockedDocument: boolean = false;
 
+    card : KanbanCard  = {id: "0", title: "Oportunidad sin título", idcliente: 0, description: '', monto: 0, progress: 0, assignees: [], attachments: 0, comments: [], contactos:[], startDate: '', dueDate: '', completed: false, taskList: {title:'Untitled Task List', tasks: []}};
+
+
     setSpinner(valor: boolean) {
     this.blockedDocument = valor;
     }
@@ -75,7 +78,8 @@ export class CKanbanListComponent implements OnInit {
     // }
 
     onCardClick(event: Event, card: KanbanCard) {
-        console.log('card.id', card.id);
+        // console.log('card.id', card.id);
+        // console.log('onCardClick', card);
         const eventTarget = event.target as HTMLElement;
         if (!(eventTarget.classList.contains('p-button-icon') || eventTarget.classList.contains('p-trigger'))) {
             if (card.id == "0") {
@@ -96,15 +100,15 @@ export class CKanbanListComponent implements OnInit {
                         //this.assignees = rpta;
                         this.parent.sidebarVisible = true;
 
-                        if (!rpta.estado) {
-                            this.messageService.clear();
-                            this.messageService.add({
-                            severity: 'info',
-                            summary: 'Info Usuarios',
-                            detail: constantesApp._mensajes.msgErrorGenerico,
-                            });
-                            return;
-                        }
+                        // if (!rpta.estado) {
+                        //     this.messageService.clear();
+                        //     this.messageService.add({
+                        //     severity: 'info',
+                        //     summary: 'Info Usuarios',
+                        //     detail: constantesApp._mensajes.msgErrorGenerico,
+                        //     });
+                        //     return;
+                        // }
 
                         },
                             error: (err) => {
@@ -131,7 +135,15 @@ export class CKanbanListComponent implements OnInit {
             console.log('Insertar...');
             console.log('Insertar...', this.list);
             this.kanbanService.addCard(this.list.listId);
+            this.parent.sidebarVisible = true;
+            //this.mostrarCard(this.list.listId);
         }
+    }
+
+    mostrarCard(){
+        this.kanbanService.addCard(this.list.listId);
+        this.parent.sidebarVisible = true;
+        //this.kanbanService.onCardSelect(this.card, this.list.listId);
     }
 
     dropCard(event: CdkDragDrop<KanbanCard[]>): void {

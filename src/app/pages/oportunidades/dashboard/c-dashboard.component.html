@@ -3,8 +3,8 @@
         <p-card>
             <div class="col-12">
                 <div class="col-12 md:col-12">
-                    <div class="card h-full">
-                        <div class="p-2 h-full flex flex-column justify-content-between">
+                    <div class="card h-full col-12">
+                        <div class="p-2 h-full flex justify-content-between">
                             <div class="flex aling-items-center justify-content-between mb-3">
                                 <div class="flex gap-3 flex-column justify-content-between w-full md:flex-row md:align-items-center">
                                     <div class="flex gap-3 align-items-center">
@@ -16,8 +16,8 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="flex flex-column gap-2 text-primary mt-6 md:mt-0 col-7">
-                                <span class="font-bold">Estadisticas del mes Actual</span>
+                            <div class="flex flex-column gap-2 text-primary mt-6 md:mt-0 col-6">
+                                <span class="font-bold text-2xl">Estadisticas del mes Actual</span>
                                 <div class="grid grid-nogutter font-medium">
                                     <span class="col-6 text-6xl md:col-3 flex align-items-center">5 <span
                                             class="text-base ml-2">Oportunidades</span></span>
@@ -117,8 +117,9 @@
                                                     Events on this month</span>
                                             </div>
                                         </div>
-                                        <div class=" -mt-2">
-                                            <i class="pi pi-bars text-primary text-3xl"></i>
+                                        <div class="flex gap-3">
+                                            <!-- <i class="pi pi-bars text-primary text-3xl"></i> -->
+                                            <button pButton pRipple type="button" icon="pi pi-plus" class="p-button-outlined" (click)="crearReunion()"></button>
                                         </div>
                                     </div>
                                     <div class="flex flex-column gap-2 h-21rem overflow-auto -mb-4">
@@ -151,12 +152,12 @@
                             <span class="text-lg font-semibold">Distribución de Oportunidades</span>
                         </div>
                         <div class="grid">
-                            <div class="col-12 md:col-6">
+                            <div class="col-12 md:col-7">
                                 <div class="flex flex-column gap-3 border-round-md border-1 h-full surface-border py-4">
                                     <canvasjs-chart [options]="chartOptions" [styles]="{width: '100%', height:'360px'}"></canvasjs-chart>
                                 </div>
                             </div>
-                           <div class="col-12 md:col-6">
+                           <div class="col-12 md:col-5">
                                 <div class="flex flex-column gap-3 border-round-md border-1 h-full surface-border p-4">
                                     <div class="flex justify-content-between align-items-center">
                                         <div class="flex align-items-center gap-3">
@@ -188,12 +189,93 @@
     </div>
 </div>
 
-<!-- <div class="p-fluid p-formgrid grid">
-    <div class="field col-12 md:col-6">
-        <p-card>
-            <div>
-                <canvasjs-chart [options]="chartOptions" [styles]="{width: '100%', height:'360px'}"></canvasjs-chart>
+<p-dialog [(visible)]="modalvisible"[modal]="true" [closeOnEscape]="false" showEffect="fade" [style]="{width: '30vw'}" [breakpoints]="{'900px': '75vw'}" >
+    <p-header class="text-900"> {{ headerTitle }} </p-header>
+    <ng-template pTemplate="content">
+
+        <div class="p-fluid py-4 border-bottom-1 border-top-1 surface-border mb-3">
+            <div class="flex -mt-2">
+                <div class="col-6">
+                    <label for="start" class="font-semibold">Usuario</label>
+                    <input pInputText type="text" id="appaterno"/>
+                </div>
+                <div class="col-6">
+                    <label for="start" class="font-semibold">Contraseña</label>
+                    <input pInputText type="text" id="appaterno"/>
+                </div>
             </div>
-        </p-card>
-    </div>
-</div> -->
+            <!-- <div class="flex">
+                <div class="col-6">
+                    <label for="start" class="font-semibold">Tipo Documento</label>
+                    <p-dropdown [options]="dropdownItemsTipNro" [(ngModel)]="cliente.idtipodoc" optionLabel="name" placeholder="Seleccionar Documento"
+                            [ngModelOptions]="{standalone: true}" optionValue="code" inputId="idtipodoc" (onChange)="cambioTipoDoc($event.value)"></p-dropdown>
+                    <small class="p-error" *ngIf="submitted && !cliente.idtipodoc" id="idtipodoc">Tipo Documento es requerido.</small>
+
+                </div>
+                <div class="col-6">
+                    <label for="start" class="font-semibold">N° Documento</label>
+                    <input pInputText type="text" [(ngModel)]="cliente.nrodocumento" id="nrodocumento" maxlength="11"
+                        oninput="this.value=this.value.replace(/[^0-9]/g,'');"/>
+                    <small class="p-error" *ngIf="submitted && !cliente.nrodocumento">N° Documento es requerido.</small>
+                </div>
+            </div>
+            <div class="flex" *ngIf="cliente.tipopersona === 'N'">
+                <div class="col-4">
+                    <label for="start" class="font-semibold">Paterno</label>
+                    <input pInputText type="text" [(ngModel)]="cliente.appaterno" id="appaterno"/>
+                    <small class="p-error" *ngIf="submitted && !cliente.appaterno">Paterno es requerido.</small>
+                </div>
+                <div class="col-4">
+                    <label for="start" class="font-semibold">Materno</label>
+                    <input pInputText type="text" [(ngModel)]="cliente.apmaterno" id="apmaterno"/>
+                    <small class="p-error" *ngIf="submitted && !cliente.apmaterno">Materno es requerido.</small>
+                </div>
+                <div class="col-4">
+                    <label for="start" class="font-semibold">Nombre</label>
+                    <input pInputText type="text" [(ngModel)]="cliente.nombres" id="nombres"/>
+                    <small class="p-error" *ngIf="submitted && !cliente.nombres">Nombre es requerido.</small>
+                </div>
+            </div>
+            <div class="flex" *ngIf="cliente.tipopersona === 'J'">
+                <div class="col-6">
+                    <label for="start" class="font-semibold">Razón Social</label>
+                    <input pInputText type="text" [(ngModel)]="cliente.razonsocial" id="razonsocial"/>
+                    <small class="p-error" *ngIf="submitted && !cliente.razonsocial">Razón Social es requerido.</small>
+                </div>
+                <div class="col-6">
+                    <label for="start" class="font-semibold">Nombre Comercial</label>
+                    <input pInputText type="text" [(ngModel)]="cliente.nomcomercial" id="nomcomercial"/>
+                </div>
+            </div>
+            <div class="flex">
+                <div class="col-8">
+                    <label for="start" class="font-semibold">Dirección</label>
+                    <input pInputText type="text" [(ngModel)]="cliente.direcresumen" id="direcresumen"/>
+                    <small class="p-error" *ngIf="submitted && !cliente.direcresumen">Dirección es requerido.</small>
+                </div>
+                <div class="col-4">
+                    <label for="start" class="font-semibold">Telefono</label>
+                    <input pInputText type="text" [(ngModel)]="cliente.telefresumen" id="telefresumen"/>
+                </div>
+            </div>
+            <div class="flex">
+                <div class="col-6">
+                    <label for="start" class="font-semibold">Email</label>
+                    <input pInputText type="email" [(ngModel)]="cliente.email" id="email" class="bg-white" email="true">
+                    <small class="p-error" *ngIf="submitted && !cliente.email">Email es requerido.</small>
+
+                </div>
+                <div class="col-6">
+                    <label for="start" class="font-semibold">Pagina Web</label>
+                    <input pInputText type="text" [(ngModel)]="cliente.paginaweb" id="paginaweb"/>
+                </div>
+            </div> -->
+        </div>
+
+    </ng-template>
+
+    <ng-template pTemplate="footer">
+        <button pButton icon="pi pi-check" label="Crear" (click)="signIn()" type="submit" class="p-button-primary"></button>
+        <!-- (click)="guardar(cliente)" -->
+    </ng-template>
+</p-dialog>
