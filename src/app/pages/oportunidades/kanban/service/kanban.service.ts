@@ -60,10 +60,11 @@ export class KanbanService {
 
         let lists = [];
         lists = this._lists.map(l => l.listId === listId ? ({...l, cards: [...l.cards || [], newCard]}) : l);
-        this.updateLists(lists);
+        //this.updateLists(lists);
+        this.onCardSelect(newCard, listId);
     }
 
-    updateCard(objeto: any, listId: string) {
+    prcCard(objeto: any, listId: string) {
 
         let objectParam ={
             oportunidad : objeto,
@@ -212,7 +213,6 @@ export class KanbanService {
     }
 
     obtenerContactos(idCliente:string) {
-        console.log('obtenerContactos-idCliente', idCliente);
         const url = `${constantesApiWeb.kanbanListaContactosOpor}${idCliente}`;
         return this.http.get<any>(url);
     }
@@ -228,5 +228,16 @@ export class KanbanService {
         const url = `${constantesApiWeb.Listakanban}`;
         console.log("Listakanban : ", url);
         return this.http.post<any>(url, objectParam)
+    }
+
+    prcClientes(objeto: any) {
+        console.log("prcClientes : ", objeto);
+        const url = `${constantesApiWeb.prcClientes}`;
+        return this.http.post<any>(url, objeto)
+    }
+
+    listarUsuarios() {
+        const url = `${constantesApiWeb.kanbanListaPreVenta}`;
+        return this.http.get<any>(url);
     }
 }

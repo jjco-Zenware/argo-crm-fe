@@ -4,6 +4,7 @@ const webApi = environment.webAPI;
 
 const controllerLogin: string = webApi+'Login';
 const controllerCRM: string = webApi+'Crm';
+const controllerMain: string = webApi+'Main';
 
 export const constantesApiWeb = {
     validausuario: controllerLogin + '/validausuario',
@@ -36,4 +37,8 @@ export const constantesApiWeb = {
     PrcContactos: controllerCRM + '/contactoprc/',
     vigenciaContactos: controllerCRM + '/contactovigencia/',
 
+    ListaClientes: controllerMain + '/personalistar',
+    prcClientes: controllerMain + '/personaprc',
+
+    kanbanListaPreVenta: controllerCRM + '/listaruserpreventa',
 }

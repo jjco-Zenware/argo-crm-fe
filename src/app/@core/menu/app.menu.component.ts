@@ -66,8 +66,13 @@ export class AppMenuComponent implements OnInit {
                     },
                     {
                         label: 'Contactos',
-                        icon: 'pi pi-users',
+                        icon: 'pi pi-user',
                         routerLink: ['/pages/mantenimiento/contactos']
+                    },
+                    {
+                        label: 'PreVenta',
+                        icon: 'pi pi-file',
+                        routerLink: ['/pages/mantenimiento/preventa']
                     }
                 ]
             }

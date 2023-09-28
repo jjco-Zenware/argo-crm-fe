@@ -66,7 +66,7 @@ export class CKanbanCardComponent implements OnInit, OnDestroy {
             header: 'Confirmación',
             //target: event.target || new EventTarget,
             message: '¿Estás seguro de Eliminar la Oportunidad '+ '<b>'+this.card.title +'</b>'+ '?',
-            icon: 'pi pi-exclamation-triangle text-yellow-500 text-6xl',
+            //icon: 'pi pi-exclamation-triangle text-6xl',
             accept: () => {
                 this.onDelete();
             }

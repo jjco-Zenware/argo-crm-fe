@@ -1,55 +1,101 @@
 <p-card>
-    <p-table #dt1 [value]="customers1" [rows]="10" [rowHover]="true" styleClass="p-datatable-gridlines"
-        [paginator]="true" [showCurrentPageReport]="true"
-        currentPageReportTemplate="Mostrando {first} a {last} de {totalRecords} registros"
-        [rowsPerPageOptions]="[10,25,50]" [globalFilterFields]="['descripcion','nombre','nroRuc','estado']"
-        responsiveLayout="scroll">
+    <div class="text-900 font-semibold text-lg mt-1 mb-3 border-bottom-1 surface-border py-3">
+        <span class="text-900 text-xl font-semibold">Listado de Clientes</span>
+    </div>
+    <!-- <div class="col-4 -mt-2">
+        <span class="p-fluid">
+            <p-dropdown class="w-full" [options]="Clientes" placeholder="Seleccionar Cliente" optionLabel="razonsocial"
+        optionValue="idcliente"  (onChange)="getContactos($event.value)" ></p-dropdown>
+        </span>
+    </div> -->
+    <p-table #dt1 [value]="listaClientes" [rows]="10" [rowHover]="true" responsiveLayout="stack" [breakpoint]="'960px'" [tableStyle]="{'min-width': '50rem'}"
+        [paginator]="true" [showCurrentPageReport]="true" [resizableColumns]="true" [rowsPerPageOptions]="[10,25,50]"
+        responsiveLayout="scroll" currentPageReportTemplate="Mostrando del {first} al {last} de {totalRecords} Registros">
+    <ng-template pTemplate="caption">
+
+    </ng-template>
         <ng-template pTemplate="header">
             <tr>
-                <th style="min-width: 12rem">
+                <th style="width: 40px;" class="surface-200">
                     <div class="flex justify-content-between align-items-center">
-                        Nombre
-                        <!-- <p-columnFilter type="text" field="name" display="menu"
-                            placeholder="Search by name"></p-columnFilter> -->
+
                     </div>
                 </th>
-                <th style="min-width: 12rem">
+                <th style="min-width: 12rem" class="surface-200">
                     <div class="flex justify-content-between align-items-center">
                         Razón Social
-                        <p-columnFilter type="text" field="country.name" display="menu"
-                            placeholder="Search by country"></p-columnFilter>
+                    </div>
+                </th>
+                <th style="width: 100px;" class="surface-200">
+                    <div class="flex justify-content-between align-items-center">
+                        Tipo Documento
+                    </div>
+                </th>
+                <th style="width: 100px;" class="surface-200">
+                    <div class="flex justify-content-between align-items-center">
+                        N° Documento
+                    </div>
+                </th>
+                <th style="width: 100px;" class="surface-200">
+                    <div class="flex justify-content-between align-items-center">
+                        Tipo Persona
+                    </div>
+                </th>
+                <th style="width: 100px;" class="surface-200">
+                    <div class="flex justify-content-between align-items-center">
+                        Telefono
+                    </div>
+                </th>
+                <th style="width: 150px;" class="surface-200">
+                    <div class="flex justify-content-between align-items-center">
+                        Email
+                    </div>
+                </th>
+                <th style="width: 100px;" class="surface-200">
+                    <div class="flex justify-content-between align-items-center">
+                        Vigente
+                    </div>
+                </th>
+                <th style="min-width: 10rem" class="surface-200">
+                    <div class="flex justify-content-between align-items-center">
                     </div>
                 </th>
             </tr>
         </ng-template>
         <ng-template pTemplate="body" let-data let-rowIndex="rowIndex">
             <tr>
-                <!-- <td>
-                    {{customer.name}}
+                <td>
+                    {{rowIndex + 1}}
                 </td>
                 <td>
-                    <img src="assets/demo/images/flag/flag_placeholder.png" [class]="'flag flag-' + customer.country.code" width="30">
-                    <span class="image-text ml-2">{{customer.country.name}}</span>
+                    {{data.razonsocial | uppercase}}
                 </td>
                 <td>
-                    <img [alt]="customer.representative.name" src="assets/demo/images/avatar/{{customer.representative.image}}" width="32" style="vertical-align: middle"/>
-                    <span class="image-text ml-2">{{customer.representative.name}}</span>
+                    {{data.idtipodoc | uppercase}}
                 </td>
                 <td>
-                    {{customer.date | date: 'MM/dd/yyyy'}}
+                    {{data.nrodocumento}}
                 </td>
                 <td>
-                    {{customer.balance | currency:'USD':'symbol'}}
+                    {{data.tipopersona}}
                 </td>
                 <td>
-                    <span [class]="'customer-badge status-' + customer.status">{{customer.status}}</span>
+                    {{data.telefresumen}}
                 </td>
                 <td>
-                    <p-progressBar [value]="customer.activity" [showValue]="false" [style]="{'height': '0.5rem'}"></p-progressBar>
+                    {{data.email}}
                 </td>
-                <td class="text-center">
-                    <i class="pi" [ngClass]="{'true-icon pi-check-circle text-green-500': customer.verified, 'false-icon pi-times-circle text-pink-500': !customer.verified}"></i>
-                </td> -->
+                <td>
+                    <i class="pi" [ngClass]="{ 'text-green-500 pi-thumbs-up': data.indvig, 'text-red-500 pi-thumbs-down': !data.indvig }"></i>
+                </td>
+                <td style="text-align: start;">
+                    <button pButton pRipple type="button" icon="pi pi-pencil" pTooltip="Editar" tooltipPosition="left" class="p-button-rounded p-button-text mr-2 -mt-2" (click)="EditarCliente(data)">
+                    </button>
+                    <!-- <button pButton pRipple type="button" icon="pi pi-trash" pTooltip="Eliminar" class="p-button-rounded p-button-text mr-2 -mt-2 text-red-500" (click)="deleteContacto(data,0)">
+                    </button> -->
+                    <button pButton pRipple type="button" icon="pi pi-sort-alt" pTooltip="Activar/Desactivar"  tooltipPosition="left" class="-button-rounded p-button-text mr-2 -mt-2 text-red-500" (click)="vigenciaCliente(data)">
+                    </button>
+                </td>
             </tr>
         </ng-template>
         <ng-template pTemplate="emptymessage">
@@ -66,8 +112,242 @@
     <ng-template pTemplate="footer">
         <div class="p-fluid p-formgrid grid">
             <div class="field col-2">
-                <button pButton label="Nuevo Registro" class="btn-primary" (click)="getRegistro(0)"></button>
+                <button pButton label="Nuevo Registro" class="btn-primary" (click)="NuevoCliente()"></button>
             </div>
         </div>
     </ng-template>
 </p-card>
+
+<!-- <p-dialog [(visible)]="modalvisible" [modal]="true" [closeOnEscape]="false" showEffect="fade" [style]="{width: '45vw'}" [breakpoints]="{'960px': '85vw'}" >
+    <p-header class="text-900"> {{ headerTitle }} </p-header>
+    <form [formGroup]="registerForm" (ngSubmit)="guardar()">
+        <div class="p-fluid py-4 border-bottom-1 border-top-1 surface-border mb-3">
+            <div class="flex -mt-2">
+                <div class="col-6">
+                    <label for="start" class="font-semibold">Tipo Persona</label>
+                    <p-dropdown [options]="dropdownItemsTipPer" [(ngModel)]="registerForm.tipopersona" optionLabel="name"
+                            [ngModelOptions]="{standalone: true}" optionValue="tipopersona" ></p-dropdown>
+                </div>
+                <div class="col-6">
+                    <label for="start" class="font-semibold">Nacionalidad</label>
+                <p-dropdown [options]="dropdownItemsNac" [(ngModel)]="registerForm.indnacionalidad" optionLabel="name"
+                            [ngModelOptions]="{standalone: true}" optionValue="indnacionalidad"></p-dropdown>
+                </div>
+            </div>
+            <div class="flex">
+                <div class="col-6">
+                    <label for="start" class="font-semibold">Tipo Documento</label>
+                    <p-dropdown [options]="dropdownItemsTipNro" [(ngModel)]="registerForm.idtipodoc" optionLabel="name"
+                            [ngModelOptions]="{standalone: true}" optionValue="idtipodoc" ></p-dropdown>
+                </div>
+                <div class="col-6">
+                    <label for="start" class="font-semibold">N° Documento</label>
+                    <input pInputText type="text" formControlName="nrodocumento" id="nrodocumento"/>
+                    <p class="text-red-600" *ngIf="submitted && f.nrodocumento.errors">* Debe ingresar N° Documento</p>
+                </div>
+            </div>
+            <div class="flex" *ngIf="registerForm.tipopersona === 'N'">
+                <div class="col-4">
+                    <label for="start" class="font-semibold">Paterno</label>
+                    <input pInputText type="text" formControlName="appaterno" id="appaterno"/>
+                    <p class="text-red-600" *ngIf="submitted && f.appaterno.errors">* Debe ingresar Paterno</p>
+                </div>
+                <div class="col-4">
+                    <label for="start" class="font-semibold">Materno</label>
+                    <input pInputText type="text" formControlName="apmaterno" id="apmaterno"/>
+                    <p class="text-red-600" *ngIf="submitted && f.apmaterno.errors">* Debe ingresar Materno</p>
+                </div>
+                <div class="col-4">
+                    <label for="start" class="font-semibold">Nombre</label>
+                    <input pInputText type="text" formControlName="nombres" id="nombres"/>
+                    <p class="text-red-600" *ngIf="submitted && f.nombres.errors">* Debe ingresar Nombre</p>
+                </div>
+            </div>
+            <div class="flex" *ngIf="registerForm.tipopersona === 'J'">
+                <div class="col-6">
+                    <label for="start" class="font-semibold">Razón Social</label>
+                    <input pInputText type="text" formControlName="razonsocial" id="razonsocial"/>
+                    <p class="text-red-600" *ngIf="submitted && f.razonsocial.errors">* Debe ingresar Razón Social</p>
+                </div>
+                <div class="col-6">
+                    <label for="start" class="font-semibold">Nombre Comercial</label>
+                    <input pInputText type="text" formControlName="nomcomercial" id="nomcomercial"/>
+                </div>
+            </div>
+            <div class="flex">
+                <div class="col-8">
+                    <label for="start" class="font-semibold">Dirección</label>
+                    <input pInputText type="text" formControlName="direcresumen" id="direcresumen"/>
+                    <p class="text-red-600" *ngIf="submitted && f.direcresumen.errors">* Debe ingresar Ruc</p>
+                </div>
+                <div class="col-4">
+                    <label for="start" class="font-semibold">Telefono</label>
+                    <input pInputText type="text" formControlName="telefresumen" id="telefresumen"/>
+                    <p class="text-red-600" *ngIf="submitted && f.telefresumen.errors">* Debe ingresar Ruc</p>
+                </div>
+            </div>
+            <div class="flex">
+                <div class="col-6">
+                    <label for="start" class="font-semibold">Email</label>
+                    <input pInputText type="email" formControlName="email" id="email" class="bg-white"/>
+                <div *ngIf="submitted && f.email.errors" class="text-red-600">
+                <div *ngIf="f.email.errors.required">Debe ingresar Email</div>
+                    <div *ngIf="f.email.errors.email">El correo electrónico no es válido</div>
+                </div>
+                </div>
+                <div class="col-6">
+                    <label for="start" class="font-semibold">Pagina Web</label>
+                    <input pInputText type="text" formControlName="paginaweb" id="paginaweb"/>
+                    <p class="text-red-600" *ngIf="submitted && f.paginaweb.errors">* Debe ingresar Ruc</p>
+                </div>
+            </div>
+        </div>
+        <div class="flex justify-content-end">
+            <button pButton icon="pi pi-save" label="Grabar" type="submit" class="p-button-primary"></button>
+        </div>
+    </form>
+</p-dialog> -->
+
+<p-dialog [(visible)]="modalvisible"[modal]="true" [closeOnEscape]="false" showEffect="fade" [style]="{width: '45vw'}" [breakpoints]="{'960px': '85vw'}" >
+    <p-header class="text-900"> {{ headerTitle }} </p-header>
+    <ng-template pTemplate="content">
+
+        <div class="p-fluid py-4 border-bottom-1 border-top-1 surface-border mb-3">
+            <div class="flex -mt-2">
+                <div class="col-6">
+                    <label for="start" class="font-semibold">Tipo Persona</label>
+                        <p-dropdown [options]="dropdownItemsTipPer" [(ngModel)]="cliente.tipopersona" optionLabel="name" placeholder="Seleccionar Persona"
+                            [ngModelOptions]="{standalone: true}" optionValue="code" inputId="tipopersona" (onChange)="cambioTipoPer($event.value)"></p-dropdown>
+                </div>
+                <div class="col-6">
+                    <label for="start" class="font-semibold">Nacionalidad</label>
+                    <p-dropdown [options]="dropdownItemsNac" [(ngModel)]="cliente.indnacionalidad" optionLabel="name" placeholder="Seleccionar Nacionalidad"
+                            [ngModelOptions]="{standalone: true}" optionValue="code" inputId="indnacionalidad"></p-dropdown>
+                    <small class="p-error" *ngIf="submitted && !cliente.indnacionalidad">Nacionalidad es requerido.</small>
+                </div>
+            </div>
+            <div class="flex">
+                <div class="col-6">
+                    <label for="start" class="font-semibold">Tipo Documento</label>
+                    <p-dropdown [options]="dropdownItemsTipNro" [(ngModel)]="cliente.idtipodoc" optionLabel="name" placeholder="Seleccionar Documento"
+                            [ngModelOptions]="{standalone: true}" optionValue="code" inputId="idtipodoc" (onChange)="cambioTipoDoc($event.value)"></p-dropdown>
+                    <small class="p-error" *ngIf="submitted && !cliente.idtipodoc" id="idtipodoc">Tipo Documento es requerido.</small>
+
+                </div>
+                <div class="col-6">
+                    <label for="start" class="font-semibold">N° Documento</label>
+                    <input pInputText type="text" [(ngModel)]="cliente.nrodocumento" id="nrodocumento" maxlength="11"
+                        oninput="this.value=this.value.replace(/[^0-9]/g,'');"/>
+                    <small class="p-error" *ngIf="submitted && !cliente.nrodocumento">N° Documento es requerido.</small>
+                </div>
+            </div>
+            <div class="flex" *ngIf="cliente.tipopersona === 'N'">
+                <div class="col-4">
+                    <label for="start" class="font-semibold">Paterno</label>
+                    <input pInputText type="text" [(ngModel)]="cliente.appaterno" id="appaterno"/>
+                    <small class="p-error" *ngIf="submitted && !cliente.appaterno">Paterno es requerido.</small>
+                </div>
+                <div class="col-4">
+                    <label for="start" class="font-semibold">Materno</label>
+                    <input pInputText type="text" [(ngModel)]="cliente.apmaterno" id="apmaterno"/>
+                    <small class="p-error" *ngIf="submitted && !cliente.apmaterno">Materno es requerido.</small>
+                </div>
+                <div class="col-4">
+                    <label for="start" class="font-semibold">Nombre</label>
+                    <input pInputText type="text" [(ngModel)]="cliente.nombres" id="nombres"/>
+                    <small class="p-error" *ngIf="submitted && !cliente.nombres">Nombre es requerido.</small>
+                </div>
+            </div>
+            <div class="flex" *ngIf="cliente.tipopersona === 'J'">
+                <div class="col-6">
+                    <label for="start" class="font-semibold">Razón Social</label>
+                    <input pInputText type="text" [(ngModel)]="cliente.razonsocial" id="razonsocial"/>
+                    <small class="p-error" *ngIf="submitted && !cliente.razonsocial">Razón Social es requerido.</small>
+                </div>
+                <div class="col-6">
+                    <label for="start" class="font-semibold">Nombre Comercial</label>
+                    <input pInputText type="text" [(ngModel)]="cliente.nomcomercial" id="nomcomercial"/>
+                </div>
+            </div>
+            <div class="flex">
+                <div class="col-8">
+                    <label for="start" class="font-semibold">Dirección</label>
+                    <input pInputText type="text" [(ngModel)]="cliente.direcresumen" id="direcresumen"/>
+                    <small class="p-error" *ngIf="submitted && !cliente.direcresumen">Dirección es requerido.</small>
+                </div>
+                <div class="col-4">
+                    <label for="start" class="font-semibold">Telefono</label>
+                    <input pInputText type="text" [(ngModel)]="cliente.telefresumen" id="telefresumen"/>
+                </div>
+            </div>
+            <div class="flex">
+                <div class="col-6">
+                    <label for="start" class="font-semibold">Email</label>
+                    <input pInputText type="email" [(ngModel)]="cliente.email" id="email" class="bg-white" email="true">
+                    <small class="p-error" *ngIf="submitted && !cliente.email">Email es requerido.</small>
+
+                </div>
+                <div class="col-6">
+                    <label for="start" class="font-semibold">Pagina Web</label>
+                    <input pInputText type="text" [(ngModel)]="cliente.paginaweb" id="paginaweb"/>
+                </div>
+            </div>
+        </div>
+
+    </ng-template>
+
+    <ng-template pTemplate="footer">
+        <button pButton icon="pi pi-save" label="Grabar" type="submit" (click)="guardar(cliente)" class="p-button-primary"></button>
+    </ng-template>
+</p-dialog>
+
+<p-confirmDialog header="Confirmation" key="confirm1" icon="pi pi-exclamation-triangle" [style]="{width: '30vw'}"
+    acceptButtonStyleClass="p-button p-button-info surface-border" rejectButtonStyleClass="p-button p-button-outlined surface-border text-900 "></p-confirmDialog>
+<p-toast></p-toast>
+
+<div class="progress-spinner" *ngIf="blockedDocument">
+    <div class="spinner-container bg-dark">
+        <span>Cargando... </span>
+        <svg width="30" height="30" viewBox="0 0 45 45" xmlns="http://www.w3.org/2000/svg" stroke="#fff">
+          <g fill="none" fill-rule="evenodd" transform="translate(1 1)" stroke-width="2">
+              <circle cx="22" cy="22" r="6" stroke-opacity="0">
+                  <animate attributeName="r"
+                      begin="1.5s" dur="3s"
+                      values="6;22"
+                      calcMode="linear"
+                      repeatCount="indefinite" />
+                  <animate attributeName="stroke-opacity"
+                      begin="1.5s" dur="3s"
+                      values="1;0" calcMode="linear"
+                      repeatCount="indefinite" />
+                  <animate attributeName="stroke-width"
+                      begin="1.5s" dur="3s"
+                      values="2;0" calcMode="linear"
+                      repeatCount="indefinite" />
+              </circle>
+              <circle cx="22" cy="22" r="6" stroke-opacity="0">
+                  <animate attributeName="r"
+                      begin="3s" dur="3s"
+                      values="6;22"
+                      calcMode="linear"
+                      repeatCount="indefinite" />
+                  <animate attributeName="stroke-opacity"
+                      begin="3s" dur="3s"
+                      values="1;0" calcMode="linear"
+                      repeatCount="indefinite" />
+                  <animate attributeName="stroke-width"
+                      begin="3s" dur="3s"
+                      values="2;0" calcMode="linear"
+                      repeatCount="indefinite" />
+              </circle>
+              <circle cx="22" cy="22" r="8">
+                  <animate attributeName="r"
+                      begin="0s" dur="1.5s"
+                      values="6;1;2;3;4;5;6"
+                      calcMode="linear"
+                      repeatCount="indefinite" />
+              </circle>
+          </g>
+        </svg>
+      </div>
+</div>

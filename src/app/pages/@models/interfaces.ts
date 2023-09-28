@@ -67,6 +67,7 @@ export interface KanbanCard {
     nrotareas?: number;
     nroadjuntos?: number;
     nomlista?: string;
+    idpreventa?:number;
 }
 
 export interface KanbanList {
@@ -139,12 +140,47 @@ export interface Contacto {
 
 export interface Cliente {
     idcliente: number;
+    idrolpersona?: string;
+    tipopersona?: string;
+    tipoalta?: string;
+    indnacionalidad?: string;
+    idpais?: string;
+    idtipodoc?: string;
+    nrodocumento?: string;
+    appaterno?: string;
+    apmaterno?: string;
+    apcasada?: string;
+    nombres?: string;
     razonsocial?: string;
+    nomcomercial?: string;
+    direcresumen?: string;
+    telefresumen?: string;
+    email?: string;
+    paginaweb?: string;
+    facebook?: string;
+    youtube?: string;
+    indmigrado?: boolean;
+    indestado?: string;
+    indvig?: boolean;
+    fechareg?: Date;
+    iduserreg?: number;
+    fechaact?: Date;
+    iduseract?: number;
+    idpersona?: number;
 }
 
 export interface Moneda {
     idmoneda: number;
     desmoneda?: string;
     simbmoneda?: string;
+}
+
+export interface Users {
+    idusuario: number;
+    name?: string;
+    image?: string;
+    indvig?: boolean;
+    fechaini?: string;
+    fechafin?: string;
 }
 

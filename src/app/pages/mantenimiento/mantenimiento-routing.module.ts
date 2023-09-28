@@ -11,6 +11,11 @@ const routes: Routes = [
     path: 'contactos',
     loadChildren: () => import('./contactos/contactos.module').then(m => m.ContactosModule),
     data: { breadcrumb: 'Contactos' }
+  },
+  {
+    path: 'preventa',
+    loadChildren: () => import('./preventa/preventa.module').then(m => m.PreventaModule),
+    data: { breadcrumb: 'PreVenta' }
   }
 
 ];

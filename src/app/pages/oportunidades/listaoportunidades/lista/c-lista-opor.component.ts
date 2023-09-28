@@ -24,7 +24,6 @@ export class ClistaOporComponent implements OnInit {
     oporvisible: boolean = false;
     members: any;
     tareas: any;
-
     blockedDocument: boolean = false;
 
     setSpinner(valor: boolean) {
@@ -33,7 +32,8 @@ export class ClistaOporComponent implements OnInit {
 
     constructor(private messageService: MessageService) {     }
 
-    ngOnInit(): void {    }
+    ngOnInit(): void {
+     }
 
     parseDate(dueDate: string) {
         //console.log(dueDate);
@@ -50,7 +50,6 @@ export class ClistaOporComponent implements OnInit {
             .join(' ');
     }
 
-    //handleDelete() {   }
 
     onVer(event: Event, data: KanbanCard) {
         console.log('clickedTask', data);

@@ -2,15 +2,12 @@ import { Component, OnDestroy, OnInit } from '@angular/core';
 import { DashboardService } from './dashboard.service';
 import { constantesApp } from '@constantes';
 import { MessageService } from 'primeng/api';
-import { Tasks } from '@interfaces';
+import { PublicClientApplication } from '@azure/msal-browser';
 
 interface DailyTask {
     idtarea: number;
     estado: boolean;
     text: string;
-    // description: string;
-    // avatar: string;
-    // borderColor: string
 }
 
 @Component({
@@ -18,16 +15,19 @@ interface DailyTask {
     templateUrl: './c-dashboard.component.html',
     styleUrls: ['./c-dashboard.component.scss'],
 })
+
 export class CDashboardComponent implements OnInit, OnDestroy {
     chartOptions = {};
     dailyTasks: DailyTask[] = [];
     completeTask: number = 0;
-    totalTask: number = 0;
+    totalTask!: number;
+    modalvisible: boolean = false;
+    headerTitle: any;
 
     constructor(
         private messageService: MessageService,
         private serviceDashboard: DashboardService
-    ) {}
+    ) { }
 
     ngOnInit(): void {
         this.getTareasDia();
@@ -52,7 +52,6 @@ export class CDashboardComponent implements OnInit, OnDestroy {
             },
             complete: () => {},
         });
-        //this.listSubcription.push(obtenerFunnel)
     }
 
     getTareasDia() {
@@ -107,5 +106,56 @@ export class CDashboardComponent implements OnInit, OnDestroy {
         });
     }
 
+    crearReunion() {
+        this.headerTitle = "Crear reunión"
+        this.modalvisible = true;
+    }
 
+    clientId = '3bb562c7-47f1-4ab6-8b75-030fc34f0682';
+    redirectUri = 'http://localhost:3000'; // Debe coincidir con la configuración de tu aplicación en Azure AD
+    authority = 'https://login.microsoftonline.com/02157777-a391-40f4-b293-125e2aee9f72';
+    scopes = ['user.read']; // Especifica aquí los permisos delegados necesarios
+
+    pca = new PublicClientApplication({
+        auth: {
+            clientId : this.clientId,
+            redirectUri: this.redirectUri,
+            authority: this.authority,
+        },
+    });
+
+    async signIn() {
+        try {
+            const loginResponse = await this.pca.loginPopup({
+            scopes: this.scopes,
+            });
+
+            const accessToken = loginResponse.accessToken;
+
+            // Ahora puedes usar el accessToken para realizar llamadas a la API de Microsoft Graph
+            await this.callGraphApi(accessToken);
+            console.log('rpta accessToken', accessToken);
+        } catch (error) {
+            console.error('Error al iniciar sesión:', error);
+        }
+    }
+
+    async callGraphApi(accessToken: string) {
+        const graphApiUrl = 'https://graph.microsoft.com/v1.0/me';
+
+    //     const response = await fetch(graphApiUrl, {
+    //       headers: {
+    //         Authorization: Bearer ${accessToken},
+    //       },
+    //     });
+
+    //     if (response.ok) {
+    //       const data = await response.json();
+    //       console.log('Respuesta de la API de Microsoft Graph:', data);
+    //     } else {
+    //       console.error('Error al llamar a la API de Microsoft Graph:', await response.text());
+    //     }
+    }
 }
+
+

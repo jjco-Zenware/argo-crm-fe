@@ -1,5 +1,5 @@
 import { Component, OnDestroy, ViewChild, ElementRef, Output, EventEmitter } from '@angular/core';
-import { KanbanCard, Comments, ListName, Tasks, Contacto, Cliente, Moneda, Assignees } from '@interfaces';
+import { KanbanCard, Comments, ListName, Tasks, Contacto, Cliente, Moneda, Assignees, Users } from '@interfaces';
 import { CKanbanAppComponent } from '../c-kanban.component';
 import { Subscription, isEmpty } from 'rxjs';
 import {  ConfirmationService, MenuItem, Message, MessageService } from 'primeng/api';
@@ -52,6 +52,12 @@ export class CKanbanSidebarComponent implements OnDestroy {
     listaContacInicial: any = undefined;
     contactoNew!: Contacto;
 
+    Usuarios: Users []=[];
+
+    cliente!: Cliente;
+    modalvisible: boolean = false;
+
+
     @ViewChild('inputTitle') inputTitle!: ElementRef;
     @ViewChild('inputTaskListTitle') inputTaskListTitle!: ElementRef;
     @ViewChild('inputTaskList') inputTaskList!: ElementRef;
@@ -75,25 +81,38 @@ export class CKanbanSidebarComponent implements OnDestroy {
         private kanbanService: KanbanService,
         private confirmationService: ConfirmationService,
         private messageService: MessageService,
-        private formBuilder: FormBuilder
+        private formBuilder: FormBuilder,
     ) {
         this.listaAsignados();
         this.listaClientes();
+        this.listaUsuarios();
         this.listaMonedas();
 
         this.cardSubscription = this.kanbanService.selectedCard$.subscribe(
             (data) => {
                 this.card = data;
-                this.formValue = { ...data };
+                let fehcaIni = new Date
+                let dia = fehcaIni.getDate();
+                let mes = fehcaIni.getMonth()+1;
+                let anio = fehcaIni.getFullYear();
+
+                let fecha = dia+'/'+mes+'/'+anio;
+                console.log('selectedCard', data);
+
+
+
 
                 if(data.id == '0'){
                     this.disabledCli = false;
+                    data.startDate = fecha;
                 }else{
                     this.disabledCli = true;
                     this.contacs = data.contactos!;
                     this.getContactos(data.idcliente);
                     this.IdCliente = data.idcliente;
                 }
+
+                this.formValue = { ...data };
             }
         );
         this.listSubscription = this.kanbanService.selectedListId$.subscribe(
@@ -226,7 +245,7 @@ export class CKanbanSidebarComponent implements OnDestroy {
         this.card.priority = objectPriority;
         this.card.idlista = parseInt(this.listId);
 
-        const $updateCard = this.kanbanService.updateCard(this.card, this.listId)
+        const $updateCard = this.kanbanService.prcCard(this.card, this.listId)
             .subscribe({
                 next: (rpta:any) => {
                    //console.log("rpta updateCard : ", rpta);
@@ -289,7 +308,7 @@ export class CKanbanSidebarComponent implements OnDestroy {
             header: 'Confirmación',
             target: event.target || new EventTarget,
             message: '¿Estás seguro de Eliminar la Oportunidad '+ '<b>'+this.card.title +'</b>'+ '?',
-            icon: 'pi pi-exclamation-triangle text-yellow-500 text-6xl',
+            //icon: 'pi pi-exclamation-triangle text-6xl',
             accept: () => {
                 this.onDelete();
                 this.resetForm();
@@ -363,6 +382,7 @@ export class CKanbanSidebarComponent implements OnDestroy {
     }
 
     changeHeaderTitle(arg: number, contac: any) {
+        console.log('changeHeaderTitle...',this.IdCliente );
 
         if (this.IdCliente == undefined) {
             this.messageService.add({severity: 'info', detail: "Debe elegir un cliente" });
@@ -485,16 +505,6 @@ export class CKanbanSidebarComponent implements OnDestroy {
             //console.info('next : ', rpta);
             this.Clientes = rpta;
 
-            if (!rpta.estado) {
-                this.messageService.clear();
-                this.messageService.add({
-                severity: 'info',
-                summary: 'Info Clientes',
-                detail: constantesApp._mensajes.msgErrorGenerico,
-                });
-                return;
-            }
-
             },
             error: (err) => {
             console.info('error : ', err);
@@ -508,7 +518,6 @@ export class CKanbanSidebarComponent implements OnDestroy {
             complete: () => {
             },
         });
-            //this.Clientes.push($listarClientes);
     }
 
     listaMonedas() {
@@ -542,22 +551,34 @@ export class CKanbanSidebarComponent implements OnDestroy {
         });
     }
 
+    listaUsuarios() {
+        this.kanbanService.listarUsuarios().subscribe({
+            next: (rpta: any) => {
+            //console.info('next : ', rpta);
+            this.Usuarios = rpta;
+
+            },
+            error: (err) => {
+            console.info('error : ', err);
+            this.messageService.clear();
+            this.messageService.add({
+                severity: 'error',
+                summary: 'Error',
+                detail: constantesApp._mensajes.msgErrorGenerico,
+            });
+            },
+            complete: () => {
+            },
+        });
+    }
+
     getContactos(idcliente: any) {
+        //console.log('getContactos', idcliente);
+        this.IdCliente= idcliente;
         this.kanbanService.obtenerContactos(idcliente).subscribe({
             next: (rpta: any) => {
-            console.info('next : ', rpta);
+            //console.info('next : ', rpta);
             this.lstTotalcontacs = rpta;
-
-            // if (!rpta.estado) {
-            //     this.messageService.clear();
-            //     this.messageService.add({
-            //     severity: 'info',
-            //     summary: 'Info Contactos',
-            //     detail: constantesApp._mensajes.msgErrorGenerico,
-            //     });
-            //     return;
-            // }
-
             },
             error: (err) => {
             console.info('error : ', err);
@@ -602,6 +623,141 @@ export class CKanbanSidebarComponent implements OnDestroy {
             complete: () => {
             },
         });
+    }
+
+    /*INICIO PRC CLIENTE*/
+    NuevoCliente()  {
+        this.cliente = {
+            apcasada:'',
+            appaterno:'',
+            apmaterno:'',
+            direcresumen:'',
+            email:'',
+            facebook:'',
+            fechaact: new Date(),
+            fechareg: new Date(),
+            idcliente: 0,
+            idpais:'1',
+            idrolpersona:"CLI",
+            idtipodoc  :"",
+            iduseract : 1,
+            iduserreg :  1,
+            indestado:  "1",
+            indmigrado :  false,
+            indnacionalidad :  '',
+            indvig :  true,
+            nombres :  "",
+            nomcomercial :  "",
+            nrodocumento : "",
+            paginaweb :  "",
+            razonsocial: "",
+            telefresumen :  "",
+            tipoalta : "NOR",
+            tipopersona :  "J",
+            youtube:   '',
+            idpersona: 0,
+        };
+        this.submitted = false;
+        this.headerTitle= 'Nuevo Cliente' ;
+
+        this.modalvisible = true;
+    }
+
+    dropdownItemsTipPer = [
+        { name: 'Jurídica', code: 'J' },
+        { name: 'Natural', code: 'N' }
+    ];
+
+    dropdownItemsNac = [
+        { name: 'Extranjero', code: '0' },
+        { name: 'Nacional', code: '1' }
+    ];
+
+    dropdownItemsTipNro = [
+        { name: 'RUC', code: 'RUC' },
+        { name: 'DNI', code: 'DNI' }
+    ];
+
+    cambioTipoPer(dato: any) {
+        if (dato == 'J') {
+            this.cliente.tipopersona == 'J';
+        }else{
+            this.cliente.tipopersona == 'N';
+        }
+    }
+
+    cambioTipoDoc(dato: any) {
+        if (dato == 'RUC') {
+            //this.idtipodoc
+        }else{
+            //this.cliente.tipopersona == 'N';
+        }
+    }
+
+    guardar(data: any) {
+        console.log(data);
+        this.submitted = true;
+
+        // deténgase aquí si el formulario no es válido
+        if (this.validarDatosCliente()) { return; }
+
+        //Verdadero si todos los campos están llenos
+        if(this.submitted)
+        {
+            this.cliente = data;
+            this.cliente.fechaact= new Date(),
+            this.cliente.fechareg= new Date(),
+            this.cliente.apcasada='',
+            this.cliente.iduseract=1,
+            this.cliente.idpersona = this.cliente.idcliente
+
+
+            this.kanbanService.prcClientes(this.cliente)
+                .subscribe({
+                next: (rpta:any) => {
+                    console.log("rpta prcClientes : ", rpta);
+                    if (rpta.procesoSwitch == 0){
+                        this.modalvisible = false;
+                        this.messageService.add({severity: 'success', detail: "Operación exitosa" });
+                        this.listaClientes();
+                        }
+                },
+                error:(err)=>{
+                    console.error('error : ',err)
+                    this.messageService.clear();
+                    this.messageService.add({
+                        severity: 'error',
+                        summary: 'Error',
+                        detail: constantesApp._mensajes.msgErrorGenerico
+                    })
+                },
+                complete:() => {}
+                });
+        }
+    }
+
+    validarDatosCliente():boolean{
+        let _error = false;
+        if (this.cliente.tipopersona === null || this.cliente.tipopersona === ""){ _error = true; }
+        if (!_error && (this.cliente.indnacionalidad === "" || this.cliente.indnacionalidad === null)) { _error = true;}
+        if (!_error && (this.cliente.idtipodoc === "" || this.cliente.idtipodoc === null)){  _error = true; }
+        if (!_error && (this.cliente.nrodocumento === "" || this.cliente.nrodocumento === null)){  _error = true;}
+
+        if (this.cliente.tipopersona === 'N') {
+            if (!_error && (this.cliente.appaterno === "" || this.cliente.appaterno === null)){  _error = true; }
+            if (!_error && (this.cliente.apmaterno === "" || this.cliente.apmaterno === " ")) {  _error = true;  }
+            if ( !_error && (this.cliente.nombres === "" || this.cliente.nombres === " ")) { _error = true; }
+        }
+
+        if (this.cliente.tipopersona === 'J') {
+            if ( !_error && (this.cliente.razonsocial === "" || this.cliente.razonsocial === " ")) {  _error = true; }
+        }
+
+        if ( !_error && (this.cliente.direcresumen === "" || this.cliente.direcresumen === " ")) {  _error = true; }
+        if ( !_error && (this.cliente.telefresumen === "" || this.cliente.telefresumen === " ")) { _error = true; }
+        if ( !_error && (this.cliente.email === "" || this.cliente.email === " ")) {  _error = true; }
+
+        return _error;
     }
 }
 
