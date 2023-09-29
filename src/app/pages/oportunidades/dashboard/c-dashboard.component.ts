@@ -20,17 +20,18 @@ export class CDashboardComponent implements OnInit, OnDestroy {
     chartOptions = {};
     dailyTasks: DailyTask[] = [];
     completeTask: number = 0;
-    totalTask!: number;
+    totalTask: number = 0;
     modalvisible: boolean = false;
     headerTitle: any;
 
     constructor(
         private messageService: MessageService,
         private serviceDashboard: DashboardService
-    ) { }
+    ) { 
+        //this.getTareasDia();
+    }
 
     ngOnInit(): void {
-        this.getTareasDia();
         this.getDataFunnel();
     }
 
@@ -60,6 +61,7 @@ export class CDashboardComponent implements OnInit, OnDestroy {
           }
         const obtenerFunnel = this.serviceDashboard.listaTareasDia(objeto).subscribe({
             next: (rpta: any) => {
+                debugger;
                 console.log('getTareasDia',rpta);
                 this.dailyTasks = rpta;
                 this.totalTask = this.dailyTasks.length;
@@ -116,17 +118,27 @@ export class CDashboardComponent implements OnInit, OnDestroy {
             auth: {
                 clientId: '3bb562c7-47f1-4ab6-8b75-030fc34f0682',
                 authority: 'https://login.microsoftonline.com/02157777-a391-40f4-b293-125e2aee9f72',
-                redirectUri: 'http://localhost:53165',
+                redirectUri: 'http://localhost:4200/',
             },
             system: {
                 allowNativeBroker: true,
             },
         });
+        try {
+            console.log("msalInstance : ", msalInstance);
+            await msalInstance.initialize();
+            //const request = { scopes: ["openid", "profile"] };
+            const _login = await msalInstance.loginPopup();
+            console.log("_login : ", _login);
+            
+            //const _token = await msalInstance.acquireTokenPopup(request);
+            //console.log("_token : ", _token);
+    
+            console.log("msalInstance 01 : ", msalInstance);
+        } catch (error) {
+            console.log("error : ", error);
+        }
 
-        await msalInstance.initialize();
-        const request = { scopes: ["openid", "profile"] };
-        await msalInstance.loginPopup();
-        await msalInstance.acquireTokenPopup(request);
     }
 }
 
