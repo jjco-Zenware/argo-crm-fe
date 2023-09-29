@@ -11,6 +11,7 @@ import { HttpClientModule } from '@angular/common/http';
 import { DashboardService } from './dashboard.service';
 import { KnobModule } from 'primeng/knob';
 import { FormsModule } from '@angular/forms';
+import { MsalModule } from '@azure/msal-angular';
 
 
 @NgModule({
@@ -26,7 +27,8 @@ import { FormsModule } from '@angular/forms';
     ReactiveFormsModule,
     HttpClientModule,
     KnobModule,
-    FormsModule
+    FormsModule,
+    MsalModule
   ],
   providers: [DashboardService]
 })
