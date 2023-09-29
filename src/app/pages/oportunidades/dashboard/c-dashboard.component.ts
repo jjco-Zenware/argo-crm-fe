@@ -3,6 +3,7 @@ import { DashboardService } from './dashboard.service';
 import { constantesApp } from '@constantes';
 import { MessageService } from 'primeng/api';
 import { PublicClientApplication } from '@azure/msal-browser';
+import { ActivatedRoute } from '@angular/router';
 
 interface DailyTask {
     idtarea: number;
@@ -25,10 +26,13 @@ export class CDashboardComponent implements OnInit, OnDestroy {
     headerTitle: any;
 
     constructor(
+        private route: ActivatedRoute,
         private messageService: MessageService,
         private serviceDashboard: DashboardService
     ) { 
-        //this.getTareasDia();
+        this.route.data.subscribe((data) => {
+            this.getTareasDia(data['dataTareaDias'])
+        });
     }
 
     ngOnInit(): void {
@@ -55,30 +59,11 @@ export class CDashboardComponent implements OnInit, OnDestroy {
         });
     }
 
-    getTareasDia() {
-        const objeto = {
-            idusuario: 1
-          }
-        const obtenerFunnel = this.serviceDashboard.listaTareasDia(objeto).subscribe({
-            next: (rpta: any) => {
-                debugger;
-                console.log('getTareasDia',rpta);
-                this.dailyTasks = rpta;
-                this.totalTask = this.dailyTasks.length;
-                this.completeTask = this.dailyTasks.filter((task) => task.estado).length
-
-            },
-            error: (err) => {
-                console.error('error : ', err);
-                this.messageService.clear();
-                this.messageService.add({
-                    severity: 'error',
-                    summary: 'Error',
-                    detail: constantesApp._mensajes.msgErrorGenerico,
-                });
-            },
-            complete: () => {},
-        });
+    getTareasDia(data:any){
+        const dTask:any[]=data
+        this.totalTask = dTask.length;
+        this.dailyTasks = dTask;
+        this.completeTask = this.dailyTasks.filter((task) => task.estado).length
     }
 
     changeChecked(id: any) {

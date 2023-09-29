@@ -1,11 +1,15 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { CDashboardComponent } from './c-dashboard.component';
+import { ResolveTareasDias } from '../resolver/tareasdia';
 
 const routes: Routes = [
   {
     path:'',
-    component: CDashboardComponent
+    component: CDashboardComponent,
+    resolve: {
+      dataTareaDias: ResolveTareasDias
+    }
   }
 ];
 

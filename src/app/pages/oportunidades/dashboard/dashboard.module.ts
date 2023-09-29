@@ -12,6 +12,7 @@ import { DashboardService } from './dashboard.service';
 import { KnobModule } from 'primeng/knob';
 import { FormsModule } from '@angular/forms';
 import { MsalModule } from '@azure/msal-angular';
+import { ResolveTareasDias } from '../resolver/tareasdia';
 
 
 @NgModule({
@@ -30,6 +31,9 @@ import { MsalModule } from '@azure/msal-angular';
     FormsModule,
     MsalModule
   ],
-  providers: [DashboardService]
+  providers: [
+    DashboardService,
+    ResolveTareasDias
+  ]
 })
 export class DashboardModule { }
