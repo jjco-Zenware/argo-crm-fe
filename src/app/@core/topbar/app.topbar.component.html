@@ -45,6 +45,45 @@
                     </div>
                 </li> -->
                 <li>
+
+                        <span class="mt-4 text-1xl">{{nomUsuario | uppercase}}</span>
+
+                </li>
+                <li>
+                    <a pStyleClass="@next" enterClass="ng-hidden" enterActiveClass="px-scalein" leaveToClass="ng-hidden" leaveActiveClass="px-fadeout" [hideOnOutsideClick]="true" pRipple>
+                        <img src="assets/demo/images/avatar/amyelsner.png" alt="avatar" class="w-2rem h-2rem">
+                    </a>
+                    <div class="ng-hidden">
+                        <ul class="list-none p-0 m-0">
+                            <li>
+                                <a class="cursor-pointer flex align-items-center py-2 hover:surface-hover transition-duration-150 transition-all px-3 py-2" pRipple>
+                                    <i class="pi pi-cog mr-2"></i>
+                                    <span>Settings</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="cursor-pointer flex align-items-center py-2 hover:surface-hover transition-duration-150 transition-all px-3 py-2" pRipple>
+                                    <i class="pi pi-file-o mr-2"></i>
+                                    <span>Terms of Usage</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="cursor-pointer flex align-items-center py-2 hover:surface-hover transition-duration-150 transition-all px-3 py-2" pRipple>
+                                    <i class="pi pi-compass mr-2"></i>
+                                    <span>Support</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="cursor-pointer flex align-items-center py-2 hover:surface-hover transition-duration-150 transition-all px-3 py-2" pRipple>
+                                    <i class="pi pi-power-off mr-2"></i>
+                                    <span>Logout</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                </li>
+                <li>
                     <a pStyleClass="@next" enterClass="ng-hidden" enterActiveClass="px-scalein" leaveToClass="ng-hidden" leaveActiveClass="px-fadeout" [hideOnOutsideClick]="true" pRipple>
                         <i class="pi pi-bell" pBadge severity="warning"></i>
                     </a>
@@ -104,7 +143,7 @@
                         </ul>
                     </div>
                 </li>
-                <li>
+                <!-- <li>
                     <a pStyleClass="@next" enterClass="ng-hidden" enterActiveClass="px-scalein" leaveToClass="ng-hidden" leaveActiveClass="px-fadeout" [hideOnOutsideClick]="true" pRipple>
                         <i class="pi pi-table"></i>
                     </a>
@@ -136,41 +175,8 @@
                             </div>
                         </div>
                     </div>
-                </li>
-                <li>
-                    <a pStyleClass="@next" enterClass="ng-hidden" enterActiveClass="px-scalein" leaveToClass="ng-hidden" leaveActiveClass="px-fadeout" [hideOnOutsideClick]="true" pRipple>
-                        <img src="assets/demo/images/avatar/amyelsner.png" alt="avatar" class="w-2rem h-2rem">
-                    </a>
-                    <div class="ng-hidden">
-                        <ul class="list-none p-0 m-0">
-                            <li>
-                                <a class="cursor-pointer flex align-items-center py-2 hover:surface-hover transition-duration-150 transition-all px-3 py-2" pRipple>
-                                    <i class="pi pi-cog mr-2"></i>
-                                    <span>Settings</span>
-                                </a>
-                            </li>
-                            <li>
-                                <a class="cursor-pointer flex align-items-center py-2 hover:surface-hover transition-duration-150 transition-all px-3 py-2" pRipple>
-                                    <i class="pi pi-file-o mr-2"></i>
-                                    <span>Terms of Usage</span>
-                                </a>
-                            </li>
-                            <li>
-                                <a class="cursor-pointer flex align-items-center py-2 hover:surface-hover transition-duration-150 transition-all px-3 py-2" pRipple>
-                                    <i class="pi pi-compass mr-2"></i>
-                                    <span>Support</span>
-                                </a>
-                            </li>
-                            <li>
-                                <a class="cursor-pointer flex align-items-center py-2 hover:surface-hover transition-duration-150 transition-all px-3 py-2" pRipple>
-                                    <i class="pi pi-power-off mr-2"></i>
-                                    <span>Logout</span>
-                                </a>
-                            </li>
-                        </ul>
-                    </div>
+                </li> -->
 
-                </li>
                 <!-- <li>
                     <a (click)="onRightMenuButtonClick()" pRipple>
                         <i class="pi pi-arrow-left"></i>

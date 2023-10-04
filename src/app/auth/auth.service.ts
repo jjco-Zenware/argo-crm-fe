@@ -11,6 +11,6 @@ export class AuthService {
 
   validausuario(objeto:any) {
     const url = `${constantesApiWeb.validausuario}`;
-    return  this.http.post<any>(url, objeto);      
+    return  this.http.post<any>(url, objeto);
   }
 }

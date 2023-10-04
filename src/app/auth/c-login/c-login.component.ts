@@ -5,7 +5,7 @@ import { Subscription } from 'rxjs';
 import { LayoutService } from 'src/app/@core/service/app.layout.service';
 import { AuthService } from '../auth.service';
 import { MessageService } from 'primeng/api';
-import { constantesApp } from '@constantes';
+import { constantesApp, constantesLocalStorage } from '@constantes';
 import { LocalStorageService } from '@localStorage';
 
 @Component({
@@ -48,9 +48,43 @@ export class CLoginComponent implements OnInit, OnDestroy {
   validarLogin(): void {
     //this.router.navigate(['/pages/oportunidades/dashboard'])
     this.isLoading = true;
-    const $validausuario = this.authService.validausuario(this.frmDatos.getRawValue())
+
+    const paramLogin = {
+        loginUser : "demo",
+        claveUser: "demo"
+    }
+
+    console.log(this.frmDatos.getRawValue());
+
+    switch (this.frmDatos.getRawValue().loginUser) {
+        case 'paolo':{
+            constantesLocalStorage.idusuario = 3,
+            constantesLocalStorage.nombreUsuario = "Paolo Gambini"
+            break;
+        }
+        case 'roberto':{
+            constantesLocalStorage.idusuario = 4,
+            constantesLocalStorage.nombreUsuario = "Roberto Díaz"
+            break;
+        }
+        case 'ruben':{
+            constantesLocalStorage.idusuario = 6,
+            constantesLocalStorage.nombreUsuario = "Ruben Wong"
+            break;
+        }
+        case 'hector':{
+            constantesLocalStorage.idusuario = 2,
+            constantesLocalStorage.nombreUsuario = "Hector Bustamante"
+            break;
+        }
+    }
+    console.log('constantesLocalStorage.idusuario : ', constantesLocalStorage.idusuario);
+
+    const $validausuario = this.authService.validausuario(paramLogin)
+    //const $validausuario = this.authService.validausuario(this.frmDatos.getRawValue())
       .subscribe({
         next: (rpta:any) => {
+            console.log('validarLogin' ,rpta);
           if(rpta.estado != 1){
             this.isLoading = false;
             this.messageService.clear();

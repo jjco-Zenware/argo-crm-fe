@@ -6,12 +6,17 @@ import { ListaoportunidadesComponent } from './c-listaoportunidades.component';
 import { TaskService } from './service/task.service';
 import { ClistaOporComponent} from './lista/c-lista-opor.component';
 import { SharedprimeNgModule } from '@primeNgModule';
+import { KnobModule } from 'primeng/knob';
+import { FormsModule } from '@angular/forms';
+
 
 @NgModule({
     imports: [
         CommonModule,
         ListaoportunidadesRoutingModule,
-        SharedprimeNgModule
+        SharedprimeNgModule,
+        KnobModule,
+        FormsModule
       ],
     declarations: [
         ListaoportunidadesComponent,

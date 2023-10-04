@@ -2,7 +2,7 @@ import { Component, OnDestroy } from '@angular/core';
 import { KanbanCard } from '@interfaces';
 import { Subscription } from 'rxjs';
 import { TaskService } from './service/task.service';
-import { constantesApp } from '@constantes';
+import { constantesApp, constantesLocalStorage } from '@constantes';
 import { MessageService } from 'primeng/api';
 
 @Component({
@@ -43,7 +43,7 @@ export class ListaoportunidadesComponent implements OnDestroy{
     cargarOportunidades(){
         this.setSpinner(true);
         const objeto = {
-            idusuario: 1
+            idusuario: constantesLocalStorage.idusuario
           }
         this.taskService.OportunidadesLista(objeto)
             .subscribe({

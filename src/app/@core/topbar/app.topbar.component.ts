@@ -1,22 +1,26 @@
 import { Component, ElementRef, ViewChild } from '@angular/core';
 import { MegaMenuItem } from 'primeng/api';
 import { LayoutService } from '../service/app.layout.service';
+import { constantesLocalStorage } from '@constantes';
 
 @Component({
     selector: 'app-topbar',
     templateUrl: './app.topbar.component.html'
 })
 export class AppTopbarComponent {
-    
+
     @ViewChild('menuButton') menuButton!: ElementRef;
 
     @ViewChild('mobileMenuButton') mobileMenuButton!: ElementRef;
 
     @ViewChild('searchInput') searchInput!: ElementRef;
-    
-    constructor(public layoutService: LayoutService, public el: ElementRef) {}
+
+    constructor(public layoutService: LayoutService, public el: ElementRef) {
+        this.nomUsuario = constantesLocalStorage.nombreUsuario;
+    }
 
     activeItem!: number;
+    nomUsuario!: string;
 
     model: MegaMenuItem[] = [
         {

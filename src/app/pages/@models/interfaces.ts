@@ -13,6 +13,7 @@ export interface I_rptaDataLogin {
     nombreUsuario: string;
     token: string;
     login: string;
+    idusuario: number;
 }
 
 export interface I_respuestaGeneral {
@@ -68,6 +69,7 @@ export interface KanbanCard {
     nroadjuntos?: number;
     nomlista?: string;
     idpreventa?:number;
+    acciones?: Acciones[]|undefined;
 }
 
 export interface KanbanList {
@@ -79,6 +81,11 @@ export interface KanbanList {
     indvig: boolean;
 }
 
+export interface Acciones {
+    idtrx: number;
+    nomtrx?: string;
+    nomtrxbtn?: string;
+}
 export interface Comments {
     idcomentario: number;
     name: string;
@@ -182,5 +189,24 @@ export interface Users {
     indvig?: boolean;
     fechaini?: string;
     fechafin?: string;
+}
+
+export interface Integrante{
+    idintegrante: number;
+    email: string;
+}
+
+export interface Reunion {
+    idreunion: number;
+    titulo: string;
+    descripcion?: string;
+    fechaini?: string;
+    fechafin?: string;
+    horaini?: string;
+    horafin?: string;
+    integrantes?: Integrante[];
+    idorganizador: number;
+    indvig?: boolean;
+    estado: string;
 }
 
