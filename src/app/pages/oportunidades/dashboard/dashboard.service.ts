@@ -9,23 +9,39 @@ export class DashboardService {
 
   constructor(private http: HttpClient) { }
 
-  listaTareas(objeto:any) {
-    const url = `${constantesApiWeb.listaTareas}`;
-      return  this.http.post<any>(url, objeto)
-  }
+    listaTareas(objeto:any) {
+        const url = `${constantesApiWeb.listaTareas}`;
+        return  this.http.post<any>(url, objeto)
+    }
 
-  obtenerFunnel(codigo:number) {
-    const url = `${constantesApiWeb.getDataFunnel}${codigo}`;
-      return  this.http.get<any>(url)
-  }
+    obtenerFunnel(codigo:number) {
+        const url = `${constantesApiWeb.getDataFunnel}${codigo}`;
+        return  this.http.get<any>(url)
+    }
 
-  listaTareasDia(objeto:any) {
-    const url = `${constantesApiWeb.listaTareasDia}`;
-      return  this.http.post<any>(url, objeto)
-  }
+    listaTareasDia(objeto:any) {
+        const url = `${constantesApiWeb.listaTareasDia}`;
+        return  this.http.post<any>(url, objeto)
+    }
 
-  updateTareasDia(objeto:any) {
-    const url = `${constantesApiWeb.updateTareasDia}`;
-      return  this.http.post<any>(url, objeto)
-  }
+    updateTareasDia(objeto:any) {
+        const url = `${constantesApiWeb.updateTareasDia}`;
+        return  this.http.post<any>(url, objeto)
+    }
+
+    obtenerUsuarios() {
+        const url = `${constantesApiWeb.kanbanListaUsuarios}`;
+        return this.http.get<any>(url);
+    }
+
+    prcReunion(objeto:any) {
+        const url = `${constantesApiWeb.nuevaReunion}`;
+            return  this.http.post<any>(url, objeto)
+    }
+
+    listarReunion(codigo:number) {
+        const url = `${constantesApiWeb.listarReunion}${codigo}`;
+        console.log('listarReunion url' ,url);
+        return  this.http.get<any>(url)
+    }
 }

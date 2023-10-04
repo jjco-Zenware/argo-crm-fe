@@ -5,7 +5,7 @@ import { FormGroup } from '@angular/forms';
 
 import { Cliente } from '@interfaces';
 import { MantenimientoService } from '../service/mantenimiento.service';
-import { constantesApp } from '@constantes';
+import { constantesApp, constantesLocalStorage } from '@constantes';
 
 @Component({
   selector: 'app-contactos',
@@ -180,7 +180,7 @@ export class ClientesComponent {
         this.setSpinner(true);
         const objeto = {
             idrolpersona: 'CLI',
-            idusuario: 1
+            idusuario: constantesLocalStorage.idusuario
         }
 
         this.mantenimientoService.ListaClientes(objeto).subscribe({

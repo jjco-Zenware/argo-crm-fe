@@ -39,9 +39,10 @@ export class CPagesComponent implements OnInit  {
         private cd: ChangeDetectorRef,
         private localStorageService: LocalStorageService
     ) {
-        constantesLocalStorage.nombreUsuario = localStorageService.obtenerUsuario();
+        //constantesLocalStorage.nombreUsuario = localStorageService.obtenerUsuario();
         constantesLocalStorage.login = localStorageService.obtenerDataGeneral().login;
-        
+        //constantesLocalStorage.idusuario = localStorageService.obtenerDataGeneral().idusuario;
+
         this.hideMenuProfile();
         this.overlayMenuOpenSubscription =
             this.layoutService.overlayOpen$.subscribe(() => {
@@ -263,9 +264,9 @@ export class CPagesComponent implements OnInit  {
             this.menuOutsideClickListener();
         }
     }
-    
+
     ngOnInit(): void {
-        this.changeTopbarTheme('lightblue')        
+        this.changeTopbarTheme('lightblue')
         this.changeTheme('blue')
 
         this.applyScale();

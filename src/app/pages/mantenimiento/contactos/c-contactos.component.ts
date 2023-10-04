@@ -5,7 +5,7 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 
 import { Cliente, Contacto } from '@interfaces';
 import { MantenimientoService } from '../service/mantenimiento.service';
-import { constantesApp } from '@constantes';
+import { constantesApp, constantesLocalStorage } from '@constantes';
 
 @Component({
   selector: 'app-contactos',
@@ -99,7 +99,7 @@ export class ContactosComponent {
             this.setSpinner(true);
             const objeto = {
                 idcontacto: data.idcontacto,
-                idusuario: 1,
+                idusuario: constantesLocalStorage.idusuario,
             }
 
             this.mantenimientoService.vigenciaContacto(objeto)

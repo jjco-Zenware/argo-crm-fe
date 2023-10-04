@@ -4,7 +4,7 @@ import { DialogService } from 'primeng/dynamicdialog';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 
 import { KanbanList } from '@interfaces';
-import { constantesApp } from '@constantes';
+import { constantesApp, constantesLocalStorage } from '@constantes';
 import { ListaKanbanService } from '../service/listakanban.service';
 
 @Component({
@@ -135,7 +135,7 @@ export class CKanbanestadosComponent {
         {
             const objeto = {
                 idlista: this.listId,
-                idusuario: 1,
+                idusuario: constantesLocalStorage.idusuario,
                 idtipoflujo: 1,
                 nomlista: this.registerForm.get('title')?.value.toString(),
                 nroorden: this.registerForm.get('nroorden')?.value ?? 0,

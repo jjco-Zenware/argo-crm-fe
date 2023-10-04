@@ -4,7 +4,7 @@ import { CdkDragDrop, moveItemInArray } from '@angular/cdk/drag-drop';
 import { KanbanService } from './service/kanban.service';
 import { KanbanList } from '@interfaces';
 import { MessageService } from 'primeng/api';
-import { constantesApp } from '@constantes';
+import { constantesApp, constantesLocalStorage } from '@constantes';
 
 @Component({
     selector: 'app-c-kanban',
@@ -100,7 +100,7 @@ export class CKanbanAppComponent implements OnInit, OnDestroy {
         const objeto = {
             nombreUsuario: "",
             clave: "",
-            idusuario: 1
+            idusuario: constantesLocalStorage.idusuario
           }
         const $kanbanList = this.kanbanService.kanbanList(objeto)
             .subscribe({

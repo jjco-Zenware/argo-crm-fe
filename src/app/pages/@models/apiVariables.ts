@@ -39,6 +39,9 @@ export const constantesApiWeb = {
 
     ListaClientes: controllerMain + '/personalistar',
     prcClientes: controllerMain + '/personaprc',
+    procesarTrx: controllerMain + '/prctrx',
 
     kanbanListaPreVenta: controllerCRM + '/listaruserpreventa',
+    nuevaReunion: controllerCRM + '/reunionnew',
+    listarReunion: controllerCRM + '/reunionlistar/',
 }

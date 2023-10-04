@@ -73,4 +73,9 @@ export class TaskService {
         this.dialogSource.next(this.dialogConfig);
     }
 
+    procesarTrx(objeto:any) {
+        const url = `${constantesApiWeb.procesarTrx}`;
+            return  this.http.post<any>(url, objeto)
+    }
+
 }

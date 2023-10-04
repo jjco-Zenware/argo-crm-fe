@@ -1,6 +1,6 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
-import { constantesApp } from '@constantes';
+import { constantesApp, constantesLocalStorage } from '@constantes';
 import { MessageService } from 'primeng/api';
 import { Subscription } from 'rxjs/internal/Subscription';
 import { UtilitariosService } from 'src/app/services/utilitarios.service';
@@ -59,7 +59,7 @@ export class ListatareasComponent implements OnInit, OnDestroy{
           ],
           idusuario: [
             {
-              value: 1,
+              value: constantesLocalStorage.idusuario,
               disabled: false,
             },
           ],
