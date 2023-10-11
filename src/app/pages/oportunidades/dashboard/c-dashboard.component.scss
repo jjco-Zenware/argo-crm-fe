@@ -8,3 +8,11 @@
     background-color: lightblue;
     padding: 2px;
 }
+
+.customProgress .ui-progressbar .ui-progressbar-label {
+    color: yellow;
+}
+
+.customProgress .ui-progressbar .ui-progressbar-value {
+    background: red;
+}

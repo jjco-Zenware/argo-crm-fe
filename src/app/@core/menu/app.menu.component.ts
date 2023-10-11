@@ -73,6 +73,11 @@ export class AppMenuComponent implements OnInit {
                         label: 'PreVenta',
                         icon: 'pi pi-file',
                         routerLink: ['/pages/mantenimiento/preventa']
+                    },
+                    {
+                        label: 'Metas',
+                        icon: 'pi pi-chart-line',
+                        routerLink: ['/pages/mantenimiento/meta']
                     }
                 ]
             }

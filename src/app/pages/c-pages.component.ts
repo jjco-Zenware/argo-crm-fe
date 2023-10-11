@@ -39,9 +39,9 @@ export class CPagesComponent implements OnInit  {
         private cd: ChangeDetectorRef,
         private localStorageService: LocalStorageService
     ) {
-        //constantesLocalStorage.nombreUsuario = localStorageService.obtenerUsuario();
+        constantesLocalStorage.nombreUsuario = localStorageService.obtenerUsuario();
         constantesLocalStorage.login = localStorageService.obtenerDataGeneral().login;
-        //constantesLocalStorage.idusuario = localStorageService.obtenerDataGeneral().idusuario;
+        constantesLocalStorage.idusuario = localStorageService.obtenerDataGeneral().idusuario;
 
         this.hideMenuProfile();
         this.overlayMenuOpenSubscription =

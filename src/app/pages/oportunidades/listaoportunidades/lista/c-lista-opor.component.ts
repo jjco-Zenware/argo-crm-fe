@@ -1,6 +1,6 @@
 import { Component, OnInit, Input, ChangeDetectionStrategy, ViewChild } from '@angular/core';
 import {  MenuItem, MessageService } from 'primeng/api';
-import {  Acciones, KanbanCard } from '@interfaces';
+import {  KanbanCard } from '@interfaces';
 import { Menu } from 'primeng/menu';
 import { constantesApp, constantesLocalStorage } from '@constantes';
 import { TaskService } from '../service/task.service';
@@ -190,4 +190,8 @@ export class ClistaOporComponent implements OnInit {
 
         return _error;
     }
+
+    businessCase(event: Event, data: KanbanCard)  {
+
+      }
 }

@@ -16,6 +16,11 @@ const routes: Routes = [
     path: 'preventa',
     loadChildren: () => import('./preventa/preventa.module').then(m => m.PreventaModule),
     data: { breadcrumb: 'PreVenta' }
+  },
+  {
+    path: 'meta',
+    loadChildren: () => import('./meta/meta.module').then(m => m.MetaModule),
+    data: { breadcrumb: 'Meta' }
   }
 
 ];
