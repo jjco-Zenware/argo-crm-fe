@@ -86,6 +86,7 @@
                 <td>
                     <div class="flex align-items-center m:justify-content-end">
                         <button pButton pRipple type="button" icon="pi pi-eye" pTooltip="ver Detalle" class="p-button-rounded p-button-text z-3 ml-auto sm:ml-0" (click)="onVer($event, data)"></button>
+                        <button pButton pRipple type="button" icon="pi pi-shopping-cart" pTooltip="Business Case" class="p-button-rounded p-button-text z-3 ml-auto sm:ml-0" (click)="businessCase($event, data)"></button>
                         <button *ngIf="data.acciones" pButton pRipple type="button" icon="pi pi-ellipsis-v" class="p-button-rounded p-button-text z-3 ml-auto sm:ml-0" (click)="toggleMenu($event, data)"></button>
                         <p-tieredMenu #menu [model]="menuItems" appendTo="body" [popup]="true"></p-tieredMenu>
                     </div>

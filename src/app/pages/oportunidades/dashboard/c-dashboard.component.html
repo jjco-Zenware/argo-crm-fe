@@ -1,7 +1,38 @@
 <div class="p-fluid p-formgrid grid">
     <div class="field col-12">
         <p-card>
-            <div class="col-12">
+            <div class="col-12 md:col-8">
+                <div class="card h-full">
+                    <div class="p-2 h-full flex flex-column justify-content-between">
+                        <div class="flex aling-items-center justify-content-between mb-3">
+                            <div
+                                class="flex gap-3 flex-column justify-content-between w-full md:flex-row md:align-items-center">
+                                <div class="flex gap-3 align-items-center">
+                                    <div class="text-4xl">👋</div>
+                                    <div class="flex flex-column gap-1 text-600">
+                                        <span class="text-2xl font-semibold">Hola,<span class="text-color"> {{nomUsuario}}!</span></span>
+                                        <span>Jefe de Equipo <span class="font-bold text-primary">@UX Designer</span></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex flex-column gap-2 text-primary mt-4 md:mt-0">
+                            <span class="font-bold text-sm">Estadisticas del mes Actual</span>
+                            <div class="grid grid-nogutter font-medium">
+                                <span class="col-6 text-5xl md:col-3 flex align-items-center">72 <span
+                                        class="text-base ml-2">Tareas</span></span>
+                                <span class="col-6 text-5xl md:col-3 flex align-items-center">4 <span
+                                        class="text-base ml-2">Oportunidades</span></span>
+                                <span class="col-6 text-5xl md:col-3 flex align-items-center">18 <span
+                                        class="text-base ml-2">Reuniones</span></span>
+                                <span class="col-6 text-5xl md:col-3 flex align-items-center">13 <span
+                                        class="text-base ml-2">Pruebas</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- <div class="col-12">
                 <div class="col-12 md:col-12">
                     <div class="card h-full col-12">
                         <div class="p-2 h-full flex justify-content-between">
@@ -32,7 +63,7 @@
                         </div>
                     </div>
                 </div>
-            </div>
+            </div> -->
 
             <div class="col-12">
                 <div class="flex justify-content-between align-items-center">
@@ -41,12 +72,58 @@
                             <span class="text-lg font-semibold">Espacio de Trabajo</span>
                         </div>
                         <div class="grid">
-                            <div class="col-12 md:col-6">
+                            <div class="col-12 md:col-4">
                                 <div class="flex flex-column gap-3 border-round-md border-1 h-full surface-border py-4">
                                     <div class="flex justify-content-between align-items-center mx-4">
                                         <div class="flex align-items-center gap-3">
                                             <div>
-                                                <p-knob [showValue]="false" [size]="50" rangeColor="#EEEEEE" [readonly]="true"
+                                                <i class="pi pi-chart-line text-primary text-4xl"></i>
+                                            </div>
+                                            <div class="flex flex-column justify-content-between gap-1">
+                                                <span class="font-bold text-900 ">Metas</span>
+                                                <span class="text-color-secondary text-sm">Cuadro de Metas</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <ul class="justify-content-between p-3 text-color-secondary mx-4 hover:shadow-0 -mt-4">
+                                        <li class="py-3 px-0 border-bottom-1 surface-border">
+                                            <div class="activity-item flex flex-column">
+                                                <div class="font-medium mb-1">2023</div>
+                                                <div class="text-sm text-color-secondary mb-2">60 % de 10 000 000.00</div>
+                                                <p-progressBar [value]="60" [showValue]="false" [style]="{'height':'.8rem'}"></p-progressBar>
+                                            </div>
+                                        </li>
+                                        <li class="py-3 px-0 border-bottom-1 surface-border">
+                                            <div class="activity-item flex flex-column">
+                                                <div class="font-medium mb-1">Q4</div>
+                                                <div class="text-sm text-color-secondary mb-2">40 % de 2 000 000.00</div>
+                                                <p-progressBar [value]="40" [showValue]="false" [style]="{'height':'.8rem'}"></p-progressBar>
+                                            </div>
+                                        </li>
+                                        <!-- <li class="py-3 px-0 border-bottom-1 surface-border">
+                                            <div class="activity-item flex flex-column">
+                                                <div class="font-medium mb-1">Q3</div>
+                                                <div class="text-sm text-color-secondary mb-2">1 December, 15.28</div>
+                                                <p-progressBar [value]="80" class="bg-red-700" [showValue]="false" [style]="{'height':'.7rem'}"></p-progressBar>
+                                            </div>
+                                        </li>
+                                        <li class="py-3 px-0 border-bottom-1 surface-border">
+                                            <div class="activity-item flex flex-column">
+                                                <div class="font-medium mb-1">Q4</div>
+                                                <div class="text-sm text-color-secondary mb-2">3 December, 09.15</div>
+                                                <p-progressBar [value]="50" [showValue]="false" [style]="{'height':'.7rem'}"></p-progressBar>
+                                            </div>
+                                        </li> -->
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="col-12 md:col-4">
+                                <div class="flex flex-column gap-3 border-round-md border-1 h-full surface-border py-4">
+                                    <div class="flex justify-content-between align-items-center mx-4">
+                                        <div class="flex align-items-center gap-3">
+                                            <div>
+                                                <p-knob [showValue]="false" [size]="40" rangeColor="#EEEEEE" [readonly]="true"
                                                     [min]="0" [max]="totalTask" [(ngModel)]="completeTask"></p-knob>
                                             </div>
                                             <div class="flex flex-column justify-content-between gap-1">
@@ -63,8 +140,9 @@
                                     </div>
 
                                     <div class="flex flex-column gap-2 h-21rem overflow-auto -mb-4">
-                                        <div *ngFor="let task of dailyTasks" class="flex justify-content-between p-3 surface-card text-color-secondary border-round-md mx-4 hover:surface-card hover:shadow-2">
-                                            <div class="flex gap-3">
+                                        <div *ngFor="let task of dailyTasks"
+                                        class="flex justify-content-between p-3 surface-50 text-color-secondary border-round-md mx-4 hover:surface-card hover:shadow-2">
+                                        <div class="flex gap-3">
                                                 <div>
                                                     <p-checkbox (onChange)="changeChecked(task.idtarea)" [(ngModel)]="task.estado"
                                                         [binary]="true"></p-checkbox>
@@ -87,12 +165,12 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-12 md:col-6">
+                            <div class="col-12 md:col-4">
                                 <div class="flex flex-column gap-3 border-round-md border-1 h-full surface-border py-4">
                                     <div class="flex justify-content-between align-items-center mx-4">
                                         <div class="flex align-items-center gap-3">
                                             <div>
-                                                <i class="pi pi-calendar text-primary text-3xl"></i>
+                                                <i class="pi pi-calendar text-primary text-4xl"></i>
                                             </div>
                                             <div class="flex flex-column justify-content-between gap-1">
                                                 <span class="font-bold text-900">Reuniones</span>
@@ -105,33 +183,19 @@
                                             <button pButton pRipple type="button" icon="pi pi-plus" class="p-button-outlined" (click)="crearReunion()"></button>
                                         </div>
                                     </div>
-                                    <!-- <div class="flex flex-column gap-2 h-21rem overflow-auto -mb-4">
-                                        <div class="flex justify-content-between px-3 py-2 border-left-2 cursor-pointer mx-4 border-round-md surface-50 hover:shadow-2 hover:surface-card">
-                                            <div class="flex justify-content-between gap-3">
-                                                <div class="flex flex-column justify-content-center gap-2 ">
-                                                    <span
-                                                        class="flex align-items-center font-medium gap-1 text-color-secondary text-xs"><i
-                                                            class="pi pi-clock"></i> 10:30 AM</span>
-                                                </div>
-                                            </div>
-                                            <div class="flex align-items-center">
-                                                <i class="pi pi-ellipsis-h text-color-secondary"></i>
-                                            </div>
-                                        </div>
-                                    </div> -->
                                     <div *ngFor="let reunio of dailyReunion" class="flex justify-content-between p-3 surface-card text-color-secondary border-round-md mx-4 hover:surface-card hover:shadow-2">
                                         <div class="flex gap-3 ">
                                             <div>
                                                 <i class="pi pi-video text-primary text-2xl"></i>
                                             </div>
                                             <div class="flex flex-column gap-2">
-                                                <span class="font-medium text-1xl">{{reunio.titulo | uppercase}}</span>
+                                                <span class="font-medium text-1xl">{{reunio.titulo }}</span>
                                                 <div class="flex gap-2 align-items-center">
                                                     <span class="flex align-items-center font-medium gap-1 text-color-secondary text-xs">
                                                         <i class="pi pi-calendar"></i> {{reunio.fechaini | date: "dd/MM/yyyy"}}</span>
                                                     <span class="flex align-items-center font-medium gap-1 text-color-secondary text-xs">
                                                         <i class="pi pi-clock"></i> {{reunio.horaini}}</span>
-                                                    <span class="font-bold text-primary"> -> </span>
+                                                    <span class="font-bold text-primary"> <i class="pi pi-arrow-right"></i> </span>
                                                     <span class="flex align-items-center font-medium gap-1 text-color-secondary text-xs">
                                                         <i class="pi pi-calendar"></i>  {{reunio.fechafin | date: "dd/MM/yyyy"}} </span>
                                                     <span class="flex align-items-center font-medium gap-1 text-color-secondary text-xs">
@@ -159,12 +223,12 @@
                             <span class="text-lg font-semibold">Distribución de Oportunidades</span>
                         </div>
                         <div class="grid">
-                            <div class="col-12 md:col-7">
+                            <div class="col-12 md:col-6">
                                 <div class="flex flex-column gap-3 border-round-md border-1 h-full surface-border py-4">
                                     <canvasjs-chart [options]="chartOptions" [styles]="{width: '100%', height:'360px'}"></canvasjs-chart>
                                 </div>
                             </div>
-                           <div class="col-12 md:col-5">
+                           <div class="col-12 md:col-6">
                                 <div class="flex flex-column gap-3 border-round-md border-1 h-full surface-border p-4">
                                     <div class="flex justify-content-between align-items-center">
                                         <div class="flex align-items-center gap-3">
@@ -218,7 +282,7 @@
                 <div class="flex flex-column col-3">
                     <label for="start" class="block text-900 font-semibold">Hora de Inicio</label>
                     <span class="p-input-icon-left w-full mt-1" style="height: 3.5rem;">
-                        <p-dropdown [options]="horas" [(ngModel)]="selectedHora" optionLabel="name"
+                        <p-dropdown [options]="horas" [(ngModel)]="horaInicio" optionLabel="name"
                             [ngModelOptions]="{standalone: true}" optionValue="name" ></p-dropdown>
                     </span>
 
@@ -233,7 +297,7 @@
                 <div class="flex flex-column col-3">
                     <label for="start" class="block text-900 font-semibold">Hora de Fin</label>
                     <span class="p-input-icon-left w-full mt-1" style="height: 3.5rem;">
-                        <p-dropdown [options]="horasFin" [(ngModel)]="selectedHoraFin" optionLabel="name"
+                        <p-dropdown [options]="horasFin" [(ngModel)]="horaFinal" optionLabel="name"
                             [ngModelOptions]="{standalone: true}" optionValue="name"></p-dropdown>
                     </span>
                 </div>
@@ -330,51 +394,10 @@
             </div>
         </div>
 
-        <!-- <form [formGroup]="registerForm">
-            <div class="p-fluid py-4 border-bottom-1 border-top-1 surface-border mb-3">
-                <div class="flex -mt-2">
-                    <div class="col-12">
-                        <label for="start" class="font-semibold">Título</label>
-                        <input pInputText type="text" class="mt-1" id="titulo" formControlName="titulo"/>
-                        <p class="text-red-600" *ngIf=" f.nombrecontacto.errors">* Debe ingresar Nombre</p>
-
-                    </div>
-                </div>
-                <div class="mb-3">
-                    <label for="start">Nombre</label>
-                    <input pInputText type="text" formControlName="nombrecontacto" id="nombrecontacto"/>
-                    <p class="text-red-600" *ngIf=" f.nombrecontacto.errors">* Debe ingresar Nombre</p>
-
-                </div>
-                <div class="mb-3">
-                    <label for="email">Email</label>
-                    <input pInputText type="email" formControlName="email" id="email" class="bg-white"/>
-                    <div *ngIf="f.email.errors" class="text-red-600">
-                        <div *ngIf="f.email.errors.required">Debe ingresar Email</div>
-                        <div *ngIf="f.email.errors.email">El correo electrónico no es válido</div>
-                    </div>
-                </div>
-                <div class="mb-3">
-                    <label htmlFor="cel1">Celular</label>
-                    <input pInputText type="text" formControlName="telefono" id="telefono" class="bg-white"/>
-                    <p class="text-red-600" *ngIf=" f.telefono.errors">* Debe ingresar Celular</p>
-                </div>
-                <div class=" mb-3">
-                    <label htmlFor="age1">Cargo</label>
-                    <input pInputText id="age1" type="text" formControlName="cargo" id="cargo"/>
-                    <p class="text-red-600" *ngIf="f.cargo.errors">* Debe ingresar Cargo</p>
-                </div>
-            </div>
-            <div class="flex justify-content-end">
-                <button pButton icon="pi pi-check" label="Guardar" type="submit" class="p-button-primary"></button>
-            </div>
-        </form> -->
-
     </ng-template>
 
     <ng-template pTemplate="footer">
         <button pButton icon="pi pi-save" label="Crear" (click)="signIn()" type="submit" class="p-button-primary"></button>
-        <!-- (click)="guardar(cliente)" -->
     </ng-template>
 </p-dialog>
 

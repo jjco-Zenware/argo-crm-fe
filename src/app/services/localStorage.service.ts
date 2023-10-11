@@ -22,8 +22,8 @@ export class LocalStorageService {
   }
 
   obtenerUsuario(): string {
-    //return this.obtenerDataGeneral().nombreUsuario??'';
-    return 'ZenWare';
+    return this.obtenerDataGeneral().nombreUsuario??'';
+    //return 'ZenWare';
   }
 
   obtenerLogin(): string {

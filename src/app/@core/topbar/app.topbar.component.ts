@@ -1,7 +1,9 @@
 import { Component, ElementRef, ViewChild } from '@angular/core';
-import { MegaMenuItem } from 'primeng/api';
+import { ConfirmationService, MegaMenuItem } from 'primeng/api';
 import { LayoutService } from '../service/app.layout.service';
 import { constantesLocalStorage } from '@constantes';
+import { Router, RouterLinkWithHref } from '@angular/router';
+import { LocalStorageService } from '@localStorage';
 
 @Component({
     selector: 'app-topbar',
@@ -15,7 +17,10 @@ export class AppTopbarComponent {
 
     @ViewChild('searchInput') searchInput!: ElementRef;
 
-    constructor(public layoutService: LayoutService, public el: ElementRef) {
+    constructor(public layoutService: LayoutService, public el: ElementRef,
+        private confirmationService: ConfirmationService,
+    private localStorageService:LocalStorageService,
+    protected router: Router,) {
         this.nomUsuario = constantesLocalStorage.nombreUsuario;
     }
 
@@ -102,4 +107,11 @@ export class AppTopbarComponent {
          this.searchInput.nativeElement.focus()
        }, 0);
     }
+
+    logOff(){
+
+        this.localStorageService.limpiar();
+        this.router.navigate(['/']);
+
+      }
 }

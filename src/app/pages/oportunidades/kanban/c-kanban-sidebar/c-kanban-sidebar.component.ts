@@ -9,6 +9,7 @@ import { KanbanService } from '../service/kanban.service';
 import { MemberService } from '../service/member.service';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { constantesApp } from '@constantes';
+import { UtilitariosService } from 'src/app/services/utilitarios.service';
 
 @Component({
     selector: 'c-kanban-sidebar',
@@ -82,6 +83,7 @@ export class CKanbanSidebarComponent implements OnDestroy {
         private confirmationService: ConfirmationService,
         private messageService: MessageService,
         private formBuilder: FormBuilder,
+        private utilitariosService: UtilitariosService
     ) {
         this.listaAsignados();
         this.listaClientes();
@@ -91,20 +93,10 @@ export class CKanbanSidebarComponent implements OnDestroy {
         this.cardSubscription = this.kanbanService.selectedCard$.subscribe(
             (data) => {
                 this.card = data;
-                let fehcaIni = new Date
-                let dia = fehcaIni.getDate();
-                let mes = fehcaIni.getMonth()+1;
-                let anio = fehcaIni.getFullYear();
-
-                let fecha = dia+'/'+mes+'/'+anio;
-                console.log('selectedCard', data);
-
-
-
 
                 if(data.id == '0'){
                     this.disabledCli = false;
-                    data.startDate = fecha;
+                    data.startDate = this.utilitariosService.obtenerFechaActualFormat();
                 }else{
                     this.disabledCli = true;
                     this.contacs = data.contactos!;
@@ -340,9 +332,7 @@ export class CKanbanSidebarComponent implements OnDestroy {
 
     addTask(event: Event) {
         event.preventDefault();
-        let fecha = new Date();
-        let desdeStr = `${fecha.getDate()}/${('0'+(fecha.getMonth()+1)).slice(-2)}/${fecha.getFullYear()}`;
-
+        const desdeStr = this.utilitariosService.obtenerFechaActualFormat();
 
         if (this.taskContent.trim().length > 0) {
             //console.log('Agregar Tarea...', this.taskContent.trim().length);
