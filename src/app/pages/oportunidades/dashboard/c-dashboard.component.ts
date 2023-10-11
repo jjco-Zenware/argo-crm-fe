@@ -400,7 +400,8 @@ export class CDashboardComponent implements OnInit, OnDestroy {
 
         const msalInstance = new PublicClientApplication({
             auth: {
-                clientId: '3bb562c7-47f1-4ab6-8b75-030fc34f0682',
+                //clientId: '3bb562c7-47f1-4ab6-8b75-030fc34f0682',
+                clientId: '4ef23981-3c3f-49a5-8e58-419ed530d5bb',
                 authority: 'https://login.microsoftonline.com/02157777-a391-40f4-b293-125e2aee9f72',
                 redirectUri: 'http://localhost:4200/',
             },
@@ -414,7 +415,13 @@ export class CDashboardComponent implements OnInit, OnDestroy {
             //const request = { scopes: ["openid", "profile"] };
             const _login = await msalInstance.loginPopup();
             console.log("_login : ", _login);
-            await this.callGraphApi(_login.accessToken);
+            
+            msalInstance.setActiveAccount(null);
+            const _acquiereToken = msalInstance.acquireTokenSilent({scopes:["User.Read","User.Write", "Calendar.Read","OnlineMeetings.Read","OnlineMeetings.ReadWrite"]});
+            var accessToken = (await _acquiereToken).accessToken;
+            await this.callGraphApi(accessToken);
+
+            //await this.callGraphApi(_login.accessToken);
             //const _token = await msalInstance.acquireTokenPopup(request);
             //console.log("_token : ", _token);
 
@@ -451,7 +458,7 @@ export class CDashboardComponent implements OnInit, OnDestroy {
 
         const graphApiUrl = 'https://graph.microsoft.com/v1.0/me/events';
         //const _body = '{"subject":"Reunion 02 - App-Zenware","start":{"dateTime":"2023-09-29T15:45:00","timeZone":"Pacific Standard Time"},"end":{"dateTime":"2023-09-29T16:00:00","timeZone":"Pacific Standard Time"},"body":"Este es una solicitud online meeting desde App ZENWARE","attendees":[{"emailAddress":{"address":"alberto@zenware-la.com"},"type":"required"},{"emailAddress":{"address":"shirley@zenware-la.com"},"type":"required"},{"emailAddress":{"address":"jjcastilloo79@gmail.com"},"type":"required"}],"isOnlineMeeting":"true","allowNewTimeProposals":"true","transactionId":"12345-94949494abcde"}';
-        const _body = '{"subject": "Mi primer Teams","body": {"ContentType": "HTML","Content": "Este es una solicitud online meeting"},"start": {"dateTime": "2023-10-04T15:00:00","timeZone": "America/Lima"},"end": {"dateTime": "2023-10-04T16:00:00","timeZone": "America/Lima"},"location": {"displayName": "Oficina Zenware"},"attendees": [{"emailAddress": {"address": "alberto@zenware-la.com"},"type": "required"},{"emailAddress": {"address": "shirley@zenware-la.com"},"type": "required"},{"emailAddress": {"address": "jjcastilloo79@gmail.com"},"type": "required"}],"isOnlineMeeting": true,"allowNewTimeProposals": true,"transactionId": "12345-94949494abcde1"}';
+        const _body = '{"subject": "Mi primer Teams","body": {"ContentType": "HTML","Content": "Este es una solicitud online meeting"},"start": {"dateTime": "2023-10-05T15:00:00","timeZone": "America/Lima"},"end": {"dateTime": "2023-10-05T16:00:00","timeZone": "America/Lima"},"location": {"displayName": "Oficina Zenware"},"attendees": [{"emailAddress": {"address": "alberto@zenware-la.com"},"type": "required"},{"emailAddress": {"address": "shirley@zenware-la.com"},"type": "required"},{"emailAddress": {"address": "jjcastilloo79@gmail.com"},"type": "required"}],"isOnlineMeeting": true,"allowNewTimeProposals": true,"transactionId": "12345-94949494abcde1"}';
 
         const response = await fetch(graphApiUrl, {
             method: 'POST',
