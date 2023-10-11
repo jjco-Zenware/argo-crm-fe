@@ -15,6 +15,13 @@ export class UtilitariosService {
     return new Date();
   }
 
+  obtenerFechaActualFormat() {
+    let fecha = new Date();
+    let fechaFormat =  `${fecha.getDate()}/${('0'+(fecha.getMonth()+1)).slice(-2)}/${fecha.getFullYear()}`;
+
+        return fechaFormat;
+  }
+
   obtenerFechaInicioMes(): Date {
     return new Date(
       this.fechaActual.getFullYear(),
@@ -149,7 +156,7 @@ export class UtilitariosService {
     }, 100);
 
   }
-  
+
   obtenerFechaValidaRango(fecha?:any): string {
 
     let dateOpt: Intl.DateTimeFormatOptions = {
@@ -171,7 +178,7 @@ export class UtilitariosService {
 
   soloNumeros(dato:string){
     //console.log("numerosss : ", dato)
-    if (dato !== null){ 
+    if (dato !== null){
       for (let index = 0; index < dato.length; index++) {
         const element = dato.charCodeAt(index);
         if (element < 48 || element > 57){
@@ -185,7 +192,7 @@ export class UtilitariosService {
   eliminarLetra(dato:string):string{
     //console.log("eliminarLetra : ", dato)
     let valor:string='';
-    if (dato !== null){    
+    if (dato !== null){
       for (let index = 0; index < dato.length; index++) {
         const element = dato.charCodeAt(index);
         if (element < 48 || element > 57){
@@ -198,13 +205,13 @@ export class UtilitariosService {
 
   soloNumerosDecimales(dato:string){
     //console.log("numerosss : ", dato)
-    if (dato !== null){ 
+    if (dato !== null){
       for (let index = 0; index < dato.length; index++) {
         const element = dato.charCodeAt(index);
         if (element < 48 || element > 57){
           if (element != 46){
             return false;
-          }          
+          }
         }
       }
     }
@@ -212,14 +219,14 @@ export class UtilitariosService {
   }
 
   truncateString(dato:string, cantidad:number):string{
-    return dato.length > cantidad 
+    return dato.length > cantidad
     ? `${dato.substring(0, cantidad)}…`
     : dato
   }
 
   eliminarCaracter(dato:string):string{
     let valor:string='';
-    if (dato !== null){    
+    if (dato !== null){
       for (let index = 0; index < dato.length; index++) {
         valor = dato.slice(0, index) + dato.slice(index + 1, dato.length)
       }

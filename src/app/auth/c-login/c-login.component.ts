@@ -49,6 +49,7 @@ export class CLoginComponent implements OnInit, OnDestroy {
     //this.router.navigate(['/pages/oportunidades/dashboard'])
     this.isLoading = true;
 
+    /*INICIO -- OPCIONAL USUARIO */
     const paramLogin = {
         loginUser : "demo",
         claveUser: "demo"
@@ -80,6 +81,14 @@ export class CLoginComponent implements OnInit, OnDestroy {
     }
     console.log('constantesLocalStorage.idusuario : ', constantesLocalStorage.idusuario);
 
+    const userSessionParam = {
+        nombreUsuario: constantesLocalStorage.nombreUsuario ,
+        login: this.frmDatos.getRawValue().loginUser,
+        token:"",
+        idusuario: constantesLocalStorage.idusuario
+    }
+    /*FIN -- OPCIONAL USUARIO */
+
     const $validausuario = this.authService.validausuario(paramLogin)
     //const $validausuario = this.authService.validausuario(this.frmDatos.getRawValue())
       .subscribe({
@@ -95,7 +104,7 @@ export class CLoginComponent implements OnInit, OnDestroy {
             })
             return;
           };
-          this.localStorage.setearLocalStorage(rpta);
+          this.localStorage.setearLocalStorage(userSessionParam);
           this.isLoading = false;
           this.router.navigate(['/pages/oportunidades/dashboard'])
         },

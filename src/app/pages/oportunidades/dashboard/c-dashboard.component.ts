@@ -6,6 +6,8 @@ import { PublicClientApplication } from '@azure/msal-browser';
 import { ActivatedRoute } from '@angular/router';
 import { Assignees, Integrante, Reunion } from '@interfaces';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { UtilitariosService } from 'src/app/services/utilitarios.service';
+
 
 interface DailyTask {
     idtarea: number;
@@ -35,10 +37,11 @@ export class CDashboardComponent implements OnInit, OnDestroy {
     filteredAssignees: Assignees[] = [];
 
     horas: Hora[] = [];
-    selectedHora!: Hora;
+
+    horaInicio!: string;
+    horaFinal!: string;
 
     horasFin: Hora[] = [];
-    selectedHoraFin!: Hora;
     fechaIni: any;
     fechaFin: any;
     descripcion: string = " ";
@@ -56,7 +59,8 @@ export class CDashboardComponent implements OnInit, OnDestroy {
     constructor(
         private route: ActivatedRoute,
         private messageService: MessageService,
-        private serviceDashboard: DashboardService
+        private serviceDashboard: DashboardService,
+        private utilitariosService: UtilitariosService
     ) {
         this.nomUsuario = constantesLocalStorage.nombreUsuario;
         this.route.data.subscribe((data) => {
@@ -72,14 +76,8 @@ export class CDashboardComponent implements OnInit, OnDestroy {
     }
 
     cargarFechas(){
-        let fehcaIni = new Date
-        let dia = fehcaIni.getDate();
-        let mes = fehcaIni.getMonth()+1;
-        let anio = fehcaIni.getFullYear();
-
-        let fecha = dia+'/'+mes+'/'+anio;
-        this.fechaIni= fecha;
-        this.fechaFin= fecha;
+        this.fechaIni= this.utilitariosService.obtenerFechaActualFormat();
+        this.fechaFin= this.utilitariosService.obtenerFechaActualFormat();
     }
 
 
@@ -195,7 +193,7 @@ export class CDashboardComponent implements OnInit, OnDestroy {
                 _error = true;
            }
 
-           if ( !_error && (this.selectedHora == this.selectedHoraFin ))
+           if ( !_error && (this.horaInicio == this.horaFinal ))
            {
                 this.errorMensaje="El Rango de hora no es...!";
                 _error = true;
@@ -339,12 +337,10 @@ export class CDashboardComponent implements OnInit, OnDestroy {
             idorganizador: 1,
             titulo: this.titulo,
             descripcion: this.descripcion,
-            // fechaini: desdeStr,
-            // fechafin: desdeStr,
             s_fechaini: this.fechaIni,
-            s_horaini: this.selectedHora,
+            s_horaini: this.horaInicio,
             s_fechafin: this.fechaFin,
-            s_horafin: this.selectedHoraFin,
+            s_horafin: this.horaFinal,
             integrantes: this.integrantes,
             indvig: true,
             estado: ""
