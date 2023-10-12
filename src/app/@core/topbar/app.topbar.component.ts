@@ -25,7 +25,7 @@ export class AppTopbarComponent {
     }
 
     activeItem!: number;
-    nomUsuario!: string;
+    nomUsuario: string = '';
 
     model: MegaMenuItem[] = [
         {

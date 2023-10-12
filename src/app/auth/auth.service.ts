@@ -1,6 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { constantesApiWeb } from '@apiVariables';
+import { I_rptaDataLogin } from '@interfaces';
 
 @Injectable({
   providedIn: 'root'
@@ -11,6 +12,11 @@ export class AuthService {
 
   validausuario(objeto:any) {
     const url = `${constantesApiWeb.validausuario}`;
-    return  this.http.post<any>(url, objeto);
+    return  this.http.post<I_rptaDataLogin>(url, objeto);
+  }
+
+  obtenerMenu(codUsuario:number) {
+    const url = `${constantesApiWeb.opcionesperfilusuario}/${codUsuario}`;
+    return  this.http.get<I_rptaDataLogin>(url);
   }
 }

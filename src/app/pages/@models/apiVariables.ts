@@ -3,11 +3,13 @@ import { environment } from "src/environments/environment";
 const webApi = environment.webAPI;
 
 const controllerLogin: string = webApi+'Login';
+const controllerSeguridad: string = webApi+'Seguridad';
 const controllerCRM: string = webApi+'Crm';
 const controllerMain: string = webApi+'Main';
 
 export const constantesApiWeb = {
     validausuario: controllerLogin + '/validausuario',
+    opcionesperfilusuario: controllerSeguridad + '/opcionesperfilusuario',
     kanbanList: controllerCRM + '/kanban4',
     kanbanCard: controllerCRM + '/oportunidadprc',
     kanbanCardLista: controllerCRM + '/oportunidadlistaprc',

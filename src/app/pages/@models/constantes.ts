@@ -20,5 +20,7 @@ export const constantesLocalStorage:I_rptaDataLogin = {
   token: "",
   login: "",
   idusuario: 0,
+  estado: 0,
+  mensaje: ""
 }
 
