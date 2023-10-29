@@ -16,6 +16,7 @@ export interface I_rptaDataLogin {
     idusuario: number;
     mensaje: string;
     token: string;
+    tipoacceso: string;
 }
 
 export interface I_Menu {

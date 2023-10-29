@@ -15,8 +15,18 @@ export class AuthService {
     return  this.http.post<I_rptaDataLogin>(url, objeto);
   }
 
+  validaNombreUsuario(objeto:any) {
+    const url = `${constantesApiWeb.validaNombreUsuario}`;
+    return  this.http.post<I_rptaDataLogin>(url, objeto);
+  }
+
   obtenerMenu(codUsuario:number) {
     const url = `${constantesApiWeb.opcionesperfilusuario}/${codUsuario}`;
     return  this.http.get<I_rptaDataLogin>(url);
+  }
+
+  validarloginAzure(objeto:any) {
+    const url = `${constantesApiWeb.validarloginAzure}`;
+    return  this.http.post<I_rptaDataLogin>(url, objeto);
   }
 }

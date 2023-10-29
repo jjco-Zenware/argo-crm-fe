@@ -9,6 +9,8 @@ const controllerMain: string = webApi+'Main';
 
 export const constantesApiWeb = {
     validausuario: controllerLogin + '/validausuario',
+    validaNombreUsuario: controllerLogin + '/validanombreusuario',
+    validarloginAzure: controllerLogin + '/validarloginAzure',
     opcionesperfilusuario: controllerSeguridad + '/opcionesperfilusuario',
     kanbanList: controllerCRM + '/kanban4',
     kanbanCard: controllerCRM + '/oportunidadprc',

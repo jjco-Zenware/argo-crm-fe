@@ -21,6 +21,11 @@ export const constantesLocalStorage:I_rptaDataLogin = {
   login: "",
   idusuario: 0,
   estado: 0,
-  mensaje: ""
+  mensaje: "",
+  tipoacceso: ""
 }
 
+export const tipoAcceso = {
+  azure: 'A',
+  modulo: 'M'
+}
