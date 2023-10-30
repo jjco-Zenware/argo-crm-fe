@@ -43,7 +43,7 @@ export class CKanbanSidebarComponent implements OnDestroy {
     listSubscription: Subscription;
     //$listSubcription: Subscription[] = [];
     listNameSubscription: Subscription;
-    display: boolean = false;
+    contactoVisible: boolean = false;
     disabledCli: boolean = false;
     Clientes: Cliente []=[];
     Monedas: Moneda []=[];
@@ -56,7 +56,7 @@ export class CKanbanSidebarComponent implements OnDestroy {
     Usuarios: Users []=[];
 
     cliente!: Cliente;
-    modalvisible: boolean = false;
+    clienteVisible: boolean = false;
 
 
     @ViewChild('inputTitle') inputTitle!: ElementRef;
@@ -73,7 +73,6 @@ export class CKanbanSidebarComponent implements OnDestroy {
     IdContacto: number = 0;
     errorMensaje: string = "";
     IdCliente: any;
-
     isLoading: boolean = false;
 
     constructor(
@@ -146,7 +145,7 @@ export class CKanbanSidebarComponent implements OnDestroy {
                 image: "ivanmagalhaes.png",
             });
             this.contactos.emit(this.formValue.contactos);
-            this.display=false;
+            this.contactoVisible=false;
         }
     }
 
@@ -407,7 +406,7 @@ export class CKanbanSidebarComponent implements OnDestroy {
             this.registerForm.get('cargo').setValue(contac.cargo);
 
         }
-        this.display=true;
+        this.contactoVisible=true;
     }
 
     filterCliente(event: any) {
@@ -650,7 +649,7 @@ export class CKanbanSidebarComponent implements OnDestroy {
         this.submitted = false;
         this.headerTitle= 'Nuevo Cliente' ;
 
-        this.modalvisible = true;
+        this.clienteVisible = true;
     }
 
     dropdownItemsTipPer = [
@@ -707,7 +706,6 @@ export class CKanbanSidebarComponent implements OnDestroy {
                 next: (rpta:any) => {
                     console.log("rpta prcClientes : ", rpta);
                     if (rpta.procesoSwitch == 0){
-                        this.modalvisible = false;
                         this.messageService.add({severity: 'success', detail: "Operación exitosa" });
                         this.listaClientes();
                         }

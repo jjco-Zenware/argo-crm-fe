@@ -78,4 +78,9 @@ export class TaskService {
             return  this.http.post<any>(url, objeto)
     }
 
+    obtenerMonedas() {
+        const url = `${constantesApiWeb.kanbanListaMonedas}`;
+        return this.http.get<any>(url);
+    }
+
 }

@@ -1,74 +1,15 @@
 <div class="card md:w-25rem overflow-hidden">
     <div class="flex justify-content-between w-full h-3rem border-round ">
         <span class="text-900 font-semibold mt-3 pl-2 text-lg" tooltipPosition="top">{{list.title}}</span>
-        <!--<p-inplace #inplace [closable]="true" closeIcon="pi pi-check" styleClass="h-auto" (onActivate)="focus()">
-            <ng-template pTemplate="display">
-                <span class="block text-900 font-semibold mt-4 pl-2 text-lg"  pTooltip="Click to edit" style="word-break: break-word;" tooltipPosition="top">{{list.title}}</span>
-            </ng-template>
-            <ng-template pTemplate="content">
-                <input #inputEl type="text" [value]="list.title" [(ngModel)]="list.title" pInputText class="w-10rem sm:w-15rem h-3rem text-900 text-lg" (keydown.enter)="inplace.deactivate()">
-            </ng-template>
-        </p-inplace>
-        <div>
-            <button pButton pRipple type="button" icon="pi pi-ellipsis-h" class="p-button-rounded p-button-text p-button-secondary" (click)="menu.toggle($event)"></button>
-            <p-menu #menu [model]="menuItems" [popup]="true"></p-menu>
-        </div>-->
+    </div>
+    <div class="mb-3 w-full mt-2 flex">
+        <button pButton pRipple label="Nueva Oportunidad" icon="pi pi-plus font-semibold" class="justify-content-center font-semibold w-full border-round" (click)="insertCard()" *ngIf="list.listId === '1'"></button>
     </div>
     <div [id]="list.listId" class="flex flex-column gap-5 overflow-y-auto  mt-4 scrollable kanban-list" cdkDropList (cdkDropListDropped)="dropCard($event)"
         (cdkDropListEntered)="insertHeight($event)" (cdkDropListExited)="removeHeight($event)" [cdkDropListData]="list.cards" [cdkDropListConnectedTo]="listIds"
          #listEl style="min-height:2rem">
         <c-kanban-card *ngFor="let card of list.cards" [card]="card" [listId]="list.listId" (click)="onCardClick($event, card)" cdkDrag cdkDragHandle [cdkDragDisabled]="isMobileDevice"></c-kanban-card>
     </div>
-    <div class="px-4 mb-3 w-full mt-4 flex">
-        <button pButton pRipple label="Nueva Oportunidad" icon="pi pi-plus font-semibold" class="py-3 justify-content-center font-semibold w-full border-round" (click)="insertCard()" *ngIf="list.listId === '1'"></button>
-    </div>
 </div>
 
-<div class="progress-spinner" *ngIf="blockedDocument">
-    <div class="spinner-container bg-dark">
-        <span>Obteniendo Detalles... </span>
-        <svg width="30" height="30" viewBox="0 0 45 45" xmlns="http://www.w3.org/2000/svg" stroke="#fff">
-          <g fill="none" fill-rule="evenodd" transform="translate(1 1)" stroke-width="2">
-              <circle cx="22" cy="22" r="6" stroke-opacity="0">
-                  <animate attributeName="r"
-                      begin="1.5s" dur="3s"
-                      values="6;22"
-                      calcMode="linear"
-                      repeatCount="indefinite" />
-                  <animate attributeName="stroke-opacity"
-                      begin="1.5s" dur="3s"
-                      values="1;0" calcMode="linear"
-                      repeatCount="indefinite" />
-                  <animate attributeName="stroke-width"
-                      begin="1.5s" dur="3s"
-                      values="2;0" calcMode="linear"
-                      repeatCount="indefinite" />
-              </circle>
-              <circle cx="22" cy="22" r="6" stroke-opacity="0">
-                  <animate attributeName="r"
-                      begin="3s" dur="3s"
-                      values="6;22"
-                      calcMode="linear"
-                      repeatCount="indefinite" />
-                  <animate attributeName="stroke-opacity"
-                      begin="3s" dur="3s"
-                      values="1;0" calcMode="linear"
-                      repeatCount="indefinite" />
-                  <animate attributeName="stroke-width"
-                      begin="3s" dur="3s"
-                      values="2;0" calcMode="linear"
-                      repeatCount="indefinite" />
-              </circle>
-              <circle cx="22" cy="22" r="8">
-                  <animate attributeName="r"
-                      begin="0s" dur="1.5s"
-                      values="6;1;2;3;4;5;6"
-                      calcMode="linear"
-                      repeatCount="indefinite" />
-              </circle>
-          </g>
-        </svg>
-      </div>
-    <!-- <p-progressSpinner class="ui-progress-spinner"></p-progressSpinner> -->
-    <!-- <span class="font-semibold justify-content-center">Cargando...</span> -->
-</div>
+<app-c-progress-spinner *ngIf="blockedDocument" [IS_mensaje]="mensajeSpinner"></app-c-progress-spinner>

@@ -5,12 +5,11 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 
 import { Cliente, Contacto } from '@interfaces';
 import { MantenimientoService } from '../service/mantenimiento.service';
-import { constantesApp, constantesLocalStorage } from '@constantes';
+import { constantesApp, constantesLocalStorage, mensajesSpinner } from '@constantes';
 
 @Component({
   selector: 'app-contactos',
-  templateUrl: './c-contactos.component.html',
-  styleUrls: ['./c-contactos.component.scss']
+  templateUrl: './c-contactos.component.html'
 })
 
 export class ContactosComponent {
@@ -27,10 +26,8 @@ export class ContactosComponent {
     idCliente: any;
 
     blockedDocument: boolean = false;
+    mensajeSpinner: string = "";
 
-    setSpinner(valor: boolean) {
-    this.blockedDocument = valor;
-    }
 
     constructor(
         public dialogService: DialogService,
@@ -41,6 +38,10 @@ export class ContactosComponent {
     ) {
         this.listaClientes();
     }
+
+    setSpinner(valor: boolean) {
+        this.blockedDocument = valor;
+        }
 
     ngOnInit(): void {
         //Agregar validaciones de formulario
@@ -187,6 +188,8 @@ export class ContactosComponent {
 
     getContactos(idcliente: any) {
         this.setSpinner(true);
+        this.mensajeSpinner = mensajesSpinner.msjRecuperaLista
+
         this.idCliente = idcliente;
         this.mantenimientoService.ListaContactos(idcliente).subscribe({
             next: (rpta: any) => {

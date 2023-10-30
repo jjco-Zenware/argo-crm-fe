@@ -7,6 +7,7 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { HttpClientModule } from '@angular/common/http';
 import { SharedprimeNgModule } from '@primeNgModule';
 import { AuthService } from './auth.service';
+import { SharedAppModule } from '../shared/shared-App.module';
 
 
 @NgModule({
@@ -19,7 +20,8 @@ import { AuthService } from './auth.service';
     AuthRoutingModule,
     FormsModule,
     ReactiveFormsModule,
-    SharedprimeNgModule
+    SharedprimeNgModule,
+    SharedAppModule
   ],
   providers:[
     AuthService

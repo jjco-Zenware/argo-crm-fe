@@ -1,131 +1,84 @@
-<p-card>
-    <div class="text-900 font-semibold text-lg mt-1 mb-3 border-bottom-1 surface-border py-3">
-        <span class="text-900 text-xl font-semibold">Listado de Vendedores</span>
-    </div>
+<div class="text-900 font-semibold text-lg mt-1 mb-3 border-bottom-1 surface-border py-3">
+    <span class="text-900 text-xl font-semibold">Listado de Vendedores</span>
+</div>
 
-    <p-table #dt1 [value]="listPreventas" [rows]="10" [rowHover]="true" responsiveLayout="stack" [breakpoint]="'960px'" [tableStyle]="{'min-width': '50rem'}"
-    [paginator]="true" [showCurrentPageReport]="true" [resizableColumns]="true" [rowsPerPageOptions]="[10,25,50]"
-    responsiveLayout="scroll" currentPageReportTemplate="Mostrando {first} al {last} de {totalRecords} Registros">
-    <ng-template pTemplate="caption">
+<p-table #dt1 [value]="listPreventas" [rows]="10" [rowHover]="true" responsiveLayout="stack" [breakpoint]="'960px'" [tableStyle]="{'min-width': '50rem'}"
+[paginator]="true" [showCurrentPageReport]="true" [resizableColumns]="true" [rowsPerPageOptions]="[10,25,50]"
+responsiveLayout="scroll" currentPageReportTemplate="Mostrando {first} al {last} de {totalRecords} Registros">
+<ng-template pTemplate="caption">
 
+</ng-template>
+    <ng-template pTemplate="header">
+        <tr>
+            <th style="width: 30px;" class="surface-200">
+                <div class="flex justify-content-between align-items-center">
+
+                </div>
+            </th>
+            <th style="width: 300px;" class="surface-200">
+                <div class="flex justify-content-between align-items-center">
+                    Nombre
+                </div>
+            </th>
+            <th style="width: 100px;" class="surface-200">
+                <div class="flex justify-content-between align-items-center">
+                    Desde
+                </div>
+            </th>
+            <th style="width: 100px;" class="surface-200">
+                <div class="flex justify-content-between align-items-center">
+                    Hasta
+                </div>
+            </th>
+            <th style="width: 100px;" class="surface-200">
+                <div class="flex justify-content-between align-items-center">
+                    Vigencia
+                </div>
+            </th>
+        </tr>
     </ng-template>
-        <ng-template pTemplate="header">
-            <tr>
-                <th style="width: 30px;" class="surface-200">
-                    <div class="flex justify-content-between align-items-center">
+    <ng-template pTemplate="body" let-data let-rowIndex="rowIndex">
+        <tr>
+            <td>
+                {{rowIndex + 1}}
+            </td>
+            <!-- <td>
+                <p-avatar image="assets/demo/images/avatar/{{data.image}}" shape="circle" styleClass="border-2 surface-border h-3rem w-3rem"></p-avatar>
+            </td> -->
+            <td>
+                <!-- <div class="flex-1">
+                    <p-avatar image="assets/demo/images/avatar/{{data.image}}" shape="circle" styleClass="border-2 surface-border h-2rem w-2rem"></p-avatar>
+                    {{data.name | uppercase}}
+                </div> -->
+                <img [alt]="data.image" src="assets/demo/images/avatar/{{ data.image }}" width="32" style="vertical-align: middle" />
+                <span class="ml-3 vertical-align-middle">{{ data.name | uppercase}}</span>
+            </td>
+            <td>
+                {{data.fechaini | uppercase}}
+            </td>
+            <td>
+                {{data.fechafin}}
+            </td>
+            <td>
+                <i class="pi" [ngClass]="{ 'text-green-500 pi-thumbs-up': data.indvig, 'text-red-500 pi-thumbs-down': !data.indvig }"></i>
 
-                    </div>
-                </th>
-                <th style="width: 300px;" class="surface-200">
-                    <div class="flex justify-content-between align-items-center">
-                        Nombre
-                    </div>
-                </th>
-                <th style="width: 100px;" class="surface-200">
-                    <div class="flex justify-content-between align-items-center">
-                        Desde
-                    </div>
-                </th>
-                <th style="width: 100px;" class="surface-200">
-                    <div class="flex justify-content-between align-items-center">
-                        Hasta
-                    </div>
-                </th>
-                <th style="width: 100px;" class="surface-200">
-                    <div class="flex justify-content-between align-items-center">
-                        Vigencia
-                    </div>
-                </th>
-            </tr>
-        </ng-template>
-        <ng-template pTemplate="body" let-data let-rowIndex="rowIndex">
-            <tr>
-                <td>
-                    {{rowIndex + 1}}
-                </td>
-                <!-- <td>
-                    <p-avatar image="assets/demo/images/avatar/{{data.image}}" shape="circle" styleClass="border-2 surface-border h-3rem w-3rem"></p-avatar>
-                </td> -->
-                <td>
-                    <!-- <div class="flex-1">
-                        <p-avatar image="assets/demo/images/avatar/{{data.image}}" shape="circle" styleClass="border-2 surface-border h-2rem w-2rem"></p-avatar>
-                        {{data.name | uppercase}}
-                    </div> -->
-                    <img [alt]="data.image" src="assets/demo/images/avatar/{{ data.image }}" width="32" style="vertical-align: middle" />
-                    <span class="ml-3 vertical-align-middle">{{ data.name | uppercase}}</span>
-                </td>
-                <td>
-                    {{data.fechaini | uppercase}}
-                </td>
-                <td>
-                    {{data.fechafin}}
-                </td>
-                <td>
-                    <i class="pi" [ngClass]="{ 'text-green-500 pi-thumbs-up': data.indvig, 'text-red-500 pi-thumbs-down': !data.indvig }"></i>
+            </td>
+        </tr>
+    </ng-template>
+    <ng-template pTemplate="emptymessage">
+        <tr>
+            <td colspan="8">No se encontraron registros.</td>
+        </tr>
+    </ng-template>
+    <ng-template pTemplate="loadingbody">
+        <tr>
+            <td colspan="8">Cargando datos. Espere por favor.</td>8
+        </tr>
+    </ng-template>
+</p-table>
 
-                </td>
-            </tr>
-        </ng-template>
-        <ng-template pTemplate="emptymessage">
-            <tr>
-                <td colspan="8">No se encontraron registros.</td>
-            </tr>
-        </ng-template>
-        <ng-template pTemplate="loadingbody">
-            <tr>
-                <td colspan="8">Cargando datos. Espere por favor.</td>8
-            </tr>
-        </ng-template>
-    </p-table>
-</p-card>
 
 <p-toast></p-toast>
 
-<div class="progress-spinner" *ngIf="blockedDocument">
-    <div class="spinner-container bg-dark">
-        <span>Cargando... </span>
-        <svg width="30" height="30" viewBox="0 0 45 45" xmlns="http://www.w3.org/2000/svg" stroke="#fff">
-          <g fill="none" fill-rule="evenodd" transform="translate(1 1)" stroke-width="2">
-              <circle cx="22" cy="22" r="6" stroke-opacity="0">
-                  <animate attributeName="r"
-                      begin="1.5s" dur="3s"
-                      values="6;22"
-                      calcMode="linear"
-                      repeatCount="indefinite" />
-                  <animate attributeName="stroke-opacity"
-                      begin="1.5s" dur="3s"
-                      values="1;0" calcMode="linear"
-                      repeatCount="indefinite" />
-                  <animate attributeName="stroke-width"
-                      begin="1.5s" dur="3s"
-                      values="2;0" calcMode="linear"
-                      repeatCount="indefinite" />
-              </circle>
-              <circle cx="22" cy="22" r="6" stroke-opacity="0">
-                  <animate attributeName="r"
-                      begin="3s" dur="3s"
-                      values="6;22"
-                      calcMode="linear"
-                      repeatCount="indefinite" />
-                  <animate attributeName="stroke-opacity"
-                      begin="3s" dur="3s"
-                      values="1;0" calcMode="linear"
-                      repeatCount="indefinite" />
-                  <animate attributeName="stroke-width"
-                      begin="3s" dur="3s"
-                      values="2;0" calcMode="linear"
-                      repeatCount="indefinite" />
-              </circle>
-              <circle cx="22" cy="22" r="8">
-                  <animate attributeName="r"
-                      begin="0s" dur="1.5s"
-                      values="6;1;2;3;4;5;6"
-                      calcMode="linear"
-                      repeatCount="indefinite" />
-              </circle>
-          </g>
-        </svg>
-      </div>
-    <!-- <p-progressSpinner class="ui-progress-spinner"></p-progressSpinner> -->
-    <!-- <span class="font-semibold justify-content-center">Cargando...</span> -->
-</div>
+<app-c-progress-spinner *ngIf="blockedDocument" [IS_mensaje]="mensajeSpinner"></app-c-progress-spinner>
+

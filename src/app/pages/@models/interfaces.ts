@@ -22,6 +22,23 @@ export interface I_respuestaGeneral {
     respuestaData: any;
 }
 
+export interface I_ConfirmDialog {
+    message?: string;
+    header?: string;
+    rejectButtonStyleClass?: string;
+    acceptButtonStyleClass?: string;
+    acceptLabel?: string;
+    acceptIcon?: string;
+    rejectLabel?: string;
+    rejectIcon?: string;
+}
+
+export interface I_MessageToast {
+    severity?: string;
+    summary?: string;
+    detail?: string;
+}
+
 export interface Country {
     name?: string;
     code?: string;
@@ -153,7 +170,7 @@ export interface Cliente {
     indnacionalidad?: string;
     idpais?: string;
     idtipodoc?: string;
-    nrodocumento?: string;
+    nrodocumento: string;
     appaterno?: string;
     apmaterno?: string;
     apcasada?: string;
@@ -208,5 +225,30 @@ export interface Reunion {
     idorganizador: number;
     indvig?: boolean;
     estado: string;
+}
+
+export interface CasoNegocio{
+    idcasonegocio: number;
+    idopportunidad: number;
+    codbc: string;
+}
+
+export interface CasoNegocioProv{
+    idbcprov: number;
+    idcasonegocio: number;
+    idproveedor: number;
+    nrocotizacion: string;
+    idmoneda: number;
+    idgrupobc: number;
+}
+
+export interface CasoNegocioProvItem{
+    idbcprovitem: number;
+    idtipoproducto: number;
+    idmarca: number;
+    descripcion: string;
+    punit: number;
+    porcmargen: number;
+    pventa: number;
 }
 

@@ -5,37 +5,27 @@ import { CKanbanAppComponent } from '../c-kanban.component';
 import { KanbanService } from '../service/kanban.service';
 import { CdkDragDrop, moveItemInArray, transferArrayItem } from '@angular/cdk/drag-drop';
 import { KanbanList, KanbanCard } from '@interfaces';
-import { constantesApp } from '@constantes';
+import { constantesApp, mensajesSpinner } from '@constantes';
 
 @Component({
     selector: 'c-kanban-list',
-    templateUrl: './c-kanban-list.component.html',
-    styleUrls: ['./c-kanban-list.component.scss']
+    templateUrl: './c-kanban-list.component.html'
+    //styleUrls: ['./c-kanban-list.component.scss']
 })
 export class CKanbanListComponent implements OnInit {
 
     @Input() list!: KanbanList;
-
     @Input() listIds!: string[];
-
     menuItems: MenuItem[] = [];
-
     title: string = '';
-
     timeout: any = null;
-
     isMobileDevice: boolean = false;
-
     @ViewChild('inputEl') inputEl!: ElementRef;
-
     @ViewChild('listEl') listEl!: ElementRef;
-
     selectedKanbanCards: KanbanCard[] = [];
-
     blockedDocument: boolean = false;
-
+    mensajeSpinner: string = "";
     card : KanbanCard  = {id: "0", title: "Oportunidad sin título", idcliente: 0, description: '', monto: 0, progress: 0, assignees: [], attachments: 0, comments: [], contactos:[], startDate: '', dueDate: '', completed: false, taskList: {title:'Untitled Task List', tasks: []}};
-
 
     setSpinner(valor: boolean) {
     this.blockedDocument = valor;
@@ -90,6 +80,7 @@ export class CKanbanListComponent implements OnInit {
             }else{
                 if (this.list.listId) {
                     this.setSpinner(true);
+                    this.mensajeSpinner = mensajesSpinner.msjRecuperaLista
                     //card.id = this.list.listId;
                     //this.kanbanService.onCardSelect(card, this.list.listId);
                     let idoportunidad = card.id;

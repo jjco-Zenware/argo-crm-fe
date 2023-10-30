@@ -25,6 +25,8 @@
             <span class="text-900 font-semibold" *ngIf="card.taskList.tasks.length"><i class="pi pi-check-square text-700 mr-2"></i>{{generateTaskInfo()}}</span>
             <span class="text-900 font-semibold" *ngIf="card.attachments"><i class="pi pi-paperclip text-700 mr-2"></i>{{card.nroadjuntos}}</span>
             <span class="text-900 font-semibold" *ngIf="card.dueDate"><i class="pi pi-clock text-700 mr-2"></i>{{parseDate(card.dueDate)}}</span>
+            <!-- <span class="text-900 font-semibold" *ngIf="card.dueDate"><i class="pi pi-clock text-700 mr-2"></i>{{card.dueDate | date:'M'}}</span> -->
+
         </div>
     </div>
 </div>

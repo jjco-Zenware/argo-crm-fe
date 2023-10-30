@@ -5,12 +5,11 @@ import { FormGroup } from '@angular/forms';
 
 import { Cliente } from '@interfaces';
 import { MantenimientoService } from '../service/mantenimiento.service';
-import { constantesApp, constantesLocalStorage } from '@constantes';
+import { constantesApp, constantesLocalStorage, mensajesSpinner } from '@constantes';
 
 @Component({
   selector: 'app-contactos',
-  templateUrl: './c-clientes.component.html',
-  styleUrls: ['./c-clientes.component.scss']
+  templateUrl: './c-clientes.component.html'
 })
 
 export class ClientesComponent {
@@ -30,10 +29,9 @@ export class ClientesComponent {
     selectedNacion: any = null;
 
     blockedDocument: boolean = false;
+    mensajeSpinner: string = "";
 
-    setSpinner(valor: boolean) {
-    this.blockedDocument = valor;
-    }
+
 
     constructor(
         public dialogService: DialogService,
@@ -43,6 +41,10 @@ export class ClientesComponent {
     ) {
         this.getClientes();
     }
+
+    setSpinner(valor: boolean) {
+        this.blockedDocument = valor;
+        }
 
     ngOnInit(): void {
       }
@@ -178,6 +180,8 @@ export class ClientesComponent {
 
     getClientes() {
         this.setSpinner(true);
+        this.mensajeSpinner = mensajesSpinner.msjRecuperaLista
+
         const objeto = {
             idrolpersona: 'CLI',
             idusuario: constantesLocalStorage.idusuario

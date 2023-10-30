@@ -3,6 +3,7 @@ import { Injectable } from '@angular/core';
 import { BehaviorSubject, Subject, map, tap } from 'rxjs';
 import { KanbanList, KanbanCard } from '@interfaces';
 import { constantesApiWeb } from '@apiVariables';
+import { constantesLocalStorage } from '@constantes';
 
 @Injectable()
 export class KanbanService {
@@ -68,7 +69,7 @@ export class KanbanService {
 
         let objectParam ={
             oportunidad : objeto,
-            idusuario : 1,
+            idusuario : constantesLocalStorage.idusuario,
             idlista : listId
         }
         console.log('Registrando...', objectParam, 'IdLista', listId);
@@ -81,7 +82,7 @@ export class KanbanService {
 
         let objectParam ={
             idoportunidad : idoportunidad,
-            idusuario : 1,
+            idusuario : constantesLocalStorage.idusuario,
             idlista : listId
         }
         //console.log('Registrando updateCardLista...', objectParam, 'IdLista', listId);
@@ -109,7 +110,7 @@ export class KanbanService {
         let objectParam ={
             idoportunidad : cardId,
             idlista: listId,
-            idusuario : 1
+            idusuario : constantesLocalStorage.idusuario
         }
         //console.log('Eliminando Oportunidad...', objectParam);
         const url = `${constantesApiWeb.kanbanCardDelete}`;
@@ -221,7 +222,7 @@ export class KanbanService {
 
         let objectParam ={
             oportunidad : objeto,
-            idusuario : 1,
+            idusuario : constantesLocalStorage.idusuario,
             idlista : listId
         }
         //console.log('Registrando...', objectParam, 'IdLista', listId);

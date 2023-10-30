@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { DashboardService } from './dashboard.service';
 import { constantesApp, constantesLocalStorage } from '@constantes';
 import { MessageService } from 'primeng/api';
@@ -7,6 +7,7 @@ import { ActivatedRoute } from '@angular/router';
 import { Assignees, Integrante, Reunion } from '@interfaces';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { UtilitariosService } from 'src/app/services/utilitarios.service';
+import { UIChart } from 'primeng/chart';
 
 
 interface DailyTask {
@@ -19,6 +20,11 @@ interface Hora {
     name: string;
 }
 
+interface DataSetChart {
+    name: string;
+    data: string;
+}
+
 @Component({
     selector: 'app-c-dashboard',
     templateUrl: './c-dashboard.component.html',
@@ -27,6 +33,11 @@ interface Hora {
 
 export class CDashboardComponent implements OnInit, OnDestroy {
     chartOptions = {};
+
+    lstDataOportunidades!: DataSetChart [];
+    chartOptionsData: number [] = [];
+    chartOptionsLabel: string [] = [];
+
     dailyTasks: DailyTask[] = [];
     completeTask: number = 0;
     totalTask: number = 0;
@@ -56,30 +67,301 @@ export class CDashboardComponent implements OnInit, OnDestroy {
 
     nomUsuario!: string;
 
+    ordersChart: any;
+    ordersOptions: any;
+    overviewChartData1: any;
+    overviewChartData2: any;
+    overviewChartData3: any;
+    overviewChartData4: any;
+    overviewChartOptions1: any;
+    overviewChartOptions2: any;
+    overviewChartOptions3: any;
+    overviewChartOptions4: any;
+
+
+    totalCloWon!: number;
+    totalCloLos!: number;
+
+    doughnutData: any;
+    doughnutOptions: any;
+
+    blockedDocument: boolean = false;
+    mensajeSpinner: string = "Cargando...";
+
+    setSpinner(valor: boolean) {
+        this.blockedDocument = valor;
+        }
+
+    @ViewChild('doughnut') doughnutViewChild!: UIChart;
+
     constructor(
         private route: ActivatedRoute,
         private messageService: MessageService,
         private serviceDashboard: DashboardService,
         private utilitariosService: UtilitariosService
     ) {
+
         this.nomUsuario = constantesLocalStorage.nombreUsuario;
         this.route.data.subscribe((data) => {
             this.getTareasDia(data['dataTareaDias'])
         });
+
+        this.getDataFunnel();
         this.listarReunion();
+        this.orderGraphChartInit();
+
+    }
+
+    orderGraphChartInit() {
+        this.ordersChart = {
+            labels: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September'],
+            datasets: [{
+                label: 'New Orders',
+                data: [31, 83, 69, 29, 62, 25, 59, 26, 46],
+                borderColor: [
+                    '#4DD0E1',
+                ],
+                backgroundColor: [
+                    'rgba(77, 208, 225, 0.8)',
+                ],
+                borderWidth: 2,
+                fill: true,
+                tension: .4
+            }, {
+                label: 'Completed Orders',
+                data: [67, 98, 27, 88, 38, 3, 22, 60, 56],
+                borderColor: [
+                    '#3F51B5',
+                ],
+                backgroundColor: [
+                    'rgba(63, 81, 181, 0.8)',
+                ],
+                borderWidth: 2,
+                fill: true,
+                tension: .4
+            }]
+        };
+
+        this.ordersOptions = this.getOrdersOptions();
+    }
+
+    getOrdersOptions() {
+        const textColor = getComputedStyle(document.body).getPropertyValue('--text-color') || 'rgba(0, 0, 0, 0.87)';
+        const gridLinesColor = getComputedStyle(document.body).getPropertyValue('--surface-border') || 'rgba(160, 167, 181, .3)';
+        const fontFamily = getComputedStyle(document.body).getPropertyValue('--font-family');
+        return {
+            plugins: {
+                legend: {
+                    display: true,
+                    labels: {
+                        fontFamily,
+                        color: textColor,
+                    }
+                }
+            },
+            responsive: true,
+            scales: {
+                y: {
+                    ticks: {
+                        fontFamily,
+                        color: textColor
+                    },
+                    grid: {
+                        color: gridLinesColor
+                    }
+                },
+                x: {
+                    ticks: {
+                        fontFamily,
+                        color: textColor
+                    },
+                    grid: {
+                        color: gridLinesColor
+                    }
+                }
+            }
+        };
+
     }
 
     get f() { return this.registerForm.controls; }
 
     ngOnInit(): void {
-        this.getDataFunnel();
+        //this.getDataFunnel();
+
+        this.overviewChartData1 = {
+            labels: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September'],
+            datasets: [
+                {
+                    data: [50, 64, 32, 24, 18, 27, 20, 36, 30],
+                    borderColor: [
+                        '#4DD0E1',
+                    ],
+                    backgroundColor: [
+                        'rgba(77, 208, 225, 0.8)',
+                    ],
+                    borderWidth: 2,
+                    fill: true,
+                    tension: .4
+                }
+            ]
+        };
+
+        this.overviewChartData2 = {
+            labels: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September'],
+            datasets: [
+                {
+                    data: [11, 30, 52, 35, 39, 20, 14, 18, 29],
+                    borderColor: [
+                        '#4DD0E1',
+                    ],
+                    backgroundColor: [
+                        'rgba(77, 208, 225, 0.8)',
+                    ],
+                    borderWidth: 2,
+                    fill: true,
+                    tension: .4
+                }
+            ]
+        };
+
+        this.overviewChartData3 = {
+            labels: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September'],
+            datasets: [
+                {
+                    data: [20, 29, 39, 36, 45, 24, 28, 20, 15],
+                    borderColor: [
+                        '#4DD0E1',
+                    ],
+                    backgroundColor: [
+                        'rgba(77, 208, 225, 0.8)',
+                    ],
+                    borderWidth: 2,
+                    fill: true,
+                    tension: .4
+                }
+            ]
+        };
+
+        this.overviewChartData4 = {
+            labels: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September'],
+            datasets: [
+                {
+                    data: [30, 39, 50, 21, 33, 18, 10, 24, 20],
+                    borderColor: [
+                        '#4DD0E1',
+                    ],
+                    backgroundColor: [
+                        'rgba(77, 208, 225, 0.8)',
+                    ],
+                    borderWidth: 2,
+                    fill: true,
+                    tension: .4
+                }
+            ]
+        };
+
+        this.overviewChartOptions1 = {
+            plugins: {
+                legend: {
+                    display: false
+                }
+            },
+            scales: {
+                y: {
+                    display: false
+                },
+                x: {
+                    display: false
+                }
+            },
+            tooltips: {
+                enabled: false
+            },
+            elements: {
+                point: {
+                    radius: 0
+                }
+            },
+        };
+
+        this.overviewChartOptions2 = {
+            plugins: {
+                legend: {
+                    display: false
+                }
+            },
+            scales: {
+                y: {
+                    display: false
+                },
+                x: {
+                    display: false
+                }
+            },
+            tooltips: {
+                enabled: false
+            },
+            elements: {
+                point: {
+                    radius: 0
+                }
+            },
+        };
+
+        this.overviewChartOptions3 = {
+            plugins: {
+                legend: {
+                    display: false
+                }
+            },
+            scales: {
+                y: {
+                    display: false
+                },
+                x: {
+                    display: false
+                }
+            },
+            tooltips: {
+                enabled: false
+            },
+            elements: {
+                point: {
+                    radius: 0
+                }
+            },
+        };
+
+        this.overviewChartOptions4 = {
+            plugins: {
+                legend: {
+                    display: false
+                }
+            },
+            scales: {
+                y: {
+                    display: false
+                },
+                x: {
+                    display: false
+                }
+            },
+            tooltips: {
+                enabled: false
+            },
+            elements: {
+                point: {
+                    radius: 0
+                }
+            },
+        };
     }
 
     cargarFechas(){
         this.fechaIni= this.utilitariosService.obtenerFechaActualFormat();
         this.fechaFin= this.utilitariosService.obtenerFechaActualFormat();
     }
-
 
     listaAsignados() {
         this.serviceDashboard.obtenerUsuarios().subscribe({
@@ -122,12 +404,16 @@ export class CDashboardComponent implements OnInit, OnDestroy {
     ngOnDestroy(): void { }
 
     getDataFunnel() {
+        this.setSpinner(true);
         const obtenerFunnel = this.serviceDashboard.obtenerFunnel(2).subscribe({
             next: (rpta: any) => {
                 this.chartOptions = rpta[0];
+                this.cargarDataChart(rpta[0].data[0].dataPoints);
+                this.setSpinner(false);
             },
             error: (err) => {
                 console.error('error : ', err);
+                this.setSpinner(false);
                 this.messageService.clear();
                 this.messageService.add({
                     severity: 'error',
@@ -137,6 +423,23 @@ export class CDashboardComponent implements OnInit, OnDestroy {
             },
             complete: () => { },
         });
+    }
+
+    cargarDataChart(data:any){
+        this.chartOptionsLabel = [];
+        this.chartOptionsData = [];
+        data.forEach((item:any) => {
+            this.chartOptionsLabel.push(item.name)
+            this.chartOptionsData.push(item.y)
+            if (item.name === 'CLOSED WON') {
+                this.totalCloWon = item.y;
+
+            }
+            if (item.name === 'CLOSED LOST') {
+                this.totalCloLos = item.y;
+            }
+        });
+        this.doughnutChartInit();
     }
 
     getTareasDia(data: any) {
@@ -411,7 +714,7 @@ export class CDashboardComponent implements OnInit, OnDestroy {
             //const request = { scopes: ["openid", "profile"] };
             const _login = await msalInstance.loginPopup();
             console.log("_login : ", _login);
-            
+
             msalInstance.setActiveAccount(null);
             const _acquiereToken = msalInstance.acquireTokenSilent({scopes:["User.Read","User.Write", "Calendar.Read","OnlineMeetings.Read","OnlineMeetings.ReadWrite"]});
             var accessToken = (await _acquiereToken).accessToken;
@@ -473,6 +776,84 @@ export class CDashboardComponent implements OnInit, OnDestroy {
         } else {
             console.error('Error al llamar a la API de Microsoft Graph:', await response.text());
         }
+    }
+
+    getColors() {
+        const isLight = true;
+        return {
+            pinkColor: isLight ? '#EC407A' : '#F48FB1',
+            purpleColor: isLight ? '#AB47BC' : '#CE93D8',
+            deeppurpleColor: isLight ? '#7E57C2' : '#B39DDB',
+            indigoColor: isLight ? '#5C6BC0' : '#9FA8DA',
+            blueColor: isLight ? '#42A5F5' : '#90CAF9',
+            lightblueColor: isLight ? '#29B6F6' : '#81D4FA',
+            cyanColor: isLight ? '#00ACC1' : '#4DD0E1',
+            tealColor: isLight ? '#26A69A' : '#80CBC4',
+            greenColor: isLight ? '#66BB6A' : '#A5D6A7',
+            lightgreenColor: isLight ? '#9CCC65' : '#C5E1A5',
+            limeColor: isLight ? '#D4E157' : '#E6EE9C',
+            yellowColor: isLight ? '#FFEE58' : '#FFF59D',
+            amberColor: isLight ? '#FFCA28' : '#FFE082',
+            orangeColor: isLight ? '#FFA726' : '#FFCC80',
+            deeporangeColor: isLight ? '#FF7043' : '#FFAB91',
+            brownColor: isLight ? '#8D6E63' : '#BCAAA4'
+        };
+    }
+
+    getDoughnutData() {
+        const { blueColor, deeppurpleColor, cyanColor, brownColor, greenColor,
+            lightgreenColor, orangeColor } = this.getColors();
+        const borderColor = getComputedStyle(document.body).getPropertyValue('--surface-border') || 'rgba(160, 167, 181, .3)';
+
+        return {
+            labels: this.chartOptionsLabel, //['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+            datasets: [
+                {
+                    data: this.chartOptionsData, //[11, 29, 71, 33, 28, 95, 6],
+                    backgroundColor: [blueColor, deeppurpleColor, cyanColor, brownColor, greenColor, lightgreenColor, orangeColor],
+                    borderColor
+                }
+            ]
+        };
+    }
+
+    getDoughnutOptions() {
+        const textColor = getComputedStyle(document.body).getPropertyValue('--text-color') || 'rgba(0, 0, 0, 0.87)';
+        const fontFamily = getComputedStyle(document.body).getPropertyValue('--font-family');
+        return {
+            plugins: {
+                legend: {
+                    position: 'top',
+                    labels: {
+                        fontFamily,
+                        color: textColor
+                    }
+                },
+            },
+            circumference: 180,
+            rotation: -90,
+            animation: {
+                animateScale: true,
+                animateRotate: true
+            }
+        };
+    }
+
+    changeDoughnutDataView() {
+        if (this.doughnutViewChild.chart.options.circumference === 180) {
+            this.doughnutViewChild.chart.options.circumference = 360;
+            this.doughnutViewChild.chart.options.rotation = -45;
+        } else {
+            this.doughnutViewChild.chart.options.circumference = 180;
+            this.doughnutViewChild.chart.options.rotation = -90;
+        }
+
+        this.doughnutViewChild.chart.update();
+    }
+
+    doughnutChartInit() {
+        this.doughnutData = this.getDoughnutData();
+        this.doughnutOptions = this.getDoughnutOptions();
     }
 
 }

@@ -1,6 +1,6 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
-import { constantesApp, constantesLocalStorage } from '@constantes';
+import { constantesApp, constantesLocalStorage, mensajesSpinner } from '@constantes';
 import { MessageService } from 'primeng/api';
 import { Subscription } from 'rxjs/internal/Subscription';
 import { UtilitariosService } from 'src/app/services/utilitarios.service';
@@ -8,8 +8,7 @@ import { ListatareasService } from './service/listatareas.service';
 
 @Component({
   selector: 'app-listatareas',
-  templateUrl: './c-listatareas.component.html',
-  styleUrls: ['./c-listatareas.component.scss']
+  templateUrl: './c-listatareas.component.html'
 })
 
 export class ListatareasComponent implements OnInit, OnDestroy{
@@ -20,10 +19,8 @@ export class ListatareasComponent implements OnInit, OnDestroy{
     btnBuscar: boolean = false;
 
     blockedDocument: boolean = false;
+    mensajeSpinner: string = "";
 
-    setSpinner(valor: boolean) {
-    this.blockedDocument = valor;
-    }
 
     constructor(
       private fb: FormBuilder,
@@ -31,6 +28,10 @@ export class ListatareasComponent implements OnInit, OnDestroy{
       private listatareasService: ListatareasService,
       private utilitariosService: UtilitariosService
     ) { }
+
+    setSpinner(valor: boolean) {
+        this.blockedDocument = valor;
+        }
 
     ngOnInit(): void {
         this.createFrm();
@@ -68,6 +69,8 @@ export class ListatareasComponent implements OnInit, OnDestroy{
 
       getBuscar(){
         this.setSpinner(true);
+        this.mensajeSpinner = mensajesSpinner.msjRecuperaLista
+
         this.btnBuscar=true;
         const $listaTareas = this.listatareasService.listaTareas(this.frmDatos.getRawValue())
           .subscribe({

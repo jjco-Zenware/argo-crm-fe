@@ -16,8 +16,10 @@ import { LocalStorageService } from '@localStorage';
 export class CLoginComponent implements OnInit, OnDestroy {
   $listSubcription: Subscription[] = [];
   frmDatos!: FormGroup;
-  isLoading: boolean = false;
   rememberMe: boolean = false;
+
+  blockedDocument: boolean = false;
+  mensajeSpinner: string = ""
 
   constructor(
     private fb: FormBuilder,
@@ -27,6 +29,11 @@ export class CLoginComponent implements OnInit, OnDestroy {
     private authService: AuthService,
     private localStorage: LocalStorageService
   ) {}
+
+  setSpinner(valor: boolean) {
+    this.blockedDocument = valor;
+  }
+
 
   ngOnInit(): void {
     this.createFrm();
@@ -47,8 +54,8 @@ export class CLoginComponent implements OnInit, OnDestroy {
 
   validarLogin(): void {
     //this.router.navigate(['/pages/oportunidades/dashboard'])
-    this.isLoading = true;
-
+    this.setSpinner(true);
+    this.mensajeSpinner = 'Validando Credenciales...!';
     /*INICIO -- OPCIONAL USUARIO */
     const paramLogin = {
         loginUser : "demo",
@@ -94,8 +101,9 @@ export class CLoginComponent implements OnInit, OnDestroy {
       .subscribe({
         next: (rpta:any) => {
             console.log('validarLogin' ,rpta);
+            this.setSpinner(false);
+
           if(rpta.estado != 1){
-            this.isLoading = false;
             this.messageService.clear();
             this.messageService.add({
               severity: 'error',
@@ -105,11 +113,12 @@ export class CLoginComponent implements OnInit, OnDestroy {
             return;
           };
           this.localStorage.setearLocalStorage(userSessionParam);
-          this.isLoading = false;
           this.router.navigate(['/pages/oportunidades/dashboard'])
         },
         error:(err)=>{
-          console.error('error : ',err)
+          console.error('error : ',err);
+          this.setSpinner(false);
+
           this.messageService.clear();
           this.messageService.add({
             severity: 'error',

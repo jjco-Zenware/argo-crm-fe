@@ -1,4 +1,4 @@
-<p-sidebar *ngIf="formValue" #sidebar [closeOnEscape]="false" [dismissible]="false" [(visible)]="parent.sidebarVisible" position="right" [baseZIndex]="10000" styleClass="w-full md:w-8 lg:w-6 xl:w-5" [showCloseIcon]="true">
+<p-sidebar *ngIf="formValue" #sidebar [closeOnEscape]="false" [dismissible]="false" [(visible)]="parent.sidebarVisible" position="right" [baseZIndex]="1000" styleClass="w-full md:w-8 lg:w-6 xl:w-5 mt-7 pb-3" [showCloseIcon]="true">
     <ng-template pTemplate="content">
         <form (submit)="onSave($event)">
             <!-- <p-messages [(value)]="msgs1" [enableService]="false"></p-messages> -->
@@ -53,7 +53,7 @@
                 </div>
                 <div class="col-12 field px-5 -mb-3">
                     <label for="start" class="block text-900 font-semibold ">Justificación</label>
-                    <textarea id="description" name="description" type="text" pInputTextarea [rows]="4" [(ngModel)]="formValue.description" style="resize: none" class="w-full"></textarea>
+                    <textarea id="description" name="description" type="text" pInputTextarea [rows]="3" [(ngModel)]="formValue.description" style="resize: none" class="w-full"></textarea>
                 </div>
                 <div class="col-12 field px-5 -mb-3">
                     <div class="flex">
@@ -260,7 +260,7 @@
             </div>
         </form>
 
-        <p-dialog [(visible)]="display" [modal]="true" [closeOnEscape]="false" showEffect="fade" [style]="{width: '20vw'}" [breakpoints]="{'960px': '75vw'}">
+        <p-dialog [(visible)]="contactoVisible" [modal]="true" [closeOnEscape]="false" showEffect="fade" [style]="{width: '20vw'}" [breakpoints]="{'960px': '75vw'}">
             <p-header class="text-900 font-semibold"> {{ headerTitle }} </p-header>
 
                 <form [formGroup]="registerForm" (ngSubmit)="guardarContacto()">
@@ -298,7 +298,7 @@
 
         </p-dialog>
 
-        <p-dialog [(visible)]="modalvisible"[modal]="true" [closeOnEscape]="false" showEffect="fade" [style]="{width: '45vw'}" [breakpoints]="{'960px': '85vw'}" >
+        <p-dialog [(visible)]="clienteVisible"[modal]="true" [closeOnEscape]="false" showEffect="fade" [style]="{width: '45vw'}" [breakpoints]="{'960px': '85vw'}" >
             <p-header class="text-900"> {{ headerTitle }} </p-header>
             <ng-template pTemplate="content">
 
@@ -328,10 +328,10 @@
                             <label for="start" class="font-semibold">N° Documento</label>
                             <input pInputText type="text" [(ngModel)]="cliente.nrodocumento" id="nrodocumento" maxlength="11"
                                 oninput="this.value=this.value.replace(/[^0-9]/g,'');"/>
-                            <small class="p-error" *ngIf="submitted && !cliente.nrodocumento">N° Documento es requerido.</small>
+                                <small class="p-error" *ngIf="submitted && !cliente.nrodocumento">N° Documento es requerido.</small>
                         </div>
                     </div>
-                    <div class="flex" *ngIf="cliente.tipopersona === 'N'">
+                    <div class="flex" *ngIf="cliente.tipopersona == 'N'">
                         <div class="col-4">
                             <label for="start" class="font-semibold">Paterno</label>
                             <input pInputText type="text" [(ngModel)]="cliente.appaterno" id="appaterno"/>
@@ -348,7 +348,7 @@
                             <small class="p-error" *ngIf="submitted && !cliente.nombres">Nombre es requerido.</small>
                         </div>
                     </div>
-                    <div class="flex" *ngIf="cliente.tipopersona === 'J'">
+                    <div class="flex" *ngIf="cliente.tipopersona == 'J'">
                         <div class="col-6">
                             <label for="start" class="font-semibold">Razón Social</label>
                             <input pInputText type="text" [(ngModel)]="cliente.razonsocial" id="razonsocial"/>
@@ -393,4 +393,6 @@
         <p-toast></p-toast>
     </ng-template>
 </p-sidebar>
+
+
 

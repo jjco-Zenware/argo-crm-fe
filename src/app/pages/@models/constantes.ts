@@ -22,3 +22,17 @@ export const constantesLocalStorage:I_rptaDataLogin = {
   idusuario: 0,
 }
 
+export const mensajesSpinner = {
+    msjRecuperaLista: "Recuperando listado",
+    msjRecuperaRegistro: "Recuperando registro",
+    msjGuardar: "Guardando registro...!",
+    msjActualizar: "Actualizando registro...!",
+    msjInactivar: "Eliminando registro...!",
+    msjActivar: "Activando registro...!",
+    msjProcesando: "Procesando, por favor espere...!",
+  }
+
+  export const mensajesToast = {
+    msgErrorGenerico: 'Lo sentimos ocurrio un error'
+  }
+

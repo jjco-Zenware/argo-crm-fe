@@ -13,6 +13,7 @@ import { KnobModule } from 'primeng/knob';
 import { FormsModule } from '@angular/forms';
 import { MsalModule } from '@azure/msal-angular';
 import { ResolveTareasDias } from '../resolver/tareasdia';
+import { SharedAppModule } from 'src/app/shared/shared-App.module';
 
 
 @NgModule({
@@ -29,7 +30,8 @@ import { ResolveTareasDias } from '../resolver/tareasdia';
     HttpClientModule,
     KnobModule,
     FormsModule,
-    MsalModule
+    MsalModule,
+    SharedAppModule
   ],
   providers: [
     DashboardService,

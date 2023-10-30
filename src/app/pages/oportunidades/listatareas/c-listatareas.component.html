@@ -1,10 +1,12 @@
 
+<app-c-progress-spinner *ngIf="blockedDocument" [IS_mensaje]="mensajeSpinner"></app-c-progress-spinner>
+
 <div class="text-900 font-semibold text-lg mt-1 mb-3 border-bottom-1 surface-border py-3">
     <span class="text-900 text-xl font-semibold">Listado de Tareas</span>
 </div>
 
 <form [formGroup]="frmDatos">
-    <div class="p-fluid p-formgrid grid">
+    <div class="p-fluid p-formgrid grid col-8">
         <div class="field col-12 md:col-2">
             <label htmlFor="fechaInicio">Desde</label>
             <p-calendar dateFormat="dd/mm/yy" [showIcon]="true" inputId="fechaInicio" formControlName="fechaini"
@@ -90,51 +92,4 @@
     </ng-template>
 </p-table>
 
-<div class="progress-spinner" *ngIf="blockedDocument">
-    <div class="spinner-container bg-dark">
-        <span>Cargando... </span>
-        <svg width="30" height="30" viewBox="0 0 45 45" xmlns="http://www.w3.org/2000/svg" stroke="#fff">
-          <g fill="none" fill-rule="evenodd" transform="translate(1 1)" stroke-width="2">
-              <circle cx="22" cy="22" r="6" stroke-opacity="0">
-                  <animate attributeName="r"
-                      begin="1.5s" dur="3s"
-                      values="6;22"
-                      calcMode="linear"
-                      repeatCount="indefinite" />
-                  <animate attributeName="stroke-opacity"
-                      begin="1.5s" dur="3s"
-                      values="1;0" calcMode="linear"
-                      repeatCount="indefinite" />
-                  <animate attributeName="stroke-width"
-                      begin="1.5s" dur="3s"
-                      values="2;0" calcMode="linear"
-                      repeatCount="indefinite" />
-              </circle>
-              <circle cx="22" cy="22" r="6" stroke-opacity="0">
-                  <animate attributeName="r"
-                      begin="3s" dur="3s"
-                      values="6;22"
-                      calcMode="linear"
-                      repeatCount="indefinite" />
-                  <animate attributeName="stroke-opacity"
-                      begin="3s" dur="3s"
-                      values="1;0" calcMode="linear"
-                      repeatCount="indefinite" />
-                  <animate attributeName="stroke-width"
-                      begin="3s" dur="3s"
-                      values="2;0" calcMode="linear"
-                      repeatCount="indefinite" />
-              </circle>
-              <circle cx="22" cy="22" r="8">
-                  <animate attributeName="r"
-                      begin="0s" dur="1.5s"
-                      values="6;1;2;3;4;5;6"
-                      calcMode="linear"
-                      repeatCount="indefinite" />
-              </circle>
-          </g>
-        </svg>
-      </div>
-    <!-- <p-progressSpinner class="ui-progress-spinner"></p-progressSpinner> -->
-    <!-- <span class="font-semibold justify-content-center">Cargando...</span> -->
-</div>
+

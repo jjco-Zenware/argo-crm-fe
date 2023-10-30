@@ -1,0 +1,51 @@
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import { DynamicDialogRef, DynamicDialogConfig } from 'primeng/dynamicdialog';
+
+@Component({
+  selector: 'app-c-detalle-opor',
+  templateUrl: './c-detalle-opor.component.html'
+
+})
+export class CDetalleOportunidadComponent implements OnInit,OnDestroy {
+
+    headerTitle: any;
+    desOportunidad: any;
+    iniOportunidad: any;
+    finOportunidad: any;
+    nomCliente: any;
+    monto: any;
+    moneda: any;
+    members: any;
+    tareas: any;
+    tareastotal: number = 0;
+    memberstotal: number = 0;
+
+    constructor(
+    public ref: DynamicDialogRef,
+    public config: DynamicDialogConfig
+    ){  }
+
+    ngOnInit(): void {
+    this.cargarData(this.config.data);
+    }
+
+    ngOnDestroy() { }
+
+    cargarData(data:any){
+        this.desOportunidad = data.description;
+        this.iniOportunidad = data.startDate;
+        this.finOportunidad = data.dueDate;
+        this.nomCliente = data.razonsocial;
+        this.monto = data.monto;
+        this.moneda = data.simbmoneda;
+        this.members = data.assignees;
+        this.tareas = data.taskList;
+        this.tareastotal = data.taskList.length;
+        this.memberstotal = data.assignees.length;
+    }
+
+    destroy() {
+    this.ref.close();
+    }
+
+}
