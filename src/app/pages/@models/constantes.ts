@@ -20,6 +20,9 @@ export const constantesLocalStorage:I_rptaDataLogin = {
   token: "",
   login: "",
   idusuario: 0,
+  estado: 0,
+  mensaje: "",
+  tipoacceso: ""
 }
 
 export const mensajesSpinner = {
@@ -32,7 +35,11 @@ export const mensajesSpinner = {
     msjProcesando: "Procesando, por favor espere...!",
   }
 
-  export const mensajesToast = {
+export const mensajesToast = {
     msgErrorGenerico: 'Lo sentimos ocurrio un error'
   }
 
+export const tipoAcceso = {
+  azure: 'A',
+  modulo: 'M'
+}

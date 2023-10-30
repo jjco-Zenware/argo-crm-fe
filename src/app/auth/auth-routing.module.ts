@@ -1,11 +1,12 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
-import { CLoginComponent } from './c-login/c-login.component';
+import { CAuthComponent } from './c-auth/c-auth.component';
+//import { CLoginComponent } from './c-login/c-login.component';
 
 const routes: Routes = [
   {
     path: '',
-    component: CLoginComponent
+    component: CAuthComponent
   }
 ];
 

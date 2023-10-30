@@ -11,9 +11,19 @@ export interface I_respuestaLogin {
 
 export interface I_rptaDataLogin {
     nombreUsuario: string;
-    token: string;
     login: string;
+    estado: number;
     idusuario: number;
+    mensaje: string;
+    token: string;
+    tipoacceso: string;
+}
+
+export interface I_Menu {
+    label:    string;
+    icon:    string;
+    routerLink: string;
+    items:    any;
 }
 
 export interface I_respuestaGeneral {

@@ -5,8 +5,9 @@ import { Subscription } from 'rxjs';
 import { LayoutService } from 'src/app/@core/service/app.layout.service';
 import { AuthService } from '../auth.service';
 import { MessageService } from 'primeng/api';
-import { constantesApp, constantesLocalStorage } from '@constantes';
+import { constantesApp } from '@constantes';
 import { LocalStorageService } from '@localStorage';
+import { I_rptaDataLogin } from '@interfaces';
 
 @Component({
   selector: 'app-c-login',
@@ -34,7 +35,6 @@ export class CLoginComponent implements OnInit, OnDestroy {
     this.blockedDocument = valor;
   }
 
-
   ngOnInit(): void {
     this.createFrm();
   }
@@ -53,56 +53,12 @@ export class CLoginComponent implements OnInit, OnDestroy {
   }
 
   validarLogin(): void {
-    //this.router.navigate(['/pages/oportunidades/dashboard'])
     this.setSpinner(true);
     this.mensajeSpinner = 'Validando Credenciales...!';
-    /*INICIO -- OPCIONAL USUARIO */
-    const paramLogin = {
-        loginUser : "demo",
-        claveUser: "demo"
-    }
 
-    console.log(this.frmDatos.getRawValue());
-
-    switch (this.frmDatos.getRawValue().loginUser) {
-        case 'paolo':{
-            constantesLocalStorage.idusuario = 3,
-            constantesLocalStorage.nombreUsuario = "Paolo Gambini"
-            break;
-        }
-        case 'roberto':{
-            constantesLocalStorage.idusuario = 4,
-            constantesLocalStorage.nombreUsuario = "Roberto Díaz"
-            break;
-        }
-        case 'ruben':{
-            constantesLocalStorage.idusuario = 6,
-            constantesLocalStorage.nombreUsuario = "Ruben Wong"
-            break;
-        }
-        case 'hector':{
-            constantesLocalStorage.idusuario = 2,
-            constantesLocalStorage.nombreUsuario = "Hector Bustamante"
-            break;
-        }
-    }
-    console.log('constantesLocalStorage.idusuario : ', constantesLocalStorage.idusuario);
-
-    const userSessionParam = {
-        nombreUsuario: constantesLocalStorage.nombreUsuario ,
-        login: this.frmDatos.getRawValue().loginUser,
-        token:"",
-        idusuario: constantesLocalStorage.idusuario
-    }
-    /*FIN -- OPCIONAL USUARIO */
-
-    const $validausuario = this.authService.validausuario(paramLogin)
-    //const $validausuario = this.authService.validausuario(this.frmDatos.getRawValue())
+    const $validausuario = this.authService.validausuario(this.frmDatos.getRawValue())
       .subscribe({
-        next: (rpta:any) => {
-            console.log('validarLogin' ,rpta);
-            this.setSpinner(false);
-
+        next: (rpta:I_rptaDataLogin) => {
           if(rpta.estado != 1){
             this.messageService.clear();
             this.messageService.add({
@@ -112,13 +68,13 @@ export class CLoginComponent implements OnInit, OnDestroy {
             })
             return;
           };
-          this.localStorage.setearLocalStorage(userSessionParam);
+
+          rpta.nombreUsuario = this.frmDatos.get('loginUser')?.value
+          this.localStorage.setearLocalStorage(rpta);
           this.router.navigate(['/pages/oportunidades/dashboard'])
         },
         error:(err)=>{
-          console.error('error : ',err);
           this.setSpinner(false);
-
           this.messageService.clear();
           this.messageService.add({
             severity: 'error',

@@ -9,6 +9,7 @@ import { DialogService } from 'primeng/dynamicdialog';
 import { HTTP_INTERCEPTORS } from '@angular/common/http';
 import { TokenInterceptor } from '../services/token-interceptor';
 import { MessageService } from 'primeng/api';
+import { AuthService } from '../auth/auth.service';
 
 
 @NgModule({
@@ -28,7 +29,8 @@ import { MessageService } from 'primeng/api';
       useClass: TokenInterceptor,
       multi: true
     },
-    MessageService
+    MessageService,
+    AuthService
   ]
 
 })
