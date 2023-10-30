@@ -1,22 +1,19 @@
 import { Component, OnDestroy } from '@angular/core';
 import { KanbanCard } from '@interfaces';
-import { Subscription } from 'rxjs';
 import { TaskService } from './service/task.service';
-import { constantesApp, constantesLocalStorage } from '@constantes';
+import { constantesApp, constantesLocalStorage, mensajesSpinner } from '@constantes';
 import { MessageService } from 'primeng/api';
 
 @Component({
-  templateUrl: './c-listaoportunidades.component.html',
-  styleUrls: ['./c-listaoportunidades.component.scss']
+  templateUrl: './c-listaoportunidades.component.html'
 })
 
 export class ListaoportunidadesComponent implements OnDestroy{
 
     //subscription: Subscription;
-
     lstOportunidad: KanbanCard[] = [];
-
     blockedDocument: boolean = false;
+    mensajeSpinner: string = "";
 
     setSpinner(valor: boolean) {
     this.blockedDocument = valor;
@@ -42,6 +39,7 @@ export class ListaoportunidadesComponent implements OnDestroy{
 
     cargarOportunidades(){
         this.setSpinner(true);
+        this.mensajeSpinner = mensajesSpinner.msjRecuperaLista
         const objeto = {
             idusuario: constantesLocalStorage.idusuario
           }
@@ -49,7 +47,6 @@ export class ListaoportunidadesComponent implements OnDestroy{
             .subscribe({
                 next: (rpta:any) => {
                     this.setSpinner(false);
-                    //console.log("rpta OportunidadesLista : ", rpta);
                     this.categorize(rpta);
                 },
                 error:(err)=>{

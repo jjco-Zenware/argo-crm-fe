@@ -6,6 +6,7 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 
 import { ListatareasRoutingModule } from './listatareas-routing.module';
 import { ListatareasService } from './service/listatareas.service';
+import { SharedAppModule } from 'src/app/shared/shared-App.module';
 
 @NgModule({
     imports: [
@@ -14,6 +15,7 @@ import { ListatareasService } from './service/listatareas.service';
         SharedprimeNgModule,
         ReactiveFormsModule,
         FormsModule,
+        SharedAppModule
       ],
     declarations: [
         ListatareasComponent

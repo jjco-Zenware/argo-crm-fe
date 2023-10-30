@@ -7,10 +7,10 @@ import { MsalModule } from '@azure/msal-angular';
 import { AuthRoutingModule } from './auth-routing.module';
 //import { CLoginComponent } from './c-login/c-login.component';
 import { AuthService } from './auth.service';
+import { SharedAppModule } from '../shared/shared-App.module';
 import { CAuthComponent } from './c-auth/c-auth.component';
 import { CAuthClaveComponent } from './c-auth-clave/c-auth-clave.component';
 import { CAuthUsuarioComponent } from './c-auth-usuario/c-auth-usuario.component';
-
 
 
 @NgModule({
@@ -27,6 +27,7 @@ import { CAuthUsuarioComponent } from './c-auth-usuario/c-auth-usuario.component
     FormsModule,
     ReactiveFormsModule,
     SharedprimeNgModule,
+    SharedAppModule,
     MsalModule
   ],
   providers:[

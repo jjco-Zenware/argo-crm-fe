@@ -25,6 +25,20 @@ export const constantesLocalStorage:I_rptaDataLogin = {
   tipoacceso: ""
 }
 
+export const mensajesSpinner = {
+    msjRecuperaLista: "Recuperando listado",
+    msjRecuperaRegistro: "Recuperando registro",
+    msjGuardar: "Guardando registro...!",
+    msjActualizar: "Actualizando registro...!",
+    msjInactivar: "Eliminando registro...!",
+    msjActivar: "Activando registro...!",
+    msjProcesando: "Procesando, por favor espere...!",
+  }
+
+export const mensajesToast = {
+    msgErrorGenerico: 'Lo sentimos ocurrio un error'
+  }
+
 export const tipoAcceso = {
   azure: 'A',
   modulo: 'M'

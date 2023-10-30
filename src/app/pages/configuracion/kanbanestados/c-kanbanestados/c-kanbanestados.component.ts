@@ -4,7 +4,7 @@ import { DialogService } from 'primeng/dynamicdialog';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 
 import { KanbanList } from '@interfaces';
-import { constantesApp, constantesLocalStorage } from '@constantes';
+import { constantesApp, constantesLocalStorage, mensajesSpinner } from '@constantes';
 import { ListaKanbanService } from '../service/listakanban.service';
 
 @Component({
@@ -25,6 +25,10 @@ export class CKanbanestadosComponent {
     listId:any;
 
     //isEditar: boolean = true;
+    blockedDocument: boolean = false;
+    mensajeSpinner: string = "";
+
+
 
     constructor(
       public dialogService: DialogService,
@@ -35,6 +39,10 @@ export class CKanbanestadosComponent {
     ) {
         this.getListakanban();
      }
+
+    setSpinner(valor: boolean) {
+        this.blockedDocument = valor;
+    }
 
     ngOnInit(): void {
         //Agregar validaciones de formulario
@@ -54,14 +62,18 @@ export class CKanbanestadosComponent {
     }
 
     getListakanban(){
+        this.setSpinner(true);
+        this.mensajeSpinner = mensajesSpinner.msjRecuperaLista
         this.listaKanbanService.ListaKanban()
             .subscribe({
                 next: (rpta:any) => {
                     console.log("rpta getListakanban : ", rpta);
                     this.listaKanban = rpta;
+                    this.setSpinner(false);
                 },
                 error:(err)=>{
-                    console.error('error : ',err)
+                    console.error('error : ',err);
+                    this.setSpinner(false);
                     this.messageService.clear();
                     this.messageService.add({
                         severity: 'error',
@@ -86,42 +98,13 @@ export class CKanbanestadosComponent {
       }
 
     EditarKanban(data: any)  {
-
     this.registerForm.reset();
         console.log('EditarKanban...', data);
-
         this.headerTitle = data.title ;
         this.listId = data.listId;
             this.registerForm.get('title').setValue(data.title);
             this.registerForm.get('nroorden').setValue(data.nroorden);
-
         this.modalvisible = true;
-        // const ref = this.dialogService.open(CKanbanestadoDatoComponent, {
-        //   data: {
-        //     listId: data.listId,
-        //     idusuario: 1,
-        //     idtipoflujo: 1,
-        //     title: data.title,
-        //     nroorden: data.nroorden
-        //   },
-        //   header: 'Editar Kanban - ' + data.title,
-        //   width: '30%',
-        //   closable: true,
-        //   closeOnEscape: false
-        // });
-
-        // ref.onClose.subscribe((rpta: any) => {
-        //   console.log("alianza modal : ", rpta)
-        //   if (rpta)
-        //   {
-        //     this.messageService.add({
-        //       severity: rpta.severity,
-        //       detail: rpta.detail
-        //     });
-        //     lbProceso = true;
-        //     this.getData() ;
-        //   }
-        // });
     }
 
     guardar() {
@@ -133,6 +116,7 @@ export class CKanbanestadosComponent {
         //Verdadero si todos los campos están llenos
         if(this.submitted)
         {
+            this.mensajeSpinner = mensajesSpinner.msjGuardar;
             const objeto = {
                 idlista: this.listId,
                 idusuario: constantesLocalStorage.idusuario,

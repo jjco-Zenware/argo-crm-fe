@@ -7,6 +7,7 @@ import { HttpClientModule } from '@angular/common/http';
 import { KanbanestadosRoutingModule } from './kanbanestados-routing.module';
 import { CKanbanestadosComponent } from './c-kanbanestados/c-kanbanestados.component';
 import { ListaKanbanService } from './service/listakanban.service';
+import { SharedAppModule } from 'src/app/shared/shared-App.module';
 
 
 @NgModule({
@@ -19,7 +20,8 @@ import { ListaKanbanService } from './service/listakanban.service';
     ReactiveFormsModule,
     FormsModule,
     SharedprimeNgModule,
-    HttpClientModule
+    HttpClientModule,
+    SharedAppModule
   ],
   providers: [ListaKanbanService]
 })

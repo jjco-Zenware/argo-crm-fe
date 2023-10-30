@@ -1,13 +1,10 @@
-<p-card>
-    <div class="text-900 font-semibold text-lg mt-1 mb-3 border-bottom-1 surface-border py-3">
+
+    <div class="mb-1 border-bottom-1 surface-border py-3 flex justify-content-between">
         <span class="text-900 text-xl font-semibold">Listado de Clientes</span>
+        <div class="justify-content-end p-2 -mt-2">
+            <button pButton label="Nuevo Cliente" icon="pi pi-folder" class="btn-primary" (click)="NuevoCliente()"></button>
+        </div>
     </div>
-    <!-- <div class="col-4 -mt-2">
-        <span class="p-fluid">
-            <p-dropdown class="w-full" [options]="Clientes" placeholder="Seleccionar Cliente" optionLabel="razonsocial"
-        optionValue="idcliente"  (onChange)="getContactos($event.value)" ></p-dropdown>
-        </span>
-    </div> -->
     <p-table #dt1 [value]="listaClientes" [rows]="10" [rowHover]="true" responsiveLayout="stack" [breakpoint]="'960px'" [tableStyle]="{'min-width': '50rem'}"
         [paginator]="true" [showCurrentPageReport]="true" [resizableColumns]="true" [rowsPerPageOptions]="[10,25,50]"
         responsiveLayout="scroll" currentPageReportTemplate="Mostrando del {first} al {last} de {totalRecords} Registros">
@@ -109,14 +106,7 @@
             </tr>
         </ng-template>
     </p-table>
-    <ng-template pTemplate="footer">
-        <div class="p-fluid p-formgrid grid">
-            <div class="field col-2">
-                <button pButton label="Nuevo Registro" class="btn-primary" (click)="NuevoCliente()"></button>
-            </div>
-        </div>
-    </ng-template>
-</p-card>
+
 
 <!-- <p-dialog [(visible)]="modalvisible" [modal]="true" [closeOnEscape]="false" showEffect="fade" [style]="{width: '45vw'}" [breakpoints]="{'960px': '85vw'}" >
     <p-header class="text-900"> {{ headerTitle }} </p-header>
@@ -305,49 +295,7 @@
     acceptButtonStyleClass="p-button p-button-info surface-border" rejectButtonStyleClass="p-button p-button-outlined surface-border text-900 "></p-confirmDialog>
 <p-toast></p-toast>
 
-<div class="progress-spinner" *ngIf="blockedDocument">
-    <div class="spinner-container bg-dark">
-        <span>Cargando... </span>
-        <svg width="30" height="30" viewBox="0 0 45 45" xmlns="http://www.w3.org/2000/svg" stroke="#fff">
-          <g fill="none" fill-rule="evenodd" transform="translate(1 1)" stroke-width="2">
-              <circle cx="22" cy="22" r="6" stroke-opacity="0">
-                  <animate attributeName="r"
-                      begin="1.5s" dur="3s"
-                      values="6;22"
-                      calcMode="linear"
-                      repeatCount="indefinite" />
-                  <animate attributeName="stroke-opacity"
-                      begin="1.5s" dur="3s"
-                      values="1;0" calcMode="linear"
-                      repeatCount="indefinite" />
-                  <animate attributeName="stroke-width"
-                      begin="1.5s" dur="3s"
-                      values="2;0" calcMode="linear"
-                      repeatCount="indefinite" />
-              </circle>
-              <circle cx="22" cy="22" r="6" stroke-opacity="0">
-                  <animate attributeName="r"
-                      begin="3s" dur="3s"
-                      values="6;22"
-                      calcMode="linear"
-                      repeatCount="indefinite" />
-                  <animate attributeName="stroke-opacity"
-                      begin="3s" dur="3s"
-                      values="1;0" calcMode="linear"
-                      repeatCount="indefinite" />
-                  <animate attributeName="stroke-width"
-                      begin="3s" dur="3s"
-                      values="2;0" calcMode="linear"
-                      repeatCount="indefinite" />
-              </circle>
-              <circle cx="22" cy="22" r="8">
-                  <animate attributeName="r"
-                      begin="0s" dur="1.5s"
-                      values="6;1;2;3;4;5;6"
-                      calcMode="linear"
-                      repeatCount="indefinite" />
-              </circle>
-          </g>
-        </svg>
-      </div>
-</div>
+<app-c-progress-spinner *ngIf="blockedDocument" [IS_mensaje]="mensajeSpinner"></app-c-progress-spinner>
+
+
+

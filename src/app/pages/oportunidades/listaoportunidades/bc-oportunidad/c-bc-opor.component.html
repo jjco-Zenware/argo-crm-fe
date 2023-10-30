@@ -1,0 +1,124 @@
+
+<div class="justify-content-between">
+    <div class="px-3">
+        <div class="col-12 flex border-1 surface-border border-round -mb-2 bg-blue-50">
+            <div class="col-6">
+                <div class="py-0">
+                    <i class="pi pi-user text-primary text-1xl"></i>
+                    <span class="font-semibold text-900 text-lg ml-3">Cliente</span>
+                    <label for="start" class="font-semibold text-600 ml-3" pTooltip="Cliente"> XXXXXXXXXXXXXX </label>
+                </div>
+                <div class="py-0">
+                    <i class="pi pi-user text-primary text-1xl"></i>
+                    <span class="font-semibold text-900 text-lg ml-3">Descripción Oportunidad</span>
+                    <label for="start" class="font-semibold text-600 ml-3" pTooltip="Descripción"> XXXXXXXXXXXXXX </label>
+                </div>
+                <div class="py-0">
+                    <i class="pi pi-calendar text-primary text-1xl"></i>
+                    <span class="font-semibold text-900 text-lg ml-3">Fecha BC</span>
+                    <label for="start" class="font-semibold text-600 ml-3" pTooltip="Fecha"> 00/00/0000 </label>
+                </div>
+                <div class="py-0">
+                    <i class="pi pi-user text-primary text-1xl"></i>
+                    <span class="font-semibold text-900 text-lg ml-3">Autor</span>
+                    <label for="start" class="font-semibold text-600 ml-3" pTooltip="Cliente"> Autor de BC </label>
+                </div>
+            </div>
+            <div class="col-6">
+                <div class="py-0">
+                    <i class="pi pi-user text-primary text-1xl"></i>
+                    <span class="font-semibold text-900 text-lg ml-3">Nº Business Case</span>
+                    <label for="start" class="font-semibold text-600 ml-3" pTooltip="Cliente"> XXXXXXXXXXXXXX </label>
+                </div>
+                <div class="py-0">
+                    <i class="pi pi-user text-primary text-1xl"></i>
+                    <span class="font-semibold text-900 text-lg ml-3">Zenware ID</span>
+                    <label for="start" class="font-semibold text-600 ml-3" pTooltip="Cliente"> XXXXXXXXXXXXXX </label>
+                </div>
+                <div class="py-0">
+                    <i class="pi pi-user text-primary text-1xl"></i>
+                    <span class="font-semibold text-900 text-lg ml-3">Moneda</span>
+                    <label for="start" class="font-semibold text-600 ml-3" pTooltip="Cliente"> xxx </label>
+                </div>
+                <div class="py-0">
+                    <i class="pi pi-user text-primary text-1xl"></i>
+                    <span class="font-semibold text-900 text-lg ml-3">Propuestas o Cotizaciones ligadas a BC</span>
+                    <label for="start" class="font-semibold text-600 ml-3" pTooltip="Cliente"> XXXXXXXXXXXXXX </label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 flex -mt-1">
+        <div class="col-3 pl-0 border-1 surface-border border-round mr-1">
+            <div class="surface-border ml-3 border-round-md flex flex-column gap-3">
+                <div class="flex flex-column gap-1">
+                    <div (click)="teamFilter(team)" *ngFor="let team of teams" class="flex justify-content-between align-items-center border-1 border-transparent border-round-md p-3 cursor-pointer hover:surface-hover" [ngClass]="{'bg-primary-50 border-primary-100':selectedTeam === team.title }">
+                        <div class="flex align-items-center gap-3 ml-2">
+                            <div style="width:8px;height:8px;" class="border-round" [class]="team.badgeClass"></div>
+                            <span>{{team.title}}</span>
+                        </div>
+                        <div class="flex gap-2 align-items-center">
+                            <i *ngIf="selectedTeam === team.title" class="pi pi-chevron-right text-primary"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-9 border-1 surface-border border-round mr-7">
+            <div class="flex align-items-center h-3rem bg-primary-50 border-primary-100 border-1 border-round px-3">
+                <div style="width:8px;height:8px;" class="border-round border-bottom-1" [class]="selectedTeamColor"></div>
+                <span class="font-semibold text-900 ml-2 text-lg">{{selectedTeam}}</span>
+            </div>
+            <div class="surface-border border-round-md h-28rem overflow-y-auto mt-2">
+                <div *ngFor="let member of filteredTeamMembers" class="grid grid-nogutter align-items-center p-2 border-round border-1 surface-border text-700 hover:text-color">
+                    <div class="col-4">
+                        <div class="flex align-items-center gap-3">
+                            <div class="flex flex-column flex-wrap">
+                                <span class="font-medium">{{member.name}}</span>
+                                <span class="text-sm">{{member.title}}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-7">
+                        <div class="flex justify-content-between gap-5 flex-1">
+                            <div class="flex flex-column" style="flex-basis: 100%;">
+                                <label class="font-medium">{{ member.taskCount}}</label>
+                                <span class="text-sm">Q</span>
+                            </div>
+                            <div class="flex flex-column" style="flex-basis: 100%;">
+                                <span class="font-medium">{{member.doneCount}}</span>
+                                <span class="text-sm">PC Uni</span>
+                            </div>
+                            <div class="flex flex-column" style="flex-basis: 100%;">
+                                <span class="font-medium">{{member.sprintCount}}</span>
+                                <span class="text-sm">PC Tot</span>
+                            </div>
+                            <div class="flex flex-column" style="flex-basis: 100%;">
+                                <span class="font-medium">{{member.onProjectsCount}}</span>
+                                <span class="text-sm">Margen</span>
+                            </div>
+                            <div class="flex flex-column" style="flex-basis: 100%;">
+                                <span class="font-medium">{{member.onProjectsCount}}</span>
+                                <span class="text-sm">PV Uni</span>
+                            </div>
+                            <div class="flex flex-column" style="flex-basis: 100%;">
+                                <span class="font-medium">{{member.onProjectsCount}}</span>
+                                <span class="text-sm">PV Tot</span>
+                            </div>
+                            <div class="flex flex-column" style="flex-basis: 100%;">
+                                <span class="font-medium">{{member.onProjectsCount}}</span>
+                                <span class="text-sm">Profit</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-1">
+                        <div class="flex justify-content-end">
+                            <button pButton pRipple icon="pi pi-pencil" class="p-button-text p-button-rounded text-900 text-blue-600"></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

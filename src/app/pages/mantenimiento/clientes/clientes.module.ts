@@ -6,6 +6,7 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { ClienteRoutingModule } from './clientes-routing.module';
 import { ClientesComponent } from './c-clientes.component';
 import { MantenimientoService } from '../service/mantenimiento.service';
+import { SharedAppModule } from 'src/app/shared/shared-App.module';
 
 
 
@@ -15,7 +16,8 @@ import { MantenimientoService } from '../service/mantenimiento.service';
         ClienteRoutingModule,
         SharedprimeNgModule,
         ReactiveFormsModule,
-        FormsModule
+        FormsModule,
+        SharedAppModule
       ],
     declarations: [
         ClientesComponent

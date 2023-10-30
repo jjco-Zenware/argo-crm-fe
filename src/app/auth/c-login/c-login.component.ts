@@ -17,8 +17,10 @@ import { I_rptaDataLogin } from '@interfaces';
 export class CLoginComponent implements OnInit, OnDestroy {
   $listSubcription: Subscription[] = [];
   frmDatos!: FormGroup;
-  isLoading: boolean = false;
   rememberMe: boolean = false;
+
+  blockedDocument: boolean = false;
+  mensajeSpinner: string = ""
 
   constructor(
     private fb: FormBuilder,
@@ -28,6 +30,10 @@ export class CLoginComponent implements OnInit, OnDestroy {
     private authService: AuthService,
     private localStorage: LocalStorageService
   ) {}
+
+  setSpinner(valor: boolean) {
+    this.blockedDocument = valor;
+  }
 
   ngOnInit(): void {
     this.createFrm();
@@ -47,13 +53,13 @@ export class CLoginComponent implements OnInit, OnDestroy {
   }
 
   validarLogin(): void {
-    this.isLoading = true;
+    this.setSpinner(true);
+    this.mensajeSpinner = 'Validando Credenciales...!';
 
     const $validausuario = this.authService.validausuario(this.frmDatos.getRawValue())
       .subscribe({
         next: (rpta:I_rptaDataLogin) => {
           if(rpta.estado != 1){
-            this.isLoading = false;
             this.messageService.clear();
             this.messageService.add({
               severity: 'error',
@@ -62,12 +68,13 @@ export class CLoginComponent implements OnInit, OnDestroy {
             })
             return;
           };
+
           rpta.nombreUsuario = this.frmDatos.get('loginUser')?.value
           this.localStorage.setearLocalStorage(rpta);
-          this.isLoading = false;
           this.router.navigate(['/pages/oportunidades/dashboard'])
         },
         error:(err)=>{
+          this.setSpinner(false);
           this.messageService.clear();
           this.messageService.add({
             severity: 'error',

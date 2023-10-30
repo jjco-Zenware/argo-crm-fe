@@ -1,3 +1,5 @@
+<app-c-progress-spinner *ngIf="blockedDocument" [IS_mensaje]="mensajeSpinner"></app-c-progress-spinner>
+
 <div class="h-screen flex flex-column bg-cover" style="background: url('assets/layout/images/pages/login-bg.jpg')">
     <div class="align-self-center mt-auto mb-auto">
         <div class="text-center z-5 flex flex-column border-1 border-round-md surface-border surface-card px-3">
@@ -16,7 +18,7 @@
                     <i class="pi pi-key"></i>
                     <input type="password" class="w-full" formControlName="claveUser" pInputText placeholder="Contraseña" />
                 </span>
-                <button pButton pRipple class="w-full my-3 px-3" style="background-color: #03A9F4" label="Iniciar Sesión" [loading]="isLoading" (click)="validarLogin()"></button>
+                <button pButton pRipple class="w-full my-3 px-3" style="background-color: #03A9F4" label="Iniciar Sesión" (click)="validarLogin()"></button>
             </div>
         </form>
         </div>

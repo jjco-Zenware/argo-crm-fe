@@ -4,12 +4,11 @@ import { DialogService } from 'primeng/dynamicdialog';
 
 import { Users } from '@interfaces';
 import { MantenimientoService } from '../service/mantenimiento.service';
-import { constantesApp } from '@constantes';
+import { constantesApp, mensajesSpinner } from '@constantes';
 
 @Component({
   selector: 'app-contactos',
-  templateUrl: './c-preventa.component.html',
-  styleUrls: ['./c-preventa.component.scss']
+  templateUrl: './c-preventa.component.html'
 })
 
 export class PreventaComponent {
@@ -24,10 +23,7 @@ export class PreventaComponent {
     idCliente: any;
 
     blockedDocument: boolean = false;
-
-    setSpinner(valor: boolean) {
-    this.blockedDocument = valor;
-    }
+    mensajeSpinner: string = "";
 
     constructor(
         public dialogService: DialogService,
@@ -37,10 +33,16 @@ export class PreventaComponent {
         this.listapreventas();
     }
 
+    setSpinner(valor: boolean) {
+    this.blockedDocument = valor;
+    }
+
     ngOnInit(): void {  }
 
     listapreventas() {
         this.setSpinner(true);
+        this.mensajeSpinner = mensajesSpinner.msjRecuperaLista
+
         this.mantenimientoService.ListaPreventas().subscribe({
             next: (rpta: any) => {
             console.info('nelistapreventast : ', rpta);

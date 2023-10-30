@@ -11,6 +11,8 @@ import { SharedprimeNgModule } from '@primeNgModule';
 import { CKanbanListComponent } from './c-kanban-list/c-kanban-list.component';
 import { MemberService } from './service/member.service';
 import { MessageService } from 'primeng/api';
+import { OnlyNumberPipe } from '../../pipes/ruc-case-pipe';
+import { SharedAppModule } from 'src/app/shared/shared-App.module';
 
 
 @NgModule({
@@ -19,14 +21,15 @@ import { MessageService } from 'primeng/api';
         FormsModule,
         KanbanAppRoutingModule,
         SharedprimeNgModule,
-        ReactiveFormsModule
-
+        ReactiveFormsModule,
+        SharedAppModule,
     ],
     declarations: [
         CKanbanAppComponent,
         CKanbanListComponent,
         CKanbanSidebarComponent,
         CKanbanCardComponent,
+        OnlyNumberPipe,
     ],
     exports: [
         CKanbanAppComponent,
