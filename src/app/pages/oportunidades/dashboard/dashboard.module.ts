@@ -4,7 +4,7 @@ import { CommonModule } from '@angular/common';
 import { DashboardRoutingModule } from './dashboard-routing.module';
 import { CDashboardComponent } from './c-dashboard.component';
 import { SharedprimeNgModule } from '@primeNgModule';
-import { CanvasJSAngularChartsModule } from '@canvasjs/angular-charts';
+//mport { CanvasJSAngularChartsModule } from '@canvasjs/angular-charts';
 import { CTareaComponent } from './c-tarea/c-tarea.component';
 import { ReactiveFormsModule } from '@angular/forms';
 import { HttpClientModule } from '@angular/common/http';
@@ -25,7 +25,7 @@ import { SharedAppModule } from 'src/app/shared/shared-App.module';
     CommonModule,
     DashboardRoutingModule,
     SharedprimeNgModule,
-    CanvasJSAngularChartsModule,
+    //CanvasJSAngularChartsModule,
     ReactiveFormsModule,
     HttpClientModule,
     KnobModule,

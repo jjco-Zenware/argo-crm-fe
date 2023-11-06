@@ -3,7 +3,8 @@
         <span class="text-900 font-semibold mt-3 pl-2 text-lg" tooltipPosition="top">{{list.title}}</span>
     </div>
     <div class="mb-3 w-full mt-2 flex">
-        <button pButton pRipple label="Nueva Oportunidad" icon="pi pi-plus font-semibold" class="justify-content-center font-semibold w-full border-round" (click)="insertCard()" *ngIf="list.listId === '1'"></button>
+        <button pButton pRipple label="Nueva Oportunidad" icon="pi pi-plus font-semibold" class="justify-content-center font-semibold p-button-outlined w-full border-round"
+        (click)="insertCard()" *ngIf="list.listId === '1'"></button>
     </div>
     <div [id]="list.listId" class="flex flex-column gap-5 overflow-y-auto  mt-4 scrollable kanban-list" cdkDropList (cdkDropListDropped)="dropCard($event)"
         (cdkDropListEntered)="insertHeight($event)" (cdkDropListExited)="removeHeight($event)" [cdkDropListData]="list.cards" [cdkDropListConnectedTo]="listIds"

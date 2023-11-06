@@ -1,21 +1,28 @@
 
-    <div class="mb-1 border-bottom-1 surface-border py-3 flex justify-content-between">
+    <!-- <div class="mb-1 border-bottom-1 surface-border py-3 flex justify-content-between">
         <span class="text-900 text-xl font-semibold">Listado de Clientes</span>
         <div class="justify-content-end p-2 -mt-2">
             <button pButton label="Nuevo Cliente" icon="pi pi-folder" class="btn-primary" (click)="NuevoCliente()"></button>
         </div>
-    </div>
+    </div> -->
     <p-table #dt1 [value]="listaClientes" [rows]="10" [rowHover]="true" responsiveLayout="stack" [breakpoint]="'960px'" [tableStyle]="{'min-width': '50rem'}"
         [paginator]="true" [showCurrentPageReport]="true" [resizableColumns]="true" [rowsPerPageOptions]="[10,25,50]"
         responsiveLayout="scroll" currentPageReportTemplate="Mostrando del {first} al {last} de {totalRecords} Registros">
-    <ng-template pTemplate="caption">
-
-    </ng-template>
+        <ng-template pTemplate="caption">
+            <div class="mb-1 border-bottom-1 surface-border py-3 flex justify-content-between">
+                <span class="text-900 text-xl font-semibold">Lista de Clientes</span>
+                <div class="justify-content-end p-2 -mt-2">
+                    <button (click)="NuevoCliente()" pButton
+                        class="p-button-outlined w-full sm:w-auto flex-order-0 sm:flex-order-1" icon="pi pi-user-plus"
+                        label="Nuevo Cliente"></button>
+                </div>
+            </div>
+        </ng-template>
         <ng-template pTemplate="header">
             <tr>
                 <th style="width: 40px;" class="surface-200">
                     <div class="flex justify-content-between align-items-center">
-
+                        N°
                     </div>
                 </th>
                 <th style="min-width: 12rem" class="surface-200">
