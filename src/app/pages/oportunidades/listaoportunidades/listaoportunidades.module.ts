@@ -10,8 +10,9 @@ import { ListaoportunidadesComponent } from './c-listaoportunidades.component';
 import { TaskService } from './service/task.service';
 import { ClistaOporComponent} from './lista/c-lista-opor.component';
 import { SharedAppModule } from 'src/app/shared/shared-App.module';
-import { CDetalleOportunidadComponent } from './detalle-oportunidad/c-detalle-opor.component';
-import { CBusinessOportunidadComponent } from './bc-oportunidad/c-bc-opor.component';
+import { CDetalleOportunidadComponent } from './modal-oportunidad/m-detalle-opor.component';
+import { CBusinessOportunidadComponent } from './c-bc-oportunidad/c-bc-opor.component';
+import { CCotizaOportunidadComponent } from './c-ct-opotunidad/c-ct-opor.component';
 
 
 @NgModule({
@@ -28,7 +29,8 @@ import { CBusinessOportunidadComponent } from './bc-oportunidad/c-bc-opor.compon
         ListaoportunidadesComponent,
         ClistaOporComponent,
         CDetalleOportunidadComponent,
-        CBusinessOportunidadComponent
+        CBusinessOportunidadComponent,
+        CCotizaOportunidadComponent
     ],
     exports: [
         ListaoportunidadesComponent,

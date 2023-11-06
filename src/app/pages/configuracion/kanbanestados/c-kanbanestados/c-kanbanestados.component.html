@@ -1,23 +1,24 @@
 
-    <div class="mb-1 border-bottom-1 surface-border py-3 flex justify-content-between">
-        <span class="text-900 text-xl font-semibold">Estados de las Oportunidades</span>
-        <div class="justify-content-end p-2 -mt-2">
-            <button pButton label="Nuevo Estado" icon="pi pi-folder" class="btn-primary" (click)="getRegistro()"></button>
-        </div>
-    </div>
-
-    <!-- <div class="text-900 font-semibold text-lg mt-1 mb-3 border-bottom-1 surface-border py-3">
-        <span class="text-900 text-xl font-semibold">Estados de las Oportunidades</span>
-    </div> -->
-
     <p-table #dt1 [value]="listaKanban" [rows]="10" [rowHover]="true" responsiveLayout="stack" [breakpoint]="'960px'" [tableStyle]="{'min-width': '50rem'}"
         [paginator]="true" [showCurrentPageReport]="true" [resizableColumns]="true" [rowsPerPageOptions]="[10,25,50]"
         responsiveLayout="scroll">
+
+        <ng-template pTemplate="caption">
+            <div class="mb-1 border-bottom-1 surface-border py-3 flex justify-content-between">
+                <span class="text-900 text-xl font-semibold">Estados de las Oportunidades</span>
+                <div class="justify-content-end p-2 -mt-2">
+                    <button (click)="getRegistro()" pButton
+                        class="p-button-outlined w-full sm:w-auto flex-order-0 sm:flex-order-1" icon="pi pi-folder"
+                        label="Nuevo Estado"></button>
+                </div>
+            </div>
+        </ng-template>
+
         <ng-template pTemplate="header" let-columns>
             <tr>
                 <th style="width: 40px;" class="surface-200">
                     <div class="flex justify-content-between align-items-center">
-
+                        N°
                     </div>
                 </th>
                 <th class="surface-200">
@@ -59,7 +60,7 @@
                 <td style="text-align: start;">
                     <button pButton pRipple type="button" icon="pi pi-pencil" pTooltip="Editar" tooltipPosition="left" class="p-button-rounded p-button-text mr-2 -mt-2" (click)="EditarKanban(data)">
                     </button>
-                    <button pButton pRipple type="button" icon="pi pi-sort-alt" pTooltip="Activar/Desactivar" class="p-button-rounded p-button-text mr-2 -mt-2 text-red-500" (click)="deleteKanban(data,0)">
+                    <button pButton pRipple type="button" icon="pi pi-sort-alt" pTooltip="Activar/Desactivar" tooltipPosition="left" class="p-button-rounded p-button-text mr-2 -mt-2 text-red-500" (click)="deleteKanban(data,0)">
                     </button>
                 </td>
             </tr>

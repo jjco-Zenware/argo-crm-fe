@@ -12,10 +12,11 @@ import { LocalStorageService } from '@localStorage';
 export class AppTopbarComponent {
 
     @ViewChild('menuButton') menuButton!: ElementRef;
-
     @ViewChild('mobileMenuButton') mobileMenuButton!: ElementRef;
-
     @ViewChild('searchInput') searchInput!: ElementRef;
+
+    activeItem!: number;
+    nomUsuario: string = '';
 
     constructor(public layoutService: LayoutService, public el: ElementRef,
         private confirmationService: ConfirmationService,
@@ -24,8 +25,7 @@ export class AppTopbarComponent {
         this.nomUsuario = constantesLocalStorage.nombreUsuario;
     }
 
-    activeItem!: number;
-    nomUsuario: string = '';
+
 
     model: MegaMenuItem[] = [
         {
