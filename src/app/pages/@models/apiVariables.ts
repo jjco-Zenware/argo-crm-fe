@@ -6,6 +6,7 @@ const controllerLogin: string = webApi+'Login';
 const controllerSeguridad: string = webApi+'Seguridad';
 const controllerCRM: string = webApi+'Crm';
 const controllerMain: string = webApi+'Main';
+const controllerComercial: string = webApi+'Comercial';
 
 export const constantesApiWeb = {
     validausuario: controllerLogin + '/validausuario',
@@ -48,4 +49,8 @@ export const constantesApiWeb = {
     kanbanListaPreVenta: controllerCRM + '/listaruserpreventa',
     nuevaReunion: controllerCRM + '/reunionnew',
     listarReunion: controllerCRM + '/reunionlistar/',
+
+    prcCotizacion: controllerComercial + '/cotizacionprc',
+    lstCotizacion: controllerComercial + '/cotizacionoportunidadlist/',
+
 }

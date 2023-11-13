@@ -1,9 +1,10 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { DynamicDialogRef, DynamicDialogConfig } from 'primeng/dynamicdialog';
-import { TaskService } from '../service/task.service';
-import { Moneda } from '@interfaces';
+import { Cotizacion, CotizacionItem, Moneda } from '@interfaces';
 import { constantesApp } from '@constantes';
 import { MessageService } from 'primeng/api';
+import { OportunidadService } from '../service/oportunidad.service';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 
 @Component({
   selector: 'app-c-ct-opor',
@@ -34,22 +35,16 @@ export class CCotizaOportunidadComponent implements OnInit,OnDestroy {
     idmonedaItem!: string;
     descripcionItem: string = "";
 
-    Monedas: Moneda []=[];
+    headCliente!: string;
+    headDescrip!: string;
+    headMoneda!: string;
+    headFecha!: string;
 
-    constructor(
-        private messageService: MessageService,
-        public ref: DynamicDialogRef,
-        public config: DynamicDialogConfig,
-        private taskService: TaskService,
-    )
-    { }
+    lstMonedas: Moneda [] = [];
+    lstCotizacionItem: CotizacionItem[] = [];
+    lstCotizacion: Cotizacion[] = [];
+    frmDatos!: FormGroup;
 
-    ngOnInit(): void {
-        this.filteredCotizaItems = this.lstCotizaItems.filter(item => item.id === this.selectedCoti);
-    //this.cargarData(this.config.data);
-    }
-
-    ngOnDestroy() { }
 
     proveedores: any = [
         {
@@ -67,6 +62,29 @@ export class CCotizaOportunidadComponent implements OnInit,OnDestroy {
         {
             tidproveedor: 4,
             nomproveedor: 'Redes y Servicos'
+        }
+    ];
+
+    productos: any = [
+        {
+            idproducto: 1,
+            nomproducto: 'Hadrware'
+        },
+        {
+            idproducto: 2,
+            nomproducto: 'Software'
+        },
+        {
+            idproducto: 3,
+            nomproducto: 'Servicios'
+        },
+        {
+            idproducto: 4,
+            nomproducto: 'Capacitación'
+        },
+        {
+            idproducto: 5,
+            nomproducto: 'Otros'
         }
     ];
 
@@ -231,6 +249,34 @@ export class CCotizaOportunidadComponent implements OnInit,OnDestroy {
         },
     ]
 
+    constructor(
+        private messageService: MessageService,
+        public ref: DynamicDialogRef,
+        public config: DynamicDialogConfig,
+        private oportunidadservice: OportunidadService,
+        private fb: FormBuilder
+    )
+    { }
+
+    ngOnInit(): void {
+        this.createFrm();
+
+        this.filteredCotizaItems = this.lstCotizaItems.filter(item => item.id === this.selectedCoti);
+        this.cargarCabecera(this.config.data);
+        this.listaMonedas();
+        //console.log('this.config.data', this.config.data);
+    }
+
+    createFrm(){
+        this.frmDatos = this.fb.group({
+            idprod: [{ value: null, disabled: false }, [Validators.required]],
+            idmarca: [{ value: null, disabled: false }, [Validators.required]],
+            descripcion: [{ value: null, disabled: false }, [Validators.required]],
+        })
+      }
+
+    ngOnDestroy() { }
+
     cotizaFilter(team: any) {
         this.selectedCoti = team.id;
         this.selectedCoti_nom = team.title;
@@ -238,6 +284,7 @@ export class CCotizaOportunidadComponent implements OnInit,OnDestroy {
     }
 
     nvoCotizacion(){
+
         this.headerTitleProducto = "Nueva Cotización";
         this.filteredCotizaItems = [];
         this.cotizaVisible = true;
@@ -272,9 +319,9 @@ export class CCotizaOportunidadComponent implements OnInit,OnDestroy {
     }
 
     listaMonedas() {
-        this.taskService.obtenerMonedas().subscribe({
+        this.oportunidadservice.obtenerMonedas().subscribe({
             next: (rpta: any) => {
-            this.Monedas = rpta;
+            this.lstMonedas = rpta;
             },
             error: (err) => {
             console.info('error : ', err);
@@ -319,6 +366,13 @@ export class CCotizaOportunidadComponent implements OnInit,OnDestroy {
 
     destroy() {
     this.ref.close();
+    }
+
+    cargarCabecera(data: any){
+        this.headCliente= data.razonsocial;
+        this.headDescrip=data.description;
+        this.headMoneda= data.simbmoneda;
+        this.headFecha= data.startDate;
     }
 
 }

@@ -57,6 +57,7 @@ export class CKanbanSidebarComponent implements OnDestroy {
 
     cliente!: Cliente;
     clienteVisible: boolean = false;
+    personaNatural: boolean = false;
 
 
     @ViewChild('inputTitle') inputTitle!: ElementRef;
@@ -68,12 +69,28 @@ export class CKanbanSidebarComponent implements OnDestroy {
 
     blockedDocument: boolean = false;
 
-    registerForm:any= FormGroup;
+    registerFormContacto: any= FormGroup;
+    registerFormCliente: any= FormGroup;
     submitted = false;
     IdContacto: number = 0;
     errorMensaje: string = "";
     IdCliente: any;
     isLoading: boolean = false;
+
+    dropdownItemsTipPer = [
+        { name: 'Jurídica', code: 'J' },
+        { name: 'Natural', code: 'N' }
+    ];
+
+    dropdownItemsNac = [
+        { name: 'Extranjero', code: '0' },
+        { name: 'Nacional', code: '1' }
+    ];
+
+    dropdownItemsTipNro = [
+        { name: 'RUC', code: 'RUC' },
+        { name: 'DNI', code: 'DNI' }
+    ];
 
     constructor(
         public parent: CKanbanAppComponent,
@@ -84,11 +101,6 @@ export class CKanbanSidebarComponent implements OnDestroy {
         private formBuilder: FormBuilder,
         private utilitariosService: UtilitariosService
     ) {
-        this.listaAsignados();
-        this.listaClientes();
-        this.listaUsuarios();
-        this.listaMonedas();
-
         this.cardSubscription = this.kanbanService.selectedCard$.subscribe(
             (data) => {
                 this.card = data;
@@ -96,6 +108,7 @@ export class CKanbanSidebarComponent implements OnDestroy {
                 if(data.id == '0'){
                     this.disabledCli = false;
                     data.startDate = this.utilitariosService.obtenerFechaActualFormat();
+
                 }else{
                     this.disabledCli = true;
                     this.contacs = data.contactos!;
@@ -113,12 +126,66 @@ export class CKanbanSidebarComponent implements OnDestroy {
         );
     }
 
-    get f() { return this.registerForm.controls; }
+    get formContacto() { return this.registerFormContacto.controls; }
+    get formCliente() { return this.registerFormCliente.controls; }
+
+    ngOnInit(): void {
+        this.listaAsignados();
+        this.listaClientes();
+        this.listaUsuarios();
+        this.listaMonedas();
+
+        this.createFormContacto();
+        this.createFormCliente();
+    }
+
+    createFormContacto() {
+        //Agregar validaciones de formulario
+        this.registerFormContacto = this.formBuilder.group({
+        nombrecontacto: ['', [Validators.required]],
+        email: ['', [Validators.required, Validators.email]],
+        telefono: ['', [Validators.required]],
+        cargo: ['', [Validators.required]],
+        });
+    }
+
+    createFormCliente() {
+        //Agregar validaciones de formulario
+        this.registerFormCliente = this.formBuilder.group({
+        idrolpersona: [{ value: 'CLI', disabled: false }],
+        tipopersona :  [{ value: 'J', disabled: false }],
+        tipoalta : [{ value: 'NOR', disabled: false }],
+        indnacionalidad: [{ value: null, disabled: false }, [Validators.required]],
+        idpais: [{ value: '1', disabled: false }],
+        idtipodoc: [{ value: null, disabled: false }, [Validators.required]],
+        nrodocumento: [{ value: null, disabled: false }, [Validators.required]],
+        appaterno: [{ value: null, disabled: false }, [Validators.required]],
+        apmaterno: [{ value: null, disabled: false }, [Validators.required]],
+        apcasada: [{ value: null, disabled: false }],
+        nombres: [{ value: null, disabled: false }, [Validators.required]],
+        razonsocial: [{ value: null, disabled: false }, [Validators.required]],
+        nomcomercial: [{ value: null, disabled: false }],
+        direcresumen: [{ value: null, disabled: false }, [Validators.required]],
+        telefresumen: [{ value: null, disabled: false }],
+        email: ['', [Validators.required, Validators.email]],
+        paginaweb: [{ value: null, disabled: false }],
+        facebook: [{ value: null, disabled: false }],
+        youtube: [{ value: null, disabled: false }],
+        indmigrado :  [{ value: false, disabled: false }],
+        indestado:  [{ value: '1', disabled: false }],
+        indvig :  [{ value: true, disabled: false }],
+        fechareg: [{ value: new Date(), disabled: false }],
+        iduserreg : [{ value: 1, disabled: false }],
+        fechaact: [{ value: new Date(), disabled: false }],
+        iduseract: [{ value: 1, disabled: false }],
+        idpersona: [{ value: 0, disabled: false }],
+        });
+    }
 
     guardarContacto() {
         this.submitted = true;
         // deténgase aquí si el formulario no es válido
-        if (this.registerForm.invalid) {
+        if (this.registerFormContacto.invalid) {
             return;
         }
         //Verdadero si todos los campos están llenos
@@ -138,26 +205,16 @@ export class CKanbanSidebarComponent implements OnDestroy {
             this.formValue?.contactos?.unshift(this.contacto ={
                 idcontacto: this.IdContacto,
                 idcliente: this.IdCliente,
-                nombrecontacto : this.registerForm.value.nombrecontacto,
-                email : this.registerForm.value.email,
-                telefono: this.registerForm.value.telefono,
-                cargo:this.registerForm.value.cargo,
+                nombrecontacto : this.registerFormContacto.value.nombrecontacto,
+                email : this.registerFormContacto.value.email,
+                telefono: this.registerFormContacto.value.telefono,
+                cargo:this.registerFormContacto.value.cargo,
                 image: "ivanmagalhaes.png",
             });
             this.contactos.emit(this.formValue.contactos);
             this.contactoVisible=false;
         }
     }
-
-    ngOnInit() {
-        //Agregar validaciones de formulario
-        this.registerForm = this.formBuilder.group({
-        nombrecontacto: ['', [Validators.required]],
-        email: ['', [Validators.required, Validators.email]],
-        telefono: ['', [Validators.required]],
-        cargo: ['', [Validators.required]],
-        });
-      }
 
     ngOnDestroy() {
         this.cardSubscription.unsubscribe();
@@ -379,7 +436,7 @@ export class CKanbanSidebarComponent implements OnDestroy {
         }
 
         this.submitted = false;
-        this.registerForm.reset();
+        this.registerFormContacto.reset();
 
         this.listaContacInicial = this.formValue.contactos;
         console.log('lista contactos', this.listaContacInicial);
@@ -400,10 +457,10 @@ export class CKanbanSidebarComponent implements OnDestroy {
 
             //this.registerForm.get('idcontacto').setValue(contac.idcontacto);
             this.IdContacto = contac.idcontacto;
-            this.registerForm.get('nombrecontacto').setValue(contac.nombrecontacto);
-            this.registerForm.get('email').setValue(contac.email);
-            this.registerForm.get('telefono').setValue(contac.telefono);
-            this.registerForm.get('cargo').setValue(contac.cargo);
+            this.registerFormContacto.get('nombrecontacto').setValue(contac.nombrecontacto);
+            this.registerFormContacto.get('email').setValue(contac.email);
+            this.registerFormContacto.get('telefono').setValue(contac.telefono);
+            this.registerFormContacto.get('cargo').setValue(contac.cargo);
 
         }
         this.contactoVisible=true;
@@ -616,63 +673,79 @@ export class CKanbanSidebarComponent implements OnDestroy {
 
     /*INICIO PRC CLIENTE*/
     NuevoCliente()  {
-        this.cliente = {
-            apcasada:'',
-            appaterno:'',
-            apmaterno:'',
-            direcresumen:'',
-            email:'',
-            facebook:'',
-            fechaact: new Date(),
-            fechareg: new Date(),
-            idcliente: 0,
-            idpais:'1',
-            idrolpersona:"CLI",
-            idtipodoc  :"",
-            iduseract : 1,
-            iduserreg :  1,
-            indestado:  "1",
-            indmigrado :  false,
-            indnacionalidad :  '',
-            indvig :  true,
-            nombres :  "",
-            nomcomercial :  "",
-            nrodocumento : "",
-            paginaweb :  "",
-            razonsocial: "",
-            telefresumen :  "",
-            tipoalta : "NOR",
-            tipopersona :  "J",
-            youtube:   '',
-            idpersona: 0,
-        };
+        // this.cliente = {
+        //     apcasada:'',
+        //     appaterno:'',
+        //     apmaterno:'',
+        //     direcresumen:'',
+        //     email:'',
+        //     facebook:'',
+        //     fechaact: new Date(),
+        //     fechareg: new Date(),
+        //     idcliente: 0,
+        //     idpais:'1',
+        //     idrolpersona:"CLI",
+        //     idtipodoc  :"",
+        //     iduseract : 1,
+        //     iduserreg :  1,
+        //     indestado:  "1",
+        //     indmigrado :  false,
+        //     indnacionalidad :  '',
+        //     indvig :  true,
+        //     nombres :  "",
+        //     nomcomercial :  "",
+        //     nrodocumento : "",
+        //     paginaweb :  "",
+        //     razonsocial: "",
+        //     telefresumen :  "",
+        //     tipoalta : "NOR",
+        //     tipopersona :  "J",
+        //     youtube:   '',
+        //     idpersona: 0,
+        // };
+        //console.log('cambioTipoPer',this.registerFormCliente.get('tipopersona').value);
+        //this.formCliente.tipopersona === 'J';
+        //this.registerFormCliente.get('tipopersona').setValue('J');
+        this.cambioTipoPer('J');
         this.submitted = false;
         this.headerTitle= 'Nuevo Cliente' ;
-
         this.clienteVisible = true;
     }
 
-    dropdownItemsTipPer = [
-        { name: 'Jurídica', code: 'J' },
-        { name: 'Natural', code: 'N' }
-    ];
-
-    dropdownItemsNac = [
-        { name: 'Extranjero', code: '0' },
-        { name: 'Nacional', code: '1' }
-    ];
-
-    dropdownItemsTipNro = [
-        { name: 'RUC', code: 'RUC' },
-        { name: 'DNI', code: 'DNI' }
-    ];
-
     cambioTipoPer(dato: any) {
-        if (dato == 'J') {
-            this.cliente.tipopersona == 'J';
-        }else{
-            this.cliente.tipopersona == 'N';
-        }
+      if (dato === 'J') {
+        this.personaNatural = false;
+
+        this.registerFormCliente.get('razonsocial')?.clearValidators();
+        this.registerFormCliente.get('razonsocial')?.setValidators(Validators.required);
+        this.registerFormCliente.get('razonsocial')?.updateValueAndValidity();
+
+        this.registerFormCliente.get('nombres')?.clearValidators();
+        this.registerFormCliente.get('nombres')?.updateValueAndValidity();
+
+        this.registerFormCliente.get('appaterno')?.clearValidators();
+        this.registerFormCliente.get('appaterno')?.updateValueAndValidity();
+
+        this.registerFormCliente.get('apmaterno')?.clearValidators();
+        this.registerFormCliente.get('apmaterno')?.updateValueAndValidity();
+      }else{
+        this.personaNatural = true;
+
+        this.registerFormCliente.get('nombres')?.clearValidators();
+        this.registerFormCliente.get('nombres')?.setValidators(Validators.required);
+        this.registerFormCliente.get('nombres')?.updateValueAndValidity();
+
+        this.registerFormCliente.get('appaterno')?.clearValidators();
+        this.registerFormCliente.get('appaterno')?.setValidators(Validators.required);
+        this.registerFormCliente.get('appaterno')?.updateValueAndValidity();
+
+        this.registerFormCliente.get('apmaterno')?.clearValidators();
+        this.registerFormCliente.get('apmaterno')?.setValidators(Validators.required);
+        this.registerFormCliente.get('apmaterno')?.updateValueAndValidity();
+
+        this.registerFormCliente.get('razonsocial')?.clearValidators();
+        this.registerFormCliente.get('razonsocial')?.updateValueAndValidity();
+    }
     }
 
     cambioTipoDoc(dato: any) {
@@ -683,31 +756,27 @@ export class CKanbanSidebarComponent implements OnDestroy {
         }
     }
 
-    guardar(data: any) {
-        console.log(data);
+    guardarCliente() {
         this.submitted = true;
+        console.log('guardarCliente...', this.registerFormCliente.getRawValue());
 
         // deténgase aquí si el formulario no es válido
-        if (this.validarDatosCliente()) { return; }
+        if (this.registerFormCliente.invalid) {
+            console.log('deténgase aquí si el formulario no es válido');
+            return;
+        }
 
         //Verdadero si todos los campos están llenos
         if(this.submitted)
         {
-            this.cliente = data;
-            this.cliente.fechaact= new Date(),
-            this.cliente.fechareg= new Date(),
-            this.cliente.apcasada='',
-            this.cliente.iduseract=1,
-            this.cliente.idpersona = this.cliente.idcliente
-
-
-            this.kanbanService.prcClientes(this.cliente)
+            this.kanbanService.prcClientes(this.registerFormCliente.getRawValue())
                 .subscribe({
                 next: (rpta:any) => {
                     console.log("rpta prcClientes : ", rpta);
                     if (rpta.procesoSwitch == 0){
                         this.messageService.add({severity: 'success', detail: "Operación exitosa" });
                         this.listaClientes();
+                        this.clienteVisible = false;
                         }
                 },
                 error:(err)=>{
@@ -724,28 +793,28 @@ export class CKanbanSidebarComponent implements OnDestroy {
         }
     }
 
-    validarDatosCliente():boolean{
-        let _error = false;
-        if (this.cliente.tipopersona === null || this.cliente.tipopersona === ""){ _error = true; }
-        if (!_error && (this.cliente.indnacionalidad === "" || this.cliente.indnacionalidad === null)) { _error = true;}
-        if (!_error && (this.cliente.idtipodoc === "" || this.cliente.idtipodoc === null)){  _error = true; }
-        if (!_error && (this.cliente.nrodocumento === "" || this.cliente.nrodocumento === null)){  _error = true;}
+    // validarDatosCliente():boolean{
+    //     let _error = false;
+    //     if (this.cliente.tipopersona === null || this.cliente.tipopersona === ""){ _error = true; }
+    //     if (!_error && (this.cliente.indnacionalidad === "" || this.cliente.indnacionalidad === null)) { _error = true;}
+    //     if (!_error && (this.cliente.idtipodoc === "" || this.cliente.idtipodoc === null)){  _error = true; }
+    //     if (!_error && (this.cliente.nrodocumento === "" || this.cliente.nrodocumento === null)){  _error = true;}
 
-        if (this.cliente.tipopersona === 'N') {
-            if (!_error && (this.cliente.appaterno === "" || this.cliente.appaterno === null)){  _error = true; }
-            if (!_error && (this.cliente.apmaterno === "" || this.cliente.apmaterno === " ")) {  _error = true;  }
-            if ( !_error && (this.cliente.nombres === "" || this.cliente.nombres === " ")) { _error = true; }
-        }
+    //     if (this.cliente.tipopersona === 'N') {
+    //         if (!_error && (this.cliente.appaterno === "" || this.cliente.appaterno === null)){  _error = true; }
+    //         if (!_error && (this.cliente.apmaterno === "" || this.cliente.apmaterno === " ")) {  _error = true;  }
+    //         if ( !_error && (this.cliente.nombres === "" || this.cliente.nombres === " ")) { _error = true; }
+    //     }
 
-        if (this.cliente.tipopersona === 'J') {
-            if ( !_error && (this.cliente.razonsocial === "" || this.cliente.razonsocial === " ")) {  _error = true; }
-        }
+    //     if (this.cliente.tipopersona === 'J') {
+    //         if ( !_error && (this.cliente.razonsocial === "" || this.cliente.razonsocial === " ")) {  _error = true; }
+    //     }
 
-        if ( !_error && (this.cliente.direcresumen === "" || this.cliente.direcresumen === " ")) {  _error = true; }
-        if ( !_error && (this.cliente.telefresumen === "" || this.cliente.telefresumen === " ")) { _error = true; }
-        if ( !_error && (this.cliente.email === "" || this.cliente.email === " ")) {  _error = true; }
+    //     if ( !_error && (this.cliente.direcresumen === "" || this.cliente.direcresumen === " ")) {  _error = true; }
+    //     if ( !_error && (this.cliente.telefresumen === "" || this.cliente.telefresumen === " ")) { _error = true; }
+    //     if ( !_error && (this.cliente.email === "" || this.cliente.email === " ")) {  _error = true; }
 
-        return _error;
-    }
+    //     return _error;
+    // }
 }
 

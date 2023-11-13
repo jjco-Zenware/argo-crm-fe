@@ -1,21 +1,48 @@
-<div class="border-bottom-1 surface-border py-3 flex justify-content-between">
+<!-- <div class="border-bottom-1 surface-border py-3 flex justify-content-between">
     <span class="text-900 text-xl font-semibold">Listado de Contactos</span>
     <div class="justify-content-end p-2">
-        <button pButton label="Nuevo Contacto" icon="pi pi-folder" class="btn-primary" (click)="getRegistro()"></button>
+        <button pButton label="Nuevo Contacto" icon="pi pi-folder"
+        class="p-button-outlined w-full sm:w-auto flex-order-0 sm:flex-order-1 justify-content-center" (click)="getRegistro()"></button>
     </div>
 </div>
 
-<div class="col-4">
+<div class="col-3">
     <span class="p-fluid">
         <p-dropdown class="w-full" [options]="Clientes" placeholder="Seleccionar Cliente" optionLabel="razonsocial"
     optionValue="idcliente"  (onChange)="getContactos($event.value)" ></p-dropdown>
     </span>
 </div>
+
+<div class="text-900 font-semibold text-lg -mt-4 mb-3 border-bottom-1 surface-border py-3">
+    <span class="text-900 text-xl font-semibold">Lista de Tareas</span>
+</div>
+
+    <div class="p-fluid p-formgrid grid col-8 -mb-5 -mt-5">
+        <span class="p-fluid">
+            <p-dropdown class="w-full" [options]="Clientes" placeholder="Seleccionar Cliente" optionLabel="razonsocial"
+        optionValue="idcliente"  (onChange)="getContactos($event.value)" ></p-dropdown>
+        </span>
+    </div> -->
+
+
 <p-table #dt1 [value]="listaContacto" [rows]="10" [rowHover]="true" responsiveLayout="stack" [breakpoint]="'960px'" [tableStyle]="{'min-width': '50rem'}"
 [paginator]="true" [showCurrentPageReport]="true" [resizableColumns]="true" [rowsPerPageOptions]="[10,25,50]"
 responsiveLayout="scroll" currentPageReportTemplate="Mostrando {first} al {last} de {totalRecords} Registros">
 <ng-template pTemplate="caption">
-
+    <div class="mb-1 border-bottom-1 surface-border py-3 flex justify-content-between -mt-5">
+        <span class="text-900 text-xl font-semibold">Lista de Contactos</span>
+        <div class="justify-content-end p-2 -mt-2">
+            <button (click)="getRegistro()" pButton
+                class="p-button-outlined w-full sm:w-auto flex-order-0 sm:flex-order-1 justify-content-center" icon="pi pi-user-plus"
+                label="Nuevo Contacto"></button>
+        </div>
+    </div>
+    <div class="col-3">
+        <span class="p-fluid">
+            <p-dropdown class="w-full" [options]="Clientes" placeholder="Seleccionar Cliente" optionLabel="razonsocial"
+        optionValue="idcliente"  (onChange)="getContactos($event.value)" ></p-dropdown>
+        </span>
+    </div>
 </ng-template>
     <ng-template pTemplate="header">
         <tr>
@@ -118,7 +145,7 @@ responsiveLayout="scroll" currentPageReportTemplate="Mostrando {first} al {last}
 <p-dialog [(visible)]="modalvisible" [modal]="true" [closeOnEscape]="false" showEffect="fade" [style]="{width: '30vw'}" [breakpoints]="{'960px': '75vw'}" >
     <p-header class="text-900"> {{ headerTitle }} </p-header>
     <form [formGroup]="registerForm" (ngSubmit)="guardar()">
-        <div class="p-fluid py-4 border-bottom-1 border-top-1 surface-border mb-3">
+        <div class="p-fluid py-4 border-1 border-round bg-blue-50 p-3 surface-border mb-3">
             <div class="mb-3">
                 <label for="start">Nombre</label>
                 <input pInputText type="text" formControlName="nombrecontacto" id="nombrecontacto"/>

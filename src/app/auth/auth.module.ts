@@ -4,7 +4,7 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { HttpClientModule } from '@angular/common/http';
 import { MsalModule } from '@azure/msal-angular';
 import { AuthRoutingModule } from './auth-routing.module';
-//import { CLoginComponent } from './c-login/c-login.component';
+import { CLoginComponent } from './c-login/c-login.component';
 import { AuthService } from './auth.service';
 import { CAuthComponent } from './c-auth/c-auth.component';
 import { CAuthClaveComponent } from './c-auth-clave/c-auth-clave.component';
@@ -15,7 +15,7 @@ import { SharedprimeNgModule } from '@primeNgModule';
 
 @NgModule({
   declarations: [
-    //CLoginComponent,
+    CLoginComponent,
     CAuthUsuarioComponent,
     CAuthClaveComponent,
     CAuthComponent

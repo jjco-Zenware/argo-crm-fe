@@ -201,6 +201,7 @@ export interface Cliente {
     fechaact?: Date;
     iduseract?: number;
     idpersona?: number;
+    nomtipopersona?: string;
 }
 
 export interface Moneda {
@@ -262,3 +263,56 @@ export interface CasoNegocioProvItem{
     pventa: number;
 }
 
+export interface Cotizacion {
+    idcotiza: number;
+    idrequerimiento: number;
+    codtipodoc?: string;
+    idmoneda: number;
+    monto: number;
+    costo: number;
+    idproveedor: number;
+    fechaingreso ?: Date;
+    horaingreso ?: Date;
+    fechacompleto ?: Date;
+    horacompleto ?: Date;
+    fechaaprobacio?: Date;
+    horaaprobacion?: Date;
+    estado: string;
+    idusercompleto: number;
+    iduseraprueba: number;
+    idproveedor_original: number;
+    fechareg?: Date;
+    iduserreg?: number;
+    fechaact?: Date;
+    iduseract?: number;
+    tiempoentrega: number;
+    codformapago?: string;
+    validezoferta: number;
+    lugarentrega?: string;
+    observacion?: string;
+    garantia: number;
+    nrodocumentoadd?: string;
+    idusuario?: number;
+}
+
+export interface CotizacionItem{
+    idcotizaitem?: number;
+    idcotiza?: number;
+    idtipoprod?: number;
+    idprod?: number;
+    descripcion?: string;
+    cantidad?: number;
+    codunidad?: string;
+    preciocosto? : number;
+    descuento?:number;
+    margen? :number;
+    precioventa ?:number;
+    indvig ?:boolean;
+    iduserreg?:number;
+    fecreg ?:Date;
+    iduseract? :number;
+    fecact ?:Date;
+    coditem ?:string;
+    idmarca?: number;
+
+}

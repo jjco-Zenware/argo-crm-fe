@@ -1,8 +1,6 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { Moneda } from '@interfaces';
 import { MessageService } from 'primeng/api';
 import { DynamicDialogRef, DynamicDialogConfig } from 'primeng/dynamicdialog';
-import { TaskService } from '../service/task.service';
 
 @Component({
   selector: 'app-c-bc-opor',
@@ -19,8 +17,7 @@ export class CBusinessOportunidadComponent implements OnInit,OnDestroy {
     constructor(
     public ref: DynamicDialogRef,
     public config: DynamicDialogConfig,
-    private messageService: MessageService,
-        private taskService: TaskService,
+    private messageService: MessageService
     ){
 
     }

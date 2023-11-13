@@ -261,34 +261,34 @@
         </form>
 
         <p-dialog [(visible)]="contactoVisible" [modal]="true" [closeOnEscape]="false" showEffect="fade" [style]="{width: '20vw'}" [breakpoints]="{'960px': '75vw'}">
-            <p-header class="text-900 font-semibold"> {{ headerTitle }} </p-header>
+            <p-header class="text-900 font-semibold"> <i class="pi pi-user" style="margin-right: 10px;"></i>{{ headerTitle }} </p-header>
 
-                <form [formGroup]="registerForm" (ngSubmit)="guardarContacto()">
-                    <div class="p-fluid py-4 border-bottom-1 border-top-1 surface-border mb-3">
+                <form [formGroup]="registerFormContacto" (ngSubmit)="guardarContacto()">
+                    <div class="p-fluid py-4 border-1 surface-border mb-3 bg-blue-50 p-3 border-round">
                         <span [hidden]="true"> {{ IdContacto }} </span>
-                        <div class="mb-3">
-                            <label for="start">Nombre</label>
+                        <div class="mb-3 field">
+                            <label for="start" class="font-semibold">Nombre</label>
                             <input pInputText type="text" formControlName="nombrecontacto" id="nombrecontacto"/>
-                            <p class="text-red-600" *ngIf="submitted && f.nombrecontacto.errors">* Debe ingresar Nombre</p>
+                            <p class="text-red-600" *ngIf="submitted && formContacto.nombrecontacto.errors">* Debe ingresar Nombre</p>
 
                         </div>
-                        <div class="mb-3">
-                            <label for="email">Email</label>
+                        <div class="mb-3 field">
+                            <label for="email" class="font-semibold">Email</label>
                             <input pInputText type="email" formControlName="email" id="email" class="bg-white"/>
-                            <div *ngIf="submitted && f.email.errors" class="text-red-600">
-                                <div *ngIf="f.email.errors.required">Debe ingresar Email</div>
-                                <div *ngIf="f.email.errors.email">El correo electrónico no es válido</div>
+                            <div *ngIf="submitted && formContacto.email.errors" class="text-red-600">
+                                <div *ngIf="formContacto.email.errors.required">Debe ingresar Email</div>
+                                <div *ngIf="formContacto.email.errors.email">El correo electrónico no es válido</div>
                             </div>
                         </div>
-                        <div class="mb-3">
-                            <label htmlFor="cel1">Celular</label>
+                        <div class="mb-3 field">
+                            <label htmlFor="cel1" class="font-semibold">Celular</label>
                             <input pInputText type="text" formControlName="telefono" id="telefono" class="bg-white"/>
-                            <p class="text-red-600" *ngIf="submitted && f.telefono.errors">* Debe ingresar Celular</p>
+                            <p class="text-red-600" *ngIf="submitted && formContacto.telefono.errors">* Debe ingresar Celular</p>
                         </div>
-                        <div class=" mb-3">
-                            <label htmlFor="age1">Cargo</label>
+                        <div class="mb-3 field">
+                            <label htmlFor="age1" class="font-semibold">Cargo</label>
                             <input pInputText id="age1" type="text" formControlName="cargo" id="cargo"/>
-                            <p class="text-red-600" *ngIf="submitted && f.cargo.errors">* Debe ingresar Cargo</p>
+                            <p class="text-red-600" *ngIf="submitted && formContacto.cargo.errors">* Debe ingresar Cargo</p>
                         </div>
                     </div>
                     <div class="flex justify-content-end">
@@ -298,97 +298,107 @@
 
         </p-dialog>
 
-        <p-dialog [(visible)]="clienteVisible"[modal]="true" [closeOnEscape]="false" showEffect="fade" [style]="{width: '45vw'}" [breakpoints]="{'960px': '85vw'}" >
-            <p-header class="text-900"> {{ headerTitle }} </p-header>
-            <ng-template pTemplate="content">
+        <p-dialog [(visible)]="clienteVisible" [modal]="true" [closeOnEscape]="false" showEffect="fade" [style]="{width: '45vw'}" [breakpoints]="{'960px': '85vw'}" >
+            <p-header class="text-900"> <i class="pi pi-user" style="margin-right: 10px;"></i> {{ headerTitle }} </p-header>
 
-                <div class="p-fluid py-4 border-bottom-1 border-top-1 surface-border mb-3">
-                    <div class="flex -mt-2">
-                        <div class="col-6">
-                            <label for="start" class="font-semibold">Tipo Persona</label>
-                                <p-dropdown [options]="dropdownItemsTipPer" [(ngModel)]="cliente.tipopersona" optionLabel="name" placeholder="Seleccionar Persona"
-                                    [ngModelOptions]="{standalone: true}" optionValue="code" inputId="tipopersona" (onChange)="cambioTipoPer($event.value)"></p-dropdown>
-                        </div>
-                        <div class="col-6">
-                            <label for="start" class="font-semibold">Nacionalidad</label>
-                            <p-dropdown [options]="dropdownItemsNac" [(ngModel)]="cliente.indnacionalidad" optionLabel="name" placeholder="Seleccionar Nacionalidad"
-                                    [ngModelOptions]="{standalone: true}" optionValue="code" inputId="indnacionalidad"></p-dropdown>
-                            <small class="p-error" *ngIf="submitted && !cliente.indnacionalidad">Nacionalidad es requerido.</small>
-                        </div>
-                    </div>
-                    <div class="flex">
-                        <div class="col-6">
-                            <label for="start" class="font-semibold">Tipo Documento</label>
-                            <p-dropdown [options]="dropdownItemsTipNro" [(ngModel)]="cliente.idtipodoc" optionLabel="name" placeholder="Seleccionar Documento"
-                                    [ngModelOptions]="{standalone: true}" optionValue="code" inputId="idtipodoc" (onChange)="cambioTipoDoc($event.value)"></p-dropdown>
-                            <small class="p-error" *ngIf="submitted && !cliente.idtipodoc" id="idtipodoc">Tipo Documento es requerido.</small>
 
+                <form [formGroup]="registerFormCliente" (ngSubmit)="guardarCliente()">
+                    <div class="p-fluid py-4 border-1 border-round surface-border mb-3 bg-blue-50">
+                        <div class="flex -mt-2 h-7rem">
+                            <div class="col-6 field">
+                                <label class="font-semibold">Tipo Persona</label>
+                                    <p-dropdown [options]="dropdownItemsTipPer" formControlName="tipopersona" optionLabel="name" placeholder="Seleccionar Persona"
+                                        optionValue="code" (onChange)="cambioTipoPer($event.value)"></p-dropdown>
+                            </div>
+                            <div class="col-6 field">
+                                <label class="font-semibold">Nacionalidad</label>
+                                <p-dropdown [options]="dropdownItemsNac" formControlName="indnacionalidad" optionLabel="name" placeholder="Seleccionar Nacionalidad"
+                                        optionValue="code"></p-dropdown>
+                                <!-- <small class="p-error" *ngIf="submitted && !formCliente.indnacionalidad.requiered">Nacionalidad es requerido.</small> -->
+                                <p class="p-error" *ngIf="submitted && formCliente.indnacionalidad.errors">Nacionalidad es requerido.</p>
+                            </div>
                         </div>
-                        <div class="col-6">
-                            <label for="start" class="font-semibold">N° Documento</label>
-                            <input pInputText type="text" [(ngModel)]="cliente.nrodocumento" id="nrodocumento" maxlength="11"
-                                oninput="this.value=this.value.replace(/[^0-9]/g,'');"/>
-                                <small class="p-error" *ngIf="submitted && !cliente.nrodocumento">N° Documento es requerido.</small>
+                        <div class="flex h-7rem">
+                            <div class="col-6 field">
+                                <label class="font-semibold">Tipo Documento</label>
+                                <p-dropdown [options]="dropdownItemsTipNro" formControlName="idtipodoc" optionLabel="name" placeholder="Seleccionar Documento"
+                                    optionValue="code" (onChange)="cambioTipoDoc($event.value)"></p-dropdown>
+                                <p class="p-error" *ngIf="submitted && formCliente.idtipodoc.errors" >Tipo Documento es requerido.</p>
+                            </div>
+                            <div class="col-6 field">
+                                <label class="font-semibold">N° Documento</label>
+                                <input pInputText type="text" formControlName="nrodocumento" maxlength="11"
+                                    oninput="this.value=this.value.replace(/[^0-9]/g,'');"/>
+                                    <p class="p-error" *ngIf="submitted && formCliente.nrodocumento.errors">N° Documento es requerido.</p>
+                            </div>
                         </div>
-                    </div>
-                    <div class="flex" *ngIf="cliente.tipopersona == 'N'">
-                        <div class="col-4">
-                            <label for="start" class="font-semibold">Paterno</label>
-                            <input pInputText type="text" [(ngModel)]="cliente.appaterno" id="appaterno"/>
-                            <small class="p-error" *ngIf="submitted && !cliente.appaterno">Paterno es requerido.</small>
-                        </div>
-                        <div class="col-4">
-                            <label for="start" class="font-semibold">Materno</label>
-                            <input pInputText type="text" [(ngModel)]="cliente.apmaterno" id="apmaterno"/>
-                            <small class="p-error" *ngIf="submitted && !cliente.apmaterno">Materno es requerido.</small>
-                        </div>
-                        <div class="col-4">
-                            <label for="start" class="font-semibold">Nombre</label>
-                            <input pInputText type="text" [(ngModel)]="cliente.nombres" id="nombres"/>
-                            <small class="p-error" *ngIf="submitted && !cliente.nombres">Nombre es requerido.</small>
-                        </div>
-                    </div>
-                    <div class="flex" *ngIf="cliente.tipopersona == 'J'">
-                        <div class="col-6">
-                            <label for="start" class="font-semibold">Razón Social</label>
-                            <input pInputText type="text" [(ngModel)]="cliente.razonsocial" id="razonsocial"/>
-                            <small class="p-error" *ngIf="submitted && !cliente.razonsocial">Razón Social es requerido.</small>
-                        </div>
-                        <div class="col-6">
-                            <label for="start" class="font-semibold">Nombre Comercial</label>
-                            <input pInputText type="text" [(ngModel)]="cliente.nomcomercial" id="nomcomercial"/>
-                        </div>
-                    </div>
-                    <div class="flex">
-                        <div class="col-8">
-                            <label for="start" class="font-semibold">Dirección</label>
-                            <input pInputText type="text" [(ngModel)]="cliente.direcresumen" id="direcresumen"/>
-                            <small class="p-error" *ngIf="submitted && !cliente.direcresumen">Dirección es requerido.</small>
-                        </div>
-                        <div class="col-4">
-                            <label for="start" class="font-semibold">Telefono</label>
-                            <input pInputText type="text" [(ngModel)]="cliente.telefresumen" id="telefresumen"/>
-                        </div>
-                    </div>
-                    <div class="flex">
-                        <div class="col-6">
-                            <label for="start" class="font-semibold">Email</label>
-                            <input pInputText type="email" [(ngModel)]="cliente.email" id="email" class="bg-white" email="true">
-                            <small class="p-error" *ngIf="submitted && !cliente.email">Email es requerido.</small>
+                        <ng-container *ngIf="personaNatural ; else mostrarjuridico">
+                            <div class="flex h-7rem" >
+                                <div class="col-4 field">
+                                    <label for="start" class="font-semibold">Paterno</label>
+                                    <input pInputText type="text" formControlName="appaterno"/>
+                                    <p class="p-error" *ngIf="submitted && formCliente.appaterno.errors">Paterno es requerido.</p>
+                                </div>
+                                <div class="col-4 field">
+                                    <label for="start" class="font-semibold">Materno</label>
+                                    <input pInputText type="text" formControlName="apmaterno" />
+                                    <p class="p-error" *ngIf="submitted && formCliente.apmaterno.errors">Materno es requerido.</p>
+                                </div>
+                                <div class="col-4 field">
+                                    <label for="start" class="font-semibold">Nombre</label>
+                                    <input pInputText type="text" formControlName="nombres" />
+                                    <p class="p-error" *ngIf="submitted && formCliente.nombres.errors">Nombre es requerido.</p>
+                                </div>
+                            </div>
+                        </ng-container>
 
+                        <ng-template #mostrarjuridico>
+                            <div class="flex h-7rem">
+                                <div class="col-6 field">
+                                    <label for="start" class="font-semibold">Razón Social</label>
+                                    <input pInputText type="text" formControlName="razonsocial" />
+                                    <p class="p-error" *ngIf="submitted && formCliente.razonsocial.errors">Razón Social es requerido.</p>
+                                </div>
+                                <div class="col-6 field">
+                                    <label for="start" class="font-semibold">Nombre Comercial</label>
+                                    <input pInputText type="text" formControlName="nomcomercial" />
+                                </div>
+                            </div>
+                        </ng-template>
+                        <div class="flex h-6rem">
+                            <div class="col-8 field">
+                                <label for="start" class="font-semibold">Dirección</label>
+                                <input pInputText type="text" formControlName="direcresumen" />
+                                <p class="p-error" *ngIf="submitted && formCliente.direcresumen.errors">Dirección es requerido.</p>
+                            </div>
+                            <div class="col-4 field">
+                                <label for="start" class="font-semibold">Telefono</label>
+                                <input pInputText type="text" formControlName="telefresumen" />
+                            </div>
                         </div>
-                        <div class="col-6">
-                            <label for="start" class="font-semibold">Pagina Web</label>
-                            <input pInputText type="text" [(ngModel)]="cliente.paginaweb" id="paginaweb"/>
+                        <div class="flex h-7rem">
+                            <div class="col-6 field">
+                                <label for="start" class="font-semibold">Email</label>
+                                <input pInputText type="email" formControlName="email" >
+                                <!-- <small class="p-error" *ngIf="submitted && !cliente.email">Email es requerido.</small> -->
+                                <div *ngIf="submitted && formCliente.email.errors" class="p-error">
+                                    <div *ngIf="formCliente.email.errors.required">Debe ingresar Email</div>
+                                    <div *ngIf="formCliente.email.errors.email">El correo electrónico no es válido</div>
+                                </div>
+
+                            </div>
+                            <div class="col-6 field">
+                                <label for="start" class="font-semibold">Pagina Web</label>
+                                <input pInputText type="text" formControlName="paginaweb"/>
+                            </div>
                         </div>
                     </div>
-                </div>
+                    <div class="flex justify-content-end">
+                        <button pButton icon="pi pi-save" label="Grabar" type="submit" class="p-button-primary"></button>
+                    </div>
+                </form>
 
-            </ng-template>
 
-            <ng-template pTemplate="footer">
-                <button pButton icon="pi pi-save" label="Grabar" type="submit" (click)="guardar(cliente)" class="p-button-primary"></button>
-            </ng-template>
         </p-dialog>
         <p-toast></p-toast>
     </ng-template>

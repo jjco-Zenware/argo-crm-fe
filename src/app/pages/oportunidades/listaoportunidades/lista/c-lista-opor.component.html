@@ -1,5 +1,5 @@
 
-    <div class="text-900 font-semibold text-lg mt-1 mb-3 border-bottom-1 surface-border py-3">
+    <div class="text-900 font-semibold text-lg mb-3 border-bottom-1 surface-border py-3 -mt-4">
         <span class="text-900 text-xl font-semibold">Listado de Oportunidades</span>
     </div>
 
@@ -86,17 +86,13 @@
                 </td>
                 <td>
                     <div class="flex align-items-center m:justify-content-end">
-                        <button pButton pRipple type="button" icon="pi pi-eye" pTooltip="ver Detalle" class="p-button-rounded p-button-text z-3 ml-auto sm:ml-0" (click)="onVer(data)"></button>
-                        <button pButton pRipple type="button" icon="pi pi-shopping-cart" pTooltip="Business Case" class="p-button-rounded p-button-text z-3 ml-auto sm:ml-0" (click)="businessCase($event, data)"></button>
-                        <button pButton pRipple type="button" icon="pi pi-money-bill" pTooltip="Cotización" class="p-button-rounded p-button-text z-3 ml-auto sm:ml-0" (click)="cotizacion($event, data)"></button>
+                        <button pButton pRipple type="button" icon="pi pi-eye" tooltipPosition="left" pTooltip="ver Detalle" class="p-button-rounded p-button-text z-3 ml-auto sm:ml-0" (click)="onVer(data)"></button>
+                        <button pButton pRipple type="button" icon="pi pi-shopping-cart" tooltipPosition="left" pTooltip="Business Case" class="p-button-rounded p-button-text z-3 ml-auto sm:ml-0" (click)="businessCase($event, data)"></button>
+                        <button pButton pRipple type="button" icon="pi pi-money-bill" tooltipPosition="left" pTooltip="Cotización" class="p-button-rounded p-button-text z-3 ml-auto sm:ml-0" (click)="cotizacion($event, data)"></button>
 
                         <button *ngIf="data.acciones" pButton pRipple type="button" icon="pi pi-ellipsis-v" class="p-button-rounded p-button-text z-3 ml-auto sm:ml-0" (click)="toggleMenu($event, data)"></button>
                         <p-tieredMenu #menu [model]="menuItems" appendTo="body" [popup]="true"></p-tieredMenu>
                     </div>
-                </td>
-                <td style="text-align: start;">
-                    <!-- <button pButton pRipple type="button" icon="pi pi-pencil" pTooltip="Editar" tooltipPosition="left" class="p-button-rounded p-button-text mr-2 -mt-2" (click)="EditarKanban(data)">
-                    </button> -->
                 </td>
             </tr>
         </ng-template>
@@ -177,7 +173,7 @@
     </p-dialog> -->
 
     <p-dialog [(visible)]="modalvisible" [modal]="true" [closeOnEscape]="false" showEffect="fade" [style]="{width: '40vw'}" [breakpoints]="{'900px': '90vw'}" >
-        <p-header class="text-800 text-white-alpha-90"> {{ headerTitleAccion}} </p-header>
+        <p-header class="text-800"> {{ headerTitleAccion}} </p-header>
         <ng-template pTemplate="content">
             <div class="p-fluid py-4 border-bottom-1 border-top-1 surface-border mb-3">
                 <div class="flex -mt-2">

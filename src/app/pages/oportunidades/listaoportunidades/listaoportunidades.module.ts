@@ -7,7 +7,7 @@ import { InputNumberModule } from 'primeng/inputnumber';
 
 import { ListaoportunidadesRoutingModule } from './listaoportunidades-routing.module';
 import { ListaoportunidadesComponent } from './c-listaoportunidades.component';
-import { TaskService } from './service/task.service';
+import { OportunidadService } from './service/oportunidad.service';
 import { ClistaOporComponent} from './lista/c-lista-opor.component';
 import { SharedAppModule } from 'src/app/shared/shared-App.module';
 import { CDetalleOportunidadComponent } from './modal-oportunidad/m-detalle-opor.component';
@@ -36,6 +36,6 @@ import { CCotizaOportunidadComponent } from './c-ct-opotunidad/c-ct-opor.compone
         ListaoportunidadesComponent,
         ClistaOporComponent
     ],
-    providers: [TaskService]
+    providers: [OportunidadService]
   })
   export class ListaoportunidadesModule { }
