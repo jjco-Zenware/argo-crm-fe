@@ -3,7 +3,7 @@ import {  MenuItem, MessageService } from 'primeng/api';
 import {  KanbanCard } from '@interfaces';
 import { Menu } from 'primeng/menu';
 import { constantesApp, constantesLocalStorage } from '@constantes';
-import { TaskService } from '../service/task.service';
+import { OportunidadService } from '../service/oportunidad.service';
 import { CDetalleOportunidadComponent } from '../modal-oportunidad/m-detalle-opor.component';
 import { DialogService } from 'primeng/dynamicdialog';
 import { CBusinessOportunidadComponent } from '../c-bc-oportunidad/c-bc-opor.component';
@@ -40,7 +40,7 @@ export class ClistaOporComponent implements OnInit {
 
     constructor(
         private messageService: MessageService,
-        private taskService: TaskService,
+        private oportunidadService: OportunidadService,
         public dialogService: DialogService,
         ) {
       }
@@ -91,7 +91,7 @@ export class ClistaOporComponent implements OnInit {
             idoportunidad: this.oportunidad.id
         }
 
-        this.taskService.procesarTrx(objeto).subscribe({
+        this.oportunidadService.procesarTrx(objeto).subscribe({
             next: (rpta: any) => {
                 console.log('prcReunion', rpta);
                 if (rpta.procesoSwitch == "0") {
@@ -119,7 +119,7 @@ export class ClistaOporComponent implements OnInit {
         const objeto = {
             idusuario: constantesLocalStorage.idusuario
           }
-        this.taskService.OportunidadesLista(objeto)
+        this.oportunidadService.OportunidadesLista(objeto)
             .subscribe({
                 next: (rpta:any) => {
                     this.cardList = rpta;

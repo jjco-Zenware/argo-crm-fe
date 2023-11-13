@@ -1,6 +1,6 @@
 import { Component, OnDestroy } from '@angular/core';
 import { KanbanCard } from '@interfaces';
-import { TaskService } from './service/task.service';
+import { OportunidadService } from './service/oportunidad.service';
 import { constantesApp, constantesLocalStorage, mensajesSpinner } from '@constantes';
 import { MessageService } from 'primeng/api';
 
@@ -19,7 +19,7 @@ export class ListaoportunidadesComponent implements OnDestroy{
     this.blockedDocument = valor;
     }
 
-    constructor(private messageService: MessageService,private taskService: TaskService) {
+    constructor(private messageService: MessageService,private oportunidadService: OportunidadService) {
         this.cargarOportunidades();
         //this.subscription = this.taskService.taskSource$.subscribe(data => this.categorize(data));
     }
@@ -34,7 +34,7 @@ export class ListaoportunidadesComponent implements OnDestroy{
     }
 
     showDialog() {
-        this.taskService.showDialog('Create Task', true);
+        this.oportunidadService.showDialog('Create Task', true);
     }
 
     cargarOportunidades(){
@@ -43,7 +43,7 @@ export class ListaoportunidadesComponent implements OnDestroy{
         const objeto = {
             idusuario: constantesLocalStorage.idusuario
           }
-        this.taskService.OportunidadesLista(objeto)
+        this.oportunidadService.OportunidadesLista(objeto)
             .subscribe({
                 next: (rpta:any) => {
                     this.setSpinner(false);

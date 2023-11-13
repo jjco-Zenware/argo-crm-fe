@@ -1,48 +1,55 @@
 <div class="justify-content-between">
     <div class="px-3">
-        <div class="col-12 flex border-1 surface-border border-round -mb-2 bg-blue-50">
-            <div class="col-6">
-                <div class="py-0">
-                    <i class="pi pi-user text-primary text-1xl"></i>
-                    <span class="font-semibold text-900 text-lg ml-3">Cliente</span>
-                    <label for="start" class="font-semibold text-600 ml-3" pTooltip="Cliente"> XXXXXXXXXXXXXX </label>
+        <div class="col-12 border-1 surface-border border-round -mb-2 bg-blue-50">
+            <div class="flex">
+                <div class="col-6">
+                    <div class="py-0">
+                        <i class="pi pi-user text-primary text-1xl"></i>
+                        <span class="font-semibold text-900 text-lg ml-3">Cliente</span>
+                        <label for="start" class="font-semibold text-600 ml-3"> {{this.headCliente | uppercase}} </label>
+                    </div>
+                    <div class="py-0">
+                        <i class="pi pi-calendar text-primary text-1xl"></i>
+                        <span class="font-semibold text-900 text-lg ml-3">Fecha BC</span>
+                        <label for="start" class="font-semibold text-600 ml-3"> {{this.headFecha | uppercase}} </label>
+                    </div>
+                    <div class="py-0">
+                        <i class="pi pi-user text-primary text-1xl"></i>
+                        <span class="font-semibold text-900 text-lg ml-3">Autor</span>
+                        <label for="start" class="font-semibold text-600 ml-3"> Autor de BC </label>
+                    </div>
                 </div>
-                <div class="py-0">
-                    <i class="pi pi-user text-primary text-1xl"></i>
-                    <span class="font-semibold text-900 text-lg ml-3">Descripción Oportunidad</span>
-                    <label for="start" class="font-semibold text-600 ml-3" pTooltip="Descripción"> XXXXXXXXXXXXXX </label>
-                </div>
-                <div class="py-0">
-                    <i class="pi pi-calendar text-primary text-1xl"></i>
-                    <span class="font-semibold text-900 text-lg ml-3">Fecha BC</span>
-                    <label for="start" class="font-semibold text-600 ml-3" pTooltip="Fecha"> 00/00/0000 </label>
-                </div>
-                <div class="py-0">
-                    <i class="pi pi-user text-primary text-1xl"></i>
-                    <span class="font-semibold text-900 text-lg ml-3">Autor</span>
-                    <label for="start" class="font-semibold text-600 ml-3" pTooltip="Cliente"> Autor de BC </label>
+                <div class="col-6">
+                    <div class="py-0">
+                        <i class="pi pi-user text-primary text-1xl"></i>
+                        <span class="font-semibold text-900 text-lg ml-3">Nº Business Case</span>
+                        <label for="start" class="font-semibold text-600 ml-3"> XXXXXXXXXXXXXX </label>
+                    </div>
+                    <div class="py-0">
+                        <i class="pi pi-user text-primary text-1xl"></i>
+                        <span class="font-semibold text-900 text-lg ml-3">Zenware ID</span>
+                        <label for="start" class="font-semibold text-600 ml-3" > XXXXXXXXXXXXXX </label>
+                    </div>
+                    <div class="py-0">
+                        <i class="pi pi-dollar text-primary text-1xl"></i>
+                        <span class="font-semibold text-900 text-lg ml-3">Moneda</span>
+                        <label for="start" class="font-semibold text-600 ml-3"> {{this.headMoneda | uppercase}} </label>
+                    </div>
+                    <!-- <div class="py-0">
+                        <i class="pi pi-user text-primary text-1xl"></i>
+                        <span class="font-semibold text-900 text-lg ml-3">Propuestas o Cotizaciones ligadas a BC</span>
+                        <label for="start" class="font-semibold text-600 ml-3" pTooltip="Cliente"> XXXXXXXXXXXXXX </label>
+                    </div> -->
                 </div>
             </div>
-            <div class="col-6">
-                <div class="py-0">
-                    <i class="pi pi-user text-primary text-1xl"></i>
-                    <span class="font-semibold text-900 text-lg ml-3">Nº Business Case</span>
-                    <label for="start" class="font-semibold text-600 ml-3" pTooltip="Cliente"> XXXXXXXXXXXXXX </label>
+            <div class="py-0 ml-3 -mt-3">
+                <div class="flex ">
+                    <i class="pi pi-ellipsis-h text-primary text-1xl"></i>
+                    <span class="font-semibold text-900 text-lg ml-3">Descripción Oportunidad</span>
                 </div>
-                <div class="py-0">
-                    <i class="pi pi-user text-primary text-1xl"></i>
-                    <span class="font-semibold text-900 text-lg ml-3">Zenware ID</span>
-                    <label for="start" class="font-semibold text-600 ml-3" pTooltip="Cliente"> XXXXXXXXXXXXXX </label>
-                </div>
-                <div class="py-0">
-                    <i class="pi pi-user text-primary text-1xl"></i>
-                    <span class="font-semibold text-900 text-lg ml-3">Moneda</span>
-                    <label for="start" class="font-semibold text-600 ml-3" pTooltip="Cliente"> xxx </label>
-                </div>
-                <div class="py-0">
-                    <i class="pi pi-user text-primary text-1xl"></i>
-                    <span class="font-semibold text-900 text-lg ml-3">Propuestas o Cotizaciones ligadas a BC</span>
-                    <label for="start" class="font-semibold text-600 ml-3" pTooltip="Cliente"> XXXXXXXXXXXXXX </label>
+                <div class="ml-5">
+                    <label for="start" class="font-semibold text-600"> {{this.headDescrip | uppercase }} </label>
+
                 </div>
             </div>
         </div>
@@ -66,7 +73,7 @@
                             <span>{{team.title}}</span>
                         </div>
                         <div class="flex gap-2 align-items-center">
-                            <i class="pi pi-eye cursor-pointer text-blue-600" style="margin-left: 20px;" pTooltip="Editar Cotización" tooltipPosition="right" (click)="editCotizacion(team)" ></i>
+                            <i class="pi pi-pencil cursor-pointer text-blue-600" style="margin-left: 20px;" pTooltip="Editar Cotización" tooltipPosition="right" (click)="editCotizacion(team)" ></i>
                             <i *ngIf="selectedCoti === team.id" class="pi pi-chevron-right text-primary"></i>
                         </div>
                     </div>
@@ -138,85 +145,89 @@
         </div>
     </p-header>
     <ng-template pTemplate="content">
-        <div class="p-fluid py-2 border-1 surface-border border-round mb-2 bg-blue-50">
-            <div class="flex -mt-2">
-                <div class="col-3">
-                    <label for="start" class="font-semibold">N° Cotización</label>
-                    <input pInputText type="text" class="mt-1" [(ngModel)]="preUnitario"/>
+        <form action="">
+            <div class="p-fluid py-2 border-1 surface-border border-round bg-blue-50">
+                <div class="flex -mt-2 field h-6rem" >
+                    <div class="col-3 ">
+                        <label for="start" class="font-semibold">N° Cotización</label>
+                        <input pInputText type="text" class="mt-1" [(ngModel)]="preUnitario"/>
+                    </div>
+                    <div class="col-3 ">
+                        <label for="start" class="block text-900 font-semibold">Fecha</label>
+                        <span class="p-input-icon-left w-full mt-1" style="height: 3.5rem;">
+                            <p-calendar name="startDate" dataType="string" dateFormat="dd/mm/yy" [showTime]="false" [showIcon]="true" [required]="true" inputId="start"
+                            inputStyleClass="w-full cursor-pointer"></p-calendar>
+                        </span>
+                    </div>
+                    <div class="col-3 ">
+                        <label for="start" class="font-semibold">Aprobar</label>
+                        <div class="mt-3">
+                            <p-checkbox name="group1" value="Berlin" id="ny"></p-checkbox>
+                        </div>
+                    </div>
                 </div>
-                <div class="col-3">
-                    <label for="start" class="block text-900 font-semibold">Fecha</label>
-                    <span class="p-input-icon-left w-full mt-1" style="height: 3.5rem;">
-                        <p-calendar name="startDate" dataType="string" dateFormat="dd/mm/yy" [showTime]="false" [showIcon]="true" [required]="true" inputId="start"
-                        inputStyleClass="w-full cursor-pointer"></p-calendar>
-                    </span>
-                </div>
-                <div class="col-3">
-                    <label for="start" class="font-semibold">Aprobar</label>
-                    <div class="mt-3">
-                        <p-checkbox name="group1" value="Berlin" id="ny"></p-checkbox>
+                <div class="flex -mt-4 ">
+                    <div class="col-6">
+                        <label for="start" class="block text-900 font-semibold">Proveedor</label>
+                        <div class="mt-1">
+                            <p-dropdown [options]="proveedores" [(ngModel)]="idProveedor" optionLabel="nomproveedor" optionValue="idproveedor"
+                            [ngModelOptions]="{standalone: true}"></p-dropdown>
+                        </div>
+                    </div>
+                    <div class="col-3">
+                        <label for="start" class="block text-900 font-semibold">Moneda</label>
+                        <div class="mt-1">
+                            <p-dropdown [options]="lstMonedas" [(ngModel)]="idmonedaItem" optionLabel="desmoneda"
+                            [ngModelOptions]="{standalone: true}" optionValue="idmoneda" ></p-dropdown>
+                        </div>
                     </div>
                 </div>
             </div>
-            <div class="flex -mt-4">
-                <div class="col-6">
-                    <label for="start" class="block text-900 font-semibold">Proveedor</label>
-                    <div class="mt-1">
-                        <p-dropdown [options]="proveedores" [(ngModel)]="idProveedor" optionLabel="nomproveedor" optionValue="idproveedor"
-                        [ngModelOptions]="{standalone: true}"></p-dropdown>
-                    </div>
+            <div class="p-fluid">
+                <div class="flex align-items-center mt-3 ml-2">
+                    <span class="font-semibold text-900 text-lg">Listado de Items</span>
+                    <i class="pi pi-plus-circle cursor-pointer text-blue-600" style="margin-left: 20px;" pTooltip="Nueva Item" (click)="nvoItem()" tooltipPosition="right" ></i>
                 </div>
-                <div class="col-3">
-                    <label for="start" class="block text-900 font-semibold">Moneda</label>
-                    <div class="mt-1">
-                        <p-dropdown [options]="Monedas" [(ngModel)]="idmonedaItem" optionLabel="desmoneda"
-                        [ngModelOptions]="{standalone: true}" optionValue="idmoneda" ></p-dropdown>
-                    </div>
-                </div>
+                <p-table [value]="filteredCotizaItems" class="ml-2" [tableStyle]="{ 'min-width': '50rem', 'min-height':'10rem'}" [scrollable]="true">
+                    <ng-template pTemplate="header">
+                        <tr>
+                            <th class="surface-200">Producto</th>
+                            <th class="surface-200">Marca</th>
+                            <th class="surface-200">Descripción</th>
+                            <th class="surface-200">Q</th>
+                            <th class="surface-200">PCU</th>
+                            <th class="surface-200">PCT</th>
+                            <th class="surface-200">MAR%</th>
+                            <th class="surface-200">PVU</th>
+                            <th class="surface-200">PVT</th>
+                            <th class="surface-200">PFT</th>
+                            <th class="surface-200"></th>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="body" let-product>
+                        <tr>
+                            <td>{{ product.title }}</td>
+                            <td>{{ product.name }}</td>
+                            <td>{{ product.onProjectsCount }}</td>
+                            <td>{{ product.taskCount }}</td>
+                            <td>{{ product.taskCount }}</td>
+                            <td>{{ product.onProjectsCount }}</td>
+                            <td>{{ product.taskCount }}</td>
+                            <td>{{ product.taskCount }}</td>
+                            <td>{{ product.taskCount }}</td>
+                            <td>{{ product.onProjectsCount }}</td>
+                            <td>
+                                <div class="flex justify-content-end">
+                                    <button pButton pRipple icon="pi pi-pencil" pTooltip="Editar Item" tooltipPosition="left" (click)="editItem(product)" class="p-button-text p-button-rounded text-900 text-blue-600"></button>
+                                </div>
+                            </td>
+                        </tr>
+                    </ng-template>
+                </p-table>
             </div>
-        </div>
-        <div class="p-fluid">
-            <div class="flex align-items-center mt-3 ml-2">
-                <span class="font-semibold text-900 text-lg">Listado de Items</span>
-                <i class="pi pi-plus-circle cursor-pointer text-blue-600" style="margin-left: 20px;" pTooltip="Nueva Item" (click)="nvoItem()" tooltipPosition="right" ></i>
-            </div>
-            <p-table [value]="filteredCotizaItems" class="ml-2" [tableStyle]="{ 'min-width': '50rem', 'min-height':'10rem'}" [scrollable]="true">
-                <ng-template pTemplate="header">
-                    <tr>
-                        <th class="surface-200">Producto</th>
-                        <th class="surface-200">Marca</th>
-                        <th class="surface-200">Descripción</th>
-                        <th class="surface-200">Q</th>
-                        <th class="surface-200">PCU</th>
-                        <th class="surface-200">PCT</th>
-                        <th class="surface-200">MAR%</th>
-                        <th class="surface-200">PVU</th>
-                        <th class="surface-200">PVT</th>
-                        <th class="surface-200">PFT</th>
-                        <th class="surface-200"></th>
-                    </tr>
-                </ng-template>
-                <ng-template pTemplate="body" let-product>
-                    <tr>
-                        <td>{{ product.title }}</td>
-                        <td>{{ product.name }}</td>
-                        <td>{{ product.onProjectsCount }}</td>
-                        <td>{{ product.taskCount }}</td>
-                        <td>{{ product.taskCount }}</td>
-                        <td>{{ product.onProjectsCount }}</td>
-                        <td>{{ product.taskCount }}</td>
-                        <td>{{ product.taskCount }}</td>
-                        <td>{{ product.taskCount }}</td>
-                        <td>{{ product.onProjectsCount }}</td>
-                        <td>
-                            <div class="flex justify-content-end">
-                                <button pButton pRipple icon="pi pi-pencil" pTooltip="Editar Item" tooltipPosition="left" (click)="editItem(product)" class="p-button-text p-button-rounded text-900 text-blue-600"></button>
-                            </div>
-                        </td>
-                    </tr>
-                </ng-template>
-            </p-table>
-        </div>
+        </form>
+
+
     </ng-template>
 
     <ng-template pTemplate="footer">
@@ -233,47 +244,47 @@
     </p-header>
     <ng-template pTemplate="content">
         <div class="p-fluid py-4 border-1 surface-border border-round bg-blue-50">
-            <div class="flex -mt-2">
-                <div class="col-6">
-                    <label for="start" class="block text-900 font-semibold">Producto</label>
-                    <div class="mt-1">
-                        <p-dropdown [options]="proveedores" [(ngModel)]="idProveedor" optionLabel="nomproveedor" optionValue="idproveedor"
-                        [ngModelOptions]="{standalone: true}"></p-dropdown>
+            <!-- <form [formGroup]="frmDatos"> -->
+                <div class="flex -mt-2">
+                    <div class="col-6">
+                        <label for="start" class="block text-900 font-semibold">Producto</label>
+                        <div class="mt-1">
+                            <p-dropdown [options]="productos" [(ngModel)]="idProveedor" optionLabel="nomproducto" optionValue="idproducto"
+                            [ngModelOptions]="{standalone: true}"></p-dropdown>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <label for="start" class="block text-900 font-semibold">Marca</label>
+                        <div class="mt-1">
+                            <p-dropdown [options]="lstMonedas" [(ngModel)]="idmonedaItem" optionLabel="desmoneda"
+                            [ngModelOptions]="{standalone: true}" optionValue="idmoneda" ></p-dropdown>
+                        </div>
                     </div>
                 </div>
-                <div class="col-4">
-                    <label for="start" class="block text-900 font-semibold">Marca</label>
-                    <div class="mt-1">
-                        <p-dropdown [options]="Monedas" [(ngModel)]="idmonedaItem" optionLabel="desmoneda"
-                        [ngModelOptions]="{standalone: true}" optionValue="idmoneda" ></p-dropdown>
+                <div class="flex -mt-3">
+                    <div class="col-12">
+                        <label for="start" class="font-semibold">Descripción</label>
+                        <textarea id="description" name="description" type="text" [(ngModel)]="descripcionItem" pInputTextarea [rows]="2" style="resize: none" class="w-full mt-1"></textarea>
                     </div>
                 </div>
-            </div>
-            <div class="flex -mt-3">
-                <div class="col-12">
-                    <label for="start" class="font-semibold">Descripción</label>
-                    <textarea id="description" name="description" type="text" [(ngModel)]="descripcionItem" pInputTextarea [rows]="2" style="resize: none" class="w-full mt-1"></textarea>
-                </div>
-            </div>
+            <!-- </form> -->
             <div class="flex -mt-3">
                 <div class="col-12 flex px-0">
                     <div class="col-1 pr-0">
                         <label for="start" class="font-semibold">Q</label>
-                        <p-inputNumber (onInput)="calcularBCQ($event)" [(ngModel)]="preCantidad"></p-inputNumber>
+                        <p-inputNumber (onInput)="calcularBCQ($event)" formControlName="preCantidad"></p-inputNumber>
                     </div>
                     <div class="col-2 pl-1 pr-1">
                         <label for="start" class="font-semibold">PC Uni </label>
-                        <p-inputNumber (onInput)="calcularBCPu($event)" [(ngModel)]="preUnitario"></p-inputNumber>
+                        <p-inputNumber (onInput)="calcularBCPu($event)" formControlName="preUnitario"></p-inputNumber>
                     </div>
                     <div class="col-2 pl-1 pr-1">
                         <label for="start" class="font-semibold">PC Tot </label>
                         <p-inputNumber class="surface-100 font-bold" [(ngModel)]="preTotal" [disabled]="true"></p-inputNumber>
-
                     </div>
                     <div class="col-1 pl-0 pr-0">
                         <label for="start" class="font-semibold">Marg <i class="pi pi-percentage text-green-600"></i></label>
                         <p-inputNumber (onInput)="calcularMargen($event)" [(ngModel)]="preMargen"></p-inputNumber>
-
                     </div>
                     <div class="col-2 pl-1 pr-1">
                         <label for="start" class="font-semibold">PV Uni </label>
@@ -282,7 +293,6 @@
                     <div class="col-2 pl-1 pr-1">
                         <label for="start" class="font-semibold">PV Tot </label>
                         <p-inputNumber class="surface-100 font-semibold" [(ngModel)]="preVtaTotal" [disabled]="true"></p-inputNumber>
-
                     </div>
                     <div class="col-2 pl-1 pr-1">
                         <label for="start" class="font-semibold">Profit </label>
