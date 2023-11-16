@@ -1,0 +1,78 @@
+<div class="text-900 font-semibold text-lg mb-3 border-bottom-1 surface-border py-3">
+    <span class="text-900 text-xl font-semibold">Listado de Archivos</span>
+</div>
+
+<p-table #dt1 [value]="listadoArchivos" [rows]="10" [rowHover]="true" responsiveLayout="stack" [tableStyle]="{'min-width': '50rem'}"
+    [paginator]="true" [showCurrentPageReport]="true" [resizableColumns]="true" [rowsPerPageOptions]="[10,25,50]" responsiveLayout="scroll"
+    currentPageReportTemplate="Mostrando {first} al {last} de {totalRecords} Registros" dataKey="id" stateStorage="session"
+    [globalFilterFields]="['title','razonsocial','nomlista','startDate']">
+    <ng-template pTemplate="caption">
+        <div class="flex justify-content-end flex-column sm:flex-row">
+            <p-fileUpload #fubauto name="files[]" mode="basic" [customUpload]="true" (uploadHandler)="onUpload($event, fubauto)" [auto]="true" 
+                chooseLabel="Agregar">
+            </p-fileUpload>
+        </div>
+    </ng-template>
+    <ng-template pTemplate="header" let-columns >
+        <tr>
+            <th style="width: 40px;" class="surface-200">
+                <div class="flex justify-content-between align-items-center">
+                    N°
+                </div>
+            </th>
+            <th class="surface-200" >
+                <div class="justify-content-between align-items-center ">
+                    NOMBRE
+                </div>
+            </th>
+            <th style="width: 250px;" class="surface-200" >
+                <div class="justify-content-between align-items-center">
+                    FECHA
+                </div>
+            </th>
+            <th style="width: 100px;" class="surface-200">
+                <div class="justify-content-between align-items-center">
+                    TIPO
+                </div>
+            </th>
+            <th style="width: 100px;" class="surface-200">
+                <div class="flex justify-content-between align-items-center">
+                    ACCIONES
+                </div>
+            </th>
+        </tr>
+    </ng-template>
+    <ng-template pTemplate="body" let-data let-rowIndex="rowIndex">
+        <tr>
+            <td>
+                {{rowIndex + 1}}
+            </td>
+            <td>
+                {{data.nombreFile | uppercase}}
+            </td>
+            <td>
+                {{data.fechadoc| date: 'dd/MM/yyyy'}}
+            </td>
+            <td>
+                <!-- {{data.extensionFile}} -->
+                <i class="pi {{data.extensionFile}}" style="color: #d06900"></i>
+            </td>            
+            <td>
+                <div class="flex align-items-center m:justify-content-end">
+                    <!-- <button pButton pRipple type="button" icon="pi pi-eye" tooltipPosition="left" pTooltip="eliminar" class="p-button-rounded p-button-text z-3 ml-auto sm:ml-0" (click)="delete(data.idoportunidad)"></button>
+                    <button pButton pRipple type="button" icon="pi pi-shopping-cart" tooltipPosition="left" pTooltip="Descargar" class="p-button-rounded p-button-text z-3 ml-auto sm:ml-0" (click)="download(data)"></button>                     -->
+                </div>
+            </td>
+        </tr>
+    </ng-template>
+    <ng-template pTemplate="emptymessage">
+        <tr>
+            <td colspan="5">No se encontraron registros.</td>
+        </tr>
+    </ng-template>
+    <ng-template pTemplate="loadingbody">
+        <tr>
+            <td colspan="5">Cargando datos. Espere por favor.</td>8
+        </tr>
+    </ng-template>
+</p-table>

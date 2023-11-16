@@ -81,7 +81,7 @@
                         <span *ngIf="data.nrotareas" pTooltip="Tareas" class="flex align-items-center font-semibold mr-3 text-blue-600"><i class="pi pi-check-square mr-2"></i>{{data.nrotareas}}</span>
                         <span *ngIf="data.nroadjuntos" pTooltip="Adjuntos" class="flex align-items-center font-semibold mr-3 text-orange-600"><i class="pi pi-paperclip mr-2"></i>{{data.nroadjuntos}}</span>
                         <span *ngIf="data.nroasignados" pTooltip="Asignados" class="flex align-items-center font-semibold mr-3 text-green-600"><i class="pi pi-users mr-2"></i>{{data.nroasignados}}</span>
-                        <span pTooltip="Fecha Final" class="flex align-items-center font-semibold white-space-nowrap" *ngIf="data.startDate"><i class="pi pi-clock mr-2"></i>{{parseDate(data.dueDate)}}</span>
+                        <span pTooltip="Fecha Final" class="flex align-items-center font-semibold white-space-nowrap" *ngIf="data.startDate"><i class="pi pi-clock mr-2"></i>{{data.dueDate | formatoFecha}}</span>
                     </div>
                 </td>
                 <td>
@@ -89,6 +89,7 @@
                         <button pButton pRipple type="button" icon="pi pi-eye" tooltipPosition="left" pTooltip="ver Detalle" class="p-button-rounded p-button-text z-3 ml-auto sm:ml-0" (click)="onVer(data)"></button>
                         <button pButton pRipple type="button" icon="pi pi-shopping-cart" tooltipPosition="left" pTooltip="Business Case" class="p-button-rounded p-button-text z-3 ml-auto sm:ml-0" (click)="businessCase($event, data)"></button>
                         <button pButton pRipple type="button" icon="pi pi-money-bill" tooltipPosition="left" pTooltip="Cotización" class="p-button-rounded p-button-text z-3 ml-auto sm:ml-0" (click)="cotizacion($event, data)"></button>
+                        <button pButton pRipple type="button" icon="pi pi-file" tooltipPosition="left" pTooltip="Anexos" class="p-button-rounded p-button-text z-3 ml-auto sm:ml-0" (click)="anexos(data)"></button>
 
                         <button *ngIf="data.acciones" pButton pRipple type="button" icon="pi pi-ellipsis-v" class="p-button-rounded p-button-text z-3 ml-auto sm:ml-0" (click)="toggleMenu($event, data)"></button>
                         <p-tieredMenu #menu [model]="menuItems" appendTo="body" [popup]="true"></p-tieredMenu>
@@ -474,3 +475,5 @@
 
 
 
+<p-confirmDialog [style]="{width: '30vw'}" [position]="'top'" [baseZIndex]="10000"></p-confirmDialog>
+<p-toast></p-toast>

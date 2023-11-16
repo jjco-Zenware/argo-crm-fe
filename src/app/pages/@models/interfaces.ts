@@ -316,3 +316,14 @@ export interface CotizacionItem{
     idmarca?: number;
 
 }
+
+export interface I_RespuestaProceso{
+    procesoSwitch: number
+    errorNumero:number;
+    errorSeveridad:number;
+    errorEstado:number;
+    errorProcedimiento:string;
+    errorLinea:number;
+    mensaje:string;
+    resultProceso:string;
+}
