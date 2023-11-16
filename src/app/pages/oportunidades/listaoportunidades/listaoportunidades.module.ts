@@ -2,7 +2,7 @@ import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { SharedprimeNgModule } from '@primeNgModule';
 import { KnobModule } from 'primeng/knob';
-import { FormsModule } from '@angular/forms';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { InputNumberModule } from 'primeng/inputnumber';
 
 import { ListaoportunidadesRoutingModule } from './listaoportunidades-routing.module';
@@ -13,6 +13,7 @@ import { SharedAppModule } from 'src/app/shared/shared-App.module';
 import { CDetalleOportunidadComponent } from './modal-oportunidad/m-detalle-opor.component';
 import { CBusinessOportunidadComponent } from './c-bc-oportunidad/c-bc-opor.component';
 import { CCotizaOportunidadComponent } from './c-ct-opotunidad/c-ct-opor.component';
+import { MantenimientoService } from '../../mantenimiento/service/mantenimiento.service';
 
 
 @NgModule({
@@ -24,6 +25,8 @@ import { CCotizaOportunidadComponent } from './c-ct-opotunidad/c-ct-opor.compone
         FormsModule,
         InputNumberModule,
         SharedAppModule,
+        ReactiveFormsModule,
+
       ],
     declarations: [
         ListaoportunidadesComponent,
@@ -36,6 +39,6 @@ import { CCotizaOportunidadComponent } from './c-ct-opotunidad/c-ct-opor.compone
         ListaoportunidadesComponent,
         ClistaOporComponent
     ],
-    providers: [OportunidadService]
+    providers: [OportunidadService, MantenimientoService]
   })
   export class ListaoportunidadesModule { }

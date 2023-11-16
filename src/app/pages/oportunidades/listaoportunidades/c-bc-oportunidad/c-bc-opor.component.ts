@@ -1,355 +1,155 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
+import { constantesApp } from '@constantes';
 import { MessageService } from 'primeng/api';
 import { DynamicDialogRef, DynamicDialogConfig } from 'primeng/dynamicdialog';
+import { Subscription } from 'rxjs';
+import { OportunidadService } from '../service/oportunidad.service';
+import { CasoNegocio, CotizacionItem, Secciones } from '@interfaces';
 
 @Component({
   selector: 'app-c-bc-opor',
-  templateUrl: './c-bc-opor.component.html'
+  templateUrl: './c-bc-opor.component.html',
+  styleUrls: ['./c-bc-opor.component.scss'],
 
 })
 export class CBusinessOportunidadComponent implements OnInit,OnDestroy {
 
-    //Monedas: Moneda []=[];
-    filteredTeamMembers: any = [];
+    $listSubcription: Subscription[] = [];
+    filteredProd: CotizacionItem[] = [];
 
-    selectedTeam: string = 'Hardware';
-    selectedTeamColor: string = 'bg-pink-500';
+    selectedProd!: number;
+    selectedProdColor: string = "";
+    selectedProdNom: string = "";
+
+    lstCasoNegocio: CasoNegocio[] = [];
+    lstSecciones: Secciones[] = [];
+
+    lstCotizacionItem: any[] = [];
+    cotizacionItemNew!: CotizacionItem;
+
+    headCliente!: string;
+    headDescrip!: string;
+    headMoneda!: string;
+    headFecha!: string;
+    totalItems: number = 0;
+    preVtaUnitario: any;
+    preVtaTotal: any;
+    preProfit: any;
+
     constructor(
-    public ref: DynamicDialogRef,
-    public config: DynamicDialogConfig,
-    private messageService: MessageService
-    ){
-
-    }
+        public ref: DynamicDialogRef,
+        public config: DynamicDialogConfig,
+        private oportunidadservice: OportunidadService,
+        private messageService: MessageService
+        ){}
 
     ngOnInit(): void {
-        this.filteredTeamMembers = this.teamMembers.filter(item => item.team === this.selectedTeam);
-    //this.cargarData(this.config.data);
+        this.listarCasoNegocio(this.config.data.id);
     }
 
-    ngOnDestroy() { }
-
-    teams: any = [
-        {
-            title: "Hardware",
-            badgeClass: 'bg-pink-500'
-        },
-        {
-            title: "Software",
-            badgeClass: 'bg-blue-500'
-        },
-        {
-            title: "Servicios",
-            avatarText: '+1',
-            badgeClass: 'bg-green-500'
-        },
-        {
-            title: "Capacitación",
-            badgeClass: 'bg-yellow-500'
-        },
-        {
-            title: "Otros",
-            badgeClass: 'bg-yellow-900'
-        }
-    ];
-
-    teamMembers = [
-        {
-            avatar: 'assets/demo/images/avatar/circle/avatar-f-1.png',
-            name: 'Theresa Webb',
-            title: 'Hardware',
-            taskCount: 79,
-            doneCount: 15,
-            sprintCount: 72,
-            onProjectsCount: 33,
-            team: 'Hardware'
-        },
-        {
-            avatar: 'assets/demo/images/avatar/circle/avatar-f-4.png',
-            name: 'Diana Ross',
-            title: 'Project Manager',
-            taskCount: 34,
-            doneCount: 11,
-            sprintCount: 45,
-            onProjectsCount: 23,
-            team: 'Hardware'
-        },
-        {
-            avatar: 'assets/demo/images/avatar/circle/avatar-f-5.png',
-            name: 'Emily Smith',
-            title: 'Software Engineer',
-            taskCount: 22,
-            doneCount: 3,
-            sprintCount: 12,
-            onProjectsCount: 1,
-            team: 'Hardware'
-        },
-        {
-            avatar: 'assets/demo/images/avatar/circle/avatar-f-6.png',
-            name: 'Olivia Johnson',
-            title: 'Human Resources Manager',
-            taskCount: 54,
-            doneCount: 23,
-            sprintCount: 29,
-            onProjectsCount: 14,
-            team: 'Hardware'
-        },
-        {
-            avatar: 'assets/demo/images/avatar/circle/avatar-f-7.png',
-            name: 'Sarah Williams',
-            title: 'Marketing Specialist',
-            taskCount: 46,
-            doneCount: 33,
-            sprintCount: 12,
-            onProjectsCount: 14,
-            team: 'Hardware'
-        },
-        {
-            avatar: 'assets/demo/images/avatar/circle/avatar-f-7.png',
-            name: 'Sarah Williams',
-            title: 'Marketing Specialist',
-            taskCount: 46,
-            doneCount: 33,
-            sprintCount: 12,
-            onProjectsCount: 14,
-            team: 'Hardware'
-        },
-        {
-            avatar: 'assets/demo/images/avatar/circle/avatar-f-7.png',
-            name: 'Sarah Williams',
-            title: 'Marketing Specialist',
-            taskCount: 46,
-            doneCount: 33,
-            sprintCount: 12,
-            onProjectsCount: 14,
-            team: 'Hardware'
-        },
-        {
-            avatar: 'assets/demo/images/avatar/circle/avatar-f-7.png',
-            name: 'Sarah Williams',
-            title: 'Marketing Specialist',
-            taskCount: 46,
-            doneCount: 33,
-            sprintCount: 12,
-            onProjectsCount: 14,
-            team: 'Hardware'
-        },
-        {
-            avatar: 'assets/demo/images/avatar/circle/avatar-f-7.png',
-            name: 'Sarah Williams',
-            title: 'Marketing Specialist',
-            taskCount: 46,
-            doneCount: 33,
-            sprintCount: 12,
-            onProjectsCount: 14,
-            team: 'Hardware'
-        },
-        {
-            avatar: 'assets/demo/images/avatar/circle/avatar-f-7.png',
-            name: 'Sarah Williams',
-            title: 'Marketing Specialist',
-            taskCount: 46,
-            doneCount: 33,
-            sprintCount: 12,
-            onProjectsCount: 14,
-            team: 'Hardware'
-        },
-        {
-            avatar: 'assets/demo/images/avatar/circle/avatar-f-7.png',
-            name: 'Sarah Williams',
-            title: 'Marketing Specialist',
-            taskCount: 46,
-            doneCount: 33,
-            sprintCount: 12,
-            onProjectsCount: 14,
-            team: 'Hardware'
-        },
-        {
-            avatar: 'assets/demo/images/avatar/circle/avatar-f-7.png',
-            name: 'Sarah Williams',
-            title: 'Marketing Specialist',
-            taskCount: 46,
-            doneCount: 33,
-            sprintCount: 12,
-            onProjectsCount: 14,
-            team: 'Hardware'
-        },
-        {
-            avatar: 'assets/demo/images/avatar/circle/avatar-f-7.png',
-            name: 'Sarah Williams',
-            title: 'Marketing Specialist',
-            taskCount: 46,
-            doneCount: 33,
-            sprintCount: 12,
-            onProjectsCount: 14,
-            team: 'Hardware'
-        },
-        {
-            avatar: 'assets/demo/images/avatar/circle/avatar-f-8.png',
-            name: 'Madison Davis',
-            title: 'Graphic Designer',
-            taskCount: 23,
-            doneCount: 55,
-            sprintCount: 31,
-            onProjectsCount: 15,
-            team: 'Hardware'
-        },
-
-        {
-            avatar: 'assets/demo/images/avatar/circle/avatar-f-9.png',
-            name: 'Abigail Rodriguez',
-            title: 'Content Writer',
-            taskCount: 79,
-            doneCount: 15,
-            sprintCount: 72,
-            onProjectsCount: 33,
-            team: 'Software'
-        },
-
-        {
-            avatar: 'assets/demo/images/avatar/circle/avatar-f-10.png',
-            name: 'Elizabeth Taylor',
-            title: 'Customer Support Representative',
-            taskCount: 12,
-            doneCount: 32,
-            sprintCount: 14,
-            onProjectsCount: 16,
-            team: 'Software'
-        },
-
-        {
-            avatar: 'assets/demo/images/avatar/circle/avatar-f-11.png',
-            name: 'Chloe Anderson',
-            title: 'Financial Analyst',
-            taskCount: 11,
-            doneCount: 17,
-            sprintCount: 12,
-            onProjectsCount: 14,
-            team: 'Servicios'
-        },
-
-        {
-            avatar: 'assets/demo/images/avatar/circle/avatar-f-12.png',
-            name: 'Sophia Lee',
-            title: 'Product Manager',
-            taskCount: 79,
-            doneCount: 15,
-            sprintCount: 72,
-            onProjectsCount: 33,
-            team: 'Capacitación'
-        },
-
-        {
-            avatar: 'assets/demo/images/avatar/circle/avatar-f-3.png',
-            name: 'Aria Jackson',
-            title: 'Product Manager',
-            taskCount: 79,
-            doneCount: 15,
-            sprintCount: 72,
-            onProjectsCount: 33,
-            team: 'Otros'
-        },
-
-        {
-            avatar: 'assets/demo/images/avatar/circle/avatar-f-7.png',
-            name: 'Aria Jackson',
-            title: 'Product Manager',
-            taskCount: 79,
-            doneCount: 15,
-            sprintCount: 72,
-            onProjectsCount: 33,
-            team: 'Otros'
-        },
-
-        {
-            avatar: 'assets/demo/images/avatar/circle/avatar-f-9.png',
-            name: 'John Doe',
-            title: 'Product Manager',
-            taskCount: 79,
-            doneCount: 15,
-            sprintCount: 72,
-            onProjectsCount: 33,
-            team: 'Back-End Developers'
-        },
-        {
-            avatar: 'assets/demo/images/avatar/circle/avatar-f-9.png',
-            name: 'Abigail Rodriguez',
-            title: 'Content Writer',
-            taskCount: 79,
-            doneCount: 15,
-            sprintCount: 72,
-            onProjectsCount: 33,
-            team: 'Software'
-        },
-        {
-            avatar: 'assets/demo/images/avatar/circle/avatar-f-9.png',
-            name: 'Abigail Rodriguez',
-            title: 'Content Writer',
-            taskCount: 79,
-            doneCount: 15,
-            sprintCount: 72,
-            onProjectsCount: 33,
-            team: 'Software'
-        },
-        {
-            avatar: 'assets/demo/images/avatar/circle/avatar-f-9.png',
-            name: 'Abigail Rodriguez',
-            title: 'Content Writer',
-            taskCount: 79,
-            doneCount: 15,
-            sprintCount: 72,
-            onProjectsCount: 33,
-            team: 'Software'
-        },
-        {
-            avatar: 'assets/demo/images/avatar/circle/avatar-f-9.png',
-            name: 'Abigail Rodriguez',
-            title: 'Content Writer',
-            taskCount: 79,
-            doneCount: 15,
-            sprintCount: 72,
-            onProjectsCount: 33,
-            team: 'Software'
-        },
-        {
-            avatar: 'assets/demo/images/avatar/circle/avatar-f-9.png',
-            name: 'Abigail Rodriguez',
-            title: 'Content Writer',
-            taskCount: 79,
-            doneCount: 15,
-            sprintCount: 72,
-            onProjectsCount: 33,
-            team: 'Software'
-        }
-    ]
-
-    teamFilter(team: any) {
-        this.selectedTeam = team.title;
-        this.selectedTeamColor = team.badgeClass;
-        this.filteredTeamMembers = this.teamMembers.filter(item => item.team === team.title)
+    listarCasoNegocio(idoportunidad : string){
+        const $listarCasoNegocio = this.oportunidadservice.listarCasoNegocio(idoportunidad)
+            .subscribe({
+            next: (rpta:any) => {
+                console.log('rpta', rpta);
+                this.lstCasoNegocio = rpta;
+                this.cargarFilterItems();
+            },
+            error:(err)=>{
+                console.error('error : ',err)
+                this.messageService.clear();
+                this.messageService.add({
+                    severity: 'error',
+                    summary: 'Error',
+                    detail: constantesApp._mensajes.msgErrorGenerico
+                })
+            },
+            complete:() => {}
+            });
+            this.$listSubcription.push($listarCasoNegocio);
     }
 
-    // listaMonedas() {
-    //     this.taskService.obtenerMonedas().subscribe({
-    //         next: (rpta: any) => {
-    //         this.Monedas = rpta;
-    //         },
-    //         error: (err) => {
-    //         console.info('error : ', err);
-    //         this.messageService.clear();
-    //         this.messageService.add({
-    //             severity: 'error',
-    //             summary: 'Error',
-    //             detail: constantesApp._mensajes.msgErrorGenerico,
-    //         });
-    //         },
-    //         complete: () => {
-    //         },
-    //     });
-    // }
+    cargarFilterItems() {
+
+        for (let i = 0; i < this.lstCasoNegocio.length; i++) {
+            if (this.lstCasoNegocio[i].secciones.length > 0) {
+                for (let y = 0; y < this.lstCasoNegocio[i].secciones.length; y++) {
+                    this.lstSecciones.push(this.lstCasoNegocio[i].secciones[y]);
+                }
+            }
+        }
+
+        if (this.lstSecciones.length > 0) {
+            this.selectedProd = this.lstSecciones[0].idtipoprod;
+            this.selectedProdNom = this.lstSecciones[0].nomtipoproducto;
+            this.selectedProdColor = this.lstSecciones[0].badgeColor;
+            this.cargarItems(this.lstSecciones);
+            this.cargarCabecera();
+        }
+    }
+
+    cargarItems(lista: Secciones[]) {
+
+
+        console.log('lista... ', lista);
+        for (let x = 0; x < lista.length; x++) {
+                if (lista[x].itemsQuote.length > 0) {
+                    for (let y = 0; y < lista[x].itemsQuote.length; y++) {
+                        this.lstCotizacionItem.push(lista[x].itemsQuote[y]);
+                    }
+                }
+            }
+
+        if (this.lstCotizacionItem.length > 0) {
+            console.log('this.lstCotizacionItem... ', this.lstCotizacionItem);
+            this.filteredProd = this.lstCotizacionItem.filter(item => item.idtipoprod === this.selectedProd);
+            this.totalItems = this.filteredProd.length;
+        }
+    }
+
+    cargarCabecera(){
+        this.headCliente= this.lstCasoNegocio[0].razonsocial;
+        this.headDescrip= this.lstCasoNegocio[0].descripcion;
+        this.headMoneda= this.lstCasoNegocio[0].simbmoneda;
+        this.headFecha= this.lstCasoNegocio[0].fecoportunidad;
+    }
+
+    ngOnDestroy() {
+        if (this.$listSubcription != undefined) {
+            this.$listSubcription.forEach((sub) => sub.unsubscribe());
+        }
+    }
+
+    itemsFilter(team: any) {
+        this.selectedProd = team.idtipoprod;
+        this.selectedProdNom = team.nomtipoproducto;
+        this.selectedProdColor = team.badgeColor;
+        this.filteredProd = this.lstCotizacionItem.filter(item => item.idtipoprod === this.selectedProd);
+        this.totalItems = this.filteredProd.length;
+    }
 
     destroy() {
-    this.ref.close();
+        this.ref.close();
     }
+
+    calcularMargen(event: any){
+        console.log('event...', event);
+        this.preVtaUnitario = (event.preciocosto /(1-(event.margen)/100)).toFixed(2);
+        //console.log('this.preVtaUnitario...', this.preVtaUnitario);
+
+        this.preVtaTotal = (event.cantidad * this.preVtaUnitario).toFixed(2);
+        //console.log('this.preVtaTotal...', this.preVtaTotal);
+
+        this.preProfit = (this.preVtaTotal - event.preciocostototal).toFixed(2);
+        //console.log('this.preProfit...', this.preProfit);
+
+        for (let i = 0; i < this.filteredProd.length; i++) {
+            if (this.filteredProd[i].idcotizaitem == event.idcotizaitem) {
+                this.filteredProd[i].margen = event.margen;
+                this.filteredProd[i].precioventa = this.preVtaUnitario;
+                this.filteredProd[i].preprofit = this.preProfit;
+            }
+        }
+}
 
 }

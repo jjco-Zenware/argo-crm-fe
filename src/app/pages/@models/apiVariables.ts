@@ -49,8 +49,11 @@ export const constantesApiWeb = {
     kanbanListaPreVenta: controllerCRM + '/listaruserpreventa',
     nuevaReunion: controllerCRM + '/reunionnew',
     listarReunion: controllerCRM + '/reunionlistar/',
+    listarCasoNegocio: controllerCRM + '/casonegociotraeruno/',
 
     prcCotizacion: controllerComercial + '/cotizacionprc',
     lstCotizacion: controllerComercial + '/cotizacionoportunidadlist/',
+    lstMarca: controllerComercial + '/marcalist',
+    lstProducto: controllerComercial + '/tipoproductolist',
 
 }

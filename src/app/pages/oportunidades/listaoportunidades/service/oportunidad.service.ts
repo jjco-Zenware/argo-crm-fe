@@ -85,6 +85,8 @@ export class OportunidadService {
 
     procesarCotizacion(objeto:any) {
         const url = `${constantesApiWeb.prcCotizacion}`;
+        console.log('procesarCotizacion...', url);
+        console.log('objeto...', objeto);
             return  this.http.post<any>(url, objeto)
     }
 
@@ -93,4 +95,18 @@ export class OportunidadService {
         return this.http.get<any>(url);
     }
 
+    obtenerMarcas() {
+        const url = `${constantesApiWeb.lstMarca}`;
+        return this.http.get<any>(url);
+    }
+
+    obtenerTipoProducto() {
+        const url = `${constantesApiWeb.lstProducto}`;
+        return this.http.get<any>(url);
+    }
+
+    listarCasoNegocio(idOportunidad:string) {
+        const url = `${constantesApiWeb.listarCasoNegocio}${idOportunidad}`;
+        return this.http.get<any>(url);
+    }
 }

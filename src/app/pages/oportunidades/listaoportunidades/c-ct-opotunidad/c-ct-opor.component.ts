@@ -1,10 +1,14 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { DynamicDialogRef, DynamicDialogConfig } from 'primeng/dynamicdialog';
-import { Cotizacion, CotizacionItem, Moneda } from '@interfaces';
-import { constantesApp } from '@constantes';
-import { MessageService } from 'primeng/api';
-import { OportunidadService } from '../service/oportunidad.service';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { Subscription } from 'rxjs';
+import { MessageService } from 'primeng/api';
+
+import { Cliente, Cotizacion, CotizacionItem, Marca, Moneda, TipoProducto } from '@interfaces';
+import { constantesApp, constantesLocalStorage } from '@constantes';
+import { OportunidadService } from '../service/oportunidad.service';
+import { UtilitariosService } from 'src/app/services/utilitarios.service';
+import { MantenimientoService } from 'src/app/pages/mantenimiento/service/mantenimiento.service';
 
 @Component({
   selector: 'app-c-ct-opor',
@@ -12,28 +16,23 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 })
 export class CCotizaOportunidadComponent implements OnInit,OnDestroy {
 
+    $listSubcription: Subscription[] = [];
     filteredTeamMembers: any = [];
-    filteredCotizaItems: any = [];
+    filteredCotizaItems: CotizacionItem[] = [];
 
-    selectedCoti: string = 'cot01';
-    selectedCoti_nom: string = 'Cotización 001';
+    selectedCoti: any;
+    nroCotizacion: string = 'Quote N° ';
+    totalCoti: number=0;
+    idoportunidad!: any;
 
     nvoItemvisible: boolean = false;
     cotizaVisible: boolean = false;
     headerTitleProducto!: string;
     headerTitleItem!: string;
 
-    nroCotizacion!: string;
-    idProveedor!: string;
-    preCantidad: number = 0;
-    preUnitario: number = 0;
-    preTotal: number = 0;
-    preMargen: number = 0;
     preVtaUnitario: any = 0;
     preVtaTotal: any = 0;
     preProfit: any = 0;
-    idmonedaItem!: string;
-    descripcionItem: string = "";
 
     headCliente!: string;
     headDescrip!: string;
@@ -41,285 +40,271 @@ export class CCotizaOportunidadComponent implements OnInit,OnDestroy {
     headFecha!: string;
 
     lstMonedas: Moneda [] = [];
+    lstMarcas: Marca [] = [];
+    lstTipoProducto: TipoProducto [] = [];
     lstCotizacionItem: CotizacionItem[] = [];
+    lstCotizacionItemNew: CotizacionItem[] = [];
     lstCotizacion: Cotizacion[] = [];
-    frmDatos!: FormGroup;
+    lstProveedores: Cliente[] = [];
 
 
-    proveedores: any = [
-        {
-            idproveedor: 1,
-            nomproveedor: 'Ingran'
-        },
-        {
-            idproveedor: 2,
-            nomproveedor: 'Adistec'
-        },
-        {
-            idproveedor: 3,
-            nomproveedor: 'Dell'
-        },
-        {
-            tidproveedor: 4,
-            nomproveedor: 'Redes y Servicos'
-        }
-    ];
-
-    productos: any = [
-        {
-            idproducto: 1,
-            nomproducto: 'Hadrware'
-        },
-        {
-            idproducto: 2,
-            nomproducto: 'Software'
-        },
-        {
-            idproducto: 3,
-            nomproducto: 'Servicios'
-        },
-        {
-            idproducto: 4,
-            nomproducto: 'Capacitación'
-        },
-        {
-            idproducto: 5,
-            nomproducto: 'Otros'
-        }
-    ];
-
-    lstCotiza: any = [
-        {
-            id: "cot01",
-            title:'Cotización 001'
-        },
-        {
-            id: "cot02",
-            title:'Cotización 002'
-        },
-        {
-            id: "cot03",
-            title:'Cotización 003'
-        },
-        {
-            id: "cot04",
-            title:'Cotización 004'
-        },
-        {
-            id: "cot05",
-            title:'Cotización 005'
-        }
-    ];
-
-    lstCotizaItems = [
-        {
-            name: 'Theresa Webb',
-            title: 'cotización',
-            taskCount: 79,
-            doneCount: 15,
-            sprintCount: 72,
-            onProjectsCount: 33,
-            id: 'cot01'
-        },
-        {
-            name: 'Olivia Johnson',
-            title: 'Human Resources Manager',
-            taskCount: 54,
-            doneCount: 23,
-            sprintCount: 29,
-            onProjectsCount: 14,
-            id: 'cot01'
-        },
-        {
-            name: 'Sarah Williams',
-            title: 'Marketing Specialist',
-            taskCount: 46,
-            doneCount: 33,
-            sprintCount: 12,
-            onProjectsCount: 14,
-            id: 'cot01'
-        },
-        {
-            name: 'Sarah Williams',
-            title: 'Marketing Specialist',
-            taskCount: 46,
-            doneCount: 33,
-            sprintCount: 12,
-            onProjectsCount: 14,
-            id: 'cot01'
-        },
-        {
-            name: 'Sarah Williams',
-            title: 'Marketing Specialist',
-            taskCount: 46,
-            doneCount: 33,
-            sprintCount: 12,
-            onProjectsCount: 14,
-            id: 'cot01'
-        },
-        {
-            name: 'Sarah Williams',
-            title: 'Marketing Specialist',
-            taskCount: 46,
-            doneCount: 33,
-            sprintCount: 12,
-            onProjectsCount: 14,
-            id: 'cot01'
-        },
-        {
-            name: 'Sarah Williams',
-            title: 'Marketing Specialist',
-            taskCount: 46,
-            doneCount: 33,
-            sprintCount: 12,
-            onProjectsCount: 14,
-            id: 'cot01'
-        },
-        {
-            name: 'Madison Davis',
-            title: 'Graphic Designer',
-            taskCount: 23,
-            doneCount: 55,
-            sprintCount: 31,
-            onProjectsCount: 15,
-            id: 'cot01'
-        },
-        {
-            name: 'Abigail Rodriguez',
-            title: 'Content Writer',
-            taskCount: 79,
-            doneCount: 15,
-            sprintCount: 72,
-            onProjectsCount: 33,
-            id: 'cot02'
-        },
-        {
-            name: 'Elizabeth Taylor',
-            title: 'Customer Support Representative',
-            taskCount: 12,
-            doneCount: 32,
-            sprintCount: 14,
-            onProjectsCount: 16,
-            id: 'cot02'
-        },
-        {
-            name: 'Chloe Anderson',
-            title: 'Financial Analyst',
-            taskCount: 11,
-            doneCount: 17,
-            sprintCount: 12,
-            onProjectsCount: 14,
-            id: 'cot02'
-        },
-        {
-            name: 'Sophia Lee',
-            title: 'Product Manager',
-            taskCount: 79,
-            doneCount: 15,
-            sprintCount: 72,
-            onProjectsCount: 33,
-            id: 'cot03'
-        },
-        {
-            name: 'Aria Jackson',
-            title: 'Product Manager',
-            taskCount: 79,
-            doneCount: 15,
-            sprintCount: 72,
-            onProjectsCount: 33,
-            id: 'cot04'
-        },
-        {
-            name: 'Aria Jackson',
-            title: 'Product Manager',
-            taskCount: 79,
-            doneCount: 15,
-            sprintCount: 72,
-            onProjectsCount: 33,
-            id: 'cot04'
-        },
-        {
-            name: 'John Doe',
-            title: 'Product Manager',
-            taskCount: 79,
-            doneCount: 15,
-            sprintCount: 72,
-            onProjectsCount: 33,
-            id: 'cot05'
-        },
-    ]
+    frmDatosItem: any = FormGroup;
+    frmDatosCot: any = FormGroup;
+    submitted = false;
+    submittedCot = false;
+    cotizacion!: Cotizacion;
+    cotizacionItem!: CotizacionItem;
 
     constructor(
         private messageService: MessageService,
         public ref: DynamicDialogRef,
         public config: DynamicDialogConfig,
         private oportunidadservice: OportunidadService,
-        private fb: FormBuilder
+        private fb: FormBuilder,
+        private fbCot: FormBuilder,
+        private utilitariosService: UtilitariosService,
+        private mantenimientoService: MantenimientoService,
     )
     { }
 
-    ngOnInit(): void {
-        this.createFrm();
+    get formCot() { return this.frmDatosCot.controls; }
+    get formCotItem() { return this.frmDatosItem.controls; }
 
-        this.filteredCotizaItems = this.lstCotizaItems.filter(item => item.id === this.selectedCoti);
+    ngOnInit(): void {
+        this.createFrmCot();
+        this.createFrm();
         this.cargarCabecera(this.config.data);
+        this.listarCotizaciones(this.config.data.id);
         this.listaMonedas();
-        //console.log('this.config.data', this.config.data);
+        this.listaProveedores();
+        this.listarMarcas();
+        this.listarTipoProducto();
+        console.log(this.config.data.id);
+    }
+
+    createFrmCot(){
+        this.frmDatosCot = this.fbCot.group({
+            idcotiza: [{ value: 0, disabled: false }],
+            idrequerimiento: [{ value: 0, disabled: false }],
+            idoportunidad: [{ value: 0, disabled: false }],
+            codtipodoc: [{ value: 'QTE', disabled: false }],
+            fechaingreso: [{
+                value: this.utilitariosService.obtenerFechaActual(),
+                disabled: false,
+                }],
+            //aprobar: [{ value: null, disabled: false }],
+            idproveedor: [{ value: 0, disabled: false }, [Validators.required]],
+            idmoneda: [{ value: 0, disabled: false }, [Validators.required]],
+            iduserreg: [{ value: 0, disabled: false }],
+            fecreg: [{ value: new Date(), disabled: false }],
+            tiempoentrega: [{ value: 0, disabled: false }],
+            codformapago: [{ value: '0', disabled: false }],
+            validezoferta: [{ value: 0, disabled: false }],
+            lugarentrega: [{ value: '0', disabled: false }],
+            observacion: [{ value: '...', disabled: false }],
+            garantia: [{ value: 0, disabled: false }],
+            nrodocumentoadd: [{ value: '0', disabled: false }],
+            servicionombre: [{ value: '0', disabled: false }],
+        })
     }
 
     createFrm(){
-        this.frmDatos = this.fb.group({
-            idprod: [{ value: null, disabled: false }, [Validators.required]],
-            idmarca: [{ value: null, disabled: false }, [Validators.required]],
+        this.frmDatosItem = this.fb.group({
+            idtipoprod: [{ value: 0, disabled: false }, [Validators.required]],
+            idprod: [{ value: 0, disabled: false }],
+            idmarca: [{ value: 0, disabled: false }, [Validators.required]],
             descripcion: [{ value: null, disabled: false }, [Validators.required]],
+            cantidad: [{ value: 1, disabled: false }, [Validators.required]],
+            preciocosto: [{ value: 0, disabled: false }, [Validators.required]],
+            preciocostototal: [{ value: null, disabled: true }],
+            margen: [{ value: null, disabled: false }, [Validators.required]],
+            precioventa: [{ value: null, disabled: true }],
+            precioventatotal: [{ value: null, disabled: true }],
+            preprofit: [{ value: null, disabled: true }],
+            coditem: [{ value: '0', disabled: false }],
+            codunidad: [{ value: 'UNID', disabled: false }],
         })
+    }
+
+    ngOnDestroy() {
+        if (this.$listSubcription != undefined) {
+          this.$listSubcription.forEach((sub) => sub.unsubscribe());
+        }
       }
 
-    ngOnDestroy() { }
+    listarCotizaciones(idoportunidad : string){
+        const $listarCotizaciones = this.oportunidadservice.listarCotizaciones(idoportunidad)
+            .subscribe({
+            next: (rpta:any) => {
+                console.log('listarCotizaciones',rpta);
+                this.lstCotizacion = rpta.cotizaciones;
+                console.log('this.lstCotizacion',this.lstCotizacion);
+                this.selectedCoti = this.lstCotizacion[0].idcotiza;
+                this.cargarFilterItems();
+            },
+            error:(err)=>{
+                console.error('error : ',err)
+                this.messageService.clear();
+                this.messageService.add({
+                    severity: 'error',
+                    summary: 'Error',
+                    detail: constantesApp._mensajes.msgErrorGenerico
+                })
+            },
+            complete:() => {}
+            });
+            this.$listSubcription.push($listarCotizaciones);
+    }
 
-    cotizaFilter(team: any) {
-        this.selectedCoti = team.id;
-        this.selectedCoti_nom = team.title;
-        this.filteredCotizaItems = this.lstCotizaItems.filter(item => item.id === team.id)
+    cargarFilterItems() {
+        this.totalCoti = this.lstCotizacion.length;
+
+        for (let i = 0; i < this.lstCotizacion.length; i++) {
+            if (this.lstCotizacion[i].items.length > 0) {
+                for (let y = 0; y < this.lstCotizacion[i].items.length; y++) {
+                    this.lstCotizacionItem.push(this.lstCotizacion[i].items[y]);
+                }
+            }
+        }
+
+        if (this.lstCotizacionItem.length > 0) {
+            this.filteredCotizaItems = this.lstCotizacionItem.filter(item => item.idcotiza === this.selectedCoti);
+        }
+    }
+
+    cotizaFilter(dato: any) {
+        this.selectedCoti = dato.idcotiza;
+        //this.selectedCoti = team.title;
+        if (this.lstCotizacionItem.length > 0) {
+              this.filteredCotizaItems = this.lstCotizacionItem.filter(item => item.idcotiza === dato.idcotiza)
+        }
     }
 
     nvoCotizacion(){
-
-        this.headerTitleProducto = "Nueva Cotización";
-        this.filteredCotizaItems = [];
+        this.headerTitleProducto = "Nuevo Quote";
+        this.lstCotizacionItemNew = [];
         this.cotizaVisible = true;
     }
 
-    editCotizacion(team: any){
-        this.headerTitleProducto = team.title + " - Editar Cotización";
+    editCotizacion(dato: any){
+        console.log('dato', dato);
+        this.headerTitleProducto = "Editar Quote N° - " + dato.idcotiza;
+        this.frmDatosCot.reset(dato);
+
+        this.lstCotizacionItemNew = this.lstCotizacionItem.filter(item => item.idcotiza === dato.idcotiza)
         this.cotizaVisible = true;
     }
 
     nvoItem(){
-        this.limpiarItems();
-        this.headerTitleItem= "Nueva Item";
+        this.submitted = false;
+        this.frmDatosItem.reset();
+        this.headerTitleItem= "Nuevo Item";
         this.nvoItemvisible = true;
     }
 
-    editItem(team: any){
-        this.limpiarItems();
+    // editItem(team: any){
+    //     this.submitted = false;
+    //     console.log('editItem...', team);
+    //     this.frmDatosItem.reset(team);
+    //     this.headerTitleItem = "N° " + team.idcotizaitem + " - Editar Item";
+    //     this.nvoItemvisible = true;
+    // }
+
+    editarItem(team: any){
+        //this.submitted = false;
         console.log('editItem...', team);
-        this.headerTitleItem = team.title + " - Editar Item";
+        this.frmDatosItem.reset(team);
+        this.headerTitleItem = "Editar Item";
         this.nvoItemvisible = true;
     }
 
-    limpiarItems() {
-        this.preCantidad = 0;
-        this.preUnitario = 0;
-        this.preTotal = 0;
-        this.preMargen = 0;
-        this.preVtaUnitario = 0;
-        this.preVtaTotal = 0;
-        this.preProfit = 0;
+    guardarItem(){
+        console.log('frmDatosItem...', this.frmDatosItem.getRawValue());
+        this.submitted = true;
+
+        if (this.frmDatosItem.invalid) {
+            console.log('invalid...', this.frmDatosItem.invalid);
+            return;
+        }
+
+        this.cotizacionItem = this.frmDatosItem.getRawValue();
+        this.cotizacionItem.idprod = 0;
+        this.cotizacionItem.coditem ='0';
+        this.cotizacionItem.codunidad ='UNID';
+
+        this.lstCotizacionItemNew.push(this.cotizacionItem);
+
+        console.log('lstCotizacionItemNew...', this.lstCotizacionItemNew);
+        this.nvoItemvisible = false;
+    }
+
+    grabarCotizacion(){
+        this.submittedCot = true;
+
+        if (this.frmDatosCot.invalid) {
+            console.log('formulario invalido...', this.frmDatosCot.invalid);
+            return;
+        }
+        this.cotizacion = this.frmDatosCot.getRawValue();
+        this.cotizacion.idoportunidad = this.idoportunidad;
+        this.cotizacion.items = this.lstCotizacionItem;
+
+        console.log('this.cotizacion...', this.cotizacion);
+
+        const $procesarCotizacion = this.oportunidadservice.procesarCotizacion(this.cotizacion)
+                .subscribe({
+                next: (rpta:any) => {
+                    console.log("rpta procesarCotizacion : ", rpta);
+                    if (rpta.procesoSwitch == 0){
+                        this.cotizaVisible = false;
+                        this.messageService.add({severity: 'success', detail: rpta.mensaje });
+                        this.listarCotizaciones(this.idoportunidad);
+                        }else{
+                            this.messageService.add({severity: 'error', detail: rpta.mensaje });
+                        }
+                },
+                error:(err)=>{
+                    console.error('error : ',err)
+                    this.messageService.clear();
+                    this.messageService.add({
+                        severity: 'error',
+                        summary: 'Error',
+                        detail: constantesApp._mensajes.msgErrorGenerico
+                    })
+                },
+                complete:() => {}
+                });
+                this.$listSubcription.push($procesarCotizacion);
+    }
+
+    listaProveedores() {
+        const objeto = {
+            idrolpersona: 'PRO',
+            idusuario: constantesLocalStorage.idusuario
+        }
+
+        const $getClientes =  this.mantenimientoService.ListaClientes(objeto).subscribe({
+            next: (rpta: any) => {
+                console.info('getClientes : ', rpta);
+                this.lstProveedores = rpta;
+            },
+            error: (err) => {
+                console.info('error : ', err);
+                this.messageService.clear();
+                this.messageService.add({
+                    severity: 'error',
+                    summary: 'Error',
+                    detail: constantesApp._mensajes.msgErrorGenerico,
+                });
+            },
+            complete: () => {},
+            });
+            this.$listSubcription.push($getClientes);
+
     }
 
     listaMonedas() {
-        this.oportunidadservice.obtenerMonedas().subscribe({
+        const $listaMonedas = this.oportunidadservice.obtenerMonedas().subscribe({
             next: (rpta: any) => {
             this.lstMonedas = rpta;
             },
@@ -335,33 +320,85 @@ export class CCotizaOportunidadComponent implements OnInit,OnDestroy {
             complete: () => {
             },
         });
+        this.$listSubcription.push($listaMonedas);
+
+    }
+
+    listarMarcas() {
+        const $listarMarcas = this.oportunidadservice.obtenerMarcas().subscribe({
+            next: (rpta: any) => {
+            this.lstMarcas = rpta;
+            },
+            error: (err) => {
+            console.info('error : ', err);
+            this.messageService.clear();
+            this.messageService.add({
+                severity: 'error',
+                summary: 'Error',
+                detail: constantesApp._mensajes.msgErrorGenerico,
+            });
+            },
+            complete: () => {
+            },
+        });
+        this.$listSubcription.push($listarMarcas);
+
+    }
+
+    listarTipoProducto() {
+        const $listarTipoProducto = this.oportunidadservice.obtenerTipoProducto().subscribe({
+            next: (rpta: any) => {
+            this.lstTipoProducto = rpta;
+            },
+            error: (err) => {
+            console.info('error : ', err);
+            this.messageService.clear();
+            this.messageService.add({
+                severity: 'error',
+                summary: 'Error',
+                detail: constantesApp._mensajes.msgErrorGenerico,
+            });
+            },
+            complete: () => {
+            },
+        });
+        this.$listSubcription.push($listarTipoProducto);
+
     }
 
     calcularBCQ(event: any){
         if (event.value > 0) {
-            this.preCantidad = event.value;
-            this.preTotal = this.preCantidad * this.preUnitario;
+            const total = event.value * this.frmDatosItem.get('preciocosto').value;
+            this.frmDatosItem.get('preciocostototal').setValue(total);
         }
         this.calculoTotal();
     }
 
     calcularBCPu(event: any){
         if (event.value > 0) {
-            this.preUnitario = event.value;
-            this.preTotal = this.preCantidad * this.preUnitario;
+            const total = event.value * this.frmDatosItem.get('cantidad').value;
+            this.frmDatosItem.get('preciocostototal').setValue(total);
         }
         this.calculoTotal();
     }
 
     calcularMargen(event: any){
-        this.preMargen = event.value;
+        this.frmDatosItem.get('margen').setValue(event.value)
         this.calculoTotal();
     }
 
     calculoTotal(){
-        this.preVtaUnitario = (this.preUnitario / (1 - (this.preMargen/100))).toFixed(2);
-        this.preVtaTotal = (this.preCantidad  * this.preVtaUnitario).toFixed(2);
-        this.preProfit = (this.preVtaTotal - this.preTotal).toFixed(2);
+         this.preVtaUnitario = (this.frmDatosItem.get('preciocosto').value / (1 - (this.frmDatosItem.get('margen').value/100))).toFixed(2);
+         this.frmDatosItem.get('precioventa').setValue(this.preVtaUnitario);
+         //console.log( 'this.preVtaUnitario',  this.preVtaUnitario);
+
+         this.preVtaTotal = (this.frmDatosItem.get('cantidad').value  * this.frmDatosItem.get('precioventa').value).toFixed(2);
+         this.frmDatosItem.get('precioventatotal').setValue(this.preVtaTotal);
+         //console.log( 'this.preVtaTotal',  this.preVtaTotal);
+
+         this.preProfit = (this.frmDatosItem.get('precioventatotal').value - this.frmDatosItem.get('preciocostototal').value).toFixed(2);
+         this.frmDatosItem.get('preprofit').setValue(this.preProfit);
+         //console.log( 'this.preProfit',  this.preProfit);
     }
 
     destroy() {
@@ -373,6 +410,7 @@ export class CCotizaOportunidadComponent implements OnInit,OnDestroy {
         this.headDescrip=data.description;
         this.headMoneda= data.simbmoneda;
         this.headFecha= data.startDate;
+        this.idoportunidad = data.id;
     }
 
 }

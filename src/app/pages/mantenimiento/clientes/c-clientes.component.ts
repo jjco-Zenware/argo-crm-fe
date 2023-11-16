@@ -3,9 +3,10 @@ import { ConfirmationService, MessageService } from 'primeng/api';
 import { DialogService } from 'primeng/dynamicdialog';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 
-import { Cliente } from '@interfaces';
 import { MantenimientoService } from '../service/mantenimiento.service';
 import { constantesApp, constantesLocalStorage, mensajesSpinner } from '@constantes';
+import { Cliente } from '@interfaces';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-contactos',
@@ -14,6 +15,7 @@ import { constantesApp, constantesLocalStorage, mensajesSpinner } from '@constan
 
 export class ClientesComponent {
 
+    $listSubcription: Subscription[] = [];
     listaClientes: Cliente[] = [];
     cliente!: Cliente;
     headerTitle: any;
@@ -160,7 +162,7 @@ export class ClientesComponent {
         if(this.submitted)
         {
             console.log('this.cliente', this.cliente);
-            this.mantenimientoService.prcClientes(this.cliente)
+            const $guardar = this.mantenimientoService.prcClientes(this.cliente)
                 .subscribe({
                 next: (rpta:any) => {
                     console.log("rpta prcClientes : ", rpta);
@@ -183,6 +185,8 @@ export class ClientesComponent {
                 },
                 complete:() => {}
                 });
+                this.$listSubcription.push($guardar);
+
         }
     }
 
@@ -195,7 +199,7 @@ export class ClientesComponent {
             idusuario: constantesLocalStorage.idusuario
         }
 
-        this.mantenimientoService.ListaClientes(objeto).subscribe({
+        const $getClientes =  this.mantenimientoService.ListaClientes(objeto).subscribe({
             next: (rpta: any) => {
                 this.setSpinner(false);
                 console.info('getClientes : ', rpta);
@@ -212,7 +216,9 @@ export class ClientesComponent {
                 });
             },
             complete: () => {},
-        });
+            });
+            this.$listSubcription.push($getClientes);
+
     }
 
     cambioTipoPer(dato: any) {
