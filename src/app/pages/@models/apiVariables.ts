@@ -51,6 +51,7 @@ export const constantesApiWeb = {
     nuevaReunion: controllerCRM + '/reunionnew',
     listarReunion: controllerCRM + '/reunionlistar/',
     listarCasoNegocio: controllerCRM + '/casonegociotraeruno/',
+    procesarQuoteItem: controllerCRM + '/quoteitemupd',
 
     prcCotizacion: controllerComercial + '/cotizacionprc',
     lstCotizacion: controllerComercial + '/cotizacionoportunidadlist/',

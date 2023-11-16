@@ -68,9 +68,15 @@
             </div>
         </div>
         <div class="col-9 border-1 surface-border border-round mr-7">
-            <div class="flex align-items-center h-3rem bg-primary-50 border-primary-100 border-1 border-round px-3">
-                <div style="width:8px;height:8px;" class="border-round border-bottom-1" [class]="selectedProdColor"></div>
-                <span class="font-semibold text-900 ml-2 text-sm">{{  selectedProdNom +' ('+ totalItems +') '| uppercase}}</span>
+            <div class="flex align-items-center h-3rem bg-primary-50 border-primary-100 border-1 border-round px-3 justify-content-between">
+                <div class="justify-content-start flex">
+                    <div style="width:8px;height:8px;" class="border-round border-bottom-1" [class]="selectedProdColor"></div>
+                    <span class="font-semibold text-900 ml-2 text-sm">{{  selectedProdNom +' ('+ totalItems +') '| uppercase}}</span>
+                </div>
+                <div class="justify-content-end">
+                    <button pButton class="w-full sm:w-auto flex-order-0 sm:flex-order-0 bg-blue-50 text-primary-500" icon="pi pi-save"
+                        label="Grabar" pTooltip="Grabar Items" tooltipPosition="left" (click)="procesarQuoteItem()"></button>
+                </div>
             </div>
             <!-- <div class="surface-border border-round-md h-28rem overflow-y-auto mt-2">
                 <div *ngFor="let member of filteredProd" class="grid grid-nogutter align-items-center p-2 border-round border-1 surface-border text-700 hover:text-color">
@@ -132,7 +138,7 @@
                                 </div>
                             </th>
                             <th style="min-width: 10rem" class="surface-200">
-                                <div class="flex justify-content-between align-items-center">
+                                <div class="flex justify-content-between align-items-center content">
                                     Producto
                                 </div>
                             </th>
@@ -199,7 +205,6 @@
                             </td>
                             <td>
                                 <div class="flex flex-column w-4rem justify-content-start border-round mr-4">
-
                                     <input [(ngModel)]="data.margen" (keyup)="calcularMargen(data)">
                                 </div>
                             </td>

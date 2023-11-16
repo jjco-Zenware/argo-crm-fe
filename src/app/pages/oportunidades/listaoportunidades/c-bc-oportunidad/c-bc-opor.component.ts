@@ -1,5 +1,5 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { constantesApp } from '@constantes';
+import { constantesApp, constantesLocalStorage } from '@constantes';
 import { MessageService } from 'primeng/api';
 import { DynamicDialogRef, DynamicDialogConfig } from 'primeng/dynamicdialog';
 import { Subscription } from 'rxjs';
@@ -16,6 +16,7 @@ export class CBusinessOportunidadComponent implements OnInit,OnDestroy {
 
     $listSubcription: Subscription[] = [];
     filteredProd: CotizacionItem[] = [];
+    filteredProdAll: CotizacionItem[] = [];
 
     selectedProd!: number;
     selectedProdColor: string = "";
@@ -148,8 +149,37 @@ export class CBusinessOportunidadComponent implements OnInit,OnDestroy {
                 this.filteredProd[i].margen = event.margen;
                 this.filteredProd[i].precioventa = this.preVtaUnitario;
                 this.filteredProd[i].preprofit = this.preProfit;
+
+                this.filteredProdAll.push(this.filteredProd[i]);
             }
         }
-}
+        console.log('this.filteredProdAll...',this.filteredProdAll);
+    }
 
+    procesarQuoteItem(){
+        const objeto = {
+            itemsQuote: this.filteredProdAll,
+            idusuario: constantesLocalStorage.idusuario
+          }
+
+          console.log('objeto...',objeto);
+        const $guardarPerfil = this.oportunidadservice.procesarQuoteItem(objeto)
+          .subscribe({
+            next: (rpta: any) => {
+                console.log('rpta...', rpta);
+              //this.destroy();
+            },
+            error: (err) => {
+                console.error('error : ',err)
+                this.messageService.clear();
+                this.messageService.add({
+                    severity: 'error',
+                    summary: 'Error',
+                    detail: constantesApp._mensajes.msgErrorGenerico
+                })
+            },
+            complete: () => { }
+          });
+        this.$listSubcription.push($guardarPerfil)
+    }
 }

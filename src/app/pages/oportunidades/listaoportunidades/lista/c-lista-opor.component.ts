@@ -109,8 +109,8 @@ export class ClistaOporComponent implements OnInit, OnDestroy {
                 }
 
                 this.serviceSharedApp.messageToast({
-                    severity: rpta.procesoSwitch == "0" ? 'success': 'error', 
-                    summary:rpta.procesoSwitch == "0" ? 'Exito': 'Info', 
+                    severity: rpta.procesoSwitch == "0" ? 'success': 'error',
+                    summary:rpta.procesoSwitch == "0" ? 'Exito': 'Info',
                     detail: this.errorMensaje
                 });
             },
@@ -174,10 +174,11 @@ export class ClistaOporComponent implements OnInit, OnDestroy {
     businessCase(event: Event, data: KanbanCard)  {
         const ref = this.dialogService.open(CBusinessOportunidadComponent, {
             data: data,
-            header: "Business Case - " + data.title,
+            header: "BUSINESS CASE - " + data.title,
             closeOnEscape: false,
             width:'80%'
         });
+        ref.onClose.subscribe(() => { });
     }
 
     quote(event: Event, data: KanbanCard)  {
