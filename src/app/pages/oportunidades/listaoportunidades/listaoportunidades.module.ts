@@ -1,9 +1,7 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { SharedprimeNgModule } from '@primeNgModule';
-import { KnobModule } from 'primeng/knob';
 import { FormsModule } from '@angular/forms';
-import { InputNumberModule } from 'primeng/inputnumber';
 
 import { ListaoportunidadesRoutingModule } from './listaoportunidades-routing.module';
 import { ListaoportunidadesComponent } from './c-listaoportunidades.component';
@@ -13,6 +11,10 @@ import { SharedAppModule } from 'src/app/shared/shared-App.module';
 import { CDetalleOportunidadComponent } from './modal-oportunidad/m-detalle-opor.component';
 import { CBusinessOportunidadComponent } from './c-bc-oportunidad/c-bc-opor.component';
 import { CCotizaOportunidadComponent } from './c-ct-opotunidad/c-ct-opor.component';
+import { SharedAppService } from '@sharedAppService';
+import { PipesAppModule } from '../../@pipes/pipes-app.module';
+import { CListadoFileComponent } from './c-listado-file/c-listado-file.component';
+import { CUploadFileComponent } from './c-upload-file/c-upload-file.component';
 
 
 @NgModule({
@@ -20,22 +22,23 @@ import { CCotizaOportunidadComponent } from './c-ct-opotunidad/c-ct-opor.compone
         CommonModule,
         ListaoportunidadesRoutingModule,
         SharedprimeNgModule,
-        KnobModule,
         FormsModule,
-        InputNumberModule,
         SharedAppModule,
+        PipesAppModule
       ],
     declarations: [
         ListaoportunidadesComponent,
         ClistaOporComponent,
         CDetalleOportunidadComponent,
         CBusinessOportunidadComponent,
-        CCotizaOportunidadComponent
+        CCotizaOportunidadComponent,
+        CListadoFileComponent,
+        CUploadFileComponent
     ],
     exports: [
         ListaoportunidadesComponent,
         ClistaOporComponent
     ],
-    providers: [OportunidadService]
+    providers: [OportunidadService, SharedAppService]
   })
   export class ListaoportunidadesModule { }

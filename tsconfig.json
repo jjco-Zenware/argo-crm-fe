@@ -30,7 +30,8 @@
       "@clases":["src/app/pages/@models/clases"],
       "@enums":["src/app/pages/@models/enums"],
       "@constantes":["src/app/pages/@models/constantes"],
-      "@localStorage":["src/app/services/localStorage.service"]
+      "@localStorage":["src/app/services/localStorage.service"],
+      "@sharedAppService":["src/app/shared/sharedApp.service"]
     }
   },
   "angularCompilerOptions": {

@@ -53,6 +53,7 @@ import { ChipsModule } from 'primeng/chips';
 import { InplaceModule } from 'primeng/inplace';
 import { OverlayPanelModule } from 'primeng/overlaypanel';
 import { SliderModule } from 'primeng/slider';
+import { KnobModule } from 'primeng/knob';
 
 @NgModule({
   declarations: [],
@@ -107,7 +108,8 @@ import { SliderModule } from 'primeng/slider';
     ChipsModule,
     InplaceModule,
     OverlayPanelModule,
-    SliderModule
+    SliderModule,
+    KnobModule
   ],
   exports: [
     RadioButtonModule,
@@ -159,7 +161,8 @@ import { SliderModule } from 'primeng/slider';
     ChipsModule,
     InplaceModule,
     OverlayPanelModule,
-    SliderModule
+    SliderModule,
+    KnobModule
   ],
   providers: [ConfirmationService, MessageService],
 })
