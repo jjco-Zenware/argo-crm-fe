@@ -7,6 +7,7 @@ const controllerSeguridad: string = webApi+'Seguridad';
 const controllerCRM: string = webApi+'Crm';
 const controllerMain: string = webApi+'Main';
 const controllerComercial: string = webApi+'Comercial';
+const controllerArchivo: string = webApi+'Archivo';
 
 export const constantesApiWeb = {
     validausuario: controllerLogin + '/validausuario',
@@ -55,5 +56,9 @@ export const constantesApiWeb = {
     lstCotizacion: controllerComercial + '/cotizacionoportunidadlist/',
     lstMarca: controllerComercial + '/marcalist',
     lstProducto: controllerComercial + '/tipoproductolist',
+
+    uploadfile: controllerArchivo + '/uploadfile/',
+    descargaradjunto: controllerArchivo + '/descargaradjunto/',
+    listaArchivos: controllerArchivo + '/ListarFile/',
 
 }

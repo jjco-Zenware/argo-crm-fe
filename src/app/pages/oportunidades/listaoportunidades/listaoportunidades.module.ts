@@ -14,31 +14,34 @@ import { CDetalleOportunidadComponent } from './modal-oportunidad/m-detalle-opor
 import { CBusinessOportunidadComponent } from './c-bc-oportunidad/c-bc-opor.component';
 import { CCotizaOportunidadComponent } from './c-ct-opotunidad/c-ct-opor.component';
 import { MantenimientoService } from '../../mantenimiento/service/mantenimiento.service';
-
+import { SharedAppService } from '@sharedAppService';
+import { PipesAppModule } from '../../@pipes/pipes-app.module';
+import { CListadoFileComponent } from './c-listado-file/c-listado-file.component';
+import { CUploadFileComponent } from './c-upload-file/c-upload-file.component';
 
 @NgModule({
     imports: [
         CommonModule,
         ListaoportunidadesRoutingModule,
         SharedprimeNgModule,
-        KnobModule,
         FormsModule,
-        InputNumberModule,
         SharedAppModule,
         ReactiveFormsModule,
-
+        PipesAppModule
       ],
     declarations: [
         ListaoportunidadesComponent,
         ClistaOporComponent,
         CDetalleOportunidadComponent,
         CBusinessOportunidadComponent,
-        CCotizaOportunidadComponent
+        CCotizaOportunidadComponent,
+        CListadoFileComponent,
+        CUploadFileComponent
     ],
     exports: [
         ListaoportunidadesComponent,
         ClistaOporComponent
     ],
-    providers: [OportunidadService, MantenimientoService]
+    providers: [OportunidadService, MantenimientoService, SharedAppService]
   })
   export class ListaoportunidadesModule { }

@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, ChangeDetectionStrategy, ViewChild } from '@angular/core';
+import { Component, OnInit, Input, ChangeDetectionStrategy, ViewChild, OnDestroy } from '@angular/core';
 import {  MenuItem, MessageService } from 'primeng/api';
 import {  KanbanCard } from '@interfaces';
 import { Menu } from 'primeng/menu';
@@ -8,6 +8,9 @@ import { CDetalleOportunidadComponent } from '../modal-oportunidad/m-detalle-opo
 import { DialogService } from 'primeng/dynamicdialog';
 import { CBusinessOportunidadComponent } from '../c-bc-oportunidad/c-bc-opor.component';
 import { CCotizaOportunidadComponent } from '../c-ct-opotunidad/c-ct-opor.component';
+import { SharedAppService } from '@sharedAppService';
+import { Subscription } from 'rxjs';
+import { CListadoFileComponent } from '../c-listado-file/c-listado-file.component';
 
 @Component({
     selector: 'app-task-list',
@@ -15,8 +18,8 @@ import { CCotizaOportunidadComponent } from '../c-ct-opotunidad/c-ct-opor.compon
     styleUrls: ['./c-lista-opor.component.scss'],
     changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class ClistaOporComponent implements OnInit {
-
+export class ClistaOporComponent implements OnInit, OnDestroy {
+    $listSubcription: Subscription[] = [];
     @Input() cardList!: KanbanCard[];
     @Input() title!: string;
     @ViewChild('menu') menu!: Menu;
@@ -39,7 +42,7 @@ export class ClistaOporComponent implements OnInit {
 
 
     constructor(
-        private messageService: MessageService,
+        private serviceSharedApp: SharedAppService,
         private oportunidadService: OportunidadService,
         public dialogService: DialogService,
         ) {
@@ -48,6 +51,12 @@ export class ClistaOporComponent implements OnInit {
     ngOnInit(): void {
         //this.cargarMenu();
      }
+
+    ngOnDestroy() {
+        if (this.$listSubcription != undefined) {
+          this.$listSubcription.forEach((sub) => sub.unsubscribe());
+        }
+    }
 
     setSpinner(valor: boolean) {
         this.blockedDocument = valor;
@@ -80,7 +89,7 @@ export class ClistaOporComponent implements OnInit {
         if (this.validarDatos())
         {
             console.log("errorMensaje : ", this.errorMensaje);
-            this.messageService.add({severity: 'info', summary: 'Validación...', detail: this.errorMensaje });
+            this.serviceSharedApp.messageToast({severity: 'info', summary:'Validación...', detail: this.errorMensaje});
             return;
         }
 
@@ -91,67 +100,43 @@ export class ClistaOporComponent implements OnInit {
             idoportunidad: this.oportunidad.id
         }
 
-        this.oportunidadService.procesarTrx(objeto).subscribe({
+        const $procesarTrx = this.oportunidadService.procesarTrx(objeto).subscribe({
             next: (rpta: any) => {
                 console.log('prcReunion', rpta);
                 if (rpta.procesoSwitch == "0") {
                     this.modalvisible = false;
-                    this.messageService.add({ severity: 'success', detail: rpta.mensaje });
                     this.cargarOportunidades();
-                } else {
-                    this.messageService.add({ severity: 'error', detail: rpta.mensaje });
                 }
+
+                this.serviceSharedApp.messageToast({
+                    severity: rpta.procesoSwitch == "0" ? 'success': 'error', 
+                    summary:rpta.procesoSwitch == "0" ? 'Exito': 'Info', 
+                    detail: this.errorMensaje
+                });
             },
             error: (err) => {
                 console.error('error : ', err);
-                this.messageService.clear();
-                this.messageService.add({
-                    severity: 'error',
-                    summary: 'Error',
-                    detail: constantesApp._mensajes.msgErrorGenerico,
-                });
+                this.serviceSharedApp.messageToast();
             },
             complete: () => { },
         });
+        this.$listSubcription.push($procesarTrx)
     }
 
     cargarOportunidades(){
-        const objeto = {
-            idusuario: constantesLocalStorage.idusuario
-          }
-        this.oportunidadService.OportunidadesLista(objeto)
+        const $OportunidadesLista = this.oportunidadService.OportunidadesLista({idusuario: constantesLocalStorage.idusuario})
             .subscribe({
                 next: (rpta:any) => {
                     this.cardList = rpta;
+                    this.setSpinner(false);
                 },
                 error:(err)=>{
-                    console.error('error : ',err)
-                    this.messageService.clear();
-                    this.messageService.add({
-                        severity: 'error',
-                        summary: 'Error',
-                        detail: constantesApp._mensajes.msgErrorGenerico
-                    })
-                },
-                complete:() => {
                     this.setSpinner(false);
-                 }
+                    this.serviceSharedApp.messageToast();
+                },
+                complete:() => { }
             });
-    }
-
-    parseDate(dueDate: string) {
-        //console.log(dueDate);
-        const mes = dueDate.substring(3,5);
-        const dia = dueDate.substring(0,2);
-        const anio = dueDate.substring(6,10);
-
-        const fecha = mes+'/'+dia+'/'+anio;
-        //console.log(fecha);
-        return new Date(fecha)
-            .toUTCString()
-            .split(' ')
-            .slice(1, 4)
-            .join(' ');
+        this.$listSubcription.push($OportunidadesLista)
     }
 
     toggleMenu(event: Event, data: KanbanCard) {
@@ -202,5 +187,18 @@ export class ClistaOporComponent implements OnInit {
             closeOnEscape: false,
             width:'80%'
         });
+    }
+
+    anexos(dato: any){
+        console.log("anexos : ", dato);
+        const ref = this.dialogService.open(CListadoFileComponent, {
+            data: { codigoOportunidad: dato.id},
+            header: 'Oportunidad - '.concat(dato.title),
+            width: '40%',
+            height: '50%',
+            closeOnEscape: false,
+            closable: true,
+          });
+          ref.onClose.subscribe(() => { });
     }
 }

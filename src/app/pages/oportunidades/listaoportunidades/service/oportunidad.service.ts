@@ -108,5 +108,13 @@ export class OportunidadService {
     listarCasoNegocio(idOportunidad:string) {
         const url = `${constantesApiWeb.listarCasoNegocio}${idOportunidad}`;
         return this.http.get<any>(url);
+    listarArchivos(idOportunidad:string) {
+        const url = `${constantesApiWeb.listaArchivos}${idOportunidad}`;
+        return this.http.get<any>(url);
+    }
+
+    subirArchivo(objeto: any) {
+        const url = `${constantesApiWeb.uploadfile}`;
+        return this.http.post<any>(url, objeto);
     }
 }
