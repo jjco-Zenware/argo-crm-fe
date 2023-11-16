@@ -6,6 +6,7 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { KanbanList } from '@interfaces';
 import { constantesApp, constantesLocalStorage, mensajesSpinner } from '@constantes';
 import { ListaKanbanService } from '../service/listakanban.service';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-c-kanbanestados',
@@ -14,21 +15,17 @@ import { ListaKanbanService } from '../service/listakanban.service';
 
 export class CKanbanestadosComponent {
 
+    $listSubcription: Subscription[] = [];
     listaKanban: KanbanList[] = [];
     position: string = 'top';
-
     headerTitle: any;
     modalvisible: boolean = false;
     registerForm:any= FormGroup;
     submitted = false;
     data: any;
     listId:any;
-
-    //isEditar: boolean = true;
     blockedDocument: boolean = false;
     mensajeSpinner: string = "";
-
-
 
     constructor(
       public dialogService: DialogService,
@@ -64,7 +61,7 @@ export class CKanbanestadosComponent {
     getListakanban(){
         this.setSpinner(true);
         this.mensajeSpinner = mensajesSpinner.msjRecuperaLista
-        this.listaKanbanService.ListaKanban()
+        const $getListakanban = this.listaKanbanService.ListaKanban()
             .subscribe({
                 next: (rpta:any) => {
                     console.log("rpta getListakanban : ", rpta);
@@ -83,6 +80,8 @@ export class CKanbanestadosComponent {
                 },
                 complete:() => { }
             });
+            this.$listSubcription.push($getListakanban);
+
     }
 
     deleteKanban(data:any,state:number) {
@@ -125,7 +124,7 @@ export class CKanbanestadosComponent {
                 nroorden: this.registerForm.get('nroorden')?.value ?? 0,
             }
 
-            this.listaKanbanService.updateKanban(objeto)
+            const $guardar = this.listaKanbanService.updateKanban(objeto)
                 .subscribe({
                 next: (rpta:any) => {
                     console.log("rpta updateKanban : ", rpta);
@@ -146,6 +145,8 @@ export class CKanbanestadosComponent {
                 },
                 complete:() => {}
                 });
+                this.$listSubcription.push($guardar);
+
         }
     }
 }

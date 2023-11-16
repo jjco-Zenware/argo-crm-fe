@@ -266,6 +266,7 @@ export interface CasoNegocioProvItem{
 export interface Cotizacion {
     idcotiza: number;
     idrequerimiento: number;
+    idoportunidad: number;
     codtipodoc?: string;
     idmoneda: number;
     monto: number;
@@ -293,6 +294,7 @@ export interface Cotizacion {
     garantia: number;
     nrodocumentoadd?: string;
     idusuario?: number;
+    items:CotizacionItem[];
 }
 
 export interface CotizacionItem{
@@ -314,7 +316,45 @@ export interface CotizacionItem{
     fecact ?:Date;
     coditem ?:string;
     idmarca?: number;
+    nomprod?: string;
+    nommarca?: string;
+    preciocostototal?: number;
+    precioventatotal?: number;
+    preprofit?: number;
+    nomtipoprod?: string;
+    nomproveedor?: string;
+}
 
+export interface Marca{
+    idmarca: number;
+    nommarca: string;
+}
+
+export interface TipoProducto{
+    idtipoprod: number;
+    nomtipoprod: string;
+}
+
+export interface CasoNegocio{
+    descripcion: string;
+    desmoneda: string;
+    fecfinoportunidad: string;
+    fecoportunidad: string;
+    idcliente: number;
+    idmoneda: number;
+    idoportunidad: number;
+    monto: number;
+    razonsocial: string;
+    secciones: Secciones[];
+    simbmoneda: string;
+    titulo: string;
+}
+
+export interface Secciones{
+    idtipoprod: number;
+    nomtipoproducto: string;
+    badgeColor: string;
+    itemsQuote:CotizacionItem[];
 }
 
 export interface I_RespuestaProceso{

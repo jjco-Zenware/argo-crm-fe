@@ -162,6 +162,7 @@ export class ClistaOporComponent implements OnInit, OnDestroy {
     }
 
     onVer(data: KanbanCard) {
+        console.log('data...', data);
         const ref = this.dialogService.open(CDetalleOportunidadComponent, {
             data: data,
             header: data.title,
@@ -175,16 +176,16 @@ export class ClistaOporComponent implements OnInit, OnDestroy {
             data: data,
             header: "Business Case - " + data.title,
             closeOnEscape: false,
-            width:'70%'
+            width:'80%'
         });
     }
 
-    cotizacion(event: Event, data: KanbanCard)  {
+    quote(event: Event, data: KanbanCard)  {
         const ref = this.dialogService.open(CCotizaOportunidadComponent, {
             data: data,
-            header: "Cotización - " + data.title,
+            header: "Quote - " + data.title,
             closeOnEscape: false,
-            width:'70%'
+            width:'80%'
         });
     }
 
