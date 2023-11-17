@@ -1,0 +1,63 @@
+import { Component, Input, OnChanges, OnDestroy, OnInit, SimpleChanges } from '@angular/core';
+import { constantesLocalStorage } from '@constantes';
+import { DailyTask } from '@interfaces';
+import { Subscription } from 'rxjs';
+import { DashboardService } from '../dashboard.service';
+import { SharedAppService } from '@sharedAppService';
+
+@Component({
+  selector: 'app-c-tarea-dia',
+  templateUrl: './c-tarea-dia.component.html',
+  styleUrls: ['./c-tarea-dia.component.scss']
+})
+export class CTareaDiaComponent implements OnInit, OnChanges, OnDestroy {
+  @Input() tareasDias: any;
+  $listSubcription: Subscription[] = [];
+  totalTask: number = 0;
+  completeTask: number = 0;
+  dailyTasks: DailyTask[] = [];
+
+  constructor(private serviceDashboard: DashboardService, private serviceSharedApp: SharedAppService) { }
+
+  ngOnInit(): void { }
+
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes['dataTareaDias']) {
+      this.getTareasDia(changes['dataTareaDias'].currentValue)
+    }
+  }
+
+  ngOnDestroy() {
+    if (this.$listSubcription != undefined) {
+      this.$listSubcription.forEach((sub) => sub.unsubscribe());
+    }
+  }
+
+  getTareasDia(data: any) {
+    const dTask: any[] = data
+    this.totalTask = dTask.length;
+    this.dailyTasks = dTask;
+    this.completeTask = this.dailyTasks.filter((task) => task.estado).length
+  }
+
+  changeChecked(id: any) {
+    const objeto = {
+      idusuario: constantesLocalStorage.idusuario,
+      idtarea: id
+    }
+    const $updateTareasDia = this.serviceDashboard.updateTareasDia(objeto).subscribe({
+      next: (rpta: any) => {
+        if (rpta.procesoSwitch == "0") {
+          this.completeTask = this.dailyTasks.filter((task) => task.estado).length
+        } else {
+          this.serviceSharedApp.messageToast({ severity: 'error', detail: "No se puede completar la Tarea" });
+        }
+      },
+      error: (err) => {
+        this.serviceSharedApp.messageToast();
+      },
+      complete: () => { },
+    });
+    this.$listSubcription.push($updateTareasDia)
+  }
+}

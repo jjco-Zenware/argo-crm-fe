@@ -4,7 +4,6 @@ import { CommonModule } from '@angular/common';
 import { DashboardRoutingModule } from './dashboard-routing.module';
 import { CDashboardComponent } from './c-dashboard.component';
 import { SharedprimeNgModule } from '@primeNgModule';
-//mport { CanvasJSAngularChartsModule } from '@canvasjs/angular-charts';
 import { CTareaComponent } from './c-tarea/c-tarea.component';
 import { ReactiveFormsModule } from '@angular/forms';
 import { HttpClientModule } from '@angular/common/http';
@@ -14,18 +13,30 @@ import { FormsModule } from '@angular/forms';
 import { MsalModule } from '@azure/msal-angular';
 import { ResolveTareasDias } from '../resolver/tareasdia';
 import { SharedAppModule } from 'src/app/shared/shared-App.module';
+import { CEstadisticaComponent } from './c-estadistica/c-estadistica.component';
+import { CMetaComponent } from './c-meta/c-meta.component';
+import { CTareaDiaComponent } from './c-tarea-dia/c-tarea-dia.component';
+import { CReunionComponent } from './c-reunion/c-reunion.component';
+import { CDistOportunidadComponent } from './c-dist-oportunidad/c-dist-oportunidad.component';
+import { SharedAppService } from '@sharedAppService';
+import { CDatoReunionComponent } from './c-dato-reunion/c-dato-reunion.component';
 
 
 @NgModule({
   declarations: [
     CDashboardComponent,
     CTareaComponent,
+    CEstadisticaComponent,
+    CMetaComponent,
+    CTareaDiaComponent,
+    CReunionComponent,
+    CDistOportunidadComponent,
+    CDatoReunionComponent,
   ],
   imports: [
     CommonModule,
     DashboardRoutingModule,
     SharedprimeNgModule,
-    //CanvasJSAngularChartsModule,
     ReactiveFormsModule,
     HttpClientModule,
     KnobModule,
@@ -35,7 +46,8 @@ import { SharedAppModule } from 'src/app/shared/shared-App.module';
   ],
   providers: [
     DashboardService,
-    ResolveTareasDias
+    ResolveTareasDias,
+    SharedAppService
   ]
 })
 export class DashboardModule { }
