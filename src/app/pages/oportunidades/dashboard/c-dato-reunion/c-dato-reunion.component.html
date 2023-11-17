@@ -1,0 +1,150 @@
+<div class="p-fluid py-4 border-bottom-1 border-top-1 surface-border mb-3">
+    <div class="flex -mt-2">
+        <div class="col-12">
+            <label for="start" class="font-semibold">Título</label>
+            <input pInputText type="text" class="mt-1" [(ngModel)]="titulo" />
+        </div>
+    </div>
+    <div class="flex -mt-2 ">
+        <div class="flex flex-column col-3 sm:col-3">
+            <label for="start" class="block text-900 font-semibold">Fecha de Inicio</label>
+            <span class="p-input-icon-left w-full mt-1" style="height: 3.5rem;">
+                <p-calendar name="startDate" dataType="string" dateFormat="dd/mm/yy" [showTime]="false"
+                    [showIcon]="true" [required]="true" inputId="start" inputStyleClass="w-full cursor-pointer"
+                    [(ngModel)]="fechaIni"></p-calendar>
+            </span>
+        </div>
+        <div class="flex flex-column col-3 sm:col-3">
+            <label for="start" class="block text-900 font-semibold">Hora de Inicio</label>
+            <span class="p-input-icon-left w-full mt-1" style="height: 3.5rem;">
+                <p-dropdown [options]="horas" [(ngModel)]="horaInicio" optionLabel="name"
+                    [ngModelOptions]="{standalone: true}" optionValue="name"></p-dropdown>
+            </span>
+
+        </div>
+        <div class="flex flex-column col-3 sm:col-3">
+            <label for="due" class="block text-900 font-semibold">Fecha de Fin</label>
+            <span class="p-input-icon-left w-full mt-1" style="height: 3.5rem;">
+                <p-calendar name="endDate" dateFormat="dd/mm/yy" [showTime]="false" [showIcon]="true" [required]="true"
+                    inputId="due" inputStyleClass="w-full cursor-pointer" styleClass="w-full"
+                    [(ngModel)]="fechaFin"></p-calendar>
+            </span>
+        </div>
+        <div class="flex flex-column col-3 sm:col-3">
+            <label for="start" class="block text-900 font-semibold">Hora de Fin</label>
+            <span class="p-input-icon-left w-full mt-1" style="height: 3.5rem;">
+                <p-dropdown [options]="horasFin" [(ngModel)]="horaFinal" optionLabel="name"
+                    [ngModelOptions]="{standalone: true}" optionValue="name"></p-dropdown>
+            </span>
+        </div>
+    </div>
+    <div class="col-12 flex flex-column field -mt-4">
+        <label for="start" class="font-semibold">Integrantes</label>
+        <p-autoComplete name="assignees" [suggestions]="filteredAssignees" (completeMethod)="filterAssignees($event)"
+            field="name" [multiple]="true" [showEmptyMessage]="true" emptyMessage="No se han encontrado resultados"
+            placeholder="Elegir Integrantes" [inputStyle]="{'height': '2.5rem'}">
+            <ng-template let-assignee pTemplate="selectedItem">
+                <div class="flex align-items-center gap-3 border-round">
+                    <img src="assets/demo/images/avatar/{{assignee.image}}" [alt]="assignee.name"
+                        (click)="op1.toggle($event)"
+                        class="h-2rem w-2rem border-2 border-circle surface-border mr-2 cursor-pointer">
+                    <span class="text-900">{{assignee.name}}</span>
+                    <p-overlayPanel #op1>
+                        <div class="flex">
+                            <img src="assets/demo/images/avatar/{{assignee.image}}" [alt]="assignee.name"
+                                class="h-3rem w-3rem border-2 border-circle surface-border mr-2">
+                            <div style="margin-left: 10px;">
+                                <span class="text-900 font-semibold">{{assignee.name}}</span>
+                                <br>
+                                <span>Gerente Financiero</span>
+                            </div>
+                        </div>
+                        <br>
+                        <div class="flex align-items-center text-900">
+                            <i class="pi pi-phone font-semibold" style="left: 3.5rem; margin-left: 15px;"></i>
+                            <span style="margin-left: 10px;">993 050 988</span>
+                        </div>
+                        <br>
+                        <div class="flex align-items-center text-900">
+                            <i class="pi pi-envelope font-semibold" style="left: 1.5rem; margin-left: 15px;"></i>
+                            <span style="margin-left: 10px;">democorreo@mail.com</span>
+                        </div>
+                        <br>
+
+                    </p-overlayPanel>
+                </div>
+            </ng-template>
+            <ng-template let-assignee pTemplate="item">
+                <div class="flex align-items-center border-round">
+                    <img src="assets/demo/images/avatar/{{assignee.image}}" [alt]="assignee.name"
+                        class="h-2rem w-2rem border-2 border-circle surface-border mr-2">
+                    <span class="text-900">{{assignee.name}}</span>
+                </div>
+            </ng-template>
+        </p-autoComplete>
+    </div>
+    <div class="col-12 flex flex-column field -mt-4">
+        <div class="flex field">
+            <label for="start" class="font-semibold">Integrantes Externos</label>
+            <i class="pi pi-plus text-primary ml-2 cursor-pointer" pTooltip="Agregar Otros Integrantes"></i>
+        </div>
+
+        <p-autoComplete class="-mt-2" name="assignees" [suggestions]="filteredAssignees"
+            (completeMethod)="filterAssignees($event)" field="name" [multiple]="true" [showEmptyMessage]="true"
+            emptyMessage="No se han encontrado resultados" placeholder="Elegir Integrantes Externos"
+            [inputStyle]="{'height': '2.5rem'}">
+            <ng-template let-assignee pTemplate="selectedItem">
+                <div class="flex align-items-center gap-3 border-round">
+                    <img src="assets/demo/images/avatar/{{assignee.image}}" [alt]="assignee.name"
+                        (click)="op1.toggle($event)"
+                        class="h-2rem w-2rem border-2 border-circle surface-border mr-2 cursor-pointer">
+                    <span class="text-900">{{assignee.name}}</span>
+                    <p-overlayPanel #op1>
+                        <div class="flex">
+                            <img src="assets/demo/images/avatar/{{assignee.image}}" [alt]="assignee.name"
+                                class="h-3rem w-3rem border-2 border-circle surface-border mr-2">
+                            <div style="margin-left: 10px;">
+                                <span class="text-900 font-semibold">{{assignee.name}}</span>
+                                <br>
+                                <span>Gerente Financiero</span>
+                            </div>
+                        </div>
+                        <br>
+                        <div class="flex align-items-center text-900">
+                            <i class="pi pi-phone font-semibold" style="left: 3.5rem; margin-left: 15px;"></i>
+                            <span style="margin-left: 10px;">993 050 988</span>
+                        </div>
+                        <br>
+                        <div class="flex align-items-center text-900">
+                            <i class="pi pi-envelope font-semibold" style="left: 1.5rem; margin-left: 15px;"></i>
+                            <span style="margin-left: 10px;">democorreo@mail.com</span>
+                        </div>
+                        <br>
+
+                    </p-overlayPanel>
+                </div>
+            </ng-template>
+            <ng-template let-assignee pTemplate="item">
+                <div class="flex align-items-center border-round">
+                    <img src="assets/demo/images/avatar/{{assignee.image}}" [alt]="assignee.name"
+                        class="h-2rem w-2rem border-2 border-circle surface-border mr-2">
+                    <span class="text-900">{{assignee.name}}</span>
+                </div>
+            </ng-template>
+        </p-autoComplete>
+
+    </div>
+    <div class="flex -mt-4">
+        <div class="col-12">
+            <label for="start" class="font-semibold">Descripción</label>
+            <textarea id="description" name="description" type="text" [(ngModel)]="descripcion" pInputTextarea
+                [rows]="3" style="resize: none" class="w-full mt-1"></textarea>
+        </div>
+    </div>
+</div>
+
+<div class="flex justify-content-end flex-wrap h-6rem py-3">
+    <div class="col-12 md:col-6 flex justify-content-end flex-wrap">
+        <button pButton icon="pi pi-save" label="Crear" (click)="grabarReunion()" type="submit" class="p-button-primary"></button>
+    </div>
+</div>

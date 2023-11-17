@@ -367,3 +367,14 @@ export interface I_RespuestaProceso{
     mensaje:string;
     resultProceso:string;
 }
+
+
+export interface DailyTask {
+    idtarea: number;
+    estado: boolean;
+    text: string;
+}
+
+export interface Hora {
+    name: string;
+}
