@@ -4,7 +4,7 @@ import { DialogService } from 'primeng/dynamicdialog';
 
 import { Users } from '@interfaces';
 import { MantenimientoService } from '../service/mantenimiento.service';
-import { constantesApp } from '@constantes';
+import { mensajesQuestion } from '@constantes';
 
 interface Anio {
     name: string;
@@ -84,7 +84,7 @@ export class MetaComponent {
             this.messageService.add({
                 severity: 'error',
                 summary: 'Error',
-                detail: constantesApp._mensajes.msgErrorGenerico,
+                detail: mensajesQuestion.msgErrorGenerico,
             });
             },
             complete: () => {
@@ -107,7 +107,7 @@ export class MetaComponent {
                 this.messageService.add({
                     severity: 'error',
                     summary: 'Error',
-                    detail: constantesApp._mensajes.msgErrorGenerico,
+                    detail: mensajesQuestion.msgErrorGenerico,
                 });
             },
             complete: () => {},

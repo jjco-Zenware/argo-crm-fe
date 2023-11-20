@@ -5,7 +5,7 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 
 import { Cliente, Contacto } from '@interfaces';
 import { MantenimientoService } from '../service/mantenimiento.service';
-import { constantesApp, constantesLocalStorage, mensajesSpinner } from '@constantes';
+import { mensajesQuestion, constantesLocalStorage, mensajesSpinner } from '@constantes';
 
 @Component({
   selector: 'app-contactos',
@@ -80,7 +80,7 @@ export class ContactosComponent {
             this.messageService.add({
                 severity: 'error',
                 summary: 'Error',
-                detail: constantesApp._mensajes.msgErrorGenerico,
+                detail: mensajesQuestion.msgErrorGenerico,
             });
             },
             complete: () => {
@@ -120,7 +120,7 @@ export class ContactosComponent {
                     this.messageService.add({
                         severity: 'error',
                         summary: 'Error',
-                        detail: constantesApp._mensajes.msgErrorGenerico
+                        detail: mensajesQuestion.msgErrorGenerico
                     })
                 },
                 complete:() => {}
@@ -178,7 +178,7 @@ export class ContactosComponent {
                     this.messageService.add({
                         severity: 'error',
                         summary: 'Error',
-                        detail: constantesApp._mensajes.msgErrorGenerico
+                        detail: mensajesQuestion.msgErrorGenerico
                     })
                 },
                 complete:() => {}
@@ -204,7 +204,7 @@ export class ContactosComponent {
                 this.messageService.add({
                     severity: 'error',
                     summary: 'Error',
-                    detail: constantesApp._mensajes.msgErrorGenerico,
+                    detail: mensajesQuestion.msgErrorGenerico,
                 });
             },
             complete: () => {},

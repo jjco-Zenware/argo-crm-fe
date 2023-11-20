@@ -5,7 +5,7 @@ import { CKanbanAppComponent } from '../c-kanban.component';
 import { KanbanService } from '../service/kanban.service';
 import { CdkDragDrop, moveItemInArray, transferArrayItem } from '@angular/cdk/drag-drop';
 import { KanbanList, KanbanCard } from '@interfaces';
-import { constantesApp, mensajesSpinner } from '@constantes';
+import { mensajesQuestion, mensajesSpinner } from '@constantes';
 
 @Component({
     selector: 'c-kanban-list',
@@ -96,7 +96,7 @@ export class CKanbanListComponent implements OnInit {
                         //     this.messageService.add({
                         //     severity: 'info',
                         //     summary: 'Info Usuarios',
-                        //     detail: constantesApp._mensajes.msgErrorGenerico,
+                        //     detail: mensajesQuestion.msgErrorGenerico,
                         //     });
                         //     return;
                         // }
@@ -109,7 +109,7 @@ export class CKanbanListComponent implements OnInit {
                             this.messageService.add({
                                 severity: 'error',
                                 summary: 'Error',
-                                detail: constantesApp._mensajes.msgErrorGenerico,
+                                detail: mensajesQuestion.msgErrorGenerico,
                             });
                         },
                             complete: () => {
@@ -172,7 +172,7 @@ export class CKanbanListComponent implements OnInit {
                             this.messageService.add({
                                 severity: 'error',
                                 summary: 'Error',
-                                detail: constantesApp._mensajes.msgErrorGenerico
+                                detail: mensajesQuestion.msgErrorGenerico
                             })
                         },
                         complete:() => {

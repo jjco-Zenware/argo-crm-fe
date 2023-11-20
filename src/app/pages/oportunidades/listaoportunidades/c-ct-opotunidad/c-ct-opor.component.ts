@@ -5,7 +5,7 @@ import { Subscription } from 'rxjs';
 import { MessageService } from 'primeng/api';
 
 import { Cliente, Cotizacion, CotizacionItem, Marca, Moneda, TipoProducto } from '@interfaces';
-import { constantesApp, constantesLocalStorage } from '@constantes';
+import { mensajesQuestion, constantesLocalStorage } from '@constantes';
 import { OportunidadService } from '../service/oportunidad.service';
 import { UtilitariosService } from 'src/app/services/utilitarios.service';
 import { MantenimientoService } from 'src/app/pages/mantenimiento/service/mantenimiento.service';
@@ -148,7 +148,7 @@ export class CCotizaOportunidadComponent implements OnInit,OnDestroy {
                 this.messageService.add({
                     severity: 'error',
                     summary: 'Error',
-                    detail: constantesApp._mensajes.msgErrorGenerico
+                    detail: mensajesQuestion.msgErrorGenerico
                 })
             },
             complete:() => {}
@@ -269,7 +269,7 @@ export class CCotizaOportunidadComponent implements OnInit,OnDestroy {
                     this.messageService.add({
                         severity: 'error',
                         summary: 'Error',
-                        detail: constantesApp._mensajes.msgErrorGenerico
+                        detail: mensajesQuestion.msgErrorGenerico
                     })
                 },
                 complete:() => {}
@@ -294,7 +294,7 @@ export class CCotizaOportunidadComponent implements OnInit,OnDestroy {
                 this.messageService.add({
                     severity: 'error',
                     summary: 'Error',
-                    detail: constantesApp._mensajes.msgErrorGenerico,
+                    detail: mensajesQuestion.msgErrorGenerico,
                 });
             },
             complete: () => {},
@@ -314,7 +314,7 @@ export class CCotizaOportunidadComponent implements OnInit,OnDestroy {
             this.messageService.add({
                 severity: 'error',
                 summary: 'Error',
-                detail: constantesApp._mensajes.msgErrorGenerico,
+                detail: mensajesQuestion.msgErrorGenerico,
             });
             },
             complete: () => {
@@ -335,7 +335,7 @@ export class CCotizaOportunidadComponent implements OnInit,OnDestroy {
             this.messageService.add({
                 severity: 'error',
                 summary: 'Error',
-                detail: constantesApp._mensajes.msgErrorGenerico,
+                detail: mensajesQuestion.msgErrorGenerico,
             });
             },
             complete: () => {
@@ -356,7 +356,7 @@ export class CCotizaOportunidadComponent implements OnInit,OnDestroy {
             this.messageService.add({
                 severity: 'error',
                 summary: 'Error',
-                detail: constantesApp._mensajes.msgErrorGenerico,
+                detail: mensajesQuestion.msgErrorGenerico,
             });
             },
             complete: () => {

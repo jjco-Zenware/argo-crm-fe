@@ -20,6 +20,7 @@ import { CReunionComponent } from './c-reunion/c-reunion.component';
 import { CDistOportunidadComponent } from './c-dist-oportunidad/c-dist-oportunidad.component';
 import { SharedAppService } from '@sharedAppService';
 import { CDatoReunionComponent } from './c-dato-reunion/c-dato-reunion.component';
+import { DialogService } from 'primeng/dynamicdialog';
 
 
 @NgModule({

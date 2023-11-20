@@ -1,149 +1,156 @@
 
-<div class="card">
-    <div class="text-900 font-semibold text-lg mb-3 border-bottom-1 surface-border py-3 -mt-4">
-        <span class="text-900 text-xl font-semibold">Listado de Oportunidades</span>
+<ng-container *ngIf="visOportunidad; else visSecciones">
+    <div class="card">
+        <div class="text-900 font-semibold text-lg mb-3 border-bottom-1 surface-border py-3 -mt-4">
+            <span class="text-900 text-xl font-semibold">Listado de Oportunidades</span>
+        </div>
+
+        <p-table #dt1 [value]="cardList" [rows]="10" [rowHover]="true" responsiveLayout="stack" [tableStyle]="{'min-width': '50rem'}"
+            [paginator]="true" [showCurrentPageReport]="true" [resizableColumns]="true" [rowsPerPageOptions]="[10,25,50]" responsiveLayout="scroll"
+            currentPageReportTemplate="Mostrando {first} al {last} de {totalRecords} Registros" dataKey="id" stateStorage="session"
+            [globalFilterFields]="['title','razonsocial','nomlista','startDate']">
+            <ng-template pTemplate="header" let-columns >
+                <tr>
+                    <th style="width: 40px;" class="surface-200">
+                        <div class="flex justify-content-between align-items-center">
+                            N°
+                        </div>
+                    </th>
+                    <th class="surface-200" >
+                        <div class="justify-content-between align-items-center ">
+                            OPORTUNIDAD
+                        </div>
+                    </th>
+                    <th style="width: 250px;" class="surface-200" >
+                        <div class="justify-content-between align-items-center">
+                            CLIENTE
+                        </div>
+                    </th>
+                    <th style="width: 100px;" class="surface-200">
+                        <div class="justify-content-between align-items-center">
+                            ESTADO
+                        </div>
+                    </th>
+                    <th style="width: 100px;" class="surface-200" >
+                        FECHA
+                    </th>
+                    <th class="surface-200">
+                        <div class="flex justify-content-between align-items-center">
+                            DETALLE
+                        </div>
+                    </th>
+                    <th style="width: 100px;" class="surface-200">
+                        <div class="flex justify-content-between align-items-center">
+                            ACCIONES
+                        </div>
+                    </th>
+                </tr>
+            <tr>
+                <th></th>
+                <th>
+                    <input pInputText type="text" (input)="dt1.filterGlobal($any($event.target).value, 'contains')" class="w-full"/>
+                </th>
+                <th>
+                    <input pInputText type="text" (input)="dt1.filterGlobal($any($event.target).value, 'contains')" class="w-full"/>
+                </th>
+                <th>
+                    <input pInputText type="text" (input)="dt1.filterGlobal($any($event.target).value, 'contains')" class="w-full"/>
+                </th>
+                <th>
+                    <input pInputText type="text" (input)="dt1.filterGlobal($any($event.target).value, 'contains')" class="w-full"/>
+                </th>
+            </tr>
+
+            </ng-template>
+            <ng-template pTemplate="body" let-data let-rowIndex="rowIndex">
+                <tr>
+                    <td>
+                        {{rowIndex + 1}}
+                    </td>
+                    <td>
+                        {{data.title | uppercase}}
+                    </td>
+                    <td>
+                        {{data.razonsocial | uppercase}}
+                    </td>
+                    <td>
+                        {{data.nomlista | uppercase}}
+                    </td>
+                    <td >
+                        {{data.startDate }}</td>
+                    <td>
+                        <div class="flex align-items-center">
+                            <span *ngIf="data.nrotareas" pTooltip="Tareas" class="flex align-items-center font-semibold mr-3 text-blue-600"><i class="pi pi-check-square mr-2"></i>{{data.nrotareas}}</span>
+                            <span *ngIf="data.nroadjuntos" pTooltip="Adjuntos" class="flex align-items-center font-semibold mr-3 text-orange-600"><i class="pi pi-paperclip mr-2"></i>{{data.nroadjuntos}}</span>
+                            <span *ngIf="data.nroasignados" pTooltip="Asignados" class="flex align-items-center font-semibold mr-3 text-green-600"><i class="pi pi-users mr-2"></i>{{data.nroasignados}}</span>
+                            <span pTooltip="Fecha Final" class="flex align-items-center font-semibold white-space-nowrap" *ngIf="data.startDate"><i class="pi pi-clock mr-2"></i>{{data.dueDate | formatoFecha}}</span>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="flex align-items-center m:justify-content-end">
+                            <button pButton pRipple type="button" icon="pi pi-eye" tooltipPosition="left" pTooltip="ver Detalle" class="p-button-rounded p-button-text z-3 ml-auto sm:ml-0" (click)="onVer(data)"></button>
+                            <button pButton pRipple type="button" icon="pi pi-shopping-cart" tooltipPosition="left" pTooltip="Business Case" class="p-button-rounded p-button-text z-3 ml-auto sm:ml-0" (click)="businessCase(data)"></button>
+                            <button pButton pRipple type="button" icon="pi pi-money-bill" tooltipPosition="left" pTooltip="Quote" class="p-button-rounded p-button-text z-3 ml-auto sm:ml-0" (click)="quote(data)"></button>
+                            <button pButton pRipple type="button" icon="pi pi-file" tooltipPosition="left" pTooltip="Anexos" class="p-button-rounded p-button-text z-3 ml-auto sm:ml-0" (click)="anexos(data)"></button>
+
+                            <button *ngIf="data.acciones" pButton pRipple type="button" icon="pi pi-ellipsis-v" class="p-button-rounded p-button-text z-3 ml-auto sm:ml-0" (click)="toggleMenu($event, data)"></button>
+                            <p-tieredMenu #menu [model]="menuItems" appendTo="body" [popup]="true"></p-tieredMenu>
+                        </div>
+                    </td>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="emptymessage">
+                <tr>
+                    <td colspan="8">No se encontraron registros.</td>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="loadingbody">
+                <tr>
+                    <td colspan="8">Cargando datos. Espere por favor.</td>8
+                </tr>
+            </ng-template>
+        </p-table>
     </div>
+</ng-container>
+<ng-template #visSecciones>
+    <app-c-business-case  *ngIf="visBussines" [IS_codigo]="codigoBC" (OB_back)="getOportunidad($event)"/>
+    <app-c-cotizacion *ngIf="visQuote" [IA_data]="dataCT" (OB_back)="getOportunidad($event)"/>
+</ng-template>
 
-    <p-table #dt1 [value]="cardList" [rows]="10" [rowHover]="true" responsiveLayout="stack" [tableStyle]="{'min-width': '50rem'}"
-        [paginator]="true" [showCurrentPageReport]="true" [resizableColumns]="true" [rowsPerPageOptions]="[10,25,50]" responsiveLayout="scroll"
-        currentPageReportTemplate="Mostrando {first} al {last} de {totalRecords} Registros" dataKey="id" stateStorage="session"
-        [globalFilterFields]="['title','razonsocial','nomlista','startDate']">
-        <ng-template pTemplate="header" let-columns >
-            <tr>
-                <th style="width: 40px;" class="surface-200">
-                    <div class="flex justify-content-between align-items-center">
-                        N°
-                    </div>
-                </th>
-                <th class="surface-200" >
-                    <div class="justify-content-between align-items-center ">
-                        OPORTUNIDAD
-                    </div>
-                </th>
-                <th style="width: 250px;" class="surface-200" >
-                    <div class="justify-content-between align-items-center">
-                        CLIENTE
-                    </div>
-                </th>
-                <th style="width: 100px;" class="surface-200">
-                    <div class="justify-content-between align-items-center">
-                        ESTADO
-                    </div>
-                </th>
-                <th style="width: 100px;" class="surface-200" >
-                    FECHA
-                </th>
-                <th class="surface-200">
-                    <div class="flex justify-content-between align-items-center">
-                        DETALLE
-                    </div>
-                </th>
-                <th style="width: 100px;" class="surface-200">
-                    <div class="flex justify-content-between align-items-center">
-                        ACCIONES
-                    </div>
-                </th>
-            </tr>
-        <tr>
-            <th></th>
-            <th>
-                <input pInputText type="text" (input)="dt1.filterGlobal($any($event.target).value, 'contains')" class="w-full"/>
-            </th>
-            <th>
-                <input pInputText type="text" (input)="dt1.filterGlobal($any($event.target).value, 'contains')" class="w-full"/>
-             </th>
-            <th>
-                <input pInputText type="text" (input)="dt1.filterGlobal($any($event.target).value, 'contains')" class="w-full"/>
-            </th>
-            <th>
-                <input pInputText type="text" (input)="dt1.filterGlobal($any($event.target).value, 'contains')" class="w-full"/>
-            </th>
-        </tr>
 
-        </ng-template>
-        <ng-template pTemplate="body" let-data let-rowIndex="rowIndex">
-            <tr>
-                <td>
-                    {{rowIndex + 1}}
-                </td>
-                <td>
-                    {{data.title | uppercase}}
-                </td>
-                <td>
-                    {{data.razonsocial | uppercase}}
-                </td>
-                <td>
-                    {{data.nomlista | uppercase}}
-                </td>
-                <td >
-                    {{data.startDate }}</td>
-                <td>
-                    <div class="flex align-items-center">
-                        <span *ngIf="data.nrotareas" pTooltip="Tareas" class="flex align-items-center font-semibold mr-3 text-blue-600"><i class="pi pi-check-square mr-2"></i>{{data.nrotareas}}</span>
-                        <span *ngIf="data.nroadjuntos" pTooltip="Adjuntos" class="flex align-items-center font-semibold mr-3 text-orange-600"><i class="pi pi-paperclip mr-2"></i>{{data.nroadjuntos}}</span>
-                        <span *ngIf="data.nroasignados" pTooltip="Asignados" class="flex align-items-center font-semibold mr-3 text-green-600"><i class="pi pi-users mr-2"></i>{{data.nroasignados}}</span>
-                        <span pTooltip="Fecha Final" class="flex align-items-center font-semibold white-space-nowrap" *ngIf="data.startDate"><i class="pi pi-clock mr-2"></i>{{data.dueDate | formatoFecha}}</span>
-                    </div>
-                </td>
-                <td>
-                    <div class="flex align-items-center m:justify-content-end">
-                        <button pButton pRipple type="button" icon="pi pi-eye" tooltipPosition="left" pTooltip="ver Detalle" class="p-button-rounded p-button-text z-3 ml-auto sm:ml-0" (click)="onVer(data)"></button>
-                        <button pButton pRipple type="button" icon="pi pi-shopping-cart" tooltipPosition="left" pTooltip="Business Case" class="p-button-rounded p-button-text z-3 ml-auto sm:ml-0" (click)="businessCase($event, data)"></button>
-                        <button pButton pRipple type="button" icon="pi pi-money-bill" tooltipPosition="left" pTooltip="Quote" class="p-button-rounded p-button-text z-3 ml-auto sm:ml-0" (click)="quote($event, data)"></button>
-                        <button pButton pRipple type="button" icon="pi pi-file" tooltipPosition="left" pTooltip="Anexos" class="p-button-rounded p-button-text z-3 ml-auto sm:ml-0" (click)="anexos(data)"></button>
-
-                        <button *ngIf="data.acciones" pButton pRipple type="button" icon="pi pi-ellipsis-v" class="p-button-rounded p-button-text z-3 ml-auto sm:ml-0" (click)="toggleMenu($event, data)"></button>
-                        <p-tieredMenu #menu [model]="menuItems" appendTo="body" [popup]="true"></p-tieredMenu>
-                    </div>
-                </td>
-            </tr>
-        </ng-template>
-        <ng-template pTemplate="emptymessage">
-            <tr>
-                <td colspan="8">No se encontraron registros.</td>
-            </tr>
-        </ng-template>
-        <ng-template pTemplate="loadingbody">
-            <tr>
-                <td colspan="8">Cargando datos. Espere por favor.</td>8
-            </tr>
-        </ng-template>
-    </p-table>
-</div>
-
-    <p-dialog [(visible)]="modalvisible" [modal]="true" [closeOnEscape]="false" showEffect="fade" [style]="{width: '40vw'}" [breakpoints]="{'900px': '90vw'}" >
-        <p-header class="text-800"> {{ headerTitleAccion}} </p-header>
-        <ng-template pTemplate="content">
-            <div class="p-fluid py-4 border-bottom-1 border-top-1 surface-border mb-3">
-                <div class="flex -mt-2">
-                    <div class="col-12">
-                        <i class="pi pi-bars text-primary text-1xl"></i>
-                        <label for="start" class="font-semibold text-600 ml-3" pTooltip="Oportunidad">{{oportunidad.title | uppercase}}</label>
-                    </div>
-                </div>
-                <div class="flex -mt-2">
-                    <div class="col-6">
-                        <i class="pi pi-user text-primary text-1xl"></i>
-                        <label for="start" class="font-semibold text-600 ml-3" pTooltip="Cliente">{{oportunidad.razonsocial | uppercase}}</label>
-                    </div>
-                    <!-- <div class="col-6">
-                        <i class="pi pi-calendar text-primary text-1xl"></i>
-                        <label for="start" class="font-semibold text-600 ml-3" pTooltip="Cliente">{{oportunidad.startDate | uppercase}}</label>
-                    </div> -->
-                </div>
-                <div class="flex -mt-2">
-                    <div class="col-12">
-                        <label for="start" class="font-semibold">Descripción</label>
-                        <textarea id="description" name="description" type="text" [(ngModel)]="descripcion" pInputTextarea [rows]="3" style="resize: none" class="w-full mt-1"></textarea>
-                    </div>
+<p-dialog [(visible)]="modalvisible" [modal]="true" [closeOnEscape]="false" showEffect="fade" [style]="{width: '40vw'}" [breakpoints]="{'900px': '90vw'}" >
+    <p-header class="text-800"> {{ headerTitleAccion}} </p-header>
+    <ng-template pTemplate="content">
+        <div class="p-fluid py-4 border-bottom-1 border-top-1 surface-border mb-3">
+            <div class="flex -mt-2">
+                <div class="col-12">
+                    <i class="pi pi-bars text-primary text-1xl"></i>
+                    <label for="start" class="font-semibold text-600 ml-3" pTooltip="Oportunidad">{{oportunidad.title | uppercase}}</label>
                 </div>
             </div>
-        </ng-template>
+            <div class="flex -mt-2">
+                <div class="col-6">
+                    <i class="pi pi-user text-primary text-1xl"></i>
+                    <label for="start" class="font-semibold text-600 ml-3" pTooltip="Cliente">{{oportunidad.razonsocial | uppercase}}</label>
+                </div>
+                <!-- <div class="col-6">
+                    <i class="pi pi-calendar text-primary text-1xl"></i>
+                    <label for="start" class="font-semibold text-600 ml-3" pTooltip="Cliente">{{oportunidad.startDate | uppercase}}</label>
+                </div> -->
+            </div>
+            <div class="flex -mt-2">
+                <div class="col-12">
+                    <label for="start" class="font-semibold">Descripción</label>
+                    <textarea id="description" name="description" type="text" [(ngModel)]="descripcion" pInputTextarea [rows]="3" style="resize: none" class="w-full mt-1"></textarea>
+                </div>
+            </div>
+        </div>
+    </ng-template>
 
-        <ng-template pTemplate="footer">
-            <button pButton [icon]="btnIconAccion" [label]="btnTitleAccion" (click)="procesarTRX(btnIdAccion)" [className]="btnColor" type="submit" ></button>
-        </ng-template>
-    </p-dialog>
+    <ng-template pTemplate="footer">
+        <button pButton [icon]="btnIconAccion" [label]="btnTitleAccion" (click)="procesarTRX(btnIdAccion)" [className]="btnColor" type="submit" ></button>
+    </ng-template>
+</p-dialog>
 
 
 

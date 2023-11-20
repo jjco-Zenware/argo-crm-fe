@@ -1,0 +1,147 @@
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import { FormGroup, FormBuilder, Validators } from '@angular/forms';
+import { CotizacionItem, Marca, TipoProducto } from '@interfaces';
+import { SharedAppService } from '@sharedAppService';
+import { DynamicDialogRef, DynamicDialogConfig, DialogService } from 'primeng/dynamicdialog';
+import { Subscription } from 'rxjs';
+import { OportunidadService } from '../service/oportunidad.service';
+
+@Component({
+  selector: 'app-c-item-cotizacion',
+  templateUrl: './c-item-cotizacion.component.html',
+  styleUrls: ['./c-item-cotizacion.component.scss']
+})
+export class CItemCotizacionComponent implements OnInit, OnDestroy {
+  $listSubcription: Subscription[] = [];
+  param: any;
+  frmDatosItem!: FormGroup;
+  lstTipoProducto: TipoProducto[] = [];
+  lstMarcas: Marca[] = [];
+  
+  constructor(
+    private fb: FormBuilder,
+    public refDatoItem: DynamicDialogRef,
+    public config: DynamicDialogConfig,
+    public dialogService: DialogService,
+    private serviceSharedApp: SharedAppService,
+    private serviceOportunidad: OportunidadService,
+  ) { }
+
+  ngOnInit(): void {
+    this.param = this.config.data;
+    this.createFrm();
+    this.getRegistro();
+    this.listarTipoProducto();
+    this.listarMarcas();
+  }
+
+  ngOnDestroy() {
+    if (this.$listSubcription != undefined) {
+      this.$listSubcription.forEach((sub) => sub.unsubscribe());
+    }
+  }
+
+  createFrm() {
+    this.frmDatosItem = this.fb.group({
+      idcotizaitem: [{ value: 0, disabled: false }],
+      idcotiza: [{ value: 0, disabled: false }],
+      idtipoprod: [{ value: 0, disabled: false }, [Validators.required]],
+      idprod: [{ value: 0, disabled: false }],
+      descripcion: [{ value: null, disabled: false }, [Validators.required]],
+      cantidad: [{ value: 1, disabled: false }, [Validators.required]],
+      codunidad: [{ value: 'UNID', disabled: false }],
+      preciocosto: [{ value: 0, disabled: false }, [Validators.required]],
+      descuento: [{ value: 0, disabled: false }],
+      margen: [{ value: null, disabled: false }],
+      precioventa: [{ value: null, disabled: true }],
+      indvig: [{ value: true, disabled: true }],
+      iduserreg: [{ value: 0, disabled: false }],
+      fecreg :[{ value: null, disabled: true }],
+      iduseract: [{ value: 0, disabled: false }],
+      fecact: [{ value: null, disabled: true }],
+      coditem: [{ value: '0', disabled: false }],
+      idmarca: [{ value: 0, disabled: false }, [Validators.required]],
+      nomprod: [{ value: null, disabled: false }],
+      nommarca: [{ value: null, disabled: false }],
+      preciocostototal: [{ value: null, disabled: true }],
+      precioventatotal: [{ value: null, disabled: true }],
+      preprofit: [{ value: null, disabled: true }],
+      nomtipoprod: [{ value: null, disabled: false }],
+      nomproveedor: [{ value: null, disabled: false }]
+    })
+  }
+ 
+  getRegistro(){
+    console.log("params item : ", this.param);
+    this.frmDatosItem.patchValue(this.param);
+    console.log("frmDatosItem  : ", this.frmDatosItem.getRawValue());
+  }
+
+  listarTipoProducto() {
+    const $listarTipoProducto = this.serviceOportunidad.obtenerTipoProducto().subscribe({
+      next: (rpta: any) => {
+        this.lstTipoProducto = rpta;
+      },
+      error: (err) => {
+        console.info('error : ', err);
+        this.serviceSharedApp.messageToast()
+      },
+      complete: () => {
+      },
+    });
+    this.$listSubcription.push($listarTipoProducto);
+
+  }
+
+  listarMarcas() {
+    const $listarMarcas = this.serviceOportunidad.obtenerMarcas().subscribe({
+      next: (rpta: any) => {
+        this.lstMarcas = rpta;
+      },
+      error: (err) => {
+        console.info('error : ', err);
+        this.serviceSharedApp.messageToast()
+      },
+      complete: () => {
+      },
+    });
+    this.$listSubcription.push($listarMarcas);
+
+  }
+  
+  calcularBCQ(event: any) {
+    if (event.value > 0) {
+      const total = event.value * this.frmDatosItem.get('preciocosto')?.value;
+      this.frmDatosItem.get('preciocostototal')?.setValue(total);
+    }
+  }
+
+  calcularBCPu(event: any) {
+    if (event.value > 0) {
+      const total = event.value * this.frmDatosItem.get('cantidad')?.value;
+      this.frmDatosItem.get('preciocostototal')?.setValue(total);
+    }
+  }
+
+  guardarItem() {
+    console.log('frmDatosItem...', this.frmDatosItem.getRawValue());
+    //this.submitted = true;
+
+    if (this.frmDatosItem.invalid) {
+      console.log('invalid...', this.frmDatosItem.invalid);
+      return;
+    }
+    debugger;
+    const _nomtipoprod:string=this.lstTipoProducto.filter(x=>x.idtipoprod == this.frmDatosItem.get('idtipoprod')?.value)[0].nomtipoprod;
+    this.frmDatosItem.get('nomtipoprod')?.setValue(_nomtipoprod)
+
+    const _marca:string=this.lstMarcas.filter(x=>x.idmarca == this.frmDatosItem.get('idmarca')?.value)[0].nommarca;
+    this.frmDatosItem.get('nommarca')?.setValue(_marca)
+    
+    this.cerrar({...this.frmDatosItem.getRawValue()})
+  }
+  
+  cerrar(data:any) {
+    this.refDatoItem.close({data});
+  }
+}

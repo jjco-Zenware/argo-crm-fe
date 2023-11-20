@@ -4,7 +4,7 @@ import { DialogService } from 'primeng/dynamicdialog';
 
 import { Users } from '@interfaces';
 import { MantenimientoService } from '../service/mantenimiento.service';
-import { constantesApp, mensajesSpinner } from '@constantes';
+import { mensajesQuestion, mensajesSpinner } from '@constantes';
 
 @Component({
   selector: 'app-contactos',
@@ -56,7 +56,7 @@ export class PreventaComponent {
             this.messageService.add({
                 severity: 'error',
                 summary: 'Error',
-                detail: constantesApp._mensajes.msgErrorGenerico,
+                detail: mensajesQuestion.msgErrorGenerico,
             });
             },
             complete: () => {

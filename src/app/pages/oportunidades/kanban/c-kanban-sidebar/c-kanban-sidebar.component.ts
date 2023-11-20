@@ -8,7 +8,7 @@ import { KanbanService } from '../service/kanban.service';
 //import { Member } from '@interfaces';
 import { MemberService } from '../service/member.service';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { constantesApp } from '@constantes';
+import { mensajesQuestion } from '@constantes';
 import { UtilitariosService } from 'src/app/services/utilitarios.service';
 
 @Component({
@@ -310,7 +310,7 @@ export class CKanbanSidebarComponent implements OnDestroy {
                     this.messageService.add({
                         severity: 'error',
                         summary: 'Error',
-                        detail: constantesApp._mensajes.msgErrorGenerico
+                        detail: mensajesQuestion.msgErrorGenerico
                     })
                 },
                 complete:() => {
@@ -340,7 +340,7 @@ export class CKanbanSidebarComponent implements OnDestroy {
                     this.messageService.add({
                         severity: 'error',
                         summary: 'Error',
-                        detail: constantesApp._mensajes.msgErrorGenerico
+                        detail: mensajesQuestion.msgErrorGenerico
                     })
                 },
                 complete:() => {
@@ -558,7 +558,7 @@ export class CKanbanSidebarComponent implements OnDestroy {
             this.messageService.add({
                 severity: 'error',
                 summary: 'Error',
-                detail: constantesApp._mensajes.msgErrorGenerico,
+                detail: mensajesQuestion.msgErrorGenerico,
             });
             },
             complete: () => {
@@ -577,7 +577,7 @@ export class CKanbanSidebarComponent implements OnDestroy {
                 this.messageService.add({
                 severity: 'info',
                 summary: 'Info Monedas',
-                detail: constantesApp._mensajes.msgErrorGenerico,
+                detail: mensajesQuestion.msgErrorGenerico,
                 });
                 return;
             }
@@ -589,7 +589,7 @@ export class CKanbanSidebarComponent implements OnDestroy {
             this.messageService.add({
                 severity: 'error',
                 summary: 'Error',
-                detail: constantesApp._mensajes.msgErrorGenerico,
+                detail: mensajesQuestion.msgErrorGenerico,
             });
             },
             complete: () => {
@@ -610,7 +610,7 @@ export class CKanbanSidebarComponent implements OnDestroy {
             this.messageService.add({
                 severity: 'error',
                 summary: 'Error',
-                detail: constantesApp._mensajes.msgErrorGenerico,
+                detail: mensajesQuestion.msgErrorGenerico,
             });
             },
             complete: () => {
@@ -632,7 +632,7 @@ export class CKanbanSidebarComponent implements OnDestroy {
             this.messageService.add({
                 severity: 'error',
                 summary: 'Error',
-                detail: constantesApp._mensajes.msgErrorGenerico,
+                detail: mensajesQuestion.msgErrorGenerico,
             });
             },
             complete: () => {
@@ -651,7 +651,7 @@ export class CKanbanSidebarComponent implements OnDestroy {
                 this.messageService.add({
                 severity: 'info',
                 summary: 'Info Usuarios',
-                detail: constantesApp._mensajes.msgErrorGenerico,
+                detail: mensajesQuestion.msgErrorGenerico,
                 });
                 return;
             }
@@ -663,7 +663,7 @@ export class CKanbanSidebarComponent implements OnDestroy {
             this.messageService.add({
                 severity: 'error',
                 summary: 'Error',
-                detail: constantesApp._mensajes.msgErrorGenerico,
+                detail: mensajesQuestion.msgErrorGenerico,
             });
             },
             complete: () => {
@@ -785,7 +785,7 @@ export class CKanbanSidebarComponent implements OnDestroy {
                     this.messageService.add({
                         severity: 'error',
                         summary: 'Error',
-                        detail: constantesApp._mensajes.msgErrorGenerico
+                        detail: mensajesQuestion.msgErrorGenerico
                     })
                 },
                 complete:() => {}

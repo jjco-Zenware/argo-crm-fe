@@ -1,0 +1,67 @@
+<form [formGroup]="frmDatosItem">
+    <div class="p-fluid py-4 border-1 surface-border border-round bg-blue-50">
+        <div class="flex -mt-2">
+            <div class="col-6">
+                <label class="block text-900 font-semibold">Producto</label>
+                <div class="mt-1">
+                    <p-dropdown [options]="lstTipoProducto" formControlName="idtipoprod" optionLabel="nomtipoprod"
+                        optionValue="idtipoprod"></p-dropdown>
+                </div>
+                <!-- <p class="p-error" *ngIf="submitted && formCotItem.idtipoprod.errors">Producto es requerido.</p> -->
+
+            </div>
+            <div class="col-4">
+                <label class="block text-900 font-semibold">Marca</label>
+                <div class="mt-1">
+                    <p-dropdown [options]="lstMarcas" formControlName="idmarca" optionLabel="nommarca"
+                        optionValue="idmarca"></p-dropdown>
+                </div>
+                <!-- <p class="p-error" *ngIf="submitted && formCotItem.idmarca.errors">Marca es requerido.</p> -->
+
+            </div>
+        </div>
+        <div class="flex -mt-3">
+            <div class="col-12">
+                <label class="font-semibold">Descripción</label>
+                <textarea id="description" type="text" formControlName="descripcion" pInputTextarea [rows]="2"
+                    style="resize: none" class="w-full mt-1"></textarea>
+                <!-- <p class="p-error" *ngIf="submitted && formCotItem.descripcion.errors">Descripción es requerido.</p> -->
+
+            </div>
+        </div>
+        <div class="flex -mt-3">
+            <div class="col-12 flex px-0">
+                <div class="col-2 pr-0">
+                    <label class="font-semibold">Q</label>
+                    <p-inputNumber (onInput)="calcularBCQ($event)" formControlName="cantidad"></p-inputNumber>
+                    <!-- <p class="p-error" *ngIf="submitted && formCotItem.cantidad.errors">* Q</p> -->
+
+                </div>
+                <div class="col-2 pl-1 pr-1">
+                    <label class="font-semibold">PC Uni </label>
+                    <p-inputNumber (onInput)="calcularBCPu($event)" formControlName="preciocosto"></p-inputNumber>
+                    <!-- <p class="p-error" *ngIf="submitted && formCotItem.preciocosto.errors">* P</p> -->
+
+                </div>
+                <div class="col-3 pl-1 pr-1">
+                    <label class="font-semibold">PC Tot </label>
+                    <p-inputNumber class="surface-100 font-bold" formControlName="preciocostototal"></p-inputNumber>
+                </div>
+                <div class="col-2 pl-1 pr-1">
+                    <label class="font-semibold">PV Uni </label>
+                    <p-inputNumber class="surface-100 font-semibold" formControlName="precioventa"></p-inputNumber>
+                </div>
+                <div class="col-3 pl-1 pr-1">
+                    <label class="font-semibold">PV Tot </label>
+                    <p-inputNumber class="surface-100 font-semibold" formControlName="precioventatotal"></p-inputNumber>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+<div class="bg-blue-50 flex justify-content-end flex-wrap p-dialog-footer">
+    <div class="flex">
+        <button pButton icon="pi pi-check" label="Agregar" (click)="guardarItem()"
+            class="p-button-primary -mt-3"></button>
+    </div>
+</div>

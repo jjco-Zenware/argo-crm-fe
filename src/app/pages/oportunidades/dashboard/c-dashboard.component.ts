@@ -1,6 +1,6 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { DashboardService } from './dashboard.service';
-import { constantesApp, constantesLocalStorage } from '@constantes';
+import { mensajesQuestion, constantesLocalStorage } from '@constantes';
 import { MessageService } from 'primeng/api';
 import { PublicClientApplication } from '@azure/msal-browser';
 import { ActivatedRoute } from '@angular/router';

@@ -4,7 +4,7 @@ import { DialogService } from 'primeng/dynamicdialog';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 
 import { KanbanList } from '@interfaces';
-import { constantesApp, constantesLocalStorage, mensajesSpinner } from '@constantes';
+import { mensajesQuestion, constantesLocalStorage, mensajesSpinner } from '@constantes';
 import { ListaKanbanService } from '../service/listakanban.service';
 import { Subscription } from 'rxjs';
 
@@ -75,7 +75,7 @@ export class CKanbanestadosComponent {
                     this.messageService.add({
                         severity: 'error',
                         summary: 'Error',
-                        detail: constantesApp._mensajes.msgErrorGenerico
+                        detail: mensajesQuestion.msgErrorGenerico
                     })
                 },
                 complete:() => { }
@@ -140,7 +140,7 @@ export class CKanbanestadosComponent {
                     this.messageService.add({
                         severity: 'error',
                         summary: 'Error',
-                        detail: constantesApp._mensajes.msgErrorGenerico
+                        detail: mensajesQuestion.msgErrorGenerico
                     })
                 },
                 complete:() => {}

@@ -4,7 +4,7 @@ import { ConfirmationService, MenuItem, MessageService } from 'primeng/api';
 import { KanbanService } from '../service/kanban.service';
 import { Subscription } from 'rxjs';
 import { KanbanCard } from '@interfaces';
-import { constantesApp } from '@constantes';
+import { mensajesQuestion } from '@constantes';
 
 @Component({
     selector: 'c-kanban-card',
@@ -91,7 +91,7 @@ export class CKanbanCardComponent implements OnInit, OnDestroy {
                     this.messageService.add({
                         severity: 'error',
                         summary: 'Error',
-                        detail: constantesApp._mensajes.msgErrorGenerico
+                        detail: mensajesQuestion.msgErrorGenerico
                     })
                 },
                 complete:() => {

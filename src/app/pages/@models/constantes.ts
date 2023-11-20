@@ -1,6 +1,6 @@
 import { I_rptaDataLogin } from "@interfaces"
 
-export const constantesApp = {
+/*export const mensajesQuestion = {
   _mensajes: {
     msgPreguntaGuardar: '¿Desea guardar los datos?',
     msgPreguntaEditar: '¿Desea actualizar los datos?',
@@ -13,7 +13,7 @@ export const constantesApp = {
     msgCargandoResultadosGrilla: 'Cargando datos en la tabla. espere por favor...',
     msgErrorTI: 'Inconveniente, Comunicarse con TI'
   },
-}
+}*/
 
 export const constantesLocalStorage: I_rptaDataLogin = {
   nombreUsuario: "",
@@ -47,4 +47,14 @@ export const tipoAcceso = {
 export const respuestaProceso = {
   ConExito: 0,
   SinExito: 1
+}
+
+export const mensajesQuestion = {
+  msgAceptar: 'Si',
+  msgCancelar: 'No',
+  msgPreguntaGuardar: '¿Desea guardar los datos?',
+  msgPreguntaActualizar: '¿Desea actualizar los datos?',
+  msgPreguntaInactivar: '¿Desea eliminar el registro?',
+  msgPreguntaActivar: '¿Desea activar el registro?',
+  msgErrorGenerico: 'Lo sentimos ocurrio un error',
 }

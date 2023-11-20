@@ -5,7 +5,7 @@ import { Subscription } from 'rxjs';
 import { LayoutService } from 'src/app/@core/service/app.layout.service';
 import { AuthService } from '../auth.service';
 import { MessageService } from 'primeng/api';
-import { constantesApp } from '@constantes';
+import { mensajesQuestion } from '@constantes';
 import { LocalStorageService } from '@localStorage';
 import { I_rptaDataLogin } from '@interfaces';
 
@@ -79,7 +79,7 @@ export class CLoginComponent implements OnInit, OnDestroy {
           this.messageService.add({
             severity: 'error',
             summary: 'Error',
-            detail: constantesApp._mensajes.msgErrorGenerico
+            detail: mensajesQuestion.msgErrorGenerico
           })
         },
         complete:() => { }
