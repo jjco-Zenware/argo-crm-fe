@@ -1,0 +1,167 @@
+import { ChangeDetectorRef, Component, EventEmitter, Input, OnChanges, OnDestroy, OnInit, Output, SimpleChanges } from '@angular/core';
+import { OportunidadService } from '../service/oportunidad.service';
+import { constantesLocalStorage, mensajesQuestion, respuestaProceso } from '@constantes';
+import { CotizacionItem, CasoNegocio, Secciones } from '@interfaces';
+import { Subscription } from 'rxjs';
+import { SharedAppService } from '@sharedAppService';
+
+@Component({
+  selector: 'app-c-business-case',
+  templateUrl: './c-business-case.component.html',
+  styleUrls: ['./c-business-case.component.scss']
+})
+export class CBusinessCaseComponent implements OnInit, OnChanges, OnDestroy {
+  @Input() IS_codigo: string = '';
+  @Output() OB_back = new EventEmitter<boolean>();
+  $listSubcription: Subscription[] = [];
+  filteredProd: CotizacionItem[] = [];
+  filteredProdAll: CotizacionItem[] = [];
+  selectedProd!: number;
+  selectedProdColor: string = "";
+  lstCasoNegocio: CasoNegocio[] = [];
+  lstSecciones: Secciones[] = [];
+  lstCotizacionItem: any[] = [];
+  cotizacionItemNew!: CotizacionItem;
+  headCliente: string = '';
+  headDescrip!: string;
+  headMoneda!: string;
+  headFecha!: string;
+  preVtaUnitario: any;
+  preVtaTotal: any;
+  preProfit: any;
+  titleTabla:string='';
+  totalSecciones:number=0;
+
+  constructor(
+    private cdr: ChangeDetectorRef,
+    private serviceOportunidad: OportunidadService,
+    private serviceSharedApp: SharedAppService,
+  ) { }
+
+  ngOnInit(): void { }
+
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes['IS_codigo']) {
+      this.listarCasoNegocio();
+    }
+  }
+
+  ngOnDestroy() {
+    if (this.$listSubcription != undefined) {
+      this.$listSubcription.forEach((sub) => sub.unsubscribe());
+    }
+  }
+
+  listarCasoNegocio() {
+    this.lstCasoNegocio = [];
+    this.lstSecciones = [];
+    this.lstCotizacionItem = [];
+    this.filteredProd = [];
+    this.filteredProdAll = [];
+    const $listarCasoNegocio = this.serviceOportunidad.listarCasoNegocio(this.IS_codigo)
+      .subscribe({
+        next: (rpta: any) => {
+          this.lstCasoNegocio = rpta;
+          this.cargarFilterItems();
+        },
+        error: (err) => {
+          this.serviceSharedApp.messageToast()
+        },
+        complete: () => { }
+      });
+    this.$listSubcription.push($listarCasoNegocio);
+  }
+
+  cargarFilterItems() {
+    for (let i = 0; i < this.lstCasoNegocio.length; i++) {
+      this.lstCasoNegocio[i].secciones.forEach((item) => {
+        this.lstSecciones.push({ ...item })
+      });
+    }
+
+    if (this.lstSecciones.length > 0) {
+      this.selectedProd = this.lstSecciones[0].idtipoprod;
+      this.selectedProdColor = this.lstSecciones[0].badgeColor;
+      this.cargarItems(this.lstSecciones);
+      this.cargarCabecera();
+    }
+  }
+
+  cargarItems(lista: Secciones[]) {
+    for (let x = 0; x < lista.length; x++) {
+      lista[x].itemsQuote.forEach((item) => {
+        this.lstCotizacionItem.push({...item})
+      });
+    }
+    const _totalSecciones =this.lstCotizacionItem.length > 0 ? this.lstCotizacionItem.filter(item => item.idtipoprod === this.selectedProd):[];    
+    this.titleTabla = this.lstSecciones[0].nomtipoproducto.concat('( ',_totalSecciones.length.toString(),')')
+  }
+
+  cargarCabecera() {
+    this.headCliente = this.lstCasoNegocio[0].razonsocial;
+    this.headDescrip = this.lstCasoNegocio[0].descripcion;
+    this.headMoneda = this.lstCasoNegocio[0].simbmoneda;
+    this.headFecha = this.lstCasoNegocio[0].fecoportunidad;
+    this.cdr.detectChanges();
+  }
+
+  itemsFilter(team: any) {
+    this.filteredProd = [];
+    this.selectedProd = team.idtipoprod;
+    this.selectedProdColor = team.badgeColor;
+    this.filteredProd = this.lstCotizacionItem.filter(item => item.idtipoprod === this.selectedProd);
+    this.titleTabla = team.nomtipoproducto.concat('( ',this.filteredProd.length.toString(),')')
+  }
+
+  calcularMargen(event: any) {
+    this.preVtaUnitario = (event.preciocosto / (1 - (event.margen) / 100)).toFixed(2);
+
+    this.preVtaTotal = (event.cantidad * this.preVtaUnitario).toFixed(2);
+
+    this.preProfit = (this.preVtaTotal - event.preciocostototal).toFixed(2);
+    let _posicion:number=this.filteredProd.findIndex((x=>x.idcotizaitem == event.idcotizaitem))
+
+    this.filteredProd[_posicion].margen = event.margen;
+    this.filteredProd[_posicion].precioventa = this.preVtaUnitario;
+    this.filteredProd[_posicion].preprofit = this.preProfit;
+
+    let _posAll:number=this.filteredProdAll.findIndex((x=>x.idcotizaitem == event.idcotizaitem))
+    if (_posAll != -1){
+      this.filteredProdAll.splice(_posAll, 1)
+    }
+    this.filteredProdAll.push(this.filteredProd[_posicion]);
+  }
+
+  async procesarQuoteItem() {
+    const rpta = await this.serviceSharedApp.confirmDialog({ message: mensajesQuestion.msgPreguntaGuardar })
+
+    if (!rpta) { return }
+
+    const objeto = {
+      itemsQuote: this.filteredProdAll,
+      idusuario: constantesLocalStorage.idusuario
+    }
+
+    const $procesarQuoteItem = this.serviceOportunidad.procesarQuoteItem(objeto)
+      .subscribe({
+        next: (rpta: any) => {
+          this.listarCasoNegocio();
+          this.serviceSharedApp.messageToast({
+            severity: rpta.procesoSwitch == respuestaProceso.ConExito ? 'success':'error', 
+            summary: rpta.procesoSwitch == respuestaProceso.ConExito ? 'Exito':'Info',
+            detail: rpta.mensaje
+          })
+        },
+        error: (err) => {
+          console.error('error : ', err)
+          this.serviceSharedApp.messageToast()
+        },
+        complete: () => { }
+      });
+    this.$listSubcription.push($procesarQuoteItem)
+  }
+
+  getBack(){
+    this.OB_back.emit(true);
+  }
+}

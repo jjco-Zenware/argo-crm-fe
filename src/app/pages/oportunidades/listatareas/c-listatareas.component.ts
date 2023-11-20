@@ -1,6 +1,6 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
-import { constantesApp, constantesLocalStorage, mensajesSpinner } from '@constantes';
+import { mensajesQuestion, constantesLocalStorage, mensajesSpinner } from '@constantes';
 import { MessageService } from 'primeng/api';
 import { Subscription } from 'rxjs/internal/Subscription';
 import { UtilitariosService } from 'src/app/services/utilitarios.service';
@@ -86,7 +86,7 @@ export class ListatareasComponent implements OnInit, OnDestroy{
               this.messageService.add({
                 severity: 'error',
                 summary: 'Error',
-                detail: constantesApp._mensajes.msgErrorGenerico
+                detail: mensajesQuestion.msgErrorGenerico
               })
             },
             complete:() => {

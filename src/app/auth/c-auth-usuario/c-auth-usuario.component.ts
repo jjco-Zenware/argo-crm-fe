@@ -1,6 +1,6 @@
 import { Component, EventEmitter, OnDestroy, OnInit, Output } from '@angular/core';
 import { Validators, FormControl } from '@angular/forms';
-import { constantesApp, tipoAcceso } from '@constantes';
+import { mensajesQuestion, tipoAcceso } from '@constantes';
 import { I_rptaDataLogin } from '@interfaces';
 import { MessageService } from 'primeng/api';
 import { Subscription } from 'rxjs';
@@ -67,7 +67,7 @@ export class CAuthUsuarioComponent implements OnInit, OnDestroy {
           this.messageService.add({
             severity: 'error',
             summary: 'Error',
-            detail: constantesApp._mensajes.msgErrorGenerico
+            detail: mensajesQuestion.msgErrorGenerico
           })
         },
         complete: () => { }
@@ -149,7 +149,7 @@ export class CAuthUsuarioComponent implements OnInit, OnDestroy {
         this.messageService.add({
           severity: 'error',
           summary: 'Error',
-          detail: constantesApp._mensajes.msgErrorGenerico
+          detail: mensajesQuestion.msgErrorGenerico
         })
       },
       complete: () => { }

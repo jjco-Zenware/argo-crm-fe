@@ -1,0 +1,24 @@
+.APP-invalid {
+    color: #f44435;
+    font-size: 0.86rem;
+    font-weight: 600;
+    border-color: transparent;
+}
+
+.modalBtnRed {
+    background: red;
+}
+
+.modalBtnRed:hover {
+    background: rgb(243, 7, 7) !important;
+    color: black !important;
+}
+
+.modalBtnGreen {
+    background: #03a9f4;
+}
+
+.modalBtnGreen:hover {
+    background: #089de2;
+    color: black !important;
+}

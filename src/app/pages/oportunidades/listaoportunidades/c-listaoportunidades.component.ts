@@ -1,7 +1,7 @@
 import { Component, OnDestroy } from '@angular/core';
 import { KanbanCard } from '@interfaces';
 import { OportunidadService } from './service/oportunidad.service';
-import { constantesApp, constantesLocalStorage, mensajesSpinner } from '@constantes';
+import { mensajesQuestion, constantesLocalStorage, mensajesSpinner } from '@constantes';
 import { MessageService } from 'primeng/api';
 
 @Component({
@@ -56,7 +56,7 @@ export class ListaoportunidadesComponent implements OnDestroy{
                     this.messageService.add({
                         severity: 'error',
                         summary: 'Error',
-                        detail: constantesApp._mensajes.msgErrorGenerico
+                        detail: mensajesQuestion.msgErrorGenerico
                     })
                 },
                 complete:() => {

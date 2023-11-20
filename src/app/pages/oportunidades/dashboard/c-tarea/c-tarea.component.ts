@@ -3,7 +3,7 @@ import { MessageService } from 'primeng/api';
 import { Subscription } from 'rxjs';
 import { DashboardService } from '../dashboard.service';
 import { FormBuilder, FormGroup } from '@angular/forms';
-import { constantesApp } from '@constantes';
+import { mensajesQuestion } from '@constantes';
 import { UtilitariosService } from 'src/app/services/utilitarios.service';
 
 @Component({
@@ -72,7 +72,7 @@ export class CTareaComponent implements OnInit, OnDestroy {
           this.messageService.add({
             severity: 'error',
             summary: 'Error',
-            detail: constantesApp._mensajes.msgErrorGenerico
+            detail: mensajesQuestion.msgErrorGenerico
           })
         },
         complete:() => {

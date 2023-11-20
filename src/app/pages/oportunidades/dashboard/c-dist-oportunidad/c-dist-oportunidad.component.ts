@@ -141,7 +141,7 @@ export class CDistOportunidadComponent implements OnInit, OnDestroy {
         this.messageService.add({
           severity: 'error',
           summary: 'Error',
-          detail: constantesApp._mensajes.msgErrorGenerico,
+          detail: mensajesQuestion.msgErrorGenerico,
         });*/
       },
       complete: () => { },

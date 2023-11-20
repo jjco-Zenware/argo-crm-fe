@@ -4,7 +4,7 @@ import { CdkDragDrop, moveItemInArray } from '@angular/cdk/drag-drop';
 import { KanbanService } from './service/kanban.service';
 import { KanbanList } from '@interfaces';
 import { MessageService } from 'primeng/api';
-import { constantesApp, constantesLocalStorage } from '@constantes';
+import { mensajesQuestion, constantesLocalStorage } from '@constantes';
 
 @Component({
     selector: 'app-c-kanban',
@@ -117,7 +117,7 @@ export class CKanbanAppComponent implements OnInit, OnDestroy {
                     this.messageService.add({
                         severity: 'error',
                         summary: 'Error',
-                        detail: constantesApp._mensajes.msgErrorGenerico
+                        detail: mensajesQuestion.msgErrorGenerico
                     })
                 },
                 complete:() => { }
