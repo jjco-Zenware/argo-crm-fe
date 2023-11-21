@@ -45,12 +45,12 @@
                     </div>
                     <div class="ml-5">
                         <label for="start" class="font-semibold text-600"> {{headDescrip | uppercase }} </label>
-    
+
                     </div>
                 </div>
             </div>
         </div>
-    
+
         <div class="col-12 flex -mt-1">
             <div class="col-3 pl-0 border-top-1 border-right-1 border-left-1 border-bottom-1 border-blue-200 border-round mr-1">
                 <div class="flex justify-content-between align-items-center ml-3">
@@ -119,7 +119,7 @@
             </div>
         </div>
     </div>
-    
+
     <!-- <p-dialog [(visible)]="cotizaVisible" [modal]="true" [closeOnEscape]="false" showEffect="fade" [style]="{width: '50vw'}" [breakpoints]="{'900px': '90vw'}">
         <p-header class="text-800">
             <div class="flex align-items-center">
@@ -157,8 +157,8 @@
                             </div>
                         </div>
                     </div>
-    
-    
+
+
                 </div>
             </form>
             <div class="p-fluid p-3">
@@ -205,8 +205,8 @@
                 </div>
             </div>
         </ng-template>
-    </p-dialog> 
-    
+    </p-dialog>
+
     <p-dialog [(visible)]="nvoItemvisible" [modal]="true" [closeOnEscape]="false" showEffect="fade" [style]="{width: '40vw'}" [breakpoints]="{'900px': '90vw'}" >
         <p-header class="text-800">
             <div class="flex align-items-center">
@@ -224,7 +224,7 @@
                                 <p-dropdown [options]="lstTipoProducto" formControlName="idtipoprod" optionLabel="nomtipoprod" optionValue="idtipoprod"></p-dropdown>
                             </div>
                             <p class="p-error" *ngIf="submitted && formCotItem.idtipoprod.errors">Producto es requerido.</p>
-    
+
                         </div>
                         <div class="col-4">
                             <label class="block text-900 font-semibold">Marca</label>
@@ -232,7 +232,7 @@
                                 <p-dropdown [options]="lstMarcas" formControlName="idmarca" optionLabel="nommarca" optionValue="idmarca" ></p-dropdown>
                             </div>
                             <p class="p-error" *ngIf="submitted && formCotItem.idmarca.errors">Marca es requerido.</p>
-    
+
                         </div>
                     </div>
                     <div class="flex -mt-3">
@@ -240,7 +240,7 @@
                             <label class="font-semibold">Descripción</label>
                             <textarea id="description" type="text" formControlName="descripcion" pInputTextarea [rows]="2" style="resize: none" class="w-full mt-1"></textarea>
                             <p class="p-error" *ngIf="submitted && formCotItem.descripcion.errors">Descripción es requerido.</p>
-    
+
                         </div>
                     </div>
                     <div class="flex -mt-3">
@@ -249,13 +249,13 @@
                                 <label class="font-semibold">Q</label>
                                 <p-inputNumber (onInput)="calcularBCQ($event)" formControlName="cantidad"></p-inputNumber>
                                 <p class="p-error" *ngIf="submitted && formCotItem.cantidad.errors">* Q</p>
-    
+
                             </div>
                             <div class="col-2 pl-1 pr-1">
                                 <label class="font-semibold">PC Uni </label>
                                 <p-inputNumber (onInput)="calcularBCPu($event)" formControlName="preciocosto"></p-inputNumber>
                                 <p class="p-error" *ngIf="submitted && formCotItem.preciocosto.errors">* P</p>
-    
+
                             </div>
                             <div class="col-3 pl-1 pr-1">
                                 <label class="font-semibold">PC Tot </label>
@@ -280,12 +280,11 @@
             </form>
         </ng-template>
     </p-dialog>-->
-    
+
     <ng-template pTemplate="footer">
         <div style="display: flex; justify-content: end;">
-            <button pButton class="w-full sm:w-auto flex-order-0 sm:flex-order-0 bg-blue-50 text-primary-500"
-                icon="pi pi-save" label="Regresar" pTooltip="Regresar" tooltipPosition="left"
-                (click)="getBack()"></button>
+            <button pButton class="w-full sm:w-auto flex-order-0 sm:flex-order-0" icon="pi pi-backward" label="Regresar" pTooltip="Regresar"
+            tooltipPosition="left" (click)="getBack()"></button>
         </div>
     </ng-template>
 </p-card>

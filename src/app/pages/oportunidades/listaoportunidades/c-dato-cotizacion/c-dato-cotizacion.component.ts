@@ -19,10 +19,8 @@ export class CDatoCotizacionComponent implements OnInit, OnDestroy {
   $listSubcription: Subscription[] = [];
   param: any;
   frmDatosCot!: FormGroup;
-  //frmDatosItem: any = FormGroup;
   frmDatosItem!: FormGroup;
   lstCotizacionItem: CotizacionItem[] = [];
-  //lstCotizacionItemNew: CotizacionItem[] = [];
   lstProveedores: Cliente[] = [];
   lstMonedas: Moneda[] = [];
 
@@ -145,16 +143,12 @@ export class CDatoCotizacionComponent implements OnInit, OnDestroy {
 
 
   grabarCotizacion() {
-    debugger;
-    //this.submittedCot = true;
 
     if (this.frmDatosCot.invalid) {
       console.log('formulario invalido...', this.frmDatosCot.invalid);
       return;
     }
-    /*this.cotizacion = this.frmDatosCot.getRawValue();
-    this.cotizacion.idoportunidad = this.idoportunidad;
-    this.cotizacion.items = this.lstCotizacionItem;*/
+
     const cotizacion = {
       ...this.frmDatosCot.getRawValue(),
       idoportunidad: this.param.id,
@@ -193,8 +187,8 @@ export class CDatoCotizacionComponent implements OnInit, OnDestroy {
       data: data,
       header: data.length == 0 ? "Nuevo Item 01" : "Editar Item 00",
       closeOnEscape: false,
-      width: '40%',
-      height: '45%'
+      width: '30%',
+      height: '55%'
     });
     refItem.onClose.subscribe((rpta: any) => {
       //this.listarCotizaciones();
