@@ -1,7 +1,8 @@
-<form [formGroup]="frmDatosItem">
-    <div class="p-fluid py-4 border-1 surface-border border-round bg-blue-50">
+
+<div class="p-fluid py-4 border-1 surface-border border-round bg-blue-50">
+    <form [formGroup]="frmDatosItem">
         <div class="flex -mt-2">
-            <div class="col-6">
+            <div class="col-7">
                 <label class="block text-900 font-semibold">Producto</label>
                 <div class="mt-1">
                     <p-dropdown [options]="lstTipoProducto" formControlName="idtipoprod" optionLabel="nomtipoprod"
@@ -10,7 +11,7 @@
                 <!-- <p class="p-error" *ngIf="submitted && formCotItem.idtipoprod.errors">Producto es requerido.</p> -->
 
             </div>
-            <div class="col-4">
+            <div class="col-5">
                 <label class="block text-900 font-semibold">Marca</label>
                 <div class="mt-1">
                     <p-dropdown [options]="lstMarcas" formControlName="idmarca" optionLabel="nommarca"
@@ -47,21 +48,23 @@
                     <label class="font-semibold">PC Tot </label>
                     <p-inputNumber class="surface-100 font-bold" formControlName="preciocostototal"></p-inputNumber>
                 </div>
-                <div class="col-2 pl-1 pr-1">
+                <!-- <div class="col-2 pl-1 pr-1">
                     <label class="font-semibold">PV Uni </label>
                     <p-inputNumber class="surface-100 font-semibold" formControlName="precioventa"></p-inputNumber>
                 </div>
                 <div class="col-3 pl-1 pr-1">
                     <label class="font-semibold">PV Tot </label>
                     <p-inputNumber class="surface-100 font-semibold" formControlName="precioventatotal"></p-inputNumber>
-                </div>
+                </div> -->
             </div>
         </div>
-    </div>
-</form>
-<div class="bg-blue-50 flex justify-content-end flex-wrap p-dialog-footer">
-    <div class="flex">
-        <button pButton icon="pi pi-check" label="Agregar" (click)="guardarItem()"
-            class="p-button-primary -mt-3"></button>
+    </form>
+    <div class="flex justify-content-end flex-wrap p-dialog-footer bg-blue-50">
+        <div class="flex bg-blue-50">
+            <button pButton icon="pi pi-check" label="Agregar" (click)="guardarItem()"
+                class="p-button-primary -mt-4"></button>
+        </div>
     </div>
 </div>
+
+

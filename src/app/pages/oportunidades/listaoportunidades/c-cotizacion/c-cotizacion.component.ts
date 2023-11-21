@@ -77,6 +77,7 @@ export class CCotizacionComponent implements OnInit, OnChanges, OnDestroy {
   }
 
   listarCotizaciones() {
+    this.lstCotizacion = [];
     const $listarCotizaciones = this.serviceOportunidad.listarCotizaciones(this.IA_data.id)
       .subscribe({
         next: (rpta: any) => {
@@ -125,8 +126,8 @@ export class CCotizacionComponent implements OnInit, OnChanges, OnDestroy {
       data: objeto,
       header: data.length == 0 ? "Nuevo Quote" : "Editar Quote N° - " + data.idcotiza,
       closeOnEscape: false,
-      width: '40%',
-      height: '45%'
+      width: '50%',
+      height: '60%'
     });
     ref.onClose.subscribe(() => {
       this.listarCotizaciones();

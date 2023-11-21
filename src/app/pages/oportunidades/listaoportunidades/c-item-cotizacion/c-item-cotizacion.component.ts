@@ -17,7 +17,7 @@ export class CItemCotizacionComponent implements OnInit, OnDestroy {
   frmDatosItem!: FormGroup;
   lstTipoProducto: TipoProducto[] = [];
   lstMarcas: Marca[] = [];
-  
+
   constructor(
     private fb: FormBuilder,
     public refDatoItem: DynamicDialogRef,
@@ -70,7 +70,7 @@ export class CItemCotizacionComponent implements OnInit, OnDestroy {
       nomproveedor: [{ value: null, disabled: false }]
     })
   }
- 
+
   getRegistro(){
     console.log("params item : ", this.param);
     this.frmDatosItem.patchValue(this.param);
@@ -108,7 +108,7 @@ export class CItemCotizacionComponent implements OnInit, OnDestroy {
     this.$listSubcription.push($listarMarcas);
 
   }
-  
+
   calcularBCQ(event: any) {
     if (event.value > 0) {
       const total = event.value * this.frmDatosItem.get('preciocosto')?.value;
@@ -125,22 +125,21 @@ export class CItemCotizacionComponent implements OnInit, OnDestroy {
 
   guardarItem() {
     console.log('frmDatosItem...', this.frmDatosItem.getRawValue());
-    //this.submitted = true;
 
     if (this.frmDatosItem.invalid) {
       console.log('invalid...', this.frmDatosItem.invalid);
       return;
     }
-    debugger;
+
     const _nomtipoprod:string=this.lstTipoProducto.filter(x=>x.idtipoprod == this.frmDatosItem.get('idtipoprod')?.value)[0].nomtipoprod;
     this.frmDatosItem.get('nomtipoprod')?.setValue(_nomtipoprod)
 
     const _marca:string=this.lstMarcas.filter(x=>x.idmarca == this.frmDatosItem.get('idmarca')?.value)[0].nommarca;
     this.frmDatosItem.get('nommarca')?.setValue(_marca)
-    
+
     this.cerrar({...this.frmDatosItem.getRawValue()})
   }
-  
+
   cerrar(data:any) {
     this.refDatoItem.close({data});
   }
