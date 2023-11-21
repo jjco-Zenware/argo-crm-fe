@@ -19,7 +19,6 @@ export class CDatoCotizacionComponent implements OnInit, OnDestroy {
   $listSubcription: Subscription[] = [];
   param: any;
   frmDatosCot!: FormGroup;
-  frmDatosItem!: FormGroup;
   lstCotizacionItem: CotizacionItem[] = [];
   lstProveedores: Cliente[] = [];
   lstMonedas: Moneda[] = [];
@@ -42,14 +41,6 @@ export class CDatoCotizacionComponent implements OnInit, OnDestroy {
     this.getRegistro();
     this.listaMonedas();
     this.listaProveedores();
-    /*******this.createFrm();
-    //this.cargarCabecera(this.config.data);
-    //this.listarCotizaciones(this.config.data.id);
-    this.listaMonedas();
-    this.listaProveedores();
-    this.listarMarcas();
-    this.listarTipoProducto();
-    console.log(this.IA_data);****/////
   }
 
   ngOnDestroy() {
@@ -59,7 +50,6 @@ export class CDatoCotizacionComponent implements OnInit, OnDestroy {
   }
 
   get formCot() { return this.frmDatosCot.controls; }
-  get formCotItem() { return this.frmDatosItem.controls; }
 
   createFrm() {
     this.frmDatosCot = this.fb.group({
@@ -124,21 +114,6 @@ export class CDatoCotizacionComponent implements OnInit, OnDestroy {
     });
     this.$listSubcription.push($listaMonedas);
 
-  }
-
-  nvoItem() {
-    /*this.submitted = false;
-    this.frmDatosItem.reset();
-    this.headerTitleItem = "Nuevo Item";
-    this.nvoItemvisible = true;*/
-  }
-
-  editarItem(team: any) {
-    //this.submitted = false;
-    /*console.log('editItem...', team);
-    this.frmDatosItem.reset(team);
-    this.headerTitleItem = "Editar Item";
-    this.nvoItemvisible = true;*/
   }
 
 

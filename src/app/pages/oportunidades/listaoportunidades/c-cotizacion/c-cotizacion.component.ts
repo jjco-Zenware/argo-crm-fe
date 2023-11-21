@@ -78,6 +78,8 @@ export class CCotizacionComponent implements OnInit, OnChanges, OnDestroy {
 
   listarCotizaciones() {
     this.lstCotizacion = [];
+    this.lstCotizacionItem = [];
+    this.filteredCotizaItems = [];
     const $listarCotizaciones = this.serviceOportunidad.listarCotizaciones(this.IA_data.id)
       .subscribe({
         next: (rpta: any) => {

@@ -9,7 +9,6 @@ import { OportunidadService } from './service/oportunidad.service';
 import { ClistaOporComponent } from './lista/c-lista-opor.component';
 import { SharedAppModule } from 'src/app/shared/shared-App.module';
 import { CDetalleOportunidadComponent } from './modal-oportunidad/m-detalle-opor.component';
-import { CCotizaOportunidadComponent } from './c-ct-opotunidad/c-ct-opor.component';
 import { MantenimientoService } from '../../mantenimiento/service/mantenimiento.service';
 import { SharedAppService } from '@sharedAppService';
 import { PipesAppModule } from '../../@pipes/pipes-app.module';
@@ -35,7 +34,6 @@ import { CItemCotizacionComponent } from './c-item-cotizacion/c-item-cotizacion.
     ListaoportunidadesComponent,
     ClistaOporComponent,
     CDetalleOportunidadComponent,
-    CCotizaOportunidadComponent,
     CListadoFileComponent,
     CUploadFileComponent,
     CBusinessCaseComponent,

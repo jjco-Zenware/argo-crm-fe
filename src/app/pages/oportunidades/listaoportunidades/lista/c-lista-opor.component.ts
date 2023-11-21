@@ -6,8 +6,6 @@ import { constantesLocalStorage } from '@constantes';
 import { OportunidadService } from '../service/oportunidad.service';
 import { CDetalleOportunidadComponent } from '../modal-oportunidad/m-detalle-opor.component';
 import { DialogService } from 'primeng/dynamicdialog';
-/*import { CBusinessOportunidadComponent } from '../c-bc-oportunidad/c-bc-opor.component';
-import { CCotizaOportunidadComponent } from '../c-ct-opotunidad/c-ct-opor.component';*/
 import { SharedAppService } from '@sharedAppService';
 import { Subscription } from 'rxjs';
 import { CListadoFileComponent } from '../c-listado-file/c-listado-file.component';
@@ -173,28 +171,18 @@ export class ClistaOporComponent implements OnInit, OnDestroy {
 
     businessCase(data: KanbanCard) {
         this.visOportunidad = false;
+        this.visQuote =  false;
         this.visBussines = true;
         this.codigoBC = data.id;
-        /*const ref = this.dialogService.open(CBusinessOportunidadComponent, {
-            data: data,
-            header: "BUSINESS CASE - " + data.title,
-            closeOnEscape: false,
-            width: '80%'
-        });
-        ref.onClose.subscribe(() => { });*/
     }
 
     quote(data: KanbanCard) {
         this.visOportunidad = false;
+        this.visBussines = false;
         this.visQuote =  true;
+        
         const {id, razonsocial, description, simbmoneda, startDate} = data;
         this.dataCT = {id, razonsocial, description, simbmoneda, startDate};
-        /*const ref = this.dialogService.open(CCotizaOportunidadComponent, {
-            data: data,
-            header: "Quote - " + data.title,
-            closeOnEscape: false,
-            width: '80%'
-        });*/
     }
 
     anexos(dato: any) {
