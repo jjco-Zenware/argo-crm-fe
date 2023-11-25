@@ -110,7 +110,7 @@ export class ClistaOporComponent implements OnInit, OnDestroy {
                 this.serviceSharedApp.messageToast({
                     severity: rpta.procesoSwitch == "0" ? 'success' : 'error',
                     summary: rpta.procesoSwitch == "0" ? 'Exito' : 'Info',
-                    detail: this.errorMensaje
+                    detail: rpta.mensaje
                 });
             },
             error: (err) => {
@@ -162,10 +162,10 @@ export class ClistaOporComponent implements OnInit, OnDestroy {
     onVer(data: KanbanCard) {
         console.log('data...', data);
         const ref = this.dialogService.open(CDetalleOportunidadComponent, {
-            data: data.id,
-            header: data.title,
+            data: data,
+            header: 'N° ' + data.id +' - '+ data.title,
             closeOnEscape: false,
-            width: '35%'
+            width: '40%'
         });
     }
 
@@ -177,10 +177,11 @@ export class ClistaOporComponent implements OnInit, OnDestroy {
     }
 
     quote(data: KanbanCard) {
+        console.log("data : ", data);
         this.visOportunidad = false;
         this.visBussines = false;
         this.visQuote =  true;
-        
+
         const {id, razonsocial, description, simbmoneda, startDate} = data;
         this.dataCT = {id, razonsocial, description, simbmoneda, startDate};
     }
@@ -189,7 +190,8 @@ export class ClistaOporComponent implements OnInit, OnDestroy {
         console.log("anexos : ", dato);
         const ref = this.dialogService.open(CListadoFileComponent, {
             data: { codigoOportunidad: dato.id },
-            header: 'Oportunidad - '.concat(dato.title),
+            //header: 'Oportunidad - '.concat(dato.title),
+            header: dato.title,
             width: '40%',
             height: '50%',
             closeOnEscape: false,

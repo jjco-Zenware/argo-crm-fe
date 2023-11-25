@@ -22,6 +22,8 @@ export class CDatoCotizacionComponent implements OnInit, OnDestroy {
   lstCotizacionItem: CotizacionItem[] = [];
   lstProveedores: Cliente[] = [];
   lstMonedas: Moneda[] = [];
+  idOportunidad: number= 0;
+  idCotiza: number= 0;
 
   constructor(
     private cdr: ChangeDetectorRef,
@@ -53,9 +55,9 @@ export class CDatoCotizacionComponent implements OnInit, OnDestroy {
 
   createFrm() {
     this.frmDatosCot = this.fb.group({
-      idcotiza: [{ value: 0, disabled: false }],
+      idcotiza: [{ value: this.param.data.idcotiza, disabled: false }],
       idrequerimiento: [{ value: 0, disabled: false }],
-      idoportunidad: [{ value: 0, disabled: false }],
+      idoportunidad: [{ value: null, disabled: false }],
       codtipodoc: [{ value: 'QTE', disabled: false }],
       fechaingreso: [{
         value: this.serviceUtilitario.obtenerFechaActual(),
@@ -77,9 +79,11 @@ export class CDatoCotizacionComponent implements OnInit, OnDestroy {
   }
 
   getRegistro() {
-    console.log("params : ", this.param);
+    console.log("params dato: ", this.param);
     this.frmDatosCot.patchValue(this.param.data);
-    this.lstCotizacionItem = this.param.data['items'] && this.param.data['items'].length > 0 ? this.param.data.items : []
+    this.idOportunidad = this.param.data.idoportunidad;
+    this.idCotiza = this.param.data.idcotiza;
+    this.lstCotizacionItem = this.param.data['items'] && this.param.data['items'].length > 0 ? this.param.data.items : [];
   }
 
   listaProveedores() {
@@ -116,7 +120,6 @@ export class CDatoCotizacionComponent implements OnInit, OnDestroy {
 
   }
 
-
   grabarCotizacion() {
 
     if (this.frmDatosCot.invalid) {
@@ -126,8 +129,9 @@ export class CDatoCotizacionComponent implements OnInit, OnDestroy {
 
     const cotizacion = {
       ...this.frmDatosCot.getRawValue(),
-      idoportunidad: this.param.id,
-      items: this.param.lstCotizacionItem
+      idoportunidad: this.idOportunidad,
+      idcotiza: this.idCotiza,
+      items: this.lstCotizacionItem
     }
 
     console.log('cotizacion...', cotizacion);
@@ -157,10 +161,11 @@ export class CDatoCotizacionComponent implements OnInit, OnDestroy {
 
 
   getItem(data: any) {
+    data.idcotiza = this.param.data.idcotiza;;
     console.log("getItem : ", data);
     const refItem = this.dialogService.open(CItemCotizacionComponent, {
       data: data,
-      header: data.length == 0 ? "Nuevo Item 01" : "Editar Item 00",
+      header: data.length == 0 ? "Nuevo Item" : "Editar Item - " + data.idcotizaitem,
       closeOnEscape: false,
       width: '30%',
       height: '55%'
@@ -168,9 +173,20 @@ export class CDatoCotizacionComponent implements OnInit, OnDestroy {
     refItem.onClose.subscribe((rpta: any) => {
       //this.listarCotizaciones();
       console.log("getItem modal : ", rpta);
-      console.log("getItem modal 01 : ", rpta.data);
       if (rpta != undefined) {
-        this.lstCotizacionItem = [...this.lstCotizacionItem, rpta.data]
+        console.log("getItem modal 01 : ", rpta.data);
+
+        let _posAll:number=this.lstCotizacionItem.findIndex((x=>x.idcotizaitem == rpta.data.idcotizaitem))
+
+        if (_posAll != -1){
+            this.lstCotizacionItem.splice(_posAll, 1)
+          }
+          this.lstCotizacionItem.push(rpta.data);
+
+
+        //this.lstCotizacionItem = [...this.lstCotizacionItem, rpta.data]
+        console.log("getItem this.lstCotizacionItem : ", this.lstCotizacionItem);
+
       }
     });
   }

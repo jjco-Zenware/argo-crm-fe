@@ -1,16 +1,16 @@
-<div class="text-900 font-semibold text-lg mb-3 border-bottom-1 surface-border py-3">
-    <span class="text-900 text-xl font-semibold">Listado de Archivos</span>
-</div>
 
 <p-table #dt1 [value]="listadoArchivos" [rows]="10" [rowHover]="true" responsiveLayout="stack" [tableStyle]="{'min-width': '50rem'}"
     [paginator]="true" [showCurrentPageReport]="true" [resizableColumns]="true" [rowsPerPageOptions]="[10,25,50]" responsiveLayout="scroll"
     currentPageReportTemplate="Mostrando {first} al {last} de {totalRecords} Registros" dataKey="id" stateStorage="session"
     [globalFilterFields]="['title','razonsocial','nomlista','startDate']">
     <ng-template pTemplate="caption">
-        <div class="flex justify-content-end flex-column sm:flex-row">
-            <p-fileUpload #fubauto name="files[]" mode="basic" [customUpload]="true" (uploadHandler)="onUpload($event, fubauto)" [auto]="true" 
-                chooseLabel="Agregar">
-            </p-fileUpload>
+        <div class="mb-1 border-bottom-1 surface-border py-1 flex justify-content-between mt-2">
+            <span class="text-900 text-xl font-semibold">Lista de Archivos</span>
+            <div class="justify-content-end p-2 -mt-">
+                <p-fileUpload #fubauto name="files[]" mode="basic" [customUpload]="true" (uploadHandler)="onUpload($event, fubauto)" [auto]="true"
+                    chooseLabel="Agregar" chooseIcon="pi pi-file">
+                </p-fileUpload>
+            </div>
         </div>
     </ng-template>
     <ng-template pTemplate="header" let-columns >
@@ -35,7 +35,7 @@
                     TIPO
                 </div>
             </th>
-            <th style="width: 100px;" class="surface-200">
+            <th style="width: 50px;" class="surface-200">
                 <div class="flex justify-content-between align-items-center">
                     ACCIONES
                 </div>
@@ -56,7 +56,7 @@
             <td>
                 <!-- {{data.extensionFile}} -->
                 <i class="pi {{data.extensionFile}}" style="color: #d06900"></i>
-            </td>            
+            </td>
             <td>
                 <div class="flex align-items-center m:justify-content-end">
                     <!-- <button pButton pRipple type="button" icon="pi pi-eye" tooltipPosition="left" pTooltip="eliminar" class="p-button-rounded p-button-text z-3 ml-auto sm:ml-0" (click)="delete(data.idoportunidad)"></button>

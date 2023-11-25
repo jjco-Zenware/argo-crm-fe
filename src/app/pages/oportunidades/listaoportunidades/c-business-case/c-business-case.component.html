@@ -2,9 +2,9 @@
     <div class="justify-content-between">
         <div class="px-3">
             <div class="col-12 border-1 surface-border border-round -mb-2 bg-blue-50">
-                <div class="flex">
-                    <div class="col-6">
-                        <div class="py-0">
+                <div class="flex grid">
+                    <div class="col-12 sm:col-12 lg:col-6 flex-wrap">
+                        <div class="py-0 flex-wrap">
                             <i class="pi pi-user text-primary text-1xl"></i>
                             <span class="font-semibold text-900 text-lg ml-3">Cliente</span>
                             <label for="start" class="font-semibold text-600 ml-3 text-sm"> {{ headCliente | uppercase
@@ -23,7 +23,7 @@
                             <label for="start" class="font-semibold text-600 ml-3 text-sm"> Autor de BC </label>
                         </div>
                     </div>
-                    <div class="col-6">
+                    <div class="col-12 sm:col-12 lg:col-6 flex-wrap">
                         <div class="py-0">
                             <i class="pi pi-user text-primary text-1xl"></i>
                             <span class="font-semibold text-900 text-lg ml-3">Nº Business Case</span>
@@ -43,7 +43,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="py-0 ml-3 -mt-3">
+                <div class="py-0 ml-1 -mt-3">
                     <div class="flex ">
                         <i class="pi pi-ellipsis-h text-primary text-1xl"></i>
                         <span class="font-semibold text-900 text-lg ml-3">Descripción Oportunidad</span>
@@ -55,158 +55,161 @@
                     </div>
                 </div>
             </div>
+            <div class="col-12 ">
+                <div class="flex grid ">
+                    <div class="col-12 md:col-3 border-1 surface-border border-round mt-3">
+                        <div class="surface-border ml-3 border-round-md flex flex-column gap-3">
+                            <div class="flex flex-column gap-1">
+                                <div (click)="itemsFilter(team)" *ngFor="let team of lstSecciones"
+                                    class="flex justify-content-between align-items-center border-1 border-transparent border-round-md p-3 cursor-pointer hover:surface-hover"
+                                    [ngClass]="{'bg-primary-50 border-primary-100':selectedProd === team.idtipoprod }">
+                                    <div class="flex align-items-center gap-3 ml-2 text-sm">
+                                        <div style="width:8px;height:8px;" class="border-round" [class]="team.badgeColor"></div>
+                                        <span>{{team.nomtipoproducto}}</span>
+                                    </div>
+                                    <div class="flex gap-2 align-items-center">
+                                        <i *ngIf="selectedProd === team.idtipoprod" class="pi pi-chevron-right text-primary"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 md:col-9 border-1 surface-border border-round mt-3">
+                        <div class="flex align-items-center h-3rem bg-primary-50 border-primary-100 border-1 border-round px-3 justify-content-between">
+                            <div class="justify-content-start flex">
+                                <div style="width:8px;height:8px;" class="border-round border-bottom-1"
+                                    [class]="selectedProdColor">
+                                </div>
+                                <span class="font-semibold text-900 ml-2 text-sm">{{ titleTabla | uppercase}}</span>
+                            </div>
+                            <div class="justify-content-end">
+                                <button pButton
+                                    class="w-full sm:w-auto flex-order-0 sm:flex-order-0 bg-blue-50 text-primary-500"
+                                    icon="pi pi-save" label="Grabar" pTooltip="Grabar Items" tooltipPosition="left"
+                                    (click)="procesarQuoteItem()"></button>
+                            </div>
+                        </div>
+                        <div class="surface-border border-round-md h-28rem overflow-y-auto mt-2">
+                            <p-table #dt1 [value]="filteredProd" [rows]="10" [rowHover]="true" responsiveLayout="stack"
+                                [breakpoint]="'960px'" [paginator]="true" [showCurrentPageReport]="true"
+                                [resizableColumns]="true" [rowsPerPageOptions]="[10,25,50]" responsiveLayout="scroll"
+                                currentPageReportTemplate="Mostrando del {first} al {last} de {totalRecords} Registros">
+                                <ng-template pTemplate="header">
+                                    <tr>
+                                        <th style="width: 5%;" class="surface-200">
+                                            <div class="flex justify-content-between align-items-center">
+                                                N°
+                                            </div>
+                                        </th>
+                                        <th style="min-width: 10rem" class="surface-200">
+                                            <div class="flex justify-content-between align-items-center content">
+                                                Producto
+                                            </div>
+                                        </th>
+                                        <th style="width: 10%;" class="surface-200">
+                                            <div class="flex justify-content-between align-items-center">
+                                                Cantidad
+                                            </div>
+                                        </th>
+                                        <th style="width: 10%;" class="surface-200">
+                                            <div class="flex justify-content-between align-items-center">
+                                                Pc uni
+                                            </div>
+                                        </th>
+                                        <th style="width: 10%;" class="surface-200">
+                                            <div class="flex justify-content-between align-items-center">
+                                                Pc Tot
+                                            </div>
+                                        </th>
+                                        <th style="width: 10%;" class="surface-200">
+                                            <div class="flex justify-content-between align-items-center">
+                                                Margen %
+                                            </div>
+                                        </th>
+                                        <th style="width: 10%;" class="surface-200">
+                                            <div class="flex justify-content-between align-items-center">
+                                                Pv Uni
+                                            </div>
+                                        </th>
+                                        <th style="width: 10%;" class="surface-200">
+                                            <div class="flex justify-content-between align-items-center">
+                                                Pv Tot
+                                            </div>
+                                        </th>
+                                        <th style="min-width: 10%" class="surface-200">
+                                            <div class="flex justify-content-between align-items-center">
+                                                Profit
+                                            </div>
+                                        </th>
+                                    </tr>
+                                </ng-template>
+                                <ng-template pTemplate="body" let-data let-rowIndex="rowIndex">
+                                    <tr>
+                                        <td>
+                                            {{rowIndex + 1}}
+                                        </td>
+                                        <td>
+                                            <div class="flex flex-column flex-wrap">
+                                                <span class="font-semibold text-sm">{{ data.descripcion | uppercase }}</span>
+                                                <div class="flex-wrap text-sm ">
+                                                    <span>{{ data.nommarca | uppercase}}</span>
+                                                    <span> - </span>
+                                                    <span>{{ data.nomproveedor | uppercase}}</span>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <span>{{ data.cantidad}}</span>
+                                        </td>
+                                        <td>
+                                            <span>{{data.preciocosto | number: '0.2'}}</span>
+                                        </td>
+                                        <td>
+                                            <span>{{data.preciocostototal | number: '0.2'}}</span>
+                                        </td>
+                                        <td>
+                                            <div class="flex flex-column w-4rem justify-content-start border-round mr-4">
+                                                <input [(ngModel)]="data.margen" (keyup)="calcularMargen(data)">
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="flex flex-column" style="flex-basis: 100%;">
+                                                <span>{{data.precioventa | number: '0.2'}}</span>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="flex flex-column" style="flex-basis: 100%;">
+                                                <span>{{data.precioventatotal | number: '0.2'}}</span>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="flex flex-column" style="flex-basis: 100%;">
+                                                <span>{{data.preprofit | number: '0.2'}}</span>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </ng-template>
+                                <ng-template pTemplate="emptymessage">
+                                    <tr>
+                                        <td colspan="9">No existe Items.</td>
+                                    </tr>
+                                </ng-template>
+                                <ng-template pTemplate="loadingbody">
+                                    <tr>
+                                        <td colspan="9">Cargando datos. Espere por favor.</td>
+                                    </tr>
+                                </ng-template>
+                            </p-table>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
 
-        <div class="col-12 flex -mt-1">
-            <div class="col-3 pl-0 border-1 surface-border border-round mr-1">
-                <div class="surface-border ml-3 border-round-md flex flex-column gap-3">
-                    <div class="flex flex-column gap-1">
-                        <div (click)="itemsFilter(team)" *ngFor="let team of lstSecciones"
-                            class="flex justify-content-between align-items-center border-1 border-transparent border-round-md p-3 cursor-pointer hover:surface-hover"
-                            [ngClass]="{'bg-primary-50 border-primary-100':selectedProd === team.idtipoprod }">
-                            <div class="flex align-items-center gap-3 ml-2 text-sm">
-                                <div style="width:8px;height:8px;" class="border-round" [class]="team.badgeColor"></div>
-                                <span>{{team.nomtipoproducto}}</span>
-                            </div>
-                            <div class="flex gap-2 align-items-center">
-                                <i *ngIf="selectedProd === team.idtipoprod"
-                                    class="pi pi-chevron-right text-primary"></i>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-9 border-1 surface-border border-round mr-7">
-                <div
-                    class="flex align-items-center h-3rem bg-primary-50 border-primary-100 border-1 border-round px-3 justify-content-between">
-                    <div class="justify-content-start flex">
-                        <div style="width:8px;height:8px;" class="border-round border-bottom-1"
-                            [class]="selectedProdColor">
-                        </div>
-                        <span class="font-semibold text-900 ml-2 text-sm">{{ titleTabla | uppercase}}</span>
-                    </div>
-                    <div class="justify-content-end">
-                        <button pButton
-                            class="w-full sm:w-auto flex-order-0 sm:flex-order-0 bg-blue-50 text-primary-500"
-                            icon="pi pi-save" label="Grabar" pTooltip="Grabar Items" tooltipPosition="left"
-                            (click)="procesarQuoteItem()"></button>
-                    </div>
-                </div>
-                <div class="surface-border border-round-md h-28rem overflow-y-auto mt-2">
-                    <p-table #dt1 [value]="filteredProd" [rows]="10" [rowHover]="true" responsiveLayout="stack"
-                        [breakpoint]="'960px'" [paginator]="true" [showCurrentPageReport]="true"
-                        [resizableColumns]="true" [rowsPerPageOptions]="[10,25,50]" responsiveLayout="scroll"
-                        currentPageReportTemplate="Mostrando del {first} al {last} de {totalRecords} Registros">
-                        <ng-template pTemplate="header">
-                            <tr>
-                                <th style="width: 5%;" class="surface-200">
-                                    <div class="flex justify-content-between align-items-center">
-                                        N°
-                                    </div>
-                                </th>
-                                <th style="min-width: 10rem" class="surface-200">
-                                    <div class="flex justify-content-between align-items-center content">
-                                        Producto
-                                    </div>
-                                </th>
-                                <th style="width: 10%;" class="surface-200">
-                                    <div class="flex justify-content-between align-items-center">
-                                        Cantidad
-                                    </div>
-                                </th>
-                                <th style="width: 10%;" class="surface-200">
-                                    <div class="flex justify-content-between align-items-center">
-                                        Pc uni
-                                    </div>
-                                </th>
-                                <th style="width: 10%;" class="surface-200">
-                                    <div class="flex justify-content-between align-items-center">
-                                        Pc Tot
-                                    </div>
-                                </th>
-                                <th style="width: 10%;" class="surface-200">
-                                    <div class="flex justify-content-between align-items-center">
-                                        Margen %
-                                    </div>
-                                </th>
-                                <th style="width: 10%;" class="surface-200">
-                                    <div class="flex justify-content-between align-items-center">
-                                        Pv Uni
-                                    </div>
-                                </th>
-                                <th style="width: 10%;" class="surface-200">
-                                    <div class="flex justify-content-between align-items-center">
-                                        Pv Tot
-                                    </div>
-                                </th>
-                                <th style="min-width: 10%" class="surface-200">
-                                    <div class="flex justify-content-between align-items-center">
-                                        Profit
-                                    </div>
-                                </th>
-                            </tr>
-                        </ng-template>
-                        <ng-template pTemplate="body" let-data let-rowIndex="rowIndex">
-                            <tr>
-                                <td>
-                                    {{rowIndex + 1}}
-                                </td>
-                                <td>
-                                    <div class="flex flex-column flex-wrap">
-                                        <span class="font-semibold text-sm">{{ data.descripcion | uppercase }}</span>
-                                        <div class="flex-wrap text-sm ">
-                                            <span>{{ data.nommarca | uppercase}}</span>
-                                            <span> - </span>
-                                            <span>{{ data.nomproveedor | uppercase}}</span>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td>
-                                    <span>{{ data.cantidad}}</span>
-                                </td>
-                                <td>
-                                    <span>{{data.preciocosto | number: '0.2'}}</span>
-                                </td>
-                                <td>
-                                    <span>{{data.preciocostototal | number: '0.2'}}</span>
-                                </td>
-                                <td>
-                                    <div class="flex flex-column w-4rem justify-content-start border-round mr-4">
-                                        <input [(ngModel)]="data.margen" (keyup)="calcularMargen(data)">
-                                    </div>
-                                </td>
-                                <td>
-                                    <div class="flex flex-column" style="flex-basis: 100%;">
-                                        <span>{{data.precioventa | number: '0.2'}}</span>
-                                    </div>
-                                </td>
-                                <td>
-                                    <div class="flex flex-column" style="flex-basis: 100%;">
-                                        <span>{{data.precioventatotal | number: '0.2'}}</span>
-                                    </div>
-                                </td>
-                                <td>
-                                    <div class="flex flex-column" style="flex-basis: 100%;">
-                                        <span>{{data.preprofit | number: '0.2'}}</span>
-                                    </div>
-                                </td>
-                            </tr>
-                        </ng-template>
-                        <ng-template pTemplate="emptymessage">
-                            <tr>
-                                <td colspan="9">No existe Items.</td>
-                            </tr>
-                        </ng-template>
-                        <ng-template pTemplate="loadingbody">
-                            <tr>
-                                <td colspan="9">Cargando datos. Espere por favor.</td>
-                            </tr>
-                        </ng-template>
-                    </p-table>
-                </div>
-            </div>
-        </div>
+
     </div>
+
+
     <ng-template pTemplate="footer">
         <div style="display: flex; justify-content: end;">
             <button pButton class="w-full sm:w-auto flex-order-0 sm:flex-order-0" icon="pi pi-backward" label="Regresar"
@@ -214,3 +217,6 @@
         </div>
     </ng-template>
 </p-card>
+
+<app-c-progress-spinner *ngIf="blockedDocument" [IS_mensaje]="mensajeSpinner"></app-c-progress-spinner>
+

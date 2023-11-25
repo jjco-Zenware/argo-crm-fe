@@ -1,6 +1,6 @@
 import { ChangeDetectorRef, Component, EventEmitter, Input, OnChanges, OnDestroy, OnInit, Output, SimpleChanges } from '@angular/core';
 import { OportunidadService } from '../service/oportunidad.service';
-import { constantesLocalStorage, mensajesQuestion, respuestaProceso } from '@constantes';
+import { constantesLocalStorage, mensajesQuestion, mensajesSpinner, respuestaProceso } from '@constantes';
 import { CotizacionItem, CasoNegocio, Secciones } from '@interfaces';
 import { Subscription } from 'rxjs';
 import { SharedAppService } from '@sharedAppService';
@@ -32,11 +32,18 @@ export class CBusinessCaseComponent implements OnInit, OnChanges, OnDestroy {
   titleTabla:string='';
   totalSecciones:number=0;
 
+  blockedDocument: boolean = false;
+  mensajeSpinner: string = "";
+
   constructor(
     private cdr: ChangeDetectorRef,
     private serviceOportunidad: OportunidadService,
     private serviceSharedApp: SharedAppService,
   ) { }
+
+  setSpinner(valor: boolean) {
+    this.blockedDocument = valor;
+    }
 
   ngOnInit(): void { }
 
@@ -93,7 +100,12 @@ export class CBusinessCaseComponent implements OnInit, OnChanges, OnDestroy {
         this.lstCotizacionItem.push({...item})
       });
     }
-    const _totalSecciones =this.lstCotizacionItem.length > 0 ? this.lstCotizacionItem.filter(item => item.idtipoprod === this.selectedProd):[];    
+
+    if (this.lstCotizacionItem.length > 0) {
+        this.filteredProd = this.lstCotizacionItem.filter(item => item.idtipoprod === this.selectedProd);
+      }
+
+    const _totalSecciones =this.lstCotizacionItem.length > 0 ? this.lstCotizacionItem.filter(item => item.idtipoprod === this.selectedProd):[];
     this.titleTabla = this.lstSecciones[0].nomtipoproducto.concat('( ',_totalSecciones.length.toString(),')')
   }
 
@@ -137,6 +149,10 @@ export class CBusinessCaseComponent implements OnInit, OnChanges, OnDestroy {
 
     if (!rpta) { return }
 
+    this.setSpinner(true);
+    this.mensajeSpinner = mensajesSpinner.msjProcesando
+
+
     const objeto = {
       itemsQuote: this.filteredProdAll,
       idusuario: constantesLocalStorage.idusuario
@@ -145,14 +161,16 @@ export class CBusinessCaseComponent implements OnInit, OnChanges, OnDestroy {
     const $procesarQuoteItem = this.serviceOportunidad.procesarQuoteItem(objeto)
       .subscribe({
         next: (rpta: any) => {
+            this.setSpinner(false);
           this.listarCasoNegocio();
           this.serviceSharedApp.messageToast({
-            severity: rpta.procesoSwitch == respuestaProceso.ConExito ? 'success':'error', 
+            severity: rpta.procesoSwitch == respuestaProceso.ConExito ? 'success':'error',
             summary: rpta.procesoSwitch == respuestaProceso.ConExito ? 'Exito':'Info',
             detail: rpta.mensaje
           })
         },
         error: (err) => {
+            this.setSpinner(false);
           console.error('error : ', err)
           this.serviceSharedApp.messageToast()
         },

@@ -1,10 +1,11 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { FormGroup, FormBuilder, Validators } from '@angular/forms';
-import { CotizacionItem, Marca, TipoProducto } from '@interfaces';
+import { Marca, TipoProducto } from '@interfaces';
 import { SharedAppService } from '@sharedAppService';
 import { DynamicDialogRef, DynamicDialogConfig, DialogService } from 'primeng/dynamicdialog';
 import { Subscription } from 'rxjs';
 import { OportunidadService } from '../service/oportunidad.service';
+import { UtilitariosService } from 'src/app/services/utilitarios.service';
 
 @Component({
   selector: 'app-c-item-cotizacion',
@@ -25,6 +26,7 @@ export class CItemCotizacionComponent implements OnInit, OnDestroy {
     public dialogService: DialogService,
     private serviceSharedApp: SharedAppService,
     private serviceOportunidad: OportunidadService,
+    private serviceUtilitario: UtilitariosService,
   ) { }
 
   ngOnInit(): void {
@@ -52,20 +54,20 @@ export class CItemCotizacionComponent implements OnInit, OnDestroy {
       codunidad: [{ value: 'UNID', disabled: false }],
       preciocosto: [{ value: 0, disabled: false }, [Validators.required]],
       descuento: [{ value: 0, disabled: false }],
-      margen: [{ value: null, disabled: false }],
-      precioventa: [{ value: null, disabled: true }],
+      margen: [{ value: 0, disabled: false }],
+      precioventa: [{ value: 0, disabled: true }],
       indvig: [{ value: true, disabled: true }],
       iduserreg: [{ value: 0, disabled: false }],
-      fecreg :[{ value: null, disabled: true }],
+      fecreg :[{ value: this.serviceUtilitario.obtenerFechaActual(), disabled: true }],
       iduseract: [{ value: 0, disabled: false }],
-      fecact: [{ value: null, disabled: true }],
+      fecact: [{ value: this.serviceUtilitario.obtenerFechaActual(), disabled: true }],
       coditem: [{ value: '0', disabled: false }],
       idmarca: [{ value: 0, disabled: false }, [Validators.required]],
       nomprod: [{ value: null, disabled: false }],
       nommarca: [{ value: null, disabled: false }],
-      preciocostototal: [{ value: null, disabled: true }],
-      precioventatotal: [{ value: null, disabled: true }],
-      preprofit: [{ value: null, disabled: true }],
+      preciocostototal: [{ value: 0, disabled: true }],
+      precioventatotal: [{ value: 0, disabled: true }],
+      preprofit: [{ value: 0, disabled: true }],
       nomtipoprod: [{ value: null, disabled: false }],
       nomproveedor: [{ value: null, disabled: false }]
     })

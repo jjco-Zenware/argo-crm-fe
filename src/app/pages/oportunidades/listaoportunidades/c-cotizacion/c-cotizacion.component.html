@@ -2,9 +2,9 @@
     <div class="justify-content-between">
         <div class="px-3">
             <div class="col-12 border-1 surface-border border-round -mb-2 bg-blue-50">
-                <div class="flex">
-                    <div class="col-6">
-                        <div class="py-0">
+                <div class="flex grid">
+                    <div class="col-12 sm:col-12 lg:col-6 flex-wrap">
+                        <div class="py-0 flex-wrap">
                             <i class="pi pi-user text-primary text-1xl"></i>
                             <span class="font-semibold text-900 text-lg ml-3">Cliente</span>
                             <label for="start" class="font-semibold text-600 ml-3"> {{headCliente | uppercase}} </label>
@@ -20,7 +20,7 @@
                             <label for="start" class="font-semibold text-600 ml-3"> Autor de BC </label>
                         </div>
                     </div>
-                    <div class="col-6">
+                    <div class="col-12 sm:col-12 lg:col-6 flex-wrap">
                         <div class="py-0">
                             <i class="pi pi-user text-primary text-1xl"></i>
                             <span class="font-semibold text-900 text-lg ml-3">Nº Business Case</span>
@@ -38,7 +38,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="py-0 ml-3 -mt-3">
+                <div class="py-0 ml-1 -mt-3">
                     <div class="flex ">
                         <i class="pi pi-ellipsis-h text-primary text-1xl"></i>
                         <span class="font-semibold text-900 text-lg ml-3">Descripción Oportunidad</span>
@@ -49,81 +49,96 @@
                     </div>
                 </div>
             </div>
+            <div class="col-12 ">
+                <div class="flex grid">
+                    <div class="col-12 md:col-3 border-1 surface-border border-round mt-3">
+                        <div class="surface-border ml-3 border-round-md flex flex-column gap-3">
+                            <div class="flex flex-column gap-1">
+                                <div class="flex align-items-center">
+                                    <span class="font-semibold text-900 text-lg">Quote</span>
+                                    <i class="pi pi-plus-circle cursor-pointer text-blue-600" style="margin-left: 20px; " pTooltip="Nueva Cotización" tooltipPosition="right" (click)="getCotizacion([])" ></i>
+                                </div>
+                                <span class="text-sm text-color-secondary">{{titleQuote}} </span>
+                            </div>
+                        </div>
+                        <div class="surface-border ml-3 border-round-md flex flex-column gap-3">
+                            <div class="flex flex-column gap-1">
+                                <div (click)="cotizaFilter(team)" *ngFor="let team of lstCotizacion" class="flex justify-content-between align-items-center border-1 border-transparent border-round-md p-3 -mx-2 cursor-pointer hover:surface-hover" [ngClass]="{'bg-primary-50 border-primary-100':selectedCoti === team.idcotiza }">
+                                    <div class="flex align-items-center gap-3 text-600 font-semibold">
+                                        <span>{{nroCotizacion + team.idcotiza}}</span>
+                                    </div>
+                                    <div class="flex gap-2 align-items-center">
+                                        <i class="pi pi-pencil cursor-pointer text-blue-600" style="margin-left: 20px;" pTooltip="Editar Cotización" tooltipPosition="right" (click)="getCotizacion(team)" ></i>
+                                        <i *ngIf="selectedCoti === team.idcotiza" class="pi pi-chevron-right text-primary"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 md:col-9 border-1 surface-border border-round mt-3">
+                        <div class="flex align-items-center h-3rem bg-primary-50 border-primary-100 border-1 border-round px-3">
+                            <div class="col-7 md:col-7">
+                                <span class="font-semibold text-900 text-lg">{{ nroCotizacion + selectedCoti}}</span>
+                            </div>
+                            <div class="col-5 md:col-5 -ml-3">
+                                <div class="flex justify-content-between gap-2 flex-1 font-semibold text-900 text-lg">
+                                    <div class="flex flex-column justify-content-between" style="flex-basis: 100%;">
+                                        <span class="text-sm">CANT</span>
+                                    </div>
+                                    <div class="flex flex-column justify-content-between" style="flex-basis: 100%;">
+                                        <span class="text-sm">C/U</span>
+                                    </div>
+                                    <div class="flex flex-column justify-content-between" style="flex-basis: 100%;">
+                                        <span class="text-sm">TOT</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="surface-border border-round-md h-28rem overflow-y-auto">
+                            <div *ngFor="let member of filteredCotizaItems" class="grid grid-nogutter align-items-center p-2 border-round border-1 surface-border text-700 hover:text-color">
+                                <div class="col-7 md:col-7">
+                                    <div class="flex align-items-center gap-2">
+                                        <div class="flex flex-column flex-wrap">
+                                            <span class="font-medium">{{member.nomtipoprod}}</span>
+                                            <span class="text-sm">{{member.nommarca}}</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-5 md:col-5">
+                                    <div class="flex justify-content-between gap-2 flex-1">
+                                        <div style="flex-basis: 100%;">
+                                            <label>{{member.cantidad}}</label>
+                                        </div>
+                                        <div  style="flex-basis: 100%;">
+                                            <span >{{member.preciocosto | number: '0.2'}}</span>
+                                        </div>
+                                        <div style="flex-basis: 100%;">
+                                            <span >{{member.preciocostototal | number: '0.2'}}</span>
+                                        </div>
+                                        <!-- <div class="flex flex-column " style="flex-basis: 100%;">
+                                            <span class="font-bold">{{member.precioventa}}</span>
+                                            <span class="text-sm">PV Uni</span>
+                                        </div>
+                                        <div class="flex flex-column " style="flex-basis: 100%;">
+                                            <span class="font-bold">{{member.precioventatotal}}</span>
+                                            <span class="text-sm">PV Tot</span>
+                                        </div> -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
 
-        <div class="col-12 flex -mt-1">
-            <div class="col-3 pl-0 border-top-1 border-right-1 border-left-1 border-bottom-1 border-blue-200 border-round mr-1">
-                <div class="flex justify-content-between align-items-center ml-3">
-                    <div class="flex flex-column gap-1">
-                        <div class="flex align-items-center">
-                            <span class="font-semibold text-900 text-lg">Quote</span>
-                            <i class="pi pi-plus-circle cursor-pointer text-blue-600" style="margin-left: 20px; " pTooltip="Nueva Cotización" tooltipPosition="right" (click)="getCotizacion([])" ></i>
-                        </div>
-                        <span class="text-sm text-color-secondary">{{titleQuote}} </span>
-                    </div>
-                </div>
-                <div class="surface-border ml-3 border-round-md flex flex-column gap-3">
-                    <div class="flex flex-column gap-1">
-                        <div (click)="cotizaFilter(team)" *ngFor="let team of lstCotizacion" class="flex justify-content-between align-items-center border-1 border-transparent border-round-md p-3 -mx-2 cursor-pointer hover:surface-hover" [ngClass]="{'bg-primary-50 border-primary-100':selectedCoti === team.idcotiza }">
-                            <div class="flex align-items-center gap-3 text-600 font-semibold">
-                                <span>{{nroCotizacion + team.idcotiza}}</span>
-                            </div>
-                            <div class="flex gap-2 align-items-center">
-                                <i class="pi pi-pencil cursor-pointer text-blue-600" style="margin-left: 20px;" pTooltip="Editar Cotización" tooltipPosition="right" (click)="getCotizacion(team)" ></i>
-                                <i *ngIf="selectedCoti === team.idcotiza" class="pi pi-chevron-right text-primary"></i>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-9 border-top-1 border-right-1 border-left-1 border-bottom-1 border-blue-200 border-round">
-                <div class="flex align-items-center h-3rem bg-primary-50 border-primary-100 border-1 border-round px-3">
-                    <span class="font-semibold text-900 text-lg ml-3">{{ nroCotizacion + selectedCoti}}</span>
-                </div>
-                <div class="surface-border border-round-md h-28rem overflow-y-auto">
-                    <div *ngFor="let member of filteredCotizaItems" class="grid grid-nogutter align-items-center p-2 border-round border-1 surface-border text-700 hover:text-color">
-                        <div class="col-4">
-                            <div class="flex align-items-center gap-3">
-                                <div class="flex flex-column flex-wrap">
-                                    <span class="font-medium">{{member.nomtipoprod}}</span>
-                                    <span class="text-sm">{{member.nommarca}}</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-8">
-                            <div class="flex justify-content-between gap-5 flex-1">
-                                <div class="flex flex-column " style="flex-basis: 100%;">
-                                    <label class="font-bold">{{member.cantidad}}</label>
-                                    <span class="text-sm">Q</span>
-                                </div>
-                                <div class="flex flex-column " style="flex-basis: 100%;">
-                                    <span class="font-bold">{{member.preciocosto}}</span>
-                                    <span class="text-sm">PC Uni</span>
-                                </div>
-                                <div class="flex flex-column " style="flex-basis: 100%;">
-                                    <span class="font-bold">{{member.preciocostototal}}</span>
-                                    <span class="text-sm">PC Tot</span>
-                                </div>
-                                <div class="flex flex-column " style="flex-basis: 100%;">
-                                    <span class="font-bold">{{member.precioventa}}</span>
-                                    <span class="text-sm">PV Uni</span>
-                                </div>
-                                <div class="flex flex-column " style="flex-basis: 100%;">
-                                    <span class="font-bold">{{member.precioventatotal}}</span>
-                                    <span class="text-sm">PV Tot</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
     </div>
 
     <ng-template pTemplate="footer">
         <div style="display: flex; justify-content: end;">
-            <button pButton class="w-full sm:w-auto flex-order-0 sm:flex-order-0" icon="pi pi-backward" label="Regresar" pTooltip="Regresar"
-            tooltipPosition="left" (click)="getBack()"></button>
+            <button pButton class="w-full sm:w-auto flex-order-0 sm:flex-order-0" icon="pi pi-backward" label="Regresar"
+            pTooltip="Regresar" tooltipPosition="left" (click)="getBack()"></button>
         </div>
     </ng-template>
 </p-card>
