@@ -32,6 +32,7 @@ export class CDetalleOportunidadComponent implements OnInit,OnDestroy {
     ngOnDestroy() { }
 
     cargarData(data:any){
+        console.log('data...', data);
         this.desOportunidad = data.description;
         this.iniOportunidad = data.startDate;
         this.finOportunidad = data.dueDate;

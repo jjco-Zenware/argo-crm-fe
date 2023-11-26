@@ -16,28 +16,18 @@ export class CCotizacionComponent implements OnInit, OnChanges, OnDestroy {
   @Output() OB_back = new EventEmitter<boolean>();
   $listSubcription: Subscription[] = [];
 
-  filteredTeamMembers: any = [];
   filteredCotizaItems: CotizacionItem[] = [];
   selectedCoti: any;
   nroCotizacion: string = 'Quote N° ';
-  idoportunidad!: any;
-  nvoItemvisible: boolean = false;
-  cotizaVisible: boolean = false;
+  idoportunidad: number = 0;
   headerTitleProducto!: string;
   headerTitleItem!: string;
-  preVtaUnitario: any = 0;
-  preVtaTotal: any = 0;
-  preProfit: any = 0;
   headCliente!: string;
   headDescrip!: string;
   headMoneda!: string;
   headFecha!: string;
   lstCotizacionItem: CotizacionItem[] = [];
   lstCotizacion: Cotizacion[] = [];
-  submitted = false;
-  submittedCot = false;
-  cotizacion!: Cotizacion;
-  cotizacionItem!: CotizacionItem;
   titleQuote: string = '';
 
   constructor(
@@ -83,6 +73,7 @@ export class CCotizacionComponent implements OnInit, OnChanges, OnDestroy {
     const $listarCotizaciones = this.serviceOportunidad.listarCotizaciones(this.IA_data.id)
       .subscribe({
         next: (rpta: any) => {
+            console.log('listarCotizaciones', rpta);
           this.lstCotizacion = rpta.cotizaciones;
           this.selectedCoti = this.lstCotizacion[0].idcotiza;
           this.cargarFilterItems();
@@ -120,17 +111,22 @@ export class CCotizacionComponent implements OnInit, OnChanges, OnDestroy {
   }
 
   getCotizacion(data: any) {
+    data.idoportunidad = this.idoportunidad;
+    console.log('getCotizacion...', data);
+
     const objeto = {
       data,
-      lstCotizacionItem: this.lstCotizacionItem
+      lstCotizacionItem: this.lstCotizacionItem.filter(item => item.idcotiza === data.idcotiza)
     }
+
     const ref = this.dialogService.open(CDatoCotizacionComponent, {
       data: objeto,
       header: data.length == 0 ? "Nuevo Quote" : "Editar Quote N° - " + data.idcotiza,
       closeOnEscape: false,
-      width: '50%',
+      width: '60%',
       height: '60%'
     });
+
     ref.onClose.subscribe(() => {
       this.listarCotizaciones();
     });
