@@ -61,5 +61,6 @@ export const constantesApiWeb = {
     uploadfile: controllerArchivo + '/uploadfile/',
     descargaradjunto: controllerArchivo + '/descargaradjunto/',
     listaArchivos: controllerArchivo + '/ListarFile/',
+    eliminaradjunto: controllerArchivo + '/eliminaradjunto/',
 
 }

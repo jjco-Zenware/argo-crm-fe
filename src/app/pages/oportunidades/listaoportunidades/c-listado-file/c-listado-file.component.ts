@@ -3,7 +3,8 @@ import { SharedAppService } from '@sharedAppService';
 import { DynamicDialogRef, DynamicDialogConfig } from 'primeng/dynamicdialog';
 import { Subscription } from 'rxjs';
 import { OportunidadService } from '../service/oportunidad.service';
-import { constantesLocalStorage } from '@constantes';
+import { constantesLocalStorage, respuestaProceso } from '@constantes';
+import { I_RespuestaProceso } from '@interfaces';
 
 @Component({
   selector: 'app-c-listado-file',
@@ -40,22 +41,25 @@ export class CListadoFileComponent implements OnInit, OnDestroy {
     const $listarArchivos = this.serviceOportunidad.listarArchivos(this.data.codigoOportunidad)
       .subscribe({
         next: (rpta: any) => {
-          //this.listadoArchivos = [...rpta]
           let dataTmp: any[] = [];
+
           rpta.forEach((item: any) => {
-            const { nombre, extension } = this.separarNombreYExtension(item.nomasset);
+            const { nombre, extension } = this.separarNombreYExtension(item.nomasset.trim());
             console.log('Nombre del archivo:', nombre);
-            console.log('Extensión del archivo:', extension);
+
+            const tipoArchivoLowerCase = extension.toLowerCase();
+            const extensiones = this.extensionesPorTipo[tipoArchivoLowerCase];
+            console.log("Extensiones : ", extensiones);
+  
             dataTmp.push({
               ...item,
               nombreFile: nombre,
-              extensionFile: this.asignarIconArchivo(extension)
-            })
-            this.listadoArchivos = [...dataTmp]
+              extensionFile: this.asignarIconArchivo(extension),
+            });
           });
+  
+          this.listadoArchivos = dataTmp;
           console.log("listadoArchivos : ", this.listadoArchivos);
-
-          //this.setSpinner(false);
         },
         error: (err) => {
           //this.setSpinner(false);
@@ -66,12 +70,70 @@ export class CListadoFileComponent implements OnInit, OnDestroy {
     this.$listSubcription.push($listarArchivos)
   }
 
-  delete(idOportunidad: number) {
+  async deleteArchivo(idmovasset: number) {
+    const rpta = await this.serviceSharedApp.confirmDialog({message: '¿Desea Eliminar Adjunto?'});
 
+    if (!rpta) return;
+
+    const $eliminarArchivo = this.serviceOportunidad.eliminarArchivo({idmovasset})
+      .subscribe({
+        next: (rpta: I_RespuestaProceso) => {
+          console.log("eliminar archivo : ", rpta);
+          this.serviceSharedApp.messageToast({
+            severity:rpta.procesoSwitch ==respuestaProceso.ConExito?'success':'info', 
+            summary:rpta.procesoSwitch ==respuestaProceso.ConExito?'Exito':'Aviso', 
+            detail: rpta.mensaje
+          })
+          this.getListaArchivos();
+        },
+        error: (err) => {
+          //this.setSpinner(false);
+          this.serviceSharedApp.messageToast();
+        },
+        complete: () => { }
+      });
+    this.$listSubcription.push($eliminarArchivo)
   }
 
-  download(data: any) {
+  async download(data: any) {    
+    const rpta = await this.serviceSharedApp.confirmDialog({message: '¿Desea Descargar Adjunto?'});
 
+    if (!rpta) return;
+
+    const objeto = {
+      //idmovasset: data.idmovasset,
+      idoportunidad: data.idoportunidad,
+      urlasset: data.urlasset
+    }
+    const $downloadArchivo = this.serviceOportunidad.downloadArchivo(objeto)
+      .subscribe({
+        next: (rpta: any) => {
+          console.log("download archivo : ", rpta);
+
+          const mediaType = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+          const blob = new Blob([rpta.body], { type: mediaType });
+          const filename = data.nomasset;
+
+          const url = window.URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.target = '_blank';
+          a.click();
+
+          setTimeout(() => {
+              document.body.removeChild(a);
+              window.URL.revokeObjectURL(url);
+          }, 100);
+        },
+        error: (err) => {
+          //this.setSpinner(false);
+          this.serviceSharedApp.messageToast();
+        },
+        complete: () => { }
+      });
+    this.$listSubcription.push($downloadArchivo)
   }
 
   async onUpload(event: any, fubauto: any) {
@@ -89,9 +151,6 @@ export class CListadoFileComponent implements OnInit, OnDestroy {
     const fechaFormateada = `${año}/${mes}/${dia}`;
 
     event.files.forEach((file: any) => {
-      console.log("onUpload : ", file);
-
-
       formData.append('idasset', '0');
       formData.append('file', file);
       formData.append('nomasset', file.name);
@@ -100,17 +159,6 @@ export class CListadoFileComponent implements OnInit, OnDestroy {
       formData.append('nrodoc', '');
       formData.append('fechadoc', fechaFormateada);
       formData.append('idusuario', '0');
-
-
-      /*this.listaArchivos.push({
-        file: file,
-        edita: true,
-        observaciones: '',
-        descargar: false,
-        usuario: constantesLocalStorage.login,
-        fechaCarga: this.utilitariosService.obtenerFechaActual(),
-        flgCargo: 0,
-      });*/
     });
     fubauto.clear();
 
@@ -134,9 +182,9 @@ export class CListadoFileComponent implements OnInit, OnDestroy {
   }
 
   separarNombreYExtension(nombreArchivo: string): { nombre: string, extension: string } {
-    const partes = nombreArchivo.split('.');
-    const extension = partes.length > 1 ? partes.pop()! : ''; // Si hay al menos un punto, extraer la última parte, de lo contrario, establecer una cadena vacía
-    const nombre = partes.join('.'); // Unir las partes restantes como el nombre
+    const lastDotIndex = nombreArchivo.lastIndexOf('.');
+    const nombre = lastDotIndex !== -1 ? nombreArchivo.substring(0, lastDotIndex) : nombreArchivo;
+    const extension = lastDotIndex !== -1 ? nombreArchivo.substring(lastDotIndex + 1).toLowerCase() : '';
     return { nombre, extension };
   }
 
@@ -145,7 +193,8 @@ export class CListadoFileComponent implements OnInit, OnDestroy {
     'excel': 'pi-file-excel',
     'image': 'pi-image',
     'word': 'pi-file-word',
-    'archive': 'pi-server'
+    'archive': 'pi-server',
+    'question': 'pi-question'
   };
 
   extensionesPorTipo: { [key: string]: string[] } = {
@@ -156,24 +205,16 @@ export class CListadoFileComponent implements OnInit, OnDestroy {
     'archive': ['zip', 'rar', '7z', 'tar']
   };
 
-  asignarIconArchivo(tipoArchivo: string) {
-    const tipoArchivoLowerCase = tipoArchivo.toLowerCase();
-    const extensiones = this.extensionesPorTipo[tipoArchivoLowerCase];
-    
-    console.log("Tipo de archivo: ", tipoArchivoLowerCase);
-    console.log("Extensiones: ", extensiones);
+  asignarIconArchivo(extension: string): string {
+    const tipoArchivo = Object.keys(this.extensionesPorTipo).find(
+      tipo => this.extensionesPorTipo[tipo].includes(extension)
+    );
   
-    if (extensiones) {
-      const icono = extensiones.reduce((icono, ext) => icono || this.iconosArchivo[ext] || '', '');
-      console.log("Icono encontrado: ", icono);
-      return icono;
+    if (tipoArchivo) {
+      return this.iconosArchivo[tipoArchivo] || '';
     }
   
-    const iconoDefault = this.iconosArchivo[tipoArchivoLowerCase] || ''; 
-    console.log("Icono por defecto: ", iconoDefault);
-    return iconoDefault;
+    return this.iconosArchivo['question'] || '';
   }
-  
-  
 
 }
