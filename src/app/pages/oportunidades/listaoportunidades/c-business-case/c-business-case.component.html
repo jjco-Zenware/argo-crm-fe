@@ -3,7 +3,7 @@
         <div class="px-3">
             <div class="col-12 border-1 surface-border border-round -mb-2 bg-blue-50">
                 <div class="flex grid">
-                    <div class="col-12 sm:col-12 lg:col-6 flex-wrap">
+                    <div class="col-12 sm:col-12 lg:col-4 flex-wrap">
                         <div class="py-0 flex-wrap">
                             <i class="pi pi-user text-primary text-1xl"></i>
                             <span class="font-semibold text-900 text-lg ml-3">Cliente</span>
@@ -23,23 +23,40 @@
                             <label for="start" class="font-semibold text-600 ml-3 text-sm"> Autor de BC </label>
                         </div>
                     </div>
-                    <div class="col-12 sm:col-12 lg:col-6 flex-wrap">
+                    <div class="col-12 sm:col-12 lg:col-4 flex-wrap">
                         <div class="py-0">
-                            <i class="pi pi-user text-primary text-1xl"></i>
+                            <i class="pi pi-user  text-orange-600 text-1xl"></i>
                             <span class="font-semibold text-900 text-lg ml-3">Nº Business Case</span>
                             <label for="start" class="font-semibold text-600 ml-3 text-sm"> XXXXXXXXXXXXXX </label>
                         </div>
                         <div class="py-0">
-                            <i class="pi pi-user text-primary text-1xl"></i>
+                            <i class="pi pi-user  text-pink-600 text-1xl"></i>
                             <span class="font-semibold text-900 text-lg ml-3">Zenware ID</span>
                             <label for="start" class="font-semibold text-600 ml-3 text-sm"> XXXXXXXXXXXXXX </label>
                         </div>
                         <div class="py-0">
-                            <i class="pi pi-dollar text-primary text-1xl"></i>
+                            <i class="pi pi-dollar  text-yellow-600 text-1xl"></i>
                             <span class="font-semibold text-900 text-lg ml-3">Moneda</span>
                             <label for="start" class="font-semibold text-600 ml-3 text-sm"> {{this.headMoneda |
                                 uppercase}}
                             </label>
+                        </div>
+                    </div>
+                    <div class="col-12 sm:col-12 lg:col-4 flex-wrap">
+                        <div class="py-0">
+                            <i class="pi pi-money-bill   text-green-600 text-1xl"></i>
+                            <span class="font-semibold text-900 text-lg ml-3">Importe :</span>
+                            <label for="start" class="font-semibold text-600 ml-3 text-sm"> 0.00 </label>
+                        </div>
+                        <div class="py-0">
+                            <i class="pi pi-percentage  text-green-600 text-1xl"></i>
+                            <span class="font-semibold text-900 text-lg ml-3">Margen % :</span>
+                            <label for="start" class="font-semibold text-600 ml-3 text-sm"> 0.00 </label>
+                        </div>
+                        <div class="py-0">
+                            <i class="pi pi-dollar  text-green-600 text-1xl"></i>
+                            <span class="font-semibold text-900 text-lg ml-3">Profit :</span>
+                            <label for="start" class="font-semibold text-600 ml-3 text-sm"> 0.00 </label>
                         </div>
                     </div>
                 </div>
@@ -91,7 +108,7 @@
                         </div>
                         <div class="surface-border border-round-md h-28rem overflow-y-auto mt-2">
                             <p-table #dt1 [value]="filteredProd" [rows]="10" [rowHover]="true" responsiveLayout="stack"
-                                [breakpoint]="'960px'" [paginator]="true" [showCurrentPageReport]="true"
+                                [breakpoint]="'960px'" [paginator]="true" [showCurrentPageReport]="true" styleClass="p-datatable-sm"
                                 [resizableColumns]="true" [rowsPerPageOptions]="[10,25,50]" responsiveLayout="scroll"
                                 currentPageReportTemplate="Mostrando del {first} al {last} de {totalRecords} Registros">
                                 <ng-template pTemplate="header">

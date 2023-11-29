@@ -2,6 +2,7 @@
     <p-header class="text-900 text-white-alpha-90"> {{ headerTitle | uppercase }} </p-header> -->
 
         <div class="grid p-fluid formgrid col-12 ml-1 mr-2 bg-blue-50 border-1 surface-border border-round">
+
             <div class="col-12 field">
                 <label for="description" class="text-900 font-semibold">DESCRIPCIÓN</label>
                 <div class="mr-2">
@@ -14,10 +15,16 @@
                     <span>{{nomCliente}}</span>
                 </div>
             </div>
-            <div class="col-12 field">
+            <div class="col-6 field">
                 <label for="description" class="text-900 font-semibold">MONTO</label>
                 <div class="mr-2">
                     <span>{{moneda}} {{monto | number: '3.2'}}</span>
+                </div>
+            </div>
+            <div class="col-6 field">
+                <label for="description" class="text-900 font-semibold">CREADOR</label>
+                <div class="mr-2">
+                    <span>{{nomCreador}}</span>
                 </div>
             </div>
             <div class="col-6 field mt-0">
@@ -42,6 +49,21 @@
                         </div>
                         <div class="flex">
                             <label class="ml-2">{{task.fechafin | date:'dd/MM/yyyy'}}</label>
+                        </div>
+
+                    </li>
+                </ul>
+            </div>
+            <div class="col-12 field" >
+                <label for="members" class="text-900 font-semibold">ADJUNTOS ({{adjuntostotal}})</label>
+                <ul class="list-none p-0 m-0">
+                    <li *ngFor="let adjunto of adjuntos" class="flex flex-column gap-3 md:flex-row md:align-items-center border-bottom-1 surface-border h-3rem ml-4">
+                        <div class="flex align-items-center flex-1">
+                            <!-- <i class="pi" [ngClass]="{ 'pi-check-square': adjunto.completed, 'pi-stop': !adjunto.completed }"></i> -->
+                            <label class="ml-2">{{adjunto.nomasset}}</label>
+                        </div>
+                        <div class="flex">
+                            <label class="ml-2">{{adjunto.fechadoc}}</label>
                         </div>
 
                     </li>

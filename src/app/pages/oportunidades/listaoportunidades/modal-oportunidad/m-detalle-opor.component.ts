@@ -17,8 +17,11 @@ export class CDetalleOportunidadComponent implements OnInit,OnDestroy {
     moneda: any;
     members: any;
     tareas: any;
+    adjuntos: any;
     tareastotal: number = 0;
     memberstotal: number = 0;
+    adjuntostotal: number = 0;
+    nomCreador: any;
 
     constructor(
     public ref: DynamicDialogRef,
@@ -41,8 +44,11 @@ export class CDetalleOportunidadComponent implements OnInit,OnDestroy {
         this.moneda = data.simbmoneda;
         this.members = data.assignees;
         this.tareas = data.taskList;
+        this.adjuntos = data.adjuntos;
         this.tareastotal = data.taskList.length;
         this.memberstotal = data.assignees.length;
+        this.adjuntostotal = data.adjuntos.length;
+        this.nomCreador = data.nomcreador;
     }
 
     destroy() {

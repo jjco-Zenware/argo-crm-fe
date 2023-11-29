@@ -3,6 +3,7 @@ import { KanbanCard } from '@interfaces';
 import { OportunidadService } from './service/oportunidad.service';
 import { mensajesQuestion, constantesLocalStorage, mensajesSpinner } from '@constantes';
 import { MessageService } from 'primeng/api';
+import { Subscription } from 'rxjs';
 
 @Component({
   templateUrl: './c-listaoportunidades.component.html'
@@ -11,6 +12,7 @@ import { MessageService } from 'primeng/api';
 export class ListaoportunidadesComponent implements OnDestroy{
 
     //subscription: Subscription;
+    $listSubcription: Subscription[] = [];
     lstOportunidad: KanbanCard[] = [];
     blockedDocument: boolean = false;
     mensajeSpinner: string = "";
@@ -27,9 +29,17 @@ export class ListaoportunidadesComponent implements OnDestroy{
     categorize(card: KanbanCard[]) {
         console.log("categorize", card);
         this.lstOportunidad = card;
+
+        // this.lstOportunidad = card.sort(
+        //     (firstObject: KanbanCard, secondObject: KanbanCard) =>
+        //         (firstObject.id > secondObject.id) ? -1 : 1
+        // );
     }
 
     ngOnDestroy() {
+        if (this.$listSubcription != undefined) {
+            this.$listSubcription.forEach((sub) => sub.unsubscribe());
+          }
         //this.subscription.unsubscribe();
     }
 
@@ -43,7 +53,7 @@ export class ListaoportunidadesComponent implements OnDestroy{
         const objeto = {
             idusuario: constantesLocalStorage.idusuario
           }
-        this.oportunidadService.OportunidadesLista(objeto)
+          const $listarOportunidad = this.oportunidadService.OportunidadesLista(objeto)
             .subscribe({
                 next: (rpta:any) => {
                     this.setSpinner(false);
@@ -63,6 +73,8 @@ export class ListaoportunidadesComponent implements OnDestroy{
                     this.setSpinner(false);
                  }
             });
+            this.$listSubcription.push($listarOportunidad);
+
     }
 
 }

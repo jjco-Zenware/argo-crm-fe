@@ -43,6 +43,7 @@ export class ClistaOporComponent implements OnInit, OnDestroy {
     codigoBC:string = '';
     //codigoQ:string = '';
     dataCT:any;
+    events: any;
 
     constructor(
         private serviceSharedApp: SharedAppService,
@@ -50,7 +51,17 @@ export class ClistaOporComponent implements OnInit, OnDestroy {
         public dialogService: DialogService,
     ) { }
 
-    ngOnInit(): void { }
+    ngOnInit(): void {
+        this.events = [
+            {status: 'Lead', date: '15/10/2020 10:30', icon: 'pi pi-car', color: '#9C27B0'},
+            {status: 'Pipeline', date: '15/10/2020 14:00', icon: 'pi pi-cog', color: '#673AB7'},
+            {status: 'Upside', date: '15/10/2020 16:15', icon: 'pi pi-megaphone', color: '#27ECCB'},
+            {status: 'Strong', date: '16/10/2020 10:00', icon: 'pi pi-briefcase', color: '#607D8B'},
+            {status: 'Commit', date: '15/10/2020 16:15', icon: 'pi pi-check', color: '#FF9800'},
+            {status: 'Won', date: '15/10/2020 16:15', icon: 'pi pi-check-circle', color: '#1BA436'},
+            {status: 'Lost', date: '15/10/2020 16:15', icon: 'pi pi-times-circle', color: '#F32905'},
+        ];
+     }
 
     ngOnDestroy() {
         if (this.$listSubcription != undefined) {
@@ -192,8 +203,8 @@ export class ClistaOporComponent implements OnInit, OnDestroy {
             data: { codigoOportunidad: dato.id },
             //header: 'Oportunidad - '.concat(dato.title),
             header: dato.title,
-            width: '40%',
-            height: '50%',
+            //width: '40%',
+            //height: '50%',
             closeOnEscape: false,
             closable: true,
         });

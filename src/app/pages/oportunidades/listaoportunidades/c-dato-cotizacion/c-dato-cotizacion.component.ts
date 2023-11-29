@@ -1,6 +1,6 @@
 import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { constantesLocalStorage } from '@constantes';
+import { constantesLocalStorage, mensajesSpinner } from '@constantes';
 import { Cliente, CotizacionItem, Moneda } from '@interfaces';
 import { SharedAppService } from '@sharedAppService';
 import { DynamicDialogRef, DynamicDialogConfig, DialogService } from 'primeng/dynamicdialog';
@@ -25,6 +25,9 @@ export class CDatoCotizacionComponent implements OnInit, OnDestroy {
   idOportunidad: number= 0;
   idCotiza: number= 0;
 
+  blockedDocument: boolean = false;
+  mensajeSpinner: string = "";
+
   constructor(
     private cdr: ChangeDetectorRef,
     private fb: FormBuilder,
@@ -36,6 +39,10 @@ export class CDatoCotizacionComponent implements OnInit, OnDestroy {
     private serviceUtilitario: UtilitariosService,
     private serviceMantenimiento: MantenimientoService,
   ) { }
+
+  setSpinner(valor: boolean) {
+    this.blockedDocument = valor;
+    }
 
   ngOnInit(): void {
     this.param = this.config.data;
@@ -127,6 +134,9 @@ export class CDatoCotizacionComponent implements OnInit, OnDestroy {
       return;
     }
 
+    this.setSpinner(true);
+    this.mensajeSpinner = mensajesSpinner.msjProcesando
+
     const cotizacion = {
       ...this.frmDatosCot.getRawValue(),
       idoportunidad: this.idOportunidad,
@@ -139,6 +149,7 @@ export class CDatoCotizacionComponent implements OnInit, OnDestroy {
     const $procesarCotizacion = this.serviceOportunidad.procesarCotizacion(cotizacion)
       .subscribe({
         next: (rpta: any) => {
+            this.setSpinner(false);
           console.log("rpta procesarCotizacion : ", rpta);
           if (rpta.procesoSwitch == 0) {
             this.destroy();
@@ -151,6 +162,7 @@ export class CDatoCotizacionComponent implements OnInit, OnDestroy {
           });
         },
         error: (err) => {
+            this.setSpinner(false);
           console.error('error : ', err)
           this.serviceSharedApp.messageToast()
         },
@@ -167,8 +179,8 @@ export class CDatoCotizacionComponent implements OnInit, OnDestroy {
       data: data,
       header: data.length == 0 ? "Nuevo Item" : "Editar Item - " + data.idcotizaitem,
       closeOnEscape: false,
-      width: '30%',
-      height: '55%'
+      width: '40%',
+      //height: '55%'
     });
     refItem.onClose.subscribe((rpta: any) => {
       //this.listarCotizaciones();
@@ -176,15 +188,16 @@ export class CDatoCotizacionComponent implements OnInit, OnDestroy {
       if (rpta != undefined) {
         console.log("getItem modal 01 : ", rpta.data);
 
-        let _posAll:number=this.lstCotizacionItem.findIndex((x=>x.idcotizaitem == rpta.data.idcotizaitem))
+        if (rpta.data.idcotizaitem > 0) {
+            const _posAll:number=this.lstCotizacionItem.findIndex((x=>x.idcotizaitem == rpta.data.idcotizaitem))
+            if (_posAll != -1){
+                this.lstCotizacionItem.splice(_posAll, 1)
+              }
+        }
+        this.lstCotizacionItem.push(rpta.data);
 
-        if (_posAll != -1){
-            this.lstCotizacionItem.splice(_posAll, 1)
-          }
-          this.lstCotizacionItem.push(rpta.data);
+        this.lstCotizacionItem = this.lstCotizacionItem;
 
-
-        //this.lstCotizacionItem = [...this.lstCotizacionItem, rpta.data]
         console.log("getItem this.lstCotizacionItem : ", this.lstCotizacionItem);
 
       }

@@ -2,6 +2,8 @@ import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { SharedprimeNgModule } from '@primeNgModule';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { TimelineModule } from 'primeng/timeline';
+
 
 import { ListaoportunidadesRoutingModule } from './listaoportunidades-routing.module';
 import { ListaoportunidadesComponent } from './c-listaoportunidades.component';
@@ -28,7 +30,8 @@ import { CItemCotizacionComponent } from './c-item-cotizacion/c-item-cotizacion.
     ListaoportunidadesRoutingModule,
     SharedAppModule,
     SharedprimeNgModule,
-    PipesAppModule
+    PipesAppModule,
+    TimelineModule
   ],
   declarations: [
     ListaoportunidadesComponent,
