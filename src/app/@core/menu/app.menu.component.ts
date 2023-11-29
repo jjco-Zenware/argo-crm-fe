@@ -23,7 +23,6 @@ export class AppMenuComponent implements OnInit, OnDestroy {
           .subscribe({
             next: (rpta:any) => {
                 this.model = rpta;
-                console.log(this.model);
             },
             error:(err)=>{ },
             complete:() => { }

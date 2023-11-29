@@ -20,7 +20,6 @@ export class DashboardService {
     }
 
     listaTareasDia(objeto:any) {
-        console.log('listaTareasDia...' ,objeto);
         const url = `${constantesApiWeb.listaTareasDia}`;
         return  this.http.post<any>(url, objeto)
     }
@@ -42,7 +41,6 @@ export class DashboardService {
 
     listarReunion(codigo:number) {
         const url = `${constantesApiWeb.listarReunion}${codigo}`;
-        console.log('listarReunion url' ,url);
         return  this.http.get<any>(url)
     }
 }

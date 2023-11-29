@@ -34,7 +34,9 @@
                                 <app-c-meta />
                             </div>
                             <div class="col-12 md:col-4">
-                                <app-c-tarea-dia [tareasDias]="tareasDias"/>
+                                <!-- <app-c-tarea-dia [tareasDias]="tareasDias"/> -->
+                                <app-c-tarea-dia/>
+
                             </div>
                             <div class="col-12 md:col-4">
                                 <app-c-reunion />
@@ -51,4 +53,3 @@
 <p-confirmDialog [style]="{width: '30vw'}" [position]="'top'" [baseZIndex]="10000"></p-confirmDialog>
 <p-toast></p-toast>
 
-<app-c-progress-spinner *ngIf="blockedDocument" [IS_mensaje]="mensajeSpinner"></app-c-progress-spinner>

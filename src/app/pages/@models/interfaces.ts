@@ -100,6 +100,7 @@ export interface KanbanCard {
 }
 
 export interface KanbanList {
+    map: any;
     //listId: number;
     listId: string;
     title?: string;

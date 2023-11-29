@@ -9,25 +9,19 @@ import { ActivatedRoute } from '@angular/router';
 })
 
 export class CDashboardComponent implements OnInit {
-    tareasDias:any;
+    //tareasDias:any;
     nomUsuario!: string;
 
-    blockedDocument: boolean = false;
-    mensajeSpinner: string = "Cargando...";
 
     constructor(private route: ActivatedRoute) {
 
         this.nomUsuario = constantesLocalStorage.nombreUsuario;
-        this.route.data.subscribe((data) => {
-            this.tareasDias = data['dataTareaDias']
-            console.log('dataTareaDias', this.tareasDias);
-            //this.getTareasDia(data['dataTareaDias'])
-        });
+        // this.route.data.subscribe((data) => {
+        //     this.tareasDias = data['dataTareaDias']
+        //     console.log('dataTareaDias', this.tareasDias);
+        // });
     }
 
-    setSpinner(valor: boolean) {
-        this.blockedDocument = valor;
-        }
 
     ngOnInit(): void {  }
 

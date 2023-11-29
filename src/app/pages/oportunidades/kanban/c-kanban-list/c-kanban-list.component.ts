@@ -1,18 +1,24 @@
-import { Component, OnInit, Input, ElementRef, ViewChild } from '@angular/core';
+import { Component, OnInit, Input, ElementRef, ViewChild, EventEmitter, Output, OnDestroy } from '@angular/core';
 import { ConfirmationService, MenuItem, MessageService } from 'primeng/api';
-//import { KanbanCard, KanbanList } from 'src/app/demo/api/kanban';
 import { CKanbanAppComponent } from '../c-kanban.component';
 import { KanbanService } from '../service/kanban.service';
 import { CdkDragDrop, moveItemInArray, transferArrayItem } from '@angular/cdk/drag-drop';
 import { KanbanList, KanbanCard } from '@interfaces';
-import { mensajesQuestion, mensajesSpinner } from '@constantes';
+import { constantesLocalStorage, mensajesQuestion, mensajesSpinner } from '@constantes';
+import { OportunidadService } from '../../listaoportunidades/service/oportunidad.service';
+import { SharedAppService } from '@sharedAppService';
+import { Subscription } from 'rxjs';
 
 @Component({
     selector: 'c-kanban-list',
     templateUrl: './c-kanban-list.component.html'
     //styleUrls: ['./c-kanban-list.component.scss']
 })
-export class CKanbanListComponent implements OnInit {
+export class CKanbanListComponent implements OnInit, OnDestroy{
+
+    $listSubcription: Subscription[] = [];
+
+    @Output() actualizarKanban = new EventEmitter<string>();
 
     @Input() list!: KanbanList;
     @Input() listIds!: string[];
@@ -22,10 +28,11 @@ export class CKanbanListComponent implements OnInit {
     isMobileDevice: boolean = false;
     @ViewChild('inputEl') inputEl!: ElementRef;
     @ViewChild('listEl') listEl!: ElementRef;
-    selectedKanbanCards: KanbanCard[] = [];
+    //selectedKanbanCards: KanbanCard[] = [];
     blockedDocument: boolean = false;
     mensajeSpinner: string = "";
     card : KanbanCard  = {id: "0", title: "Oportunidad sin título", idcliente: 0, description: '', monto: 0, progress: 0, assignees: [], attachments: 0, comments: [], contactos:[], startDate: '', dueDate: '', completed: false, taskList: {title:'Untitled Task List', tasks: []}};
+    lists: KanbanList[] = [];
 
     setSpinner(valor: boolean) {
     this.blockedDocument = valor;
@@ -35,6 +42,8 @@ export class CKanbanListComponent implements OnInit {
         private kanbanService: KanbanService,
         private messageService: MessageService,
         private confirmationService: ConfirmationService,
+        private oportunidadService: OportunidadService,
+        private serviceSharedApp: SharedAppService,
         ) { }
 
     ngOnInit(): void {
@@ -42,8 +51,6 @@ export class CKanbanListComponent implements OnInit {
     }
 
     onCardClick(event: Event, card: KanbanCard) {
-        // console.log('card.id', card.id);
-        // console.log('onCardClick', card);
         const eventTarget = event.target as HTMLElement;
         if (!(eventTarget.classList.contains('p-button-icon') || eventTarget.classList.contains('p-trigger'))) {
             if (card.id == "0") {
@@ -55,26 +62,11 @@ export class CKanbanListComponent implements OnInit {
                 if (this.list.listId) {
                     this.setSpinner(true);
                     this.mensajeSpinner = mensajesSpinner.msjRecuperaLista
-                    //card.id = this.list.listId;
-                    //this.kanbanService.onCardSelect(card, this.list.listId);
                     let idoportunidad = card.id;
                     this.kanbanService.onCardSeleccionar(idoportunidad, this.list.listId).subscribe({
                         next: (rpta: any) => {
                             this.setSpinner(false);
-                        //console.info('onCardSeleccionar : ', rpta);
-                        //this.assignees = rpta;
                         this.parent.sidebarVisible = true;
-
-                        // if (!rpta.estado) {
-                        //     this.messageService.clear();
-                        //     this.messageService.add({
-                        //     severity: 'info',
-                        //     summary: 'Info Usuarios',
-                        //     detail: mensajesQuestion.msgErrorGenerico,
-                        //     });
-                        //     return;
-                        // }
-
                         },
                             error: (err) => {
                                 this.setSpinner(false);
@@ -111,54 +103,45 @@ export class CKanbanListComponent implements OnInit {
 
     dropCard(event: CdkDragDrop<KanbanCard[]>): void {
 
-        //console.log(event.container.data, 'previous: ',event.previousIndex, 'current: ', event.currentIndex);
-        // this.selectedKanbanCards = event.container.data;
-        // console.log('selectedKanbanCards : ', this.selectedKanbanCards);
-        //console.log(event.currentIndex);
-
         if (event.previousContainer === event.container) {
             moveItemInArray(event.container.data, event.previousIndex, event.currentIndex);
         } else {
-            //console.log('Id de la Lista : ',event.container.id);
             transferArrayItem(event.previousContainer.data, event.container.data, event.previousIndex, event.currentIndex);
 
             let lstData = event.container.data;
             for (let i = 0; i < lstData.length; i++) {
                 if (i === event.currentIndex) {
 
-                    // console.log('actual: ', event.currentIndex);
-                    // console.log('total: ', lstData.length);
-                    // console.log('Invocación al servicio para grabar: ');
-                    // console.log('ID Card: ', lstData[i].id);
-                    //this.actualizarCard(lstData[i], event.container.id);
+                    const objeto = {
+                        idusuario: constantesLocalStorage.idusuario,
+                        idlistadestino: event.container.id,
+                        idoportunidad: lstData[i].id
+                    }
 
-                    //this.kanbanService.updateCardLista(lstData[i].id, event.container.id);
-                    const $updateCard = this.kanbanService.updateCardLista(lstData[i].id, event.container.id)
-                    .subscribe({
-                        next: (rpta:any) => {
-                        console.log("rpta updateCardLista : ", rpta);
+                    const $procesarTrxKanban = this.oportunidadService.procesarTrxKanban(objeto).subscribe({
+                        next: (rpta: any) => {
+                            console.log('procesarTrxKanban', rpta);
+                            if (rpta.procesoSwitch == 1) {
+                                this.actualizarKanban.emit();
+                            }
+
+                            this.serviceSharedApp.messageToast({
+                                severity: rpta.procesoSwitch == "0" ? 'success' : 'info',
+                                summary: rpta.procesoSwitch == "0" ? 'Exito' : 'Info',
+                                detail: rpta.mensaje
+                            });
                         },
-                        error:(err)=>{
-                            console.error('error : ',err)
-                            this.messageService.clear();
-                            this.messageService.add({
-                                severity: 'error',
-                                summary: 'Error',
-                                detail: mensajesQuestion.msgErrorGenerico
-                            })
+                        error: (err) => {
+                            console.error('error : ', err);
+                            this.serviceSharedApp.messageToast();
                         },
-                        complete:() => {
-                            console.log("rpta updateCardLista complete ");
-                        }
+                        complete: () => { },
                     });
+                    this.$listSubcription.push($procesarTrxKanban)
                 }
             }
         }
     }
-
-    // actualizarCard(objeto: any, listId: string) {
-    //     this.kanbanService.updateCard(objeto, listId);
-    // }
 
     focus() {
         this.timeout = setTimeout(() => this.inputEl.nativeElement.focus(), 1);
@@ -170,6 +153,12 @@ export class CKanbanListComponent implements OnInit {
 
     removeHeight(event: any) {
         event.container.element.nativeElement.style.minHeight = '2rem';
+    }
+
+    ngOnDestroy() {
+        if (this.$listSubcription != undefined) {
+            this.$listSubcription.forEach((sub) => sub.unsubscribe());
+        }
     }
 
 }

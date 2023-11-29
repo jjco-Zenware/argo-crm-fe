@@ -1,17 +1,17 @@
-import { Component, OnInit, OnDestroy, Input, EventEmitter, Output } from '@angular/core';
-import { Subscription, map, tap } from 'rxjs';
+import { Component, OnInit } from '@angular/core';
+import { Subscription } from 'rxjs';
 import { CdkDragDrop, moveItemInArray } from '@angular/cdk/drag-drop';
 import { KanbanService } from './service/kanban.service';
 import { KanbanList } from '@interfaces';
 import { MessageService } from 'primeng/api';
-import { mensajesQuestion, constantesLocalStorage } from '@constantes';
+import { mensajesQuestion, constantesLocalStorage, mensajesSpinner } from '@constantes';
 
 @Component({
     selector: 'app-c-kanban',
     templateUrl: './c-kanban.component.html',
     styleUrls: ['./c-kanban.component.scss'],
 })
-export class CKanbanAppComponent implements OnInit, OnDestroy {
+export class CKanbanAppComponent implements OnInit {
 
     $listSubcription: Subscription[] = [];
     sidebarVisible: boolean = false;
@@ -22,18 +22,18 @@ export class CKanbanAppComponent implements OnInit, OnDestroy {
     subscription: any;
 
     blockedDocument: boolean = false;
-    mensajeSpinner: string = "Cargando...";
+    mensajeSpinner: string = "";
 
     constructor(
         private messageService: MessageService,
         private kanbanService: KanbanService,
     ) {
-        this.getKanbanList();
-        const $lists = this.kanbanService.lists$.subscribe(data => {
-            this.lists = data;
-            this.listIds = this.lists.map(l => l.listId || '');
-        });
-        this.$listSubcription.push($lists)
+        //this.getKanbanList();
+        // const $lists = this.kanbanService.lists$.subscribe(data => {
+        //     this.lists = data;
+        //     this.listIds = this.lists.map(l => l.listId || '');
+        // });
+        // this.$listSubcription.push($lists)
     }
 
     actualizarKanban(){
@@ -46,6 +46,7 @@ export class CKanbanAppComponent implements OnInit, OnDestroy {
     }
 
     ngOnInit() {
+        this.getKanbanList();
         this.removeLayoutResponsive();
         this.isMobileDevice = this.kanbanService.isMobileDevice();
     }
@@ -78,6 +79,7 @@ export class CKanbanAppComponent implements OnInit, OnDestroy {
 
     getKanbanList(){
         this.setSpinner(true);
+        this.mensajeSpinner = mensajesSpinner.msjRecuperaLista
         const objeto = {
             nombreUsuario: "",
             clave: "",
@@ -93,7 +95,7 @@ export class CKanbanAppComponent implements OnInit, OnDestroy {
                 },
                 error:(err)=>{
                     this.setSpinner(false);
-                    //console.error('error : ',err)
+                    console.error('error : ',err)
                     this.messageService.clear();
                     this.messageService.add({
                         severity: 'error',
@@ -106,7 +108,4 @@ export class CKanbanAppComponent implements OnInit, OnDestroy {
         this.$listSubcription.push($kanbanList)
     }
 
-    ngOnDestroy(): void {
-        this.subscription?.unsubscribe();
-    }
 }
