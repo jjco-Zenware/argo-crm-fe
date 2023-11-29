@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges, OnDestroy, OnInit, SimpleChanges } from '@angular/core';
+import { Component, OnChanges, OnDestroy, SimpleChanges } from '@angular/core';
 import { constantesLocalStorage } from '@constantes';
 import { DailyTask } from '@interfaces';
 import { Subscription } from 'rxjs';
@@ -10,22 +10,24 @@ import { SharedAppService } from '@sharedAppService';
   templateUrl: './c-tarea-dia.component.html',
   styleUrls: ['./c-tarea-dia.component.scss']
 })
-export class CTareaDiaComponent implements OnInit, OnChanges, OnDestroy {
-  @Input() tareasDias: any;
+export class CTareaDiaComponent implements OnDestroy {
+  //@Input() tareasDias: any;
   $listSubcription: Subscription[] = [];
   totalTask: number = 0;
   completeTask: number = 0;
   dailyTasks: DailyTask[] = [];
 
-  constructor(private serviceDashboard: DashboardService, private serviceSharedApp: SharedAppService) { }
+  constructor(private serviceDashboard: DashboardService, private serviceSharedApp: SharedAppService) {
+    this.listaTareasDia();
+  }
 
   ngOnInit(): void { }
 
-  ngOnChanges(changes: SimpleChanges): void {
-    if (changes['dataTareaDias']) {
-      this.getTareasDia(changes['dataTareaDias'].currentValue)
-    }
-  }
+//   ngOnChanges(changes: SimpleChanges): void {
+//     if (changes['dataTareaDias']) {
+//       this.getTareasDia(changes['dataTareaDias'].currentValue)
+//     }
+//   }
 
   ngOnDestroy() {
     if (this.$listSubcription != undefined) {
@@ -33,6 +35,25 @@ export class CTareaDiaComponent implements OnInit, OnChanges, OnDestroy {
     }
   }
 
+  listaTareasDia() {
+    const objeto = {
+        idusuario: constantesLocalStorage.idusuario
+      }
+
+    const $listaTareasDia = this.serviceDashboard.listaTareasDia(objeto).subscribe({
+      next: (rpta: any) => {
+        console.log('listaTareasDia...',rpta);
+        this.dailyTasks = rpta;
+       this.getTareasDia(this.dailyTasks);
+        //this.totalReunion = this.dailyReunion.length;
+      },
+      error: (err) => {
+        this.serviceSharedApp.messageToast();
+      },
+      complete: () => { },
+    });
+    this.$listSubcription.push($listaTareasDia)
+  }
 
   getTareasDia(data: any) {
     const dTask: any[] = data

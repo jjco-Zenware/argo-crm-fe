@@ -78,6 +78,11 @@ export class OportunidadService {
             return  this.http.post<any>(url, objeto)
     }
 
+    procesarTrxKanban(objeto:any) {
+        const url = `${constantesApiWeb.procesarTrxKanban}`;
+            return  this.http.post<any>(url, objeto)
+    }
+
     obtenerMonedas() {
         const url = `${constantesApiWeb.kanbanListaMonedas}`;
         return this.http.get<any>(url);

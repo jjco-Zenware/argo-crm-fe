@@ -13,6 +13,8 @@ import { MemberService } from './service/member.service';
 import { MessageService } from 'primeng/api';
 import { OnlyNumberPipe } from '../../pipes/ruc-case-pipe';
 import { SharedAppModule } from 'src/app/shared/shared-App.module';
+import { SharedAppService } from '@sharedAppService';
+import { OportunidadService } from '../listaoportunidades/service/oportunidad.service';
 
 
 @NgModule({
@@ -37,6 +39,6 @@ import { SharedAppModule } from 'src/app/shared/shared-App.module';
         CKanbanSidebarComponent,
         CKanbanCardComponent
     ],
-    providers: [KanbanService, MemberService, MessageService]
+    providers: [KanbanService, MemberService, MessageService, SharedAppService, OportunidadService]
 })
 export class KanbanAppModule { }

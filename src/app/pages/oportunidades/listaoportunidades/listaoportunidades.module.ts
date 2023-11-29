@@ -8,7 +8,7 @@ import { TimelineModule } from 'primeng/timeline';
 import { ListaoportunidadesRoutingModule } from './listaoportunidades-routing.module';
 import { ListaoportunidadesComponent } from './c-listaoportunidades.component';
 import { OportunidadService } from './service/oportunidad.service';
-import { ClistaOporComponent } from './lista/c-lista-opor.component';
+import { ClistaOporComponent } from './c-lista-opor/c-lista-opor.component';
 import { SharedAppModule } from 'src/app/shared/shared-App.module';
 import { CDetalleOportunidadComponent } from './modal-oportunidad/m-detalle-opor.component';
 import { MantenimientoService } from '../../mantenimiento/service/mantenimiento.service';

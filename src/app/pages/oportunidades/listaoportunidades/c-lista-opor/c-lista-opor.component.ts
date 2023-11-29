@@ -11,7 +11,7 @@ import { Subscription } from 'rxjs';
 import { CListadoFileComponent } from '../c-listado-file/c-listado-file.component';
 
 @Component({
-    selector: 'app-task-list',
+    selector: 'app-lista-opor',
     templateUrl: './c-lista-opor.component.html',
     styleUrls: ['./c-lista-opor.component.scss'],
     changeDetection: ChangeDetectionStrategy.OnPush

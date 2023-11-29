@@ -37,7 +37,7 @@ export class KanbanService {
 
         this._lists = data;
         let small = data.map(l => ({listId:l.listId, title: l.title, cards: l.cards}));
-        //console.log("small : ", small);
+        console.log("small : ", small);
         this.listNames.next(small)
         this.lists.next(data);
     }
@@ -80,22 +80,17 @@ export class KanbanService {
 
     updateCardLista(idoportunidad: string, listId: string) {
 
-        let objectParam ={
+        const objectParam ={
             idoportunidad : idoportunidad,
             idusuario : constantesLocalStorage.idusuario,
             idlista : listId
         }
-        //console.log('Registrando updateCardLista...', objectParam, 'IdLista', listId);
+
         const url = `${constantesApiWeb.kanbanCardLista}`;
-        //console.log("updateCardLista : ", url);
         return this.http.post<any>(url, objectParam)
         .pipe(
             tap((data: any) => {
                 console.log("updateCardLista service : ", data);
-                // let lists = this._lists.map(l => l.listId === listId ? ({...l, cards: l.cards.map(c => c.id === data.id ? {...data} : c)}) : l);
-                // this.updateLists(lists);
-
-                //this.updateLists(data);
               }),
             );
     }
