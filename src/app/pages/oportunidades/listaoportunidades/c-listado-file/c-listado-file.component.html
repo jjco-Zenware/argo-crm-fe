@@ -56,12 +56,12 @@
             </td>
             <td>
                 <!-- {{data.extensionFile}} -->
-                <i class="pi {{data.extensionFile}}" style="color: #d06900"></i>
+                <i class="pi {{data.extensionFile}}" style="color: #28a745"></i>
             </td>
             <td>
                 <div class="flex align-items-center m:justify-content-end">
-                    <!-- <button pButton pRipple type="button" icon="pi pi-eye" tooltipPosition="left" pTooltip="eliminar" class="p-button-rounded p-button-text z-3 ml-auto sm:ml-0" (click)="delete(data.idoportunidad)"></button>
-                    <button pButton pRipple type="button" icon="pi pi-shopping-cart" tooltipPosition="left" pTooltip="Descargar" class="p-button-rounded p-button-text z-3 ml-auto sm:ml-0" (click)="download(data)"></button>                     -->
+                    <button pButton pRipple type="button" icon="pi pi-trash" tooltipPosition="left" pTooltip="eliminar"  class="p-button-rounded p-button-text -mt-1 text-red-500" (click)="deleteArchivo(data.idmovasset)"></button>
+                    <button pButton pRipple type="button" icon="pi pi-cloud-download" tooltipPosition="left" pTooltip="Descargar" class="p-button-rounded p-button-text z-3 ml-auto sm:ml-0" (click)="download(data)"></button>
                 </div>
             </td>
         </tr>

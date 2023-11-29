@@ -1,7 +1,7 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { constantesApiWeb } from '@apiVariables';
-import { DialogConfig, KanbanCard } from '@interfaces';
+import { DialogConfig, I_RespuestaProceso, KanbanCard } from '@interfaces';
 import { BehaviorSubject, Subject, tap } from 'rxjs';
 
 @Injectable()
@@ -123,5 +123,24 @@ export class OportunidadService {
     procesarQuoteItem(objeto:any) {
         const url = `${constantesApiWeb.procesarQuoteItem}`;
             return  this.http.post<any>(url, objeto)
+    }
+
+    eliminarArchivo(objeto: any) {
+        const url = `${constantesApiWeb.eliminaradjunto}`;
+        return this.http.post<I_RespuestaProceso>(url, objeto);
+    }
+
+    downloadArchivo(objeto: any) {
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json; charset=utf-8',
+            //Accept: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+          });
+      
+          const url = `${constantesApiWeb.descargaradjunto}`;
+          return this.http.post(url,objeto, {
+            headers: headers,
+            observe: 'response',
+            responseType: 'blob'
+          })
     }
 }

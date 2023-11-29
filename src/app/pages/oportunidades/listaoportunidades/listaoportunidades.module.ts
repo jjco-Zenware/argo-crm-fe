@@ -15,7 +15,6 @@ import { MantenimientoService } from '../../mantenimiento/service/mantenimiento.
 import { SharedAppService } from '@sharedAppService';
 import { PipesAppModule } from '../../@pipes/pipes-app.module';
 import { CListadoFileComponent } from './c-listado-file/c-listado-file.component';
-import { CUploadFileComponent } from './c-upload-file/c-upload-file.component';
 import { CBusinessCaseComponent } from './c-business-case/c-business-case.component';
 import { CCotizacionComponent } from './c-cotizacion/c-cotizacion.component';
 import { DynamicDialogRef, DynamicDialogConfig } from 'primeng/dynamicdialog';
@@ -38,7 +37,6 @@ import { CItemCotizacionComponent } from './c-item-cotizacion/c-item-cotizacion.
     ClistaOporComponent,
     CDetalleOportunidadComponent,
     CListadoFileComponent,
-    CUploadFileComponent,
     CBusinessCaseComponent,
     CCotizacionComponent,
     CDatoCotizacionComponent,
