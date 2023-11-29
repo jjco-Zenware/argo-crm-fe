@@ -1,14 +1,42 @@
 
 <ng-container *ngIf="visOportunidad; else visSecciones">
     <div class="card">
-        <div class="text-900 font-semibold text-lg mb-3 border-bottom-1 surface-border py-3 -mt-4">
-            <span class="text-900 text-xl font-semibold">Listado de Oportunidades</span>
+        <div class="grid flex">
+            <!-- <div class="text-900 font-semibold text-lg mb-3 border-bottom-1 surface-border py-3 h-4rem">
+                <span class="text-900 text-xl font-semibold">Lista de Oportunidades</span>
+            </div> -->
+
+            <div class="col-3 sm:col-12 lg:col-3 md:col-12 flex-wrap align-content-end">
+                <div class="h-3rem m-2"></div>
+                <span class="text-900 text-xl font-semibold">Lista de Oportunidades</span>
+            </div>
+
+            <div class="col-9 sm:col-12 lg:col-9 md:col-12 flex-wrap">
+                <p-timeline [value]="events" layout="horizontal" align="top">
+                    <ng-template pTemplate="marker" let-event>
+                        <span class="custom-marker shadow-2" [style.backgroundColor]="event.color">
+                            <i [ngClass]="event.icon"></i>
+                        </span>
+                    </ng-template>
+                    <ng-template pTemplate="opposite" let-event>
+                        {{event.status}}
+                    </ng-template>
+                </p-timeline>
+                <!-- <p-timeline [value]="events" layout="horizontal">
+                    <ng-template pTemplate="content" let-event>
+                        {{event.status}}
+                    </ng-template>
+                </p-timeline> -->
+            </div>
+
+
         </div>
+
 
         <p-table #dt1 [value]="cardList" [rows]="10" [rowHover]="true" responsiveLayout="stack" [tableStyle]="{'min-width': '50rem'}"
             [paginator]="true" [showCurrentPageReport]="true" [resizableColumns]="true" [rowsPerPageOptions]="[10,25,50]" responsiveLayout="scroll"
             currentPageReportTemplate="Mostrando {first} al {last} de {totalRecords} Registros" dataKey="id" stateStorage="session"
-            [globalFilterFields]="['title','razonsocial','nomlista','startDate']">
+            [globalFilterFields]="['title','razonsocial','nomlista','startDate']" styleClass="p-datatable-sm">
             <ng-template pTemplate="header" let-columns >
                 <tr>
                     <th style="width: 40px;" class="surface-200">
@@ -68,7 +96,7 @@
                         {{rowIndex + 1}}
                     </td>
                     <td>
-                        {{data.title | uppercase}}
+                    {{data.id +' - '+  data.title | uppercase}}
                     </td>
                     <td>
                         {{data.razonsocial | uppercase}}

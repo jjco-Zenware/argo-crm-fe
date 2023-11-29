@@ -33,6 +33,7 @@ export class CTareaDiaComponent implements OnInit, OnChanges, OnDestroy {
     }
   }
 
+
   getTareasDia(data: any) {
     const dTask: any[] = data
     this.totalTask = dTask.length;

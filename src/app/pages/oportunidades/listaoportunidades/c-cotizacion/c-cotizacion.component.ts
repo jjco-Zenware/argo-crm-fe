@@ -5,6 +5,7 @@ import { OportunidadService } from '../service/oportunidad.service';
 import { CotizacionItem, Cotizacion } from '@interfaces';
 import { DynamicDialogRef, DynamicDialogConfig, DialogService } from 'primeng/dynamicdialog';
 import { CDatoCotizacionComponent } from '../c-dato-cotizacion/c-dato-cotizacion.component';
+import { mensajesSpinner } from '@constantes';
 
 @Component({
   selector: 'app-c-cotizacion',
@@ -17,7 +18,7 @@ export class CCotizacionComponent implements OnInit, OnChanges, OnDestroy {
   $listSubcription: Subscription[] = [];
 
   filteredCotizaItems: CotizacionItem[] = [];
-  selectedCoti: any;
+  selectedCoti: number = 0;
   nroCotizacion: string = 'Quote N° ';
   idoportunidad: number = 0;
   headerTitleProducto!: string;
@@ -30,6 +31,9 @@ export class CCotizacionComponent implements OnInit, OnChanges, OnDestroy {
   lstCotizacion: Cotizacion[] = [];
   titleQuote: string = '';
 
+  blockedDocument: boolean = false;
+  mensajeSpinner: string = "Cargando...";
+
   constructor(
     private cdr: ChangeDetectorRef,
     public ref: DynamicDialogRef,
@@ -39,11 +43,15 @@ export class CCotizacionComponent implements OnInit, OnChanges, OnDestroy {
     private serviceOportunidad: OportunidadService,
   ) { }
 
+  setSpinner(valor: boolean) {
+    this.blockedDocument = valor;
+    }
+
   ngOnInit(): void { }
 
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['IA_data']) {
-      this.cargarCabecera();
+        this.cargarCabecera();
       this.listarCotizaciones();
     }
   }
@@ -67,39 +75,48 @@ export class CCotizacionComponent implements OnInit, OnChanges, OnDestroy {
   }
 
   listarCotizaciones() {
+    this.setSpinner(true);
+
     this.lstCotizacion = [];
     this.lstCotizacionItem = [];
     this.filteredCotizaItems = [];
     const $listarCotizaciones = this.serviceOportunidad.listarCotizaciones(this.IA_data.id)
       .subscribe({
         next: (rpta: any) => {
+            this.setSpinner(false);
             console.log('listarCotizaciones', rpta);
-          this.lstCotizacion = rpta.cotizaciones;
-          this.selectedCoti = this.lstCotizacion[0].idcotiza;
-          this.cargarFilterItems();
+            this.lstCotizacion = rpta.quotes;
+            this.selectedCoti = this.lstCotizacion[0].idcotiza;
+            this.cargarFilterItems();
         },
         error: (err) => {
+            this.setSpinner(false);
           console.error('error : ', err)
           this.serviceSharedApp.messageToast()
         },
-        complete: () => { }
+        complete: () => {
+            this.setSpinner(false);
+        }
       });
     this.$listSubcription.push($listarCotizaciones);
   }
 
   cargarFilterItems() {
-    for (let i = 0; i < this.lstCotizacion.length; i++) {
-      if (this.lstCotizacion[i].items && this.lstCotizacion[i].items.length > 0) {
-        for (let y = 0; y < this.lstCotizacion[i].items.length; y++) {
-          this.lstCotizacionItem.push(this.lstCotizacion[i].items[y]);
-        }
-      }
+    if (this.lstCotizacion[0].idcotiza == 0) {
+        this.lstCotizacion = [];
+    }else{
+        for (let i = 0; i < this.lstCotizacion.length; i++) {
+            if (this.lstCotizacion[i].items && this.lstCotizacion[i].items.length > 0) {
+              for (let y = 0; y < this.lstCotizacion[i].items.length; y++) {
+                this.lstCotizacionItem.push(this.lstCotizacion[i].items[y]);
+              }
+            }
+          }
+          if (this.lstCotizacionItem.length > 0) {
+            this.filteredCotizaItems = this.lstCotizacionItem.filter(item => item.idcotiza === this.selectedCoti);
+          }
+          this.titleQuote = this.lstCotizacion.length.toString().concat(' Items')
     }
-
-    if (this.lstCotizacionItem.length > 0) {
-      this.filteredCotizaItems = this.lstCotizacionItem.filter(item => item.idcotiza === this.selectedCoti);
-    }
-    this.titleQuote = this.lstCotizacion.length.toString().concat(' Items')
     this.cdr.detectChanges();
   }
 
@@ -124,7 +141,7 @@ export class CCotizacionComponent implements OnInit, OnChanges, OnDestroy {
       header: data.length == 0 ? "Nuevo Quote" : "Editar Quote N° - " + data.idcotiza,
       closeOnEscape: false,
       width: '60%',
-      height: '60%'
+      //height: '60%'
     });
 
     ref.onClose.subscribe(() => {

@@ -6,6 +6,7 @@ import { DynamicDialogRef, DynamicDialogConfig, DialogService } from 'primeng/dy
 import { Subscription } from 'rxjs';
 import { OportunidadService } from '../service/oportunidad.service';
 import { UtilitariosService } from 'src/app/services/utilitarios.service';
+import { MessageService } from 'primeng/api';
 
 @Component({
   selector: 'app-c-item-cotizacion',
@@ -27,6 +28,7 @@ export class CItemCotizacionComponent implements OnInit, OnDestroy {
     private serviceSharedApp: SharedAppService,
     private serviceOportunidad: OportunidadService,
     private serviceUtilitario: UtilitariosService,
+    private messageService: MessageService,
   ) { }
 
   ngOnInit(): void {
@@ -127,6 +129,11 @@ export class CItemCotizacionComponent implements OnInit, OnDestroy {
 
   guardarItem() {
     console.log('frmDatosItem...', this.frmDatosItem.getRawValue());
+
+    if (this.frmDatosItem.get('preciocosto')?.value == 0) {
+        this.messageService.add({severity: 'info', summary: 'Validación...', detail: 'Agregar Precio'});
+        return;
+      }
 
     if (this.frmDatosItem.invalid) {
       console.log('invalid...', this.frmDatosItem.invalid);

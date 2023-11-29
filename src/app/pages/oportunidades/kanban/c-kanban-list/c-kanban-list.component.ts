@@ -39,33 +39,7 @@ export class CKanbanListComponent implements OnInit {
 
     ngOnInit(): void {
         this.isMobileDevice = this.kanbanService.isMobileDevice();
-
-        // this.menuItems = [
-        //     {
-        //         label: 'List actions', items: [
-        //             { separator: true },
-        //             { label: 'Copy list', command: () => this.onCopy(this.list) },
-        //             { label: 'Remove list', command: () =>  {
-        //                 if (this.list.listId) {
-        //                     this.onDelete(this.list.listId)
-        //                 }
-        //             }},
-        //         ]
-        //     }
-        // ];
     }
-
-    // toggleSidebar() {
-    //     this.parent.sidebarVisible = true;
-    // }
-
-    // onDelete(id: string) {
-    //     this.kanbanService.deleteList(id);
-    // }
-
-    // onCopy(list: KanbanList) {
-    //     this.kanbanService.copyList(list);
-    // }
 
     onCardClick(event: Event, card: KanbanCard) {
         // console.log('card.id', card.id);
@@ -127,14 +101,12 @@ export class CKanbanListComponent implements OnInit {
             console.log('Insertar...', this.list);
             this.kanbanService.addCard(this.list.listId);
             this.parent.sidebarVisible = true;
-            //this.mostrarCard(this.list.listId);
         }
     }
 
     mostrarCard(){
         this.kanbanService.addCard(this.list.listId);
         this.parent.sidebarVisible = true;
-        //this.kanbanService.onCardSelect(this.card, this.list.listId);
     }
 
     dropCard(event: CdkDragDrop<KanbanCard[]>): void {

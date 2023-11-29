@@ -93,15 +93,16 @@
                                     </div>
                                 </div>
                             </div>
-
                         </div>
                         <div class="surface-border border-round-md h-28rem overflow-y-auto">
                             <div *ngFor="let member of filteredCotizaItems" class="grid grid-nogutter align-items-center p-2 border-round border-1 surface-border text-700 hover:text-color">
                                 <div class="col-7 md:col-7">
-                                    <div class="flex align-items-center gap-2">
-                                        <div class="flex flex-column flex-wrap">
-                                            <span class="font-medium">{{member.nomtipoprod}}</span>
-                                            <span class="text-sm">{{member.nommarca}}</span>
+                                    <div class="flex flex-column flex-wrap">
+                                        <span class="font-semibold text-sm">{{ member.descripcion | uppercase }}</span>
+                                        <div class="flex-wrap text-sm ">
+                                            <span>{{ member.nommarca | uppercase}}</span>
+                                            <span> - </span>
+                                            <span>{{ member.nomtipoprod | uppercase}}</span>
                                         </div>
                                     </div>
                                 </div>
@@ -116,14 +117,6 @@
                                         <div style="flex-basis: 100%;">
                                             <span >{{member.preciocostototal | number: '0.2'}}</span>
                                         </div>
-                                        <!-- <div class="flex flex-column " style="flex-basis: 100%;">
-                                            <span class="font-bold">{{member.precioventa}}</span>
-                                            <span class="text-sm">PV Uni</span>
-                                        </div>
-                                        <div class="flex flex-column " style="flex-basis: 100%;">
-                                            <span class="font-bold">{{member.precioventatotal}}</span>
-                                            <span class="text-sm">PV Tot</span>
-                                        </div> -->
                                     </div>
                                 </div>
                             </div>
@@ -142,3 +135,6 @@
         </div>
     </ng-template>
 </p-card>
+
+<app-c-progress-spinner *ngIf="blockedDocument" [IS_mensaje]="mensajeSpinner"></app-c-progress-spinner>
+

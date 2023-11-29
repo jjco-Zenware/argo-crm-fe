@@ -20,7 +20,9 @@ export class CKanbanAppComponent implements OnInit, OnDestroy {
     style!: HTMLStyleElement;
     isMobileDevice: boolean = false;
     subscription: any;
-    //actualizarK?: string;
+
+    blockedDocument: boolean = false;
+    mensajeSpinner: string = "Cargando...";
 
     constructor(
         private messageService: MessageService,
@@ -39,13 +41,6 @@ export class CKanbanAppComponent implements OnInit, OnDestroy {
         this.getKanbanList()
     }
 
-    // actualizarKanbanLista(){
-    //     console.log("actualizarKanbanLista : ");
-    //     this.getKanbanList();
-    // }
-
-    blockedDocument: boolean = false;
-
     setSpinner(valor: boolean) {
     this.blockedDocument = valor;
     }
@@ -55,22 +50,8 @@ export class CKanbanAppComponent implements OnInit, OnDestroy {
         this.isMobileDevice = this.kanbanService.isMobileDevice();
     }
 
-    // ngOnDestroy(): void {
-    //     this.subscription.unsubscribe();
-    //     if (this.$listSubcription != null) {
-    //             this.$listSubcription.forEach((sub) => {
-    //             sub.unsubscribe();
-    //         });
-    //     }
-    //     document.head.removeChild(this.style);
-    // }
-
     toggleSidebar() {
         this.sidebarVisible = true;
-    }
-
-    addList() {
-        //this.kanbanService.addList();
     }
 
     dropList(event: CdkDragDrop<KanbanList[]>) {

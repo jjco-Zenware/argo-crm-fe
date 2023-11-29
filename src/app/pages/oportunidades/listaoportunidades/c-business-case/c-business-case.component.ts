@@ -33,7 +33,7 @@ export class CBusinessCaseComponent implements OnInit, OnChanges, OnDestroy {
   totalSecciones:number=0;
 
   blockedDocument: boolean = false;
-  mensajeSpinner: string = "";
+  mensajeSpinner: string = "Cargando...";
 
   constructor(
     private cdr: ChangeDetectorRef,
@@ -60,6 +60,9 @@ export class CBusinessCaseComponent implements OnInit, OnChanges, OnDestroy {
   }
 
   listarCasoNegocio() {
+    this.setSpinner(true);
+    //this.mensajeSpinner = mensajesSpinner.msjRecuperaLista;
+
     this.lstCasoNegocio = [];
     this.lstSecciones = [];
     this.lstCotizacionItem = [];
@@ -68,18 +71,23 @@ export class CBusinessCaseComponent implements OnInit, OnChanges, OnDestroy {
     const $listarCasoNegocio = this.serviceOportunidad.listarCasoNegocio(this.IS_codigo)
       .subscribe({
         next: (rpta: any) => {
+            this.setSpinner(false);
+            console.log('lstCasoNegocio', rpta);
           this.lstCasoNegocio = rpta;
           this.cargarFilterItems();
         },
         error: (err) => {
           this.serviceSharedApp.messageToast()
         },
-        complete: () => { }
+        complete: () => {
+
+        }
       });
     this.$listSubcription.push($listarCasoNegocio);
   }
 
   cargarFilterItems() {
+
     for (let i = 0; i < this.lstCasoNegocio.length; i++) {
       this.lstCasoNegocio[i].secciones.forEach((item) => {
         this.lstSecciones.push({ ...item })
