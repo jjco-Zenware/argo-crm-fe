@@ -18,8 +18,6 @@ export class SharedAppService {
       this.serviceConfirmation.confirm({
         message: objeto.message??'¿Desea guardar el registro?',
         header: objeto.header??'Aviso',
-        rejectButtonStyleClass: objeto.rejectButtonStyleClass??'modalBtnRed',
-        acceptButtonStyleClass: objeto.acceptButtonStyleClass??'modalBtnGreen',
         acceptLabel: objeto.acceptLabel??'Si',
         acceptIcon: objeto.acceptIcon??"pi pi-check-circle",
         rejectLabel: objeto.rejectLabel??'No',

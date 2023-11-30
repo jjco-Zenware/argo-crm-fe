@@ -54,6 +54,7 @@ import { InplaceModule } from 'primeng/inplace';
 import { OverlayPanelModule } from 'primeng/overlaypanel';
 import { SliderModule } from 'primeng/slider';
 import { KnobModule } from 'primeng/knob';
+import { FieldsetModule } from 'primeng/fieldset';
 
 @NgModule({
   declarations: [],
@@ -109,7 +110,8 @@ import { KnobModule } from 'primeng/knob';
     InplaceModule,
     OverlayPanelModule,
     SliderModule,
-    KnobModule
+    KnobModule,
+    FieldsetModule
   ],
   exports: [
     RadioButtonModule,
@@ -162,7 +164,8 @@ import { KnobModule } from 'primeng/knob';
     InplaceModule,
     OverlayPanelModule,
     SliderModule,
-    KnobModule
+    KnobModule,
+    FieldsetModule
   ],
   providers: [ConfirmationService, MessageService],
 })
