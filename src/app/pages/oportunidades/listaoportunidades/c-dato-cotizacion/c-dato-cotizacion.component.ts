@@ -184,7 +184,7 @@ export class CDatoCotizacionComponent implements OnInit, OnDestroy {
     });
     refItem.onClose.subscribe((rpta: any) => {
       //this.listarCotizaciones();
-      console.log("getItem modal : ", rpta);
+      //console.log("getItem modal : ", rpta);
       if (rpta != undefined) {
         console.log("getItem modal 01 : ", rpta.data);
 
@@ -196,12 +196,31 @@ export class CDatoCotizacionComponent implements OnInit, OnDestroy {
         }
         this.lstCotizacionItem.push(rpta.data);
 
-        this.lstCotizacionItem = this.lstCotizacionItem;
+        //this.lstCotizacionItem = this.lstCotizacionItem;
 
         console.log("getItem this.lstCotizacionItem : ", this.lstCotizacionItem);
 
       }
     });
+  }
+
+  async eliminarItem(data: any) {
+    console.log("getItem : ", data);
+
+    const rpta = await this.serviceSharedApp.confirmDialog({message: '¿Desea Eliminar Item '+ '<b>'+ data.descripcion +'</b>'+ '?'});
+    if (!rpta) return;
+
+    // if (data.idcotiza > 0) {
+    //     const _posAll:number=this.lstCotizacionItem.findIndex((x=>x.idcotizaitem == data.idcotizaitem))
+    //     if (_posAll != -1){
+    //         this.lstCotizacionItem.splice(_posAll, 1)
+    //       }
+    // }
+
+    const _posAll:number=this.lstCotizacionItem.findIndex((x=>x.idcotizaitem == data.idcotizaitem))
+    if (_posAll != -1){
+        this.lstCotizacionItem.splice(_posAll, 1)
+      }
   }
 
   destroy() {

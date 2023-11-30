@@ -20,6 +20,7 @@ export class CListadoFileComponent implements OnInit, OnDestroy {
   descripcion: FormControl = new FormControl({ value: null, disabled: false });
   disabUpload:boolean = true;
 
+
   constructor(
     public ref: DynamicDialogRef,
     public config: DynamicDialogConfig,
@@ -52,7 +53,7 @@ export class CListadoFileComponent implements OnInit, OnDestroy {
             const tipoArchivoLowerCase = extension.toLowerCase();
             const extensiones = this.extensionesPorTipo[tipoArchivoLowerCase];
             console.log("Extensiones : ", extensiones);
-  
+
             dataTmp.push({
               ...item,
               nombreFile: nombre,
@@ -60,7 +61,7 @@ export class CListadoFileComponent implements OnInit, OnDestroy {
               colorExtFile: this.colorIconArchivo(extension)
             });
           });
-  
+
           this.listadoArchivos = dataTmp;
           console.log("listadoArchivos : ", this.listadoArchivos);
         },
@@ -83,8 +84,8 @@ export class CListadoFileComponent implements OnInit, OnDestroy {
         next: (rpta: I_RespuestaProceso) => {
           console.log("eliminar archivo : ", rpta);
           this.serviceSharedApp.messageToast({
-            severity:rpta.procesoSwitch ==respuestaProceso.ConExito?'success':'info', 
-            summary:rpta.procesoSwitch ==respuestaProceso.ConExito?'Exito':'Aviso', 
+            severity:rpta.procesoSwitch ==respuestaProceso.ConExito?'success':'info',
+            summary:rpta.procesoSwitch ==respuestaProceso.ConExito?'Exito':'Aviso',
             detail: rpta.mensaje
           })
           this.getListaArchivos();
@@ -98,7 +99,7 @@ export class CListadoFileComponent implements OnInit, OnDestroy {
     this.$listSubcription.push($eliminarArchivo)
   }
 
-  async download(data: any) {    
+  async download(data: any) {
     const rpta = await this.serviceSharedApp.confirmDialog({message: '¿Desea Descargar Adjunto?'});
 
     if (!rpta) return;
@@ -224,11 +225,11 @@ export class CListadoFileComponent implements OnInit, OnDestroy {
     const tipoArchivo = Object.keys(this.extensionesPorTipo).find(
       tipo => this.extensionesPorTipo[tipo].includes(extension)
     );
-  
+
     if (tipoArchivo) {
       return this.iconosArchivo[tipoArchivo] || '';
     }
-  
+
     return this.iconosArchivo['question'] || '';
   }
 
