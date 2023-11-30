@@ -9,7 +9,7 @@ import { ConfirmationService, MessageService } from 'primeng/api';
 export class SharedAppService {
 
   constructor(
-    private serviceConfirmation: ConfirmationService, 
+    private serviceConfirmation: ConfirmationService,
     private serviceMessage: MessageService
   ) { }
 
@@ -18,12 +18,13 @@ export class SharedAppService {
       this.serviceConfirmation.confirm({
         message: objeto.message??'¿Desea guardar el registro?',
         header: objeto.header??'Aviso',
-        rejectButtonStyleClass: objeto.rejectButtonStyleClass??'modalBtnRed',
-        acceptButtonStyleClass: objeto.acceptButtonStyleClass??'modalBtnGreen',
+        rejectButtonStyleClass: objeto.rejectButtonStyleClass??'p-button p-button-outlined surface-border text-900',  //'modalBtnRed',
+        acceptButtonStyleClass: objeto.acceptButtonStyleClass??'p-button p-button-info surface-border', //'modalBtnGreen',
         acceptLabel: objeto.acceptLabel??'Si',
         acceptIcon: objeto.acceptIcon??"pi pi-check-circle",
         rejectLabel: objeto.rejectLabel??'No',
         rejectIcon: objeto.rejectIcon??"pi pi-times-circle",
+
         accept: () => {
           resolve(true);
         },

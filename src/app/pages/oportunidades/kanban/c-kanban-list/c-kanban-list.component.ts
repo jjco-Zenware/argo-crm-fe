@@ -126,8 +126,8 @@ export class CKanbanListComponent implements OnInit, OnDestroy{
                             }
 
                             this.serviceSharedApp.messageToast({
-                                severity: rpta.procesoSwitch == "0" ? 'success' : 'info',
-                                summary: rpta.procesoSwitch == "0" ? 'Exito' : 'Info',
+                                severity: rpta.procesoSwitch == "0" ? 'success' : 'warn',
+                                summary: rpta.procesoSwitch == "0" ? 'Exito' : 'Warning',
                                 detail: rpta.mensaje
                             });
                         },
