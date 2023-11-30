@@ -3,8 +3,9 @@ import { SharedAppService } from '@sharedAppService';
 import { DynamicDialogRef, DynamicDialogConfig } from 'primeng/dynamicdialog';
 import { Subscription } from 'rxjs';
 import { OportunidadService } from '../service/oportunidad.service';
-import { constantesLocalStorage, respuestaProceso } from '@constantes';
+import { respuestaProceso } from '@constantes';
 import { I_RespuestaProceso } from '@interfaces';
+import { FormControl } from '@angular/forms';
 
 @Component({
   selector: 'app-c-listado-file',
@@ -16,6 +17,8 @@ export class CListadoFileComponent implements OnInit, OnDestroy {
   data: any;
   listadoArchivos: any[] = [];
   files: any = [];
+  descripcion: FormControl = new FormControl({ value: null, disabled: false });
+  disabUpload:boolean = true;
 
 
   constructor(
@@ -28,6 +31,7 @@ export class CListadoFileComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.data = this.config.data;
     this.getListaArchivos();
+    this.getValueDescrip();
   }
 
   ngOnDestroy() {
@@ -37,8 +41,6 @@ export class CListadoFileComponent implements OnInit, OnDestroy {
   }
 
   getListaArchivos() {
-    //this.setSpinner(true);
-    //this.mensajeSpinner = mensajesSpinner.msjRecuperaLista
     const $listarArchivos = this.serviceOportunidad.listarArchivos(this.data.codigoOportunidad)
       .subscribe({
         next: (rpta: any) => {
@@ -56,6 +58,7 @@ export class CListadoFileComponent implements OnInit, OnDestroy {
               ...item,
               nombreFile: nombre,
               extensionFile: this.asignarIconArchivo(extension),
+              colorExtFile: this.colorIconArchivo(extension)
             });
           });
 
@@ -137,7 +140,15 @@ export class CListadoFileComponent implements OnInit, OnDestroy {
     this.$listSubcription.push($downloadArchivo)
   }
 
-  async onUpload(event: any, fubauto: any) {
+  async onUpload(event: any, fubauto: any) {    
+    if(this.descripcion.value == null){
+      this.serviceSharedApp.messageToast({
+        severity: 'info',
+        summary:'Aviso',
+        detail: 'Ingrese Descripción'
+      })
+      return;
+    }
 
     const rpta = await this.serviceSharedApp.confirmDialog({});
 
@@ -160,22 +171,17 @@ export class CListadoFileComponent implements OnInit, OnDestroy {
       formData.append('nrodoc', '');
       formData.append('fechadoc', fechaFormateada);
       formData.append('idusuario', '0');
+      formData.append('descripcion', this.descripcion.value)
     });
     fubauto.clear();
 
     this.serviceOportunidad.subirArchivo(formData)
       .subscribe({
         next: (rpta: any) => {
-          console.log("subirArchivo : ", rpta);
+          this.descripcion.setValue(null);
           this.getListaArchivos();
-          /*this.setSpinner(false);
-          const severity = rpta.procesoSwitch === respuestaProceso.ConExito ? 'success' : 'info';
-          const summary = rpta.procesoSwitch === respuestaProceso.ConExito ? 'Exito!' : 'Aviso!';
-          this.serviceSharedApp.messageToast({ severity, summary, detail: rpta.mensaje });
-          this.getUsuarioPerfiles();*/
         },
         error: (err) => {
-          //this.setSpinner(false);
           this.serviceSharedApp.messageToast();
         },
         complete: () => { }
@@ -198,6 +204,15 @@ export class CListadoFileComponent implements OnInit, OnDestroy {
     'question': 'pi-question'
   };
 
+  colorIconExtension: { [key: string]: string } = {
+    'pdf': '#D32F2F',
+    'excel': '#217346',
+    'image': '#4CAF50',
+    'word': '#2B579A',
+    'archive': '#757575',
+    'question': '#FFC107'
+  };
+
   extensionesPorTipo: { [key: string]: string[] } = {
     'pdf': ['pdf'],
     'excel': ['xls', 'xlsx', 'xlsm', 'xlsb', 'csv'],
@@ -216,6 +231,26 @@ export class CListadoFileComponent implements OnInit, OnDestroy {
     }
 
     return this.iconosArchivo['question'] || '';
+  }
+
+  colorIconArchivo(extension: string): string {
+    const tipoArchivo = Object.keys(this.extensionesPorTipo).find(
+      tipo => this.extensionesPorTipo[tipo].includes(extension)
+    );
+  
+    if (tipoArchivo) {
+      return this.colorIconExtension[tipoArchivo] || '';
+    }
+
+    return this.colorIconExtension['question'] || '';
+  }
+
+  getValueDescrip(){
+    this.descripcion.valueChanges.subscribe(value => {
+      if (value.length > 4){
+        this.disabUpload = false;
+      }
+    });
   }
 
 }
