@@ -1,14 +1,15 @@
 import { Component, OnInit, Input, ChangeDetectionStrategy, ViewChild, OnDestroy } from '@angular/core';
-import { MenuItem } from 'primeng/api';
+import { MenuItem, MessageService } from 'primeng/api';
 import { KanbanCard } from '@interfaces';
 import { Menu } from 'primeng/menu';
-import { constantesLocalStorage } from '@constantes';
+import { constantesLocalStorage, mensajesQuestion } from '@constantes';
 import { OportunidadService } from '../service/oportunidad.service';
 import { CDetalleOportunidadComponent } from '../modal-oportunidad/m-detalle-opor.component';
 import { DialogService } from 'primeng/dynamicdialog';
 import { SharedAppService } from '@sharedAppService';
 import { Subscription } from 'rxjs';
 import { CListadoFileComponent } from '../c-listado-file/c-listado-file.component';
+import { ListaKanbanService } from 'src/app/pages/configuracion/kanbanestados/service/listakanban.service';
 
 @Component({
     selector: 'app-lista-opor',
@@ -41,26 +42,29 @@ export class ClistaOporComponent implements OnInit, OnDestroy {
     visBussines: boolean = false;
     visQuote: boolean = false;
     codigoBC:string = '';
-    //codigoQ:string = '';
     dataCT:any;
     events: any;
+    selectedProdColor: string = "#27ECCB";
 
     constructor(
         private serviceSharedApp: SharedAppService,
         private oportunidadService: OportunidadService,
         public dialogService: DialogService,
+        private listaKanbanService: ListaKanbanService,
+        private messageService: MessageService,
     ) { }
 
     ngOnInit(): void {
-        this.events = [
-            {status: 'Lead', date: '15/10/2020 10:30', icon: 'pi pi-car', color: '#9C27B0'},
-            {status: 'Pipeline', date: '15/10/2020 14:00', icon: 'pi pi-cog', color: '#673AB7'},
-            {status: 'Upside', date: '15/10/2020 16:15', icon: 'pi pi-megaphone', color: '#27ECCB'},
-            {status: 'Strong', date: '16/10/2020 10:00', icon: 'pi pi-briefcase', color: '#607D8B'},
-            {status: 'Commit', date: '15/10/2020 16:15', icon: 'pi pi-check', color: '#FF9800'},
-            {status: 'Won', date: '15/10/2020 16:15', icon: 'pi pi-check-circle', color: '#1BA436'},
-            {status: 'Lost', date: '15/10/2020 16:15', icon: 'pi pi-times-circle', color: '#F32905'},
-        ];
+        this.getListakanban();
+        // this.events = [
+        //     {status: 'Lead', date: '15/10/2020 10:30', icon: 'pi pi-car', color: '#9C27B0'},
+        //     {status: 'Pipeline', date: '15/10/2020 14:00', icon: 'pi pi-cog', color: '#673AB7'},
+        //     {status: 'Upside', date: '15/10/2020 16:15', icon: 'pi pi-megaphone', color: '#27ECCB'},
+        //     {status: 'Strong', date: '16/10/2020 10:00', icon: 'pi pi-briefcase', color: '#607D8B'},
+        //     {status: 'Commit', date: '15/10/2020 16:15', icon: 'pi pi-check', color: '#FF9800'},
+        //     {status: 'Won', date: '15/10/2020 16:15', icon: 'pi pi-check-circle', color: '#1BA436'},
+        //     {status: 'Lost', date: '15/10/2020 16:15', icon: 'pi pi-times-circle', color: '#F32905'},
+        // ];
      }
 
     ngOnDestroy() {
@@ -161,12 +165,10 @@ export class ClistaOporComponent implements OnInit, OnDestroy {
     validarDatos(): boolean {
         let _error = false;
         this.errorMensaje = "";
-
         if (this.descripcion === " " || this.descripcion === "") {
             this.errorMensaje = "Debe Ingresar Descripción...!";
             _error = true;
         }
-
         return _error;
     }
 
@@ -176,6 +178,7 @@ export class ClistaOporComponent implements OnInit, OnDestroy {
             data: data,
             header: 'N° ' + data.id +' - '+ data.title,
             closeOnEscape: false,
+            styleClass: 'testDialog',
             width: '40%'
         });
     }
@@ -201,18 +204,40 @@ export class ClistaOporComponent implements OnInit, OnDestroy {
         console.log("anexos : ", dato);
         const ref = this.dialogService.open(CListadoFileComponent, {
             data: { codigoOportunidad: dato.id },
-            //header: 'Oportunidad - '.concat(dato.title),
             header: dato.title,
-            //width: '40%',
-            //height: '50%',
+            styleClass: 'testDialog',
             closeOnEscape: false,
             closable: true,
         });
-        ref.onClose.subscribe(() => { });
+        ref.onClose.subscribe(() => {
+            this.getListakanban();
+          });
     }
 
     getOportunidad(dato:boolean){
         this.visOportunidad = true;
         this.visBussines = false;
+    }
+
+    getListakanban(){
+        const $getListakanban = this.listaKanbanService.ListaKanban()
+            .subscribe({
+                next: (rpta:any) => {
+                    console.log("rpta getListakanban : ", rpta);
+                    this.events = rpta;
+                },
+                error:(err)=>{
+                    console.error('error : ',err);
+                    this.messageService.clear();
+                    this.messageService.add({
+                        severity: 'error',
+                        summary: 'Error',
+                        detail: mensajesQuestion.msgErrorGenerico
+                    })
+                },
+                complete:() => { }
+            });
+            this.$listSubcription.push($getListakanban);
+
     }
 }

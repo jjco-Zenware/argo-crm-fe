@@ -12,8 +12,7 @@ import { CItemCotizacionComponent } from '../c-item-cotizacion/c-item-cotizacion
 
 @Component({
   selector: 'app-c-dato-cotizacion',
-  templateUrl: './c-dato-cotizacion.component.html',
-  styleUrls: ['./c-dato-cotizacion.component.scss']
+  templateUrl: './c-dato-cotizacion.component.html'
 })
 export class CDatoCotizacionComponent implements OnInit, OnDestroy {
   $listSubcription: Subscription[] = [];
@@ -179,6 +178,7 @@ export class CDatoCotizacionComponent implements OnInit, OnDestroy {
       data: data,
       header: data.length == 0 ? "Nuevo Item" : "Editar Item - " + data.idcotizaitem,
       closeOnEscape: false,
+      styleClass: 'testDialog',
       width: '40%',
       //height: '55%'
     });

@@ -2,7 +2,8 @@
     <div *ngFor="let item of listaEstadisticas" class="col-12 md:col-6 lg:col-3">
         <div class="card flex flex-column">
             <div class="flex align-items-center text-gray-700">
-                <i class="pi pi-dollar text-color"></i>
+                <i [ngClass]="item.icono"></i>
+                <!-- <i class="pi pi-dollar text-color"></i> -->
                 <h6 class="m-0 text-color pl-2">{{item.titulo}}</h6>
             </div>
             <div class="flex justify-content-between mt-3 flex-wrap">
@@ -12,7 +13,7 @@
                 </div>
                 <div class="flex align-items-end">
                     <p-chart type="line" [data]="item.overviewChartData" [options]="item.overviewChartOptions"
-                        [responsive]="true" height="60px" width="160px"></p-chart>
+                        [responsive]="true" height="80px" width="160px"></p-chart>
                 </div>
             </div>
         </div>

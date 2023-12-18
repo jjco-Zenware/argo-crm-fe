@@ -1,11 +1,11 @@
 
-<div class="bg-blue-50 h-full">
+<!-- border-1 surface-border m-1 mb-0 justify-content-start border-round  -->
+<div class="h-full  bg-blue-50">
     <ul class="layout-menu">
-        <ng-container *ngFor="let item of model; let i = index;">
-            <!-- <div class="surface-border border-round border-1 m-2 bg-blue-50"> -->
+        <ng-container *ngFor="let item of model; let i = index;" >
                 <li app-menuitem *ngIf="!item.separator" [item]="item" [index]="i" [root]="true"></li>
                 <li *ngIf="item.separator" class="menu-separator"></li>
-            <!-- </div> -->
+
         </ng-container>
     </ul>
 </div>

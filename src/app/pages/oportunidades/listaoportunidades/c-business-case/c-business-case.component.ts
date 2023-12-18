@@ -8,7 +8,7 @@ import { SharedAppService } from '@sharedAppService';
 @Component({
   selector: 'app-c-business-case',
   templateUrl: './c-business-case.component.html',
-  styleUrls: ['./c-business-case.component.scss']
+  styleUrls: ['./c-business-case.component.scss'],
 })
 export class CBusinessCaseComponent implements OnInit, OnChanges, OnDestroy {
   @Input() IS_codigo: string = '';
@@ -31,6 +31,7 @@ export class CBusinessCaseComponent implements OnInit, OnChanges, OnDestroy {
   preProfit: any;
   titleTabla:string='';
   totalSecciones:number=0;
+  titleBusinessCase: string = "";
 
   blockedDocument: boolean = false;
   mensajeSpinner: string = "Cargando...";
@@ -118,10 +119,12 @@ export class CBusinessCaseComponent implements OnInit, OnChanges, OnDestroy {
   }
 
   cargarCabecera() {
+    console.log('this.lstCasoNegocio[0]', this.lstCasoNegocio[0]);
     this.headCliente = this.lstCasoNegocio[0].razonsocial;
     this.headDescrip = this.lstCasoNegocio[0].descripcion;
     this.headMoneda = this.lstCasoNegocio[0].simbmoneda;
     this.headFecha = this.lstCasoNegocio[0].fecoportunidad;
+    this.titleBusinessCase = 'Business Case de Oportunidad N° - ' + this.lstCasoNegocio[0].idoportunidad ;
     this.cdr.detectChanges();
   }
 
@@ -143,6 +146,7 @@ export class CBusinessCaseComponent implements OnInit, OnChanges, OnDestroy {
 
     this.filteredProd[_posicion].margen = event.margen;
     this.filteredProd[_posicion].precioventa = this.preVtaUnitario;
+    this.filteredProd[_posicion].precioventatotal = this.preVtaTotal;
     this.filteredProd[_posicion].preprofit = this.preProfit;
 
     let _posAll:number=this.filteredProdAll.findIndex((x=>x.idcotizaitem == event.idcotizaitem))

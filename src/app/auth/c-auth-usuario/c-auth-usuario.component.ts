@@ -17,7 +17,7 @@ import { Router } from '@angular/router';
 export class CAuthUsuarioComponent implements OnInit, OnDestroy {
   $listSubcription: Subscription[] = [];
   @Output() OB_pass = new EventEmitter<boolean>();
-  @Output() OS_nombreUser = new EventEmitter<string>();  
+  @Output() OS_nombreUser = new EventEmitter<string>();
   loginUser: FormControl = new FormControl({ value: null, disabled: false }, [Validators.required]);
   isLoading: boolean = false;
   msalInstance:any;
@@ -100,7 +100,7 @@ export class CAuthUsuarioComponent implements OnInit, OnDestroy {
         scopes: ["email", "openid", "profile", "User.Read"]
       });
       //console.log("_acquireToken : ", _acquireToken);
-      
+
       const cuentaUsuario: AccountInfo = this.msalInstance.getAccountByHomeId(_acquireToken.account.homeAccountId)!;
       const {idToken, homeAccountId, name, username} = cuentaUsuario;
       //console.log("cuentaUsuario : ", cuentaUsuario);
@@ -115,7 +115,6 @@ export class CAuthUsuarioComponent implements OnInit, OnDestroy {
     const $validarloginAzure = this.authService.validarloginAzure({ loginUser: this.loginUser.value, nombreUser: nombreUser, emailUser: emailUser })
     .subscribe({
       next: (rpta: I_rptaDataLogin) => {
-        debugger;
         this.isLoading = false;
         if (rpta.estado != 1) {
           this.messageService.clear();
@@ -160,12 +159,12 @@ export class CAuthUsuarioComponent implements OnInit, OnDestroy {
   async logoutAzure() {
     try {
       const currentAccount = this.msalInstance.getAccountByHomeId(this._homeAccountId);
-      const logoutRed = await this.msalInstance.logoutPopup({ 
+      const logoutRed = await this.msalInstance.logoutPopup({
         account: currentAccount,
         postLogoutRedirectUri: 'http://localhost:4200/'
       });
       //console.log("logoutRed : ", logoutRed);
-      
+
     } catch (error) {
       //console.error("Error al cerrar la sesión: ", error);
     }

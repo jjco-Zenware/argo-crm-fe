@@ -1,7 +1,13 @@
 <p-card>
     <div class="justify-content-between">
         <div class="px-3">
-            <div class="col-12 border-1 surface-border border-round -mb-2 bg-blue-50">
+            <div class="mb-1 border-1 surface-border py-3 h-3rem flex justify-content-between border-round -mt-3 p-2 fonthead">
+                <span class="text-lg font-semibold">  {{titleBusinessCase}}</span>
+             </div>
+             <!-- <div class="mb-1 border-bottom-1 surface-border py-3 h-3rem flex justify-content-between -mt-3 p-2">
+                <span class="text-lg font-semibold">  {{titleBusinessCase}}</span>
+             </div> -->
+            <div class="col-12 border-1 surface-border border-round -mb-2 bg-blue-50 mt-2">
                 <div class="flex grid">
                     <div class="col-12 sm:col-12 lg:col-4 flex-wrap">
                         <div class="py-0 flex-wrap">
@@ -92,16 +98,16 @@
                         </div>
                     </div>
                     <div class="col-12 md:col-9 border-1 surface-border border-round mt-3">
-                        <div class="flex align-items-center h-3rem bg-primary-50 border-primary-100 border-1 border-round px-3 justify-content-between">
+                        <div class="flex align-items-center h-3rem fonthead border-primary-100 border-1 border-round px-3 justify-content-between">
                             <div class="justify-content-start flex">
-                                <div style="width:8px;height:8px;" class="border-round border-bottom-1"
+                                <div style="width:9px;height:9px;" class="border-round border-bottom-1 mt-1"
                                     [class]="selectedProdColor">
                                 </div>
-                                <span class="font-semibold text-900 ml-2 text-sm">{{ titleTabla | uppercase}}</span>
+                                <span class="font-semibold  ml-2 text-sm">{{ titleTabla | uppercase}}</span>
                             </div>
                             <div class="justify-content-end">
                                 <button pButton
-                                    class="w-full sm:w-auto flex-order-0 sm:flex-order-0 bg-blue-50 text-primary-500"
+                                    class="w-full sm:w-auto flex-order-0 sm:flex-order-0 fonthead"
                                     icon="pi pi-save" label="Grabar" pTooltip="Grabar Items" tooltipPosition="left"
                                     (click)="procesarQuoteItem()"></button>
                             </div>

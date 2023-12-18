@@ -1,4 +1,6 @@
-<div class="p-fluid border-1 surface-border border-round bg-blue-50">
+
+
+<div class="p-fluid border-1 surface-border border-round bg-blue-50 mt-2">
     <form [formGroup]="frmDatosCot">
         <div class="flex grid col-12 -mt-2 field h-6rem" >
             <div class="col-6 sm:col-12 lg:col-3 md:col-12">
@@ -44,8 +46,6 @@
                 <th class="surface-200">Cant</th>
                 <th class="surface-200">c/u</th>
                 <th class="surface-200">Total</th>
-                <!-- <th class="surface-200">PVU</th>
-                <th class="surface-200">PVT</th> -->
                 <th class="surface-200"></th>
             </tr>
         </ng-template>
@@ -57,8 +57,6 @@
                 <td>{{ product.cantidad }}</td>
                 <td>{{ product.preciocosto | number: '0.2'}}</td>
                 <td>{{ product.preciocostototal | number: '0.2'}}</td>
-                <!-- <td>{{ product.precioventa }}</td>
-                <td>{{ product.precioventatotal }}</td> -->
                 <td>
                     <div class="flex justify-content-end">
                         <button pButton pRipple icon="pi pi-pencil" pTooltip="Editar Item" tooltipPosition="left" (click)="getItem(product)" class="p-button-text p-button-rounded text-900 text-blue-600"></button>

@@ -11,7 +11,6 @@ import { Subscription } from 'rxjs';
 
 export class ListaoportunidadesComponent implements OnDestroy{
 
-    //subscription: Subscription;
     $listSubcription: Subscription[] = [];
     lstOportunidad: KanbanCard[] = [];
     blockedDocument: boolean = false;
@@ -23,24 +22,16 @@ export class ListaoportunidadesComponent implements OnDestroy{
 
     constructor(private messageService: MessageService,private oportunidadService: OportunidadService) {
         this.cargarOportunidades();
-        //this.subscription = this.taskService.taskSource$.subscribe(data => this.categorize(data));
     }
 
     categorize(card: KanbanCard[]) {
-        console.log("categorize", card);
         this.lstOportunidad = card;
-
-        // this.lstOportunidad = card.sort(
-        //     (firstObject: KanbanCard, secondObject: KanbanCard) =>
-        //         (firstObject.id > secondObject.id) ? -1 : 1
-        // );
     }
 
     ngOnDestroy() {
         if (this.$listSubcription != undefined) {
             this.$listSubcription.forEach((sub) => sub.unsubscribe());
           }
-        //this.subscription.unsubscribe();
     }
 
     showDialog() {
