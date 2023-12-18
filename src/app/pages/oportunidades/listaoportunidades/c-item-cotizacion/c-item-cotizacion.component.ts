@@ -10,8 +10,7 @@ import { MessageService } from 'primeng/api';
 
 @Component({
   selector: 'app-c-item-cotizacion',
-  templateUrl: './c-item-cotizacion.component.html',
-  styleUrls: ['./c-item-cotizacion.component.scss']
+  templateUrl: './c-item-cotizacion.component.html'
 })
 export class CItemCotizacionComponent implements OnInit, OnDestroy {
   $listSubcription: Subscription[] = [];

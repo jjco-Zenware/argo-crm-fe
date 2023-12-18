@@ -11,8 +11,8 @@ import { Subscription } from 'rxjs';
 
 @Component({
     selector: 'c-kanban-list',
-    templateUrl: './c-kanban-list.component.html'
-    //styleUrls: ['./c-kanban-list.component.scss']
+    templateUrl: './c-kanban-list.component.html',
+    styleUrls: ['./c-kanban-list.component.scss']
 })
 export class CKanbanListComponent implements OnInit, OnDestroy{
 
@@ -51,6 +51,7 @@ export class CKanbanListComponent implements OnInit, OnDestroy{
     }
 
     onCardClick(event: Event, card: KanbanCard) {
+        console.log('onCardClick...', card);
         const eventTarget = event.target as HTMLElement;
         if (!(eventTarget.classList.contains('p-button-icon') || eventTarget.classList.contains('p-trigger'))) {
             if (card.id == "0") {
@@ -61,7 +62,7 @@ export class CKanbanListComponent implements OnInit, OnDestroy{
             }else{
                 if (this.list.listId) {
                     this.setSpinner(true);
-                    this.mensajeSpinner = mensajesSpinner.msjRecuperaLista
+                    this.mensajeSpinner = mensajesSpinner.msjRecuperaRegistro
                     let idoportunidad = card.id;
                     this.kanbanService.onCardSeleccionar(idoportunidad, this.list.listId).subscribe({
                         next: (rpta: any) => {

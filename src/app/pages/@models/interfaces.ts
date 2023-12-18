@@ -97,6 +97,8 @@ export interface KanbanCard {
     nomlista?: string;
     idpreventa?:number;
     acciones?: Acciones[]|undefined;
+    bgcolor?: string;
+    bgicon?: string;
 }
 
 export interface KanbanList {
@@ -107,6 +109,8 @@ export interface KanbanList {
     cards: KanbanCard[];
     nroorden: number;
     indvig: boolean;
+    bgcolor: string;
+    bgicon: string;
 }
 
 export interface Acciones {
@@ -138,6 +142,7 @@ export interface Tasks {
     text: string;
     completed: boolean;
     fechafin: string;
+    asignados: TareaAsignado[];
 }
 
 export interface Assignees {
@@ -378,4 +383,22 @@ export interface DailyTask {
 
 export interface Hora {
     name: string;
+}
+
+export interface TareaAsignado {
+    idasignado: number;
+    name: string;
+    image: string;
+    idtarea: number;
+}
+
+export interface dashboardIndicadores {
+    id: number;
+    titulo:string,
+    porcentaje: string,
+    total: string,
+    colorfondo: string,
+    icono: string,
+    overviewChartData:any[],
+    overviewChartOptions: any[],
 }

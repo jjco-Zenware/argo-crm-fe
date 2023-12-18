@@ -10,7 +10,8 @@ import { mensajesSpinner } from '@constantes';
 @Component({
   selector: 'app-c-cotizacion',
   templateUrl: './c-cotizacion.component.html',
-  styleUrls: ['./c-cotizacion.component.scss']
+  styleUrls: ['./c-cotizacion.component.scss'],
+
 })
 export class CCotizacionComponent implements OnInit, OnChanges, OnDestroy {
   @Input() IA_data: any;
@@ -30,6 +31,7 @@ export class CCotizacionComponent implements OnInit, OnChanges, OnDestroy {
   lstCotizacionItem: CotizacionItem[] = [];
   lstCotizacion: Cotizacion[] = [];
   titleQuote: string = '';
+  titleQuoteOportunidad: string = "";
 
   blockedDocument: boolean = false;
   mensajeSpinner: string = "Cargando...";
@@ -72,6 +74,7 @@ export class CCotizacionComponent implements OnInit, OnChanges, OnDestroy {
     this.headMoneda = this.IA_data.simbmoneda;
     this.headFecha = this.IA_data.startDate;
     this.idoportunidad = this.IA_data.id;
+    this.titleQuoteOportunidad = "Quotes de Oportunidad N° - " + this.IA_data.id;
   }
 
   listarCotizaciones() {
@@ -140,6 +143,7 @@ export class CCotizacionComponent implements OnInit, OnChanges, OnDestroy {
       data: objeto,
       header: data.length == 0 ? "Nuevo Quote" : "Editar Quote N° - " + data.idcotiza,
       closeOnEscape: false,
+      styleClass: 'testDialog',
       width: '60%',
       //height: '60%'
     });

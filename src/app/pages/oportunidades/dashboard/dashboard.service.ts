@@ -43,4 +43,10 @@ export class DashboardService {
         const url = `${constantesApiWeb.listarReunion}${codigo}`;
         return  this.http.get<any>(url)
     }
+    //TraerDashboardIndicadores
+
+    TraerDashboardIndicadores(codigo:number) {
+        const url = `${constantesApiWeb.TraerDashboardIndicadores}${codigo}`;
+        return  this.http.get<any>(url)
+    }
 }

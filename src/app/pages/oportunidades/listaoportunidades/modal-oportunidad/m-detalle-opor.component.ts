@@ -3,7 +3,9 @@ import { DynamicDialogRef, DynamicDialogConfig } from 'primeng/dynamicdialog';
 
 @Component({
   selector: 'app-c-detalle-opor',
-  templateUrl: './m-detalle-opor.component.html'
+  templateUrl: './m-detalle-opor.component.html',
+  styleUrls: ['./m-detalle-opor.component.scss']
+
 
 })
 export class CDetalleOportunidadComponent implements OnInit,OnDestroy {

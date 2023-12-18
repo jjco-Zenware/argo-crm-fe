@@ -1,5 +1,5 @@
 import { Component, OnDestroy, ViewChild, ElementRef, Output, EventEmitter } from '@angular/core';
-import { KanbanCard, Comments, ListName, Tasks, Contacto, Cliente, Moneda, Assignees, Users } from '@interfaces';
+import { KanbanCard, Comments, ListName, Tasks, Contacto, Cliente, Moneda, Assignees, Users, TareaAsignado } from '@interfaces';
 import { CKanbanAppComponent } from '../c-kanban.component';
 import { Subscription, isEmpty } from 'rxjs';
 import {  ConfirmationService, MenuItem, Message, MessageService } from 'primeng/api';
@@ -10,6 +10,7 @@ import { MemberService } from '../service/member.service';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { mensajesQuestion } from '@constantes';
 import { UtilitariosService } from 'src/app/services/utilitarios.service';
+import { delay } from 'rxjs/operators';
 
 @Component({
     selector: 'c-kanban-sidebar',
@@ -26,13 +27,15 @@ export class CKanbanSidebarComponent implements OnDestroy {
     filteredAssignees: Assignees[] = [];
     filteredContac: Contacto[] = [];
     assignees: Assignees[] = [];
+    assigneesTarea: TareaAsignado[] = [];
+    asignadosTareas: TareaAsignado[] = [];
     contacs: Contacto[] = [];
     lstTotalcontacs: Contacto[] = [];
     contacto: Contacto = {idcontacto: 0, idcliente:0, nombrecontacto: '', cargo: '',image:'', telefono:'' };
     clientes: any[] = [];
     filteredClientes: any[] = [];
     newComment: Comments = { idcomentario:0, name: 'Juan José', text: '', image:'ivanmagalhaes.png' };
-    newTask: Tasks = { idtarea:0, text: '', completed: false, fechafin: ''};
+    newTask: Tasks = { idtarea:0, text: '', completed: false, fechafin: '', asignados: []};
     comment: string = '';
     taskContent: string = '';
     timeout: any = null;
@@ -41,24 +44,21 @@ export class CKanbanSidebarComponent implements OnDestroy {
     listNames: ListName[] = [];
     cardSubscription: Subscription;
     listSubscription: Subscription;
-    //$listSubcription: Subscription[] = [];
     listNameSubscription: Subscription;
     contactoVisible: boolean = false;
     disabledCli: boolean = false;
     Clientes: Cliente []=[];
     Monedas: Moneda []=[];
     selectedCliente: Cliente | undefined;
-    //selectedCliente: any = null;
-    //msgs1: Message[] = [];
     listaContacInicial: any = undefined;
     contactoNew!: Contacto;
-
     Usuarios: Users []=[];
-
     cliente!: Cliente;
     clienteVisible: boolean = false;
     personaNatural: boolean = false;
-
+    asignadosTareaVisible: boolean = false;
+    filteredAsignadosTareas: TareaAsignado[] = [];
+    idtarea: number = 0;
 
     @ViewChild('inputTitle') inputTitle!: ElementRef;
     @ViewChild('inputTaskListTitle') inputTaskListTitle!: ElementRef;
@@ -104,6 +104,7 @@ export class CKanbanSidebarComponent implements OnDestroy {
         this.cardSubscription = this.kanbanService.selectedCard$.subscribe(
             (data) => {
                 this.card = data;
+                console.log('this.data...', data );
 
                 if(data.id == '0'){
                     this.disabledCli = false;
@@ -117,6 +118,7 @@ export class CKanbanSidebarComponent implements OnDestroy {
                 }
 
                 this.formValue = { ...data };
+                console.log('this.formValue...', this.formValue );
             }
         );
         this.listSubscription = this.kanbanService.selectedListId$.subscribe(
@@ -130,6 +132,7 @@ export class CKanbanSidebarComponent implements OnDestroy {
     get formCliente() { return this.registerFormCliente.controls; }
 
     ngOnInit(): void {
+        this.asignadosTareas = [];
         this.listaAsignados();
         this.listaClientes();
         this.listaUsuarios();
@@ -261,6 +264,23 @@ export class CKanbanSidebarComponent implements OnDestroy {
         this.filteredContac = filtered;
     }
 
+    filterAsignadoTarea(event: any) {
+        let filtered: TareaAsignado[] = [];
+        let query = event.query;
+
+        for (let i = 0; i < this.assigneesTarea.length; i++) {
+            let asignadotar = this.assigneesTarea[i];
+            if (
+                asignadotar.name &&
+                asignadotar.name.toLowerCase().indexOf(query.toLowerCase()) == 0
+            ) {
+                filtered.push(asignadotar);
+            }
+        }
+
+        this.filteredAsignadosTareas = filtered;
+    }
+
     onComment(event: Event) {
         event.preventDefault();
         if (this.comment.trim().length > 0) {
@@ -270,17 +290,14 @@ export class CKanbanSidebarComponent implements OnDestroy {
         }
     }
 
-    onSave(event: any) {
+    onSave() {
         this.isLoading = true;
-        event.preventDefault();
+        //event.preventDefault();
         if (this.validarDatos())
         {
-            console.log("errorMensaje : ", this.errorMensaje);
-            this.messageService.add({severity: 'info', summary: 'Validación...', detail: this.errorMensaje });
-            // this.msgs1 = [
-            //     {severity: 'error', summary: 'Error Message', detail: this.errorMensaje}
-            // ];
             this.isLoading = false;
+            console.log("errorMensaje : ", this.errorMensaje);
+            this.messageService.add({severity: 'info', summary: 'Info', detail: this.errorMensaje });
             return;
         }
 
@@ -296,10 +313,8 @@ export class CKanbanSidebarComponent implements OnDestroy {
         const $updateCard = this.kanbanService.prcCard(this.card, this.listId)
             .subscribe({
                 next: (rpta:any) => {
-                   //console.log("rpta updateCard : ", rpta);
                    if (rpta.procesoSwitch == 0){
                     this.isLoading = false;
-                    //console.log("rpta entro : ", rpta.procesoSwitch);
                     this.actualizarKanban.emit();
                    }
                 },
@@ -314,7 +329,6 @@ export class CKanbanSidebarComponent implements OnDestroy {
                     })
                 },
                 complete:() => {
-                    console.log("rpta updateCard complete ");
                     this.close();
                  }
             });
@@ -392,10 +406,10 @@ export class CKanbanSidebarComponent implements OnDestroy {
 
         if (this.taskContent.trim().length > 0) {
             //console.log('Agregar Tarea...', this.taskContent.trim().length);
-            this.newTask = { idtarea:0, text: this.taskContent, completed: false, fechafin: desdeStr };
+            this.newTask = { idtarea:0, text: this.taskContent, completed: false, fechafin: desdeStr, asignados: [] };
             this.formValue.taskList?.tasks.unshift(this.newTask);
             this.taskContent = '';
-            console.log('Nueva Tarea...', this.newTask);
+            //console.log('Nueva Tarea...', this.newTask);
             this.calculateProgress();
         }
     }
@@ -507,40 +521,39 @@ export class CKanbanSidebarComponent implements OnDestroy {
 
            if (this.formValue.title === "Oportunidad sin título")
            {
-                this.errorMensaje="Debe Ingresar Titulo...!";
+                this.errorMensaje="Ingresar Titulo...!";
                 _error = true;
            }
 
            if (!_error && this.formValue.idcliente === 0)
            {
-                this.errorMensaje="Debe Ingresar Cliente...!";
+                this.errorMensaje="Ingresar Cliente...!";
                 _error = true;
            }
 
            if (!_error && (this.formValue.monto === 0 || this.formValue.monto === null))
             {
-                this.errorMensaje="Debe Ingresar Monto...";
+                this.errorMensaje="Ingresar Monto...";
                 _error = true;
             }
 
            if (!_error && (this.formValue.description === "" || this.formValue.description === " "))
            {
-                this.errorMensaje="Debe Ingresar Descripción...!";
+                this.errorMensaje="Ingresar Descripción...!";
                 _error = true;
            }
 
            if ( !_error && (this.formValue.startDate === "" || this.formValue.startDate === " "))
            {
-                this.errorMensaje="Debe Ingresar Fecha de Inicio...!";
+                this.errorMensaje="Ingresar Fecha de Inicio...!";
                 _error = true;
            }
 
            if ( !_error && (this.formValue.dueDate === "" || this.formValue.dueDate === " "))
            {
-                this.errorMensaje="Debe Ingresar Fecha de Vencimiento...!";
+                this.errorMensaje="Ingresar Fecha de Vencimiento...!";
                 _error = true;
            }
-
            return _error;
          }
 
@@ -645,6 +658,7 @@ export class CKanbanSidebarComponent implements OnDestroy {
             next: (rpta: any) => {
             //console.info('next : ', rpta);
             this.assignees = rpta;
+            this.assigneesTarea = rpta;
 
             if (!rpta.estado) {
                 this.messageService.clear();
@@ -793,28 +807,54 @@ export class CKanbanSidebarComponent implements OnDestroy {
         }
     }
 
-    // validarDatosCliente():boolean{
-    //     let _error = false;
-    //     if (this.cliente.tipopersona === null || this.cliente.tipopersona === ""){ _error = true; }
-    //     if (!_error && (this.cliente.indnacionalidad === "" || this.cliente.indnacionalidad === null)) { _error = true;}
-    //     if (!_error && (this.cliente.idtipodoc === "" || this.cliente.idtipodoc === null)){  _error = true; }
-    //     if (!_error && (this.cliente.nrodocumento === "" || this.cliente.nrodocumento === null)){  _error = true;}
+    /*FIN PRC CLIENTE */
 
-    //     if (this.cliente.tipopersona === 'N') {
-    //         if (!_error && (this.cliente.appaterno === "" || this.cliente.appaterno === null)){  _error = true; }
-    //         if (!_error && (this.cliente.apmaterno === "" || this.cliente.apmaterno === " ")) {  _error = true;  }
-    //         if ( !_error && (this.cliente.nombres === "" || this.cliente.nombres === " ")) { _error = true; }
-    //     }
+    AsignarTarea(task: Tasks)  {
+        console.log('task...' ,task);
+        this.asignadosTareas=[];
+        this.idtarea = task.idtarea;
+        this.asignadosTareas = task.asignados;
+        this.headerTitle= 'Responsable de Tarea';
+        this.asignadosTareaVisible = true;
+    }
 
-    //     if (this.cliente.tipopersona === 'J') {
-    //         if ( !_error && (this.cliente.razonsocial === "" || this.cliente.razonsocial === " ")) {  _error = true; }
-    //     }
+    aceptarAsignado()  {
 
-    //     if ( !_error && (this.cliente.direcresumen === "" || this.cliente.direcresumen === " ")) {  _error = true; }
-    //     if ( !_error && (this.cliente.telefresumen === "" || this.cliente.telefresumen === " ")) { _error = true; }
-    //     if ( !_error && (this.cliente.email === "" || this.cliente.email === " ")) {  _error = true; }
+        //for (let i = 0; i < this.formValue.taskList?.tasks.length; i++) {
+        //     this.formValue.taskList?.tasks[i].asignados.pop();
+        // }
 
-    //     return _error;
-    // }
+
+        if (this.asignadosTareas.length > 0) {
+
+           for (let i = 0; i < this.asignadosTareas.length; i++) {
+            this.asignadosTareas[i].idtarea = this.idtarea
+
+            for (let x = 0; x < this.formValue.taskList?.tasks.length; x++) {
+
+                if (this.formValue.taskList?.tasks[x].idtarea == this.idtarea) {
+
+                    for (let z = 0; z < this.formValue.taskList?.tasks[x].asignados.length; z++) {
+                        //this.formValue.taskList?.tasks[x].asignados.pop();
+                        if (this.formValue.taskList?.tasks[x].asignados[z].idasignado == (this.asignadosTareas[i].idasignado)){
+                            this.formValue.taskList?.tasks[x].asignados.pop();
+                        }
+                    }
+                    this.formValue.taskList?.tasks[x].asignados.unshift(this.asignadosTareas[i]);
+                }
+            }
+           }
+        }
+
+
+        // if (this.asignadosTareas.length > 0) {
+        //     for (let i = 0; i < this.formValue.taskList?.tasks.length; i++) {
+
+        //     }
+        // }
+
+        console.log('this.formValue.taskList?.tasks....',this.formValue.taskList?.tasks);
+        this.asignadosTareaVisible = false;
+    }
 }
 

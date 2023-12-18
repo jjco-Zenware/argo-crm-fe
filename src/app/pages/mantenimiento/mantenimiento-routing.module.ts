@@ -18,7 +18,7 @@ const routes: Routes = [
     data: { breadcrumb: 'PreVenta' }
   },
   {
-    path: 'meta',
+    path: 'metas',
     loadChildren: () => import('./meta/meta.module').then(m => m.MetaModule),
     data: { breadcrumb: 'Meta' }
   }

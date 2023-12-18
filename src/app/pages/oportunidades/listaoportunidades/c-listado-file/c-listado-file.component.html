@@ -1,18 +1,21 @@
-<p-fieldset legend="Agregar" [toggleable]="true" class="mb-8">
-    <div class="p-fluid bg-blue-50 border-1 surface-border border-round">
-        <div class="flex col-12 h-6rem p-3 grid p-formgrid">
-            <div class="field col-10">
-                <input pInputText type="text" class="mt-1" [formControl]="descripcion"/>
-            </div>
-            <div class="field col-2 mt-1">
-                <p-fileUpload #fubauto name="files[]" mode="basic" [customUpload]="true"
-                    (uploadHandler)="onUpload($event, fubauto)" [auto]="true" chooseLabel="Agregar"
-                    chooseIcon="pi pi-plus" class="text-sm" [disabled]="disabUpload">
-                </p-fileUpload>
+
+<div class="pt-3">
+    <p-fieldset legend="Agregar" [toggleable]="true" class="mb-8">
+        <div class="p-fluid bg-blue-50 border-1 surface-border border-round">
+            <div class="flex col-12 h-6rem p-3 grid p-formgrid">
+                <div class="field col-10">
+                    <input pInputText type="text" class="mt-1" [formControl]="descripcion"/>
+                </div>
+                <div class="field col-2 mt-1">
+                    <p-fileUpload #fubauto name="files[]" mode="basic" [customUpload]="true"
+                        (uploadHandler)="onUpload($event, fubauto)" [auto]="true" chooseLabel="Archivo"
+                        chooseIcon="pi pi-file" class="text-sm" [disabled]="disabUpload">
+                    </p-fileUpload>
+                </div>
             </div>
         </div>
-    </div>
-</p-fieldset>
+    </p-fieldset>
+</div>
 <p-divider></p-divider>
 <p-card>
     <p-table #dt1 [value]="listadoArchivos" [rows]="5" [rowHover]="true" responsiveLayout="stack"
@@ -21,9 +24,9 @@
         currentPageReportTemplate="Mostrando {first} al {last} de {totalRecords} Registros" dataKey="id"
         stateStorage="session" [globalFilterFields]="['title','razonsocial','nomlista','startDate']"
         styleClass="p-datatable-sm">
-        <ng-template pTemplate="caption">
+        <!-- <ng-template pTemplate="caption">
             <span class="text-900 text-xl font-semibold mt-8">Lista de Archivos</span>
-        </ng-template>
+        </ng-template> -->
         <ng-template pTemplate="header" let-columns>
             <tr class="text-sm">
                 <th style="width:5%;" class="surface-200">
@@ -99,3 +102,6 @@
         </ng-template>
     </p-table>
 </p-card>
+
+
+

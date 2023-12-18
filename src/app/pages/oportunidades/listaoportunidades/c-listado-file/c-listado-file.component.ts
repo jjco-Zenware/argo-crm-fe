@@ -140,7 +140,7 @@ export class CListadoFileComponent implements OnInit, OnDestroy {
     this.$listSubcription.push($downloadArchivo)
   }
 
-  async onUpload(event: any, fubauto: any) {    
+  async onUpload(event: any, fubauto: any) {
     if(this.descripcion.value == null){
       this.serviceSharedApp.messageToast({
         severity: 'info',
@@ -178,7 +178,7 @@ export class CListadoFileComponent implements OnInit, OnDestroy {
     this.serviceOportunidad.subirArchivo(formData)
       .subscribe({
         next: (rpta: any) => {
-          this.descripcion.setValue(null);
+          this.descripcion.setValue("");
           this.getListaArchivos();
         },
         error: (err) => {
@@ -237,7 +237,7 @@ export class CListadoFileComponent implements OnInit, OnDestroy {
     const tipoArchivo = Object.keys(this.extensionesPorTipo).find(
       tipo => this.extensionesPorTipo[tipo].includes(extension)
     );
-  
+
     if (tipoArchivo) {
       return this.colorIconExtension[tipoArchivo] || '';
     }
