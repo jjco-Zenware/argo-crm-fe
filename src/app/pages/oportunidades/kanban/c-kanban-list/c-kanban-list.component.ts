@@ -44,7 +44,8 @@ export class CKanbanListComponent implements OnInit, OnDestroy{
         private confirmationService: ConfirmationService,
         private oportunidadService: OportunidadService,
         private serviceSharedApp: SharedAppService,
-        ) { }
+        ) {
+        }
 
     ngOnInit(): void {
         this.isMobileDevice = this.kanbanService.isMobileDevice();
