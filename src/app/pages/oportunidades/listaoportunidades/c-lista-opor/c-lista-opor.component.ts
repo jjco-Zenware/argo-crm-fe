@@ -154,9 +154,11 @@ export class ClistaOporComponent implements OnInit, OnDestroy {
     }
 
     toggleMenu(event: Event, data: KanbanCard) {
+        console.log('toggleMenu', data);
+
         if (data.acciones && data.acciones.length > 0) {
             this.cargarMenu(data.acciones);
-            console.log('toggleMenu', data);
+            //console.log('toggleMenu', data);
             this.oportunidad = data;
             this.menu.toggle(event);
         }

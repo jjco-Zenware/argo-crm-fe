@@ -583,17 +583,17 @@ export class CKanbanSidebarComponent implements OnDestroy {
         this.kanbanService.obtenerMonedas().subscribe({
             next: (rpta: any) => {
             //console.info('next : ', rpta);
-            this.Monedas = rpta;
+            // this.Monedas = rpta;
 
-            if (!rpta.estado) {
-                this.messageService.clear();
-                this.messageService.add({
-                severity: 'info',
-                summary: 'Info Monedas',
-                detail: mensajesQuestion.msgErrorGenerico,
-                });
-                return;
-            }
+            // if (!rpta.estado) {
+            //     this.messageService.clear();
+            //     this.messageService.add({
+            //     severity: 'info',
+            //     summary: 'Info Monedas',
+            //     detail: mensajesQuestion.msgErrorGenerico,
+            //     });
+            //     return;
+            // }
 
             },
             error: (err) => {
@@ -660,15 +660,15 @@ export class CKanbanSidebarComponent implements OnDestroy {
             this.assignees = rpta;
             this.assigneesTarea = rpta;
 
-            if (!rpta.estado) {
-                this.messageService.clear();
-                this.messageService.add({
-                severity: 'info',
-                summary: 'Info Usuarios',
-                detail: mensajesQuestion.msgErrorGenerico,
-                });
-                return;
-            }
+            // if (!rpta.estado) {
+            //     this.messageService.clear();
+            //     this.messageService.add({
+            //     severity: 'info',
+            //     summary: 'Info Usuarios',
+            //     detail: mensajesQuestion.msgErrorGenerico,
+            //     });
+            //     return;
+            // }
 
             },
             error: (err) => {

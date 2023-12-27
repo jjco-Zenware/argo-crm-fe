@@ -25,6 +25,7 @@ export class ListaoportunidadesComponent implements OnDestroy{
     }
 
     categorize(card: KanbanCard[]) {
+        console.log('lstOportunidad...', card);
         this.lstOportunidad = card;
     }
 
