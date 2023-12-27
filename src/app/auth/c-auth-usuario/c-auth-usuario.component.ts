@@ -1,6 +1,6 @@
 import { Component, EventEmitter, OnDestroy, OnInit, Output } from '@angular/core';
 import { Validators, FormControl } from '@angular/forms';
-import { mensajesQuestion, tipoAcceso } from '@constantes';
+import { mensajesQuestion, moduloAPP, tipoAcceso } from '@constantes';
 import { I_rptaDataLogin } from '@interfaces';
 import { MessageService } from 'primeng/api';
 import { Subscription } from 'rxjs';
@@ -41,7 +41,7 @@ export class CAuthUsuarioComponent implements OnInit, OnDestroy {
   validaNombreUsuario(): void {
     this.isLoading = true;
 
-    const $validaNombreUsuario = this.authService.validaNombreUsuario({ loginUser: this.loginUser.value })
+    const $validaNombreUsuario = this.authService.validaNombreUsuario({ loginUser: this.loginUser.value, moduloAPP })
       .subscribe({
         next: (rpta: I_rptaDataLogin) => {
           this.isLoading = false;

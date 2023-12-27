@@ -1,19 +1,6 @@
 import { I_rptaDataLogin } from "@interfaces"
 
-/*export const mensajesQuestion = {
-  _mensajes: {
-    msgPreguntaGuardar: '¿Desea guardar los datos?',
-    msgPreguntaEditar: '¿Desea actualizar los datos?',
-    msgPreguntaEliminar: '¿Desea eliminar el registro?',
-    msgAceptar: 'Si',
-    msgCancelar: 'No',
-    msgErrorGenerico: 'Lo sentimos ocurrio un error',
-    msgSinRegistros: 'No se encontró registros',
-    msgSinResultadosGrilla: 'No se encontró resultados.',
-    msgCargandoResultadosGrilla: 'Cargando datos en la tabla. espere por favor...',
-    msgErrorTI: 'Inconveniente, Comunicarse con TI'
-  },
-}*/
+export const moduloAPP =  'CRM';
 
 export const constantesLocalStorage: I_rptaDataLogin = {
   nombreUsuario: "",

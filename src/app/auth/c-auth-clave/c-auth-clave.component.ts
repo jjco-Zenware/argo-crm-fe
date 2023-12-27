@@ -1,7 +1,7 @@
 import { Component, Input, OnDestroy, OnInit } from '@angular/core';
 import { Validators, FormControl } from '@angular/forms';
 import { Router } from '@angular/router';
-import { mensajesQuestion } from '@constantes';
+import { mensajesQuestion, moduloAPP } from '@constantes';
 import { I_rptaDataLogin } from '@interfaces';
 import { MessageService } from 'primeng/api';
 import { Subscription } from 'rxjs';
@@ -37,7 +37,7 @@ export class CAuthClaveComponent implements OnInit, OnDestroy {
   validaLogin(): void {
     this.isLoading = true;
 
-    const $validausuario = this.authService.validausuario({loginUser: this.IS_nombreUser, claveUser: this.claveUser.value})
+    const $validausuario = this.authService.validausuario({loginUser: this.IS_nombreUser, claveUser: this.claveUser.value, moduloAPP})
       .subscribe({
         next: (rpta:I_rptaDataLogin) => {
           this.isLoading = false;
