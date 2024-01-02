@@ -1,6 +1,6 @@
 import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { constantesLocalStorage, mensajesSpinner } from '@constantes';
+import { constantesLocalStorage, mensajesQuestion, mensajesSpinner } from '@constantes';
 import { Cliente, CotizacionItem, Moneda } from '@interfaces';
 import { SharedAppService } from '@sharedAppService';
 import { DynamicDialogRef, DynamicDialogConfig, DialogService } from 'primeng/dynamicdialog';
@@ -21,8 +21,8 @@ export class CDatoCotizacionComponent implements OnInit, OnDestroy {
   lstCotizacionItem: CotizacionItem[] = [];
   lstProveedores: Cliente[] = [];
   lstMonedas: Moneda[] = [];
-  idOportunidad: number= 0;
-  idCotiza: number= 0;
+  idOportunidad: number = 0;
+  idCotiza: number = 0;
 
   blockedDocument: boolean = false;
   mensajeSpinner: string = "";
@@ -41,7 +41,7 @@ export class CDatoCotizacionComponent implements OnInit, OnDestroy {
 
   setSpinner(valor: boolean) {
     this.blockedDocument = valor;
-    }
+  }
 
   ngOnInit(): void {
     this.param = this.config.data;
@@ -148,7 +148,7 @@ export class CDatoCotizacionComponent implements OnInit, OnDestroy {
     const $procesarCotizacion = this.serviceOportunidad.procesarCotizacion(cotizacion)
       .subscribe({
         next: (rpta: any) => {
-            this.setSpinner(false);
+          this.setSpinner(false);
           console.log("rpta procesarCotizacion : ", rpta);
           if (rpta.procesoSwitch == 0) {
             this.destroy();
@@ -161,7 +161,7 @@ export class CDatoCotizacionComponent implements OnInit, OnDestroy {
           });
         },
         error: (err) => {
-            this.setSpinner(false);
+          this.setSpinner(false);
           console.error('error : ', err)
           this.serviceSharedApp.messageToast()
         },
@@ -189,10 +189,10 @@ export class CDatoCotizacionComponent implements OnInit, OnDestroy {
         console.log("getItem modal 01 : ", rpta.data);
 
         if (rpta.data.idcotizaitem > 0) {
-            const _posAll:number=this.lstCotizacionItem.findIndex((x=>x.idcotizaitem == rpta.data.idcotizaitem))
-            if (_posAll != -1){
-                this.lstCotizacionItem.splice(_posAll, 1)
-              }
+          const _posAll: number = this.lstCotizacionItem.findIndex((x => x.idcotizaitem == rpta.data.idcotizaitem))
+          if (_posAll != -1) {
+            this.lstCotizacionItem.splice(_posAll, 1)
+          }
         }
         this.lstCotizacionItem.push(rpta.data);
 
@@ -207,7 +207,7 @@ export class CDatoCotizacionComponent implements OnInit, OnDestroy {
   async eliminarItem(data: any) {
     console.log("getItem : ", data);
 
-    const rpta = await this.serviceSharedApp.confirmDialog({message: '¿Desea Eliminar Item '+ '<b>'+ data.descripcion +'</b>'+ '?'});
+    const rpta = await this.serviceSharedApp.confirmDialog({ message: '¿Desea Eliminar Item ' + '<b>' + data.descripcion + '</b>' + '?' });
     if (!rpta) return;
 
     // if (data.idcotiza > 0) {
@@ -217,13 +217,45 @@ export class CDatoCotizacionComponent implements OnInit, OnDestroy {
     //       }
     // }
 
-    const _posAll:number=this.lstCotizacionItem.findIndex((x=>x.idcotizaitem == data.idcotizaitem))
-    if (_posAll != -1){
-        this.lstCotizacionItem.splice(_posAll, 1)
-      }
+    const _posAll: number = this.lstCotizacionItem.findIndex((x => x.idcotizaitem == data.idcotizaitem))
+    if (_posAll != -1) {
+      this.lstCotizacionItem.splice(_posAll, 1)
+    }
   }
 
   destroy() {
     this.refCtz.close();
   }
+
+  obtenerDatosClipboard() {
+    this.serviceUtilitario.obtenerDatosClipboard()
+      .subscribe({
+        next: (data: string[][]) => {
+
+          //const data = filas.slice(1);
+          data.forEach(item => {
+            this.lstCotizacionItem.push({
+              idcotiza: 0,
+              idcotizaitem: 0,
+              nomtipoprod: item[0],
+              nommarca: item[1],
+              descripcion: item[2],
+              cantidad: parseInt(item[3]),
+              preciocosto: parseInt(item[4]),
+              preciocostototal: parseInt(item[5])
+            });
+          })
+        },
+        error: (err) => {
+          //console.error('Error: ', err);
+          this.serviceSharedApp.messageToast({
+            severity: 'error',
+            summary: 'Error',
+            detail: mensajesQuestion.msgErrorGenerico
+          });
+        },
+        complete: () => { }
+      });
+  }
+
 }

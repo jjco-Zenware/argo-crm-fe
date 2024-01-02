@@ -1,13 +1,17 @@
-import { Injectable } from '@angular/core';
+import { Injectable, NgZone } from '@angular/core';
 import { FormGroup } from '@angular/forms';
+import { Observable, from, map, catchError, throwError } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
 })
 export class UtilitariosService {
   fechaActual: Date;
+  clipboardData: string[][] | undefined;
 
-  constructor() {
+  constructor(
+    private ngZone: NgZone
+  ) {
     this.fechaActual = this.obtenerFechaActual();
   }
 
@@ -233,4 +237,34 @@ export class UtilitariosService {
     }
     return valor;
   }
+
+  obtenerDatosClipboard(): Observable<string[][]> {
+    return from(
+      this.ngZone.runOutsideAngular(() => navigator.clipboard.readText())
+    ).pipe(
+      map((data) => this.actualizaDesdeClipboard(data)),
+      catchError((error) => this.errorClipboard(error))
+    );
+  }
+
+  private actualizaDesdeClipboard(data: string) {
+    return this.ngZone.run(() => {
+      this.clipboardData = this.formatearData(data);
+      return this.clipboardData;
+    });
+  } 
+
+  private formatearData(data: string): string[][] {
+    const filas = data.split('\n');
+    const resultado: string[][] = filas.map(fila => {
+      const columnas = fila.split('\t').map(columna => columna.replace(/\r$/, ''));
+      return columnas;
+    });
+    return resultado;
+  }
+  
+  private errorClipboard(error: any) {
+    return throwError(error);
+  }
+
 }

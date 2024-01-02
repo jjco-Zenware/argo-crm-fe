@@ -35,6 +35,7 @@
     <div class="flex align-items-center mt-3 ml-2">
         <span class="font-semibold text-900 text-lg">Lista de Items</span>
         <i class="pi pi-plus-circle cursor-pointer text-blue-600" style="margin-left: 20px;" pTooltip="Nueva Item" (click)="getItem([])" tooltipPosition="right" ></i>
+        <i class="pi pi-paperclip cursor-pointer text-blue-600" style="margin-left: 20px;" pTooltip="Pegar desde Clipboard" (click)="obtenerDatosClipboard()" tooltipPosition="right" ></i>
     </div>
     <p-table [value]="lstCotizacionItem" class="ml-2" responsiveLayout="stack" [breakpoint]="'960px'" [tableStyle]="{'min-width': '50rem'}"
      [scrollable]="true"  styleClass="p-datatable-sm">
