@@ -583,7 +583,7 @@ export class CKanbanSidebarComponent implements OnDestroy {
         this.kanbanService.obtenerMonedas().subscribe({
             next: (rpta: any) => {
             //console.info('next : ', rpta);
-            // this.Monedas = rpta;
+            this.Monedas = rpta;
 
             // if (!rpta.estado) {
             //     this.messageService.clear();
@@ -632,13 +632,12 @@ export class CKanbanSidebarComponent implements OnDestroy {
     }
 
     getContactos(idcliente: any) {
-        //console.log('getContactos', idcliente);
         this.IdCliente= idcliente;
         this.kanbanService.obtenerContactos(idcliente).subscribe({
             next: (rpta: any) => {
-            //console.info('next : ', rpta);
             this.lstTotalcontacs = rpta;
             },
+
             error: (err) => {
             console.info('error : ', err);
             this.messageService.clear();
@@ -646,7 +645,7 @@ export class CKanbanSidebarComponent implements OnDestroy {
                 severity: 'error',
                 summary: 'Error',
                 detail: mensajesQuestion.msgErrorGenerico,
-            });
+                });
             },
             complete: () => {
             },
