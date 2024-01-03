@@ -99,6 +99,7 @@ export interface KanbanCard {
     acciones?: Acciones[]|undefined;
     bgcolor?: string;
     bgicon?: string;
+    tipocambio?: number;
 }
 
 export interface KanbanList {
