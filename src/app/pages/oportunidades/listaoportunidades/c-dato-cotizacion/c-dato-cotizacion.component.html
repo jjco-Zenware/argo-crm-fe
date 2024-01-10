@@ -11,7 +11,7 @@
                 <label for="start" class="block text-900 font-semibold">Fecha</label>
                 <span class="p-input-icon-left w-full mt-1" style="height: 3.5rem;">
                     <p-calendar formControlName="fechaingreso" dateFormat="dd/mm/yy" [showTime]="false" [showIcon]="true" [required]="true" inputId="start"
-                    inputStyleClass="w-full cursor-pointer"></p-calendar>
+                    inputStyleClass="w-full cursor-pointer" appendTo="body"></p-calendar>
                 </span>
             </div>
         </div>
@@ -35,7 +35,10 @@
     <div class="flex align-items-center mt-3 ml-2">
         <span class="font-semibold text-900 text-lg">Lista de Items</span>
         <i class="pi pi-plus-circle cursor-pointer text-blue-600" style="margin-left: 20px;" pTooltip="Nueva Item" (click)="getItem([])" tooltipPosition="right" ></i>
-        <i class="pi pi-paperclip cursor-pointer text-blue-600" style="margin-left: 20px;" pTooltip="Pegar desde Clipboard" (click)="obtenerDatosClipboard()" tooltipPosition="right" ></i>
+        <!-- <i class="pi pi-paperclip cursor-pointer text-blue-600" style="margin-left: 20px;" pTooltip="Pegar desde Clipboard" (click)="obtenerDatosClipboard()" tooltipPosition="right" ></i> -->
+
+        <!-- <input type="file" (change)="ReadExcel($event)"> -->
+
     </div>
     <p-table [value]="lstCotizacionItem" class="ml-2" responsiveLayout="stack" [breakpoint]="'960px'" [tableStyle]="{'min-width': '50rem'}"
      [scrollable]="true"  styleClass="p-datatable-sm">

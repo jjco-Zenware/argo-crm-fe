@@ -15,7 +15,7 @@ import { ListaKanbanService } from 'src/app/pages/configuracion/kanbanestados/se
     selector: 'app-lista-opor',
     templateUrl: './c-lista-opor.component.html',
     styleUrls: ['./c-lista-opor.component.scss'],
-    changeDetection: ChangeDetectionStrategy.OnPush
+    //changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class ClistaOporComponent implements OnInit, OnDestroy {
     $listSubcription: Subscription[] = [];
@@ -45,6 +45,21 @@ export class ClistaOporComponent implements OnInit, OnDestroy {
     dataCT:any;
     events: any;
     selectedProdColor: string = "#27ECCB";
+
+    fecFirma: string = "";
+    fecHardware: string = "";
+    fecSoftware: string = "";
+    fecServicios: string = "";
+    fecCapacitacion: string = "";
+    fecOtros: string = "";
+
+    tipoproducto: any;
+
+    harvisible: boolean = false;
+    sofvisible: boolean = false;
+    servisible: boolean = false;
+    capvisible: boolean = false;
+    otrvisible: boolean = false;
 
     constructor(
         private serviceSharedApp: SharedAppService,
@@ -98,6 +113,29 @@ export class ClistaOporComponent implements OnInit, OnDestroy {
         this.btnIdAccion = item.idtrx;
         this.btnIconAccion = item.icono;
         this.btnColor = item.clasebtn;
+
+        if (item.idtrx == 104) {
+            this.tipoproducto.forEach((item: any) => {
+                console.log('tipoproducto...', item);
+                switch (item.nomtipoproducto) {
+                    case "HARDWARE":
+                        this.harvisible = true;
+                    break;
+                    case "SOFTWARE":
+                        this.sofvisible = true;
+                    break;
+                    case "SERVICIOS":
+                        this.servisible = true;
+                    break;
+                    case "CAPACITACION":
+                        this.capvisible = true;
+                    break;
+                    case "OTROS":
+                        this.otrvisible = true;
+                    break;
+                }
+            });
+        }
     }
 
     procesarTRX(codigo: number) {
@@ -117,9 +155,10 @@ export class ClistaOporComponent implements OnInit, OnDestroy {
         const $procesarTrx = this.oportunidadService.procesarTrx(objeto).subscribe({
             next: (rpta: any) => {
                 console.log('prcReunion', rpta);
-                if (rpta.procesoSwitch == "0") {
-                    this.modalvisible = false;
+                if (rpta.procesoSwitch === 0) {
+                    console.log('entro procesoSwitch....');
                     this.cargarOportunidades();
+                    this.modalvisible = false;
                 }
 
                 this.serviceSharedApp.messageToast({
@@ -132,7 +171,7 @@ export class ClistaOporComponent implements OnInit, OnDestroy {
                 console.error('error : ', err);
                 this.serviceSharedApp.messageToast();
             },
-            complete: () => { },
+            complete: () => {},
         });
         this.$listSubcription.push($procesarTrx)
     }
@@ -160,6 +199,7 @@ export class ClistaOporComponent implements OnInit, OnDestroy {
             this.cargarMenu(data.acciones);
             //console.log('toggleMenu', data);
             this.oportunidad = data;
+            this.tipoproducto = data.tipoproducto;
             this.menu.toggle(event);
         }
     }
@@ -198,8 +238,8 @@ export class ClistaOporComponent implements OnInit, OnDestroy {
         this.visBussines = false;
         this.visQuote =  true;
 
-        const {id, razonsocial, description, simbmoneda, startDate} = data;
-        this.dataCT = {id, razonsocial, description, simbmoneda, startDate};
+        const {id, razonsocial, description, nommoneda, startDate, nomcreador, tipocambio} = data;
+        this.dataCT = {id, razonsocial, description, nommoneda, startDate, nomcreador, tipocambio};
     }
 
     anexos(dato: any) {

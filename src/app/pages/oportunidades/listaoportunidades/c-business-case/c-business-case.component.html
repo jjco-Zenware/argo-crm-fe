@@ -1,6 +1,6 @@
 <p-card>
     <div class="justify-content-between">
-        <div class="px-3">
+        <div class="p-3">
             <div class="mb-1 border-1 surface-border py-3 h-3rem flex justify-content-between border-round -mt-3 p-2 fonthead">
                 <span class="text-lg font-semibold">  {{titleBusinessCase}}</span>
              </div>
@@ -12,37 +12,31 @@
                     <div class="col-12 sm:col-12 lg:col-4 flex-wrap">
                         <div class="py-0 flex-wrap">
                             <i class="pi pi-user text-primary text-1xl"></i>
-                            <span class="font-semibold text-900 text-lg ml-3">Cliente</span>
-                            <label for="start" class="font-semibold text-600 ml-3 text-sm"> {{ headCliente | uppercase
-                                }}
+                            <span class="font-semibold text-900 text-lg ml-3">Cliente : </span>
+                            <label for="start" class="font-semibold text-600 ml-3 text-sm"> {{ headCliente | uppercase  }}
                             </label>
                         </div>
                         <div class="py-0">
                             <i class="pi pi-calendar text-primary text-1xl"></i>
-                            <span class="font-semibold text-900 text-lg ml-3">Fecha BC</span>
+                            <span class="font-semibold text-900 text-lg ml-3">Fecha BC : </span>
                             <label for="start" class="font-semibold text-600 ml-3 text-sm"> {{ headFecha }}
                             </label>
                         </div>
                         <div class="py-0">
                             <i class="pi pi-user text-primary text-1xl"></i>
-                            <span class="font-semibold text-900 text-lg ml-3">Autor</span>
-                            <label for="start" class="font-semibold text-600 ml-3 text-sm"> Autor de BC </label>
+                            <span class="font-semibold text-900 text-lg ml-3">Autor : </span>
+                            <label for="start" class="font-semibold text-600 ml-3 text-sm"> {{ headNomCreador | uppercase }} </label>
                         </div>
                     </div>
                     <div class="col-12 sm:col-12 lg:col-4 flex-wrap">
                         <div class="py-0">
-                            <i class="pi pi-user  text-orange-600 text-1xl"></i>
-                            <span class="font-semibold text-900 text-lg ml-3">Nº Business Case</span>
-                            <label for="start" class="font-semibold text-600 ml-3 text-sm"> XXXXXXXXXXXXXX </label>
+                            <i class="pi pi-user text-primary text-1xl"></i>
+                            <span class="font-semibold text-900 text-lg ml-3">Tipo de Cambio :</span>
+                            <label for="start" class="font-semibold text-600 ml-3"> {{this.headTipoCambio | number: '0.2'}} </label>
                         </div>
                         <div class="py-0">
-                            <i class="pi pi-user  text-pink-600 text-1xl"></i>
-                            <span class="font-semibold text-900 text-lg ml-3">Zenware ID</span>
-                            <label for="start" class="font-semibold text-600 ml-3 text-sm"> XXXXXXXXXXXXXX </label>
-                        </div>
-                        <div class="py-0">
-                            <i class="pi pi-dollar  text-yellow-600 text-1xl"></i>
-                            <span class="font-semibold text-900 text-lg ml-3">Moneda</span>
+                            <i class="pi pi-money-bill text-green-600 text-1xl"></i>
+                            <span class="font-semibold text-900 text-lg ml-3">Moneda : </span>
                             <label for="start" class="font-semibold text-600 ml-3 text-sm"> {{this.headMoneda |
                                 uppercase}}
                             </label>
@@ -50,19 +44,19 @@
                     </div>
                     <div class="col-12 sm:col-12 lg:col-4 flex-wrap">
                         <div class="py-0">
-                            <i class="pi pi-money-bill   text-green-600 text-1xl"></i>
+                            <i class="pi pi-money-bill text-green-600 text-1xl"></i>
                             <span class="font-semibold text-900 text-lg ml-3">Importe :</span>
-                            <label for="start" class="font-semibold text-600 ml-3 text-sm"> 0.00 </label>
+                            <label for="start" class="font-semibold text-600 ml-3 text-sm"> {{this.headImporte | number: '0.2'}} </label>
                         </div>
                         <div class="py-0">
-                            <i class="pi pi-percentage  text-green-600 text-1xl"></i>
+                            <i class="pi pi-percentage text-green-600 text-1xl"></i>
                             <span class="font-semibold text-900 text-lg ml-3">Margen % :</span>
-                            <label for="start" class="font-semibold text-600 ml-3 text-sm"> 0.00 </label>
+                            <label for="start" class="font-semibold text-600 ml-3 text-sm"> {{this.headMargen }}</label>
                         </div>
                         <div class="py-0">
-                            <i class="pi pi-dollar  text-green-600 text-1xl"></i>
+                            <i class="pi pi-money-bill text-green-600 text-1xl"></i>
                             <span class="font-semibold text-900 text-lg ml-3">Profit :</span>
-                            <label for="start" class="font-semibold text-600 ml-3 text-sm"> 0.00 </label>
+                            <label for="start" class="font-semibold text-600 ml-3 text-sm"> {{this.headProfit | number: '0.2'}} </label>
                         </div>
                     </div>
                 </div>

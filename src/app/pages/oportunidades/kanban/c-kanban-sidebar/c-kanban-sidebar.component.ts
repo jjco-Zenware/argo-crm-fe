@@ -182,6 +182,7 @@ export class CKanbanSidebarComponent implements OnDestroy {
         fechaact: [{ value: new Date(), disabled: false }],
         iduseract: [{ value: 1, disabled: false }],
         idpersona: [{ value: 0, disabled: false }],
+        tipocambio: [{ value: 0, disabled: false }],
         });
     }
 
@@ -534,6 +535,12 @@ export class CKanbanSidebarComponent implements OnDestroy {
            if (!_error && (this.formValue.monto === 0 || this.formValue.monto === null))
             {
                 this.errorMensaje="Ingresar Monto...";
+                _error = true;
+            }
+
+            if (!_error && (this.formValue.tipocambio === 0 || this.formValue.tipocambio === null))
+            {
+                this.errorMensaje="Ingresar Tipo de Cambio...";
                 _error = true;
             }
 

@@ -100,6 +100,9 @@ export interface KanbanCard {
     bgcolor?: string;
     bgicon?: string;
     tipocambio?: number;
+    nomcreador?: string;
+    tipoproducto?: undefined;
+    nommoneda?: string;
 }
 
 export interface KanbanList {
@@ -355,6 +358,11 @@ export interface CasoNegocio{
     secciones: Secciones[];
     simbmoneda: string;
     titulo: string;
+    tipocambio: number;
+    margen: number;
+    profit: number;
+    nomcreador: string;
+    nomusuariocomercial:string;
 }
 
 export interface Secciones{
