@@ -36,6 +36,13 @@ export class CBusinessCaseComponent implements OnInit, OnChanges, OnDestroy {
   blockedDocument: boolean = false;
   mensajeSpinner: string = "Cargando...";
 
+
+  headTipoCambio: number = 0;
+  headImporte!: number;
+  headMargen: number = 0;
+  headProfit!: number;
+  headNomCreador!: string;
+
   constructor(
     private cdr: ChangeDetectorRef,
     private serviceOportunidad: OportunidadService,
@@ -122,8 +129,14 @@ export class CBusinessCaseComponent implements OnInit, OnChanges, OnDestroy {
     console.log('this.lstCasoNegocio[0]', this.lstCasoNegocio[0]);
     this.headCliente = this.lstCasoNegocio[0].razonsocial;
     this.headDescrip = this.lstCasoNegocio[0].descripcion;
-    this.headMoneda = this.lstCasoNegocio[0].simbmoneda;
+    this.headMoneda = this.lstCasoNegocio[0].desmoneda;
     this.headFecha = this.lstCasoNegocio[0].fecoportunidad;
+
+    this.headTipoCambio = this.lstCasoNegocio[0].tipocambio;
+    this.headImporte = this.lstCasoNegocio[0].monto;
+    this.headMargen = this.lstCasoNegocio[0].margen;
+    this.headProfit = this.lstCasoNegocio[0].profit;
+    this.headNomCreador = this.lstCasoNegocio[0].nomusuariocomercial;
     this.titleBusinessCase = 'Business Case de Oportunidad N° - ' + this.lstCasoNegocio[0].idoportunidad ;
     this.cdr.detectChanges();
   }

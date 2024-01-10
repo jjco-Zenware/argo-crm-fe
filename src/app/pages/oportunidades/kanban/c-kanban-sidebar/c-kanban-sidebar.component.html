@@ -38,22 +38,26 @@
                          [ngModelOptions]="{standalone: true}" optionValue="idcliente" (onChange)="getContactos($event.value)" [disabled]="disabledCli"></p-dropdown>
                     </span>
                 </div>
-                <div class="col field px-5 -mb-3 grid align-items-start gap-3">
-                    <div class="px-3">
-                        <label for="start" class="block text-900 font-semibold">Moneda</label>
-                        <div class="mt-1 w-full">
-                            <p-dropdown [options]="Monedas" [(ngModel)]="formValue.idmoneda" optionLabel="simbmoneda"
-                            [ngModelOptions]="{standalone: true}" optionValue="idmoneda" ></p-dropdown>
+                <div class="col field px-5 -mb-3 grid justify-content-between ">
+
+                    <div class="px-3 field flex gap-3">
+                        <div>
+                            <label for="start" class="block text-900 font-semibold">Moneda</label>
+                            <div class="mt-1 w-full">
+                                <p-dropdown [options]="Monedas" [(ngModel)]="formValue.idmoneda" optionLabel="simbmoneda"
+                                [ngModelOptions]="{standalone: true}" optionValue="idmoneda" ></p-dropdown>
+                            </div>
+                        </div>
+                        <div class="flex-1">
+                            <label for="start" class="block text-900 font-semibold ">Monto</label>
+                            <p-inputNumber class="mt-1" [(ngModel)]="formValue.monto" locale="es-PE" mode="decimal" [minFractionDigits]="2" name="monto"></p-inputNumber>
+                        </div>
+                        <div class="flex-1">
+                            <label for="start" class="block text-900 font-semibold ">Tipo de Cambio </label>
+                            <p-inputNumber class="mt-1" [(ngModel)]="formValue.tipocambio" locale="es-PE" mode="decimal" [minFractionDigits]="2" name="tipocambio"></p-inputNumber>
                         </div>
                     </div>
-                    <div class="flex-1">
-                        <label for="start" class="block text-900 font-semibold ">Monto</label>
-                        <p-inputNumber class="mt-1" [(ngModel)]="formValue.monto" locale="es-PE" mode="decimal" [minFractionDigits]="2" name="monto"></p-inputNumber>
-                    </div>
-                    <div class="flex-1">
-                        <label for="start" class="block text-900 font-semibold ">Tipo Cambio</label>
-                        <p-inputNumber class="mt-1" [(ngModel)]="formValue.tipocambio" locale="es-PE" mode="decimal" [minFractionDigits]="2" name="tipocambio"></p-inputNumber>
-                    </div>
+
                 </div>
                 <div class="col-12 field px-5 -mb-3">
                     <label for="start" class="block text-900 font-semibold ">Descripción</label>

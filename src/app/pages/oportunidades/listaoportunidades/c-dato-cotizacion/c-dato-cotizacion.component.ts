@@ -1,3 +1,5 @@
+import { WorkBook } from './../../../../../../node_modules/xlsx/types/index.d';
+import * as  XLSX  from 'xlsx';
 import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { constantesLocalStorage, mensajesQuestion, mensajesSpinner } from '@constantes';
@@ -9,6 +11,7 @@ import { MantenimientoService } from 'src/app/pages/mantenimiento/service/manten
 import { UtilitariosService } from 'src/app/services/utilitarios.service';
 import { OportunidadService } from '../service/oportunidad.service';
 import { CItemCotizacionComponent } from '../c-item-cotizacion/c-item-cotizacion.component';
+
 
 @Component({
   selector: 'app-c-dato-cotizacion',
@@ -26,6 +29,8 @@ export class CDatoCotizacionComponent implements OnInit, OnDestroy {
 
   blockedDocument: boolean = false;
   mensajeSpinner: string = "";
+
+  ExcelData: any;
 
   constructor(
     private cdr: ChangeDetectorRef,
@@ -61,7 +66,7 @@ export class CDatoCotizacionComponent implements OnInit, OnDestroy {
 
   createFrm() {
     this.frmDatosCot = this.fb.group({
-      idcotiza: [{ value: this.param.data.idcotiza, disabled: false }],
+      idcotiza: [{ value: this.param.data.idcotiza, disabled: true }],
       idrequerimiento: [{ value: 0, disabled: false }],
       idoportunidad: [{ value: null, disabled: false }],
       codtipodoc: [{ value: 'QTE', disabled: false }],
@@ -256,6 +261,20 @@ export class CDatoCotizacionComponent implements OnInit, OnDestroy {
         },
         complete: () => { }
       });
+  }
+
+  ReadExcel(event:any){
+    let file = event.target.files[0];
+
+    let fileReader = new FileReader();
+    fileReader.readAsBinaryString(file);
+
+    fileReader.onload = (e) =>{
+        var workBook = XLSX.read(fileReader.result,{type:'binary'});
+        var sheetNames = workBook.SheetNames;
+        this.ExcelData = XLSX.utils.sheet_to_json(workBook.Sheets[sheetNames[0]])
+        console.log(this.ExcelData);
+    }
   }
 
 }

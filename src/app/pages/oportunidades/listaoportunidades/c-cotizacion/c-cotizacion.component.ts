@@ -36,6 +36,9 @@ export class CCotizacionComponent implements OnInit, OnChanges, OnDestroy {
   blockedDocument: boolean = false;
   mensajeSpinner: string = "Cargando...";
 
+  headTipoCambio: number = 0;
+  headNomCreador!: string;
+
   constructor(
     private cdr: ChangeDetectorRef,
     public ref: DynamicDialogRef,
@@ -69,11 +72,16 @@ export class CCotizacionComponent implements OnInit, OnChanges, OnDestroy {
   }
 
   cargarCabecera() {
+    console.log('this.IA_data...', this.IA_data);
+
     this.headCliente = this.IA_data.razonsocial;
     this.headDescrip = this.IA_data.description;
-    this.headMoneda = this.IA_data.simbmoneda;
+    this.headMoneda = this.IA_data.nommoneda;
     this.headFecha = this.IA_data.startDate;
     this.idoportunidad = this.IA_data.id;
+
+    this.headTipoCambio = this.IA_data.tipocambio;
+    this.headNomCreador = this.IA_data.nomcreador;
     this.titleQuoteOportunidad = "Quotes de Oportunidad N° - " + this.IA_data.id;
   }
 
