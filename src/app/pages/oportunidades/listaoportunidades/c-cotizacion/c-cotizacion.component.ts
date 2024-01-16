@@ -21,6 +21,7 @@ export class CCotizacionComponent implements OnInit, OnChanges, OnDestroy {
   filteredCotizaItems: CotizacionItem[] = [];
   selectedCoti: number = 0;
   nroCotizacion: string = 'Quote N° ';
+  nomproveedor!: string ;
   idoportunidad: number = 0;
   headerTitleProducto!: string;
   headerTitleItem!: string;
@@ -32,12 +33,15 @@ export class CCotizacionComponent implements OnInit, OnChanges, OnDestroy {
   lstCotizacion: Cotizacion[] = [];
   titleQuote: string = '';
   titleQuoteOportunidad: string = "";
+  headTotalQuote: number = 0;
 
   blockedDocument: boolean = false;
   mensajeSpinner: string = "Cargando...";
 
   headTipoCambio: number = 0;
   headNomCreador!: string;
+  Preciocosto: number = 0;
+  PreciocostoTotal: number = 0;
 
   constructor(
     private cdr: ChangeDetectorRef,
@@ -98,7 +102,11 @@ export class CCotizacionComponent implements OnInit, OnChanges, OnDestroy {
             console.log('listarCotizaciones', rpta);
             this.lstCotizacion = rpta.quotes;
             this.selectedCoti = this.lstCotizacion[0].idcotiza;
+            this.nomproveedor = this.lstCotizacion[0].nomempresa;
+
             this.cargarFilterItems();
+            this.calcularPreciocosto(this.lstCotizacion[0].idcotiza);
+            this.calcularPreciocostoTotal(this.lstCotizacion[0].idcotiza);
         },
         error: (err) => {
             this.setSpinner(false);
@@ -113,6 +121,8 @@ export class CCotizacionComponent implements OnInit, OnChanges, OnDestroy {
   }
 
   cargarFilterItems() {
+    this.lstCotizacionItem=[];
+
     if (this.lstCotizacion[0].idcotiza == 0) {
         this.lstCotizacion = [];
     }else{
@@ -128,11 +138,54 @@ export class CCotizacionComponent implements OnInit, OnChanges, OnDestroy {
           }
           this.titleQuote = this.lstCotizacion.length.toString().concat(' Items')
     }
+    this.calcularTotalQuote();
     this.cdr.detectChanges();
   }
 
+  calcularTotalQuote() {
+    console.log('this.lstCotizacionItem...',this.lstCotizacionItem);
+        let total = 0;
+
+        if (this.lstCotizacionItem) {
+            for (let lista of this.lstCotizacionItem) {
+                total = total + lista.preciocostototal;
+            }
+        }
+        this.headTotalQuote= total;
+    }
+
+    calcularPreciocosto(id: any) {
+        let total = 0;
+        if (this.lstCotizacionItem) {
+            for (let lstTipiProd of this.lstCotizacionItem) {
+                if (lstTipiProd.idcotiza === id) {
+                    total = total + lstTipiProd.preciocosto;
+                }
+            }
+        }
+        this.Preciocosto = total;
+    }
+
+    calcularPreciocostoTotal(id: any) {
+        let total = 0;
+        if (this.lstCotizacionItem) {
+            for (let lstTipiProd of this.lstCotizacionItem) {
+                if (lstTipiProd.idcotiza === id) {
+                    total = total + lstTipiProd.preciocostototal;
+                }
+            }
+        }
+        this.PreciocostoTotal = total;
+    }
+
   cotizaFilter(dato: any) {
+    console.log('dato...',dato);
     this.selectedCoti = dato.idcotiza;
+    this.nomproveedor = dato.nomempresa;
+
+    this.calcularPreciocosto(dato.idcotiza);
+    this.calcularPreciocostoTotal(dato.idcotiza);
+
     if (this.lstCotizacionItem.length > 0) {
       this.filteredCotizaItems = this.lstCotizacionItem.filter(item => item.idcotiza === dato.idcotiza)
     }

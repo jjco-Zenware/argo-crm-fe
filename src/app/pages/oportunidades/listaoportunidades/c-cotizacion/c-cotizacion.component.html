@@ -31,8 +31,13 @@
                         </div>
                         <div class="py-0">
                             <i class="pi pi-money-bill text-primary text-1xl"></i>
-                            <span class="font-semibold text-900 text-lg ml-3">Moneda</span>
+                            <span class="font-semibold text-900 text-lg ml-3">Moneda: </span>
                             <label for="start" class="font-semibold text-600 ml-3"> {{headMoneda | uppercase}} </label>
+                        </div>
+                        <div class="py-0">
+                            <i class="pi pi-money-bill text-primary text-1xl"></i>
+                            <span class="font-semibold text-900 text-lg ml-3">Total Quote: </span>
+                            <label for="start" class="font-semibold text-600 ml-3"> {{headTotalQuote | number: '0.2'}} </label>
                         </div>
                     </div>
                 </div>
@@ -64,6 +69,7 @@
                                 <div (click)="cotizaFilter(team)" *ngFor="let team of lstCotizacion" class="flex justify-content-between align-items-center border-1 border-transparent border-round-md p-3 -mx-2 cursor-pointer hover:surface-hover" [ngClass]="{'bg-primary-50 border-primary-100':selectedCoti === team.idcotiza }">
                                     <div class="flex align-items-center gap-3 text-600 font-semibold">
                                         <span>{{nroCotizacion + team.idcotiza}}</span>
+                                        <span class="text-blue-600">{{" (" + team.items.length + ")"}}</span>
                                     </div>
                                     <div class="flex gap-2 align-items-center">
                                         <i class="pi pi-pencil cursor-pointer text-blue-600" style="margin-left: 20px;" pTooltip="Editar Cotización" tooltipPosition="right" (click)="getCotizacion(team)" ></i>
@@ -74,25 +80,25 @@
                         </div>
                     </div>
                     <div class="col-12 md:col-9 border-1 surface-border border-round mt-3 ">
-                        <div class="flex align-items-center h-3rem border-primary-100 border-1 border-round px-3 fonthead">
+                        <div class="flex align-items-center h-3rem border-primary-100 border-1 border-round px-3 fonthead text-sm">
                             <div class="col-7 md:col-7 ">
-                                <span class="font-semibold text-lg">{{ nroCotizacion + selectedCoti}}</span>
+                                <span class="font-semibold">{{ nroCotizacion + selectedCoti + ' - ' + nomproveedor | uppercase}}</span>
                             </div>
                             <div class="col-5 md:col-5 -ml-3">
-                                <div class="flex justify-content-between gap-2 flex-1 font-semibold text-lg">
+                                <div class="flex justify-content-between gap-2 flex-1 font-semibold">
                                     <div class="flex flex-column justify-content-between" style="flex-basis: 100%;">
-                                        <span class="text-sm">CANT</span>
+                                        <span>CANT</span>
                                     </div>
                                     <div class="flex flex-column justify-content-between" style="flex-basis: 100%;">
-                                        <span class="text-sm">C/U</span>
+                                        <span >C/U</span>
                                     </div>
                                     <div class="flex flex-column justify-content-between" style="flex-basis: 100%;">
-                                        <span class="text-sm">TOT</span>
+                                        <span >TOT</span>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                        <div class="surface-border border-round-md h-28rem overflow-y-auto">
+                        <div class="surface-border border-round-md h-28rem overflow-y-auto text-sm">
                             <div *ngFor="let member of filteredCotizaItems" class="grid grid-nogutter align-items-center p-2 border-round border-1 surface-border text-700 hover:text-color">
                                 <div class="col-7 md:col-7">
                                     <div class="flex flex-column flex-wrap">
@@ -105,7 +111,7 @@
                                     </div>
                                 </div>
                                 <div class="col-5 md:col-5">
-                                    <div class="flex justify-content-between gap-2 flex-1">
+                                    <div class="flex justify-content-between gap-2 flex-1 text-left">
                                         <div style="flex-basis: 100%;">
                                             <label>{{member.cantidad}}</label>
                                         </div>
@@ -113,10 +119,26 @@
                                             <span >{{member.preciocosto | number: '0.2'}}</span>
                                         </div>
                                         <div style="flex-basis: 100%;">
-                                            <span >{{member.preciocostototal | number: '0.2'}}</span>
+                                            <span>{{member.preciocostototal | number: '0.2'}}</span>
                                         </div>
                                     </div>
                                 </div>
+                            </div>
+                            <div class="col-12 flex">
+                                <div class="col-7"> </div>
+                                <div class=" col-5">
+                                    <div class="flex justify-content-between font-semibold gap-2 flex-1 text-left">
+                                        <div style="flex-basis: 100%;">
+                                            <label>TOTALES : </label>
+                                        </div>
+                                        <div  style="flex-basis: 100%;">
+                                            <span >{{Preciocosto | number: '0.2'}}</span>
+                                        </div>
+                                        <div style="flex-basis: 100%;">
+                                            <span >{{PreciocostoTotal | number: '0.2'}}</span>
+                                        </div>
+                                    </div>
+                                 </div>
                             </div>
                         </div>
                     </div>

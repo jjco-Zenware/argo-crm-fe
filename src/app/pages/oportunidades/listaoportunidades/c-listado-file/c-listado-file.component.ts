@@ -1,10 +1,10 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, Input, OnDestroy, OnInit } from '@angular/core';
 import { SharedAppService } from '@sharedAppService';
 import { DynamicDialogRef, DynamicDialogConfig } from 'primeng/dynamicdialog';
 import { Subscription } from 'rxjs';
 import { OportunidadService } from '../service/oportunidad.service';
 import { respuestaProceso } from '@constantes';
-import { I_RespuestaProceso } from '@interfaces';
+import { I_RespuestaProceso, TipoDocumento } from '@interfaces';
 import { FormControl } from '@angular/forms';
 
 @Component({
@@ -13,13 +13,24 @@ import { FormControl } from '@angular/forms';
   styleUrls: ['./c-listado-file.component.scss']
 })
 export class CListadoFileComponent implements OnInit, OnDestroy {
+
+  @Input() I_CodCotiza: number= 0;
+  @Input() I_Quote: number = 0;
   $listSubcription: Subscription[] = [];
-  data: any;
+  data: any
   listadoArchivos: any[] = [];
   files: any = [];
   descripcion: FormControl = new FormControl({ value: null, disabled: false });
+  tipodoc: FormControl = new FormControl({ value: null, disabled: false });
   disabUpload:boolean = true;
+  lstTipoDocumento: TipoDocumento[] = [];
 
+  blockedDocument: boolean = false;
+  mensajeSpinner: string = "Cargando...";
+
+  _idnroproceso:number = 0;
+  _codtipoproc:number = 0;
+  _idoportunidad:number = 0;
 
   constructor(
     public ref: DynamicDialogRef,
@@ -28,10 +39,28 @@ export class CListadoFileComponent implements OnInit, OnDestroy {
     private serviceOportunidad: OportunidadService
   ) { }
 
+  setSpinner(valor: boolean) {
+    this.blockedDocument = valor;
+  }
+
   ngOnInit(): void {
+    // console.log('this.I_CodCotiza...',this.I_CodCotiza);
+    // console.log('this.I_Quote...',this.I_Quote);
+    // console.log('this.config.data...',this.config.data);
     this.data = this.config.data;
-    this.getListaArchivos();
+    console.log('this.data...',this.data);
+    this.Listar();
     this.getValueDescrip();
+    this.listaTipoDocumento();
+  }
+
+  Listar(){
+    if (this.data.codtipoproc == 1) {
+        this.getListaArchivos();
+    }
+    else{
+        this.getListaArchivosProc();
+    }
   }
 
   ngOnDestroy() {
@@ -41,19 +70,16 @@ export class CListadoFileComponent implements OnInit, OnDestroy {
   }
 
   getListaArchivos() {
-    const $listarArchivos = this.serviceOportunidad.listarArchivos(this.data.codigoOportunidad)
+    this.setSpinner(true);
+    const $listarArchivos = this.serviceOportunidad.listarArchivos(this.data.idoportunidad)
       .subscribe({
         next: (rpta: any) => {
+            this.setSpinner(false);
           let dataTmp: any[] = [];
-
           rpta.forEach((item: any) => {
             const { nombre, extension } = this.separarNombreYExtension(item.nomasset.trim());
-            console.log('Nombre del archivo:', nombre);
-
             const tipoArchivoLowerCase = extension.toLowerCase();
             const extensiones = this.extensionesPorTipo[tipoArchivoLowerCase];
-            console.log("Extensiones : ", extensiones);
-
             dataTmp.push({
               ...item,
               nombreFile: nombre,
@@ -61,12 +87,47 @@ export class CListadoFileComponent implements OnInit, OnDestroy {
               colorExtFile: this.colorIconArchivo(extension)
             });
           });
-
           this.listadoArchivos = dataTmp;
-          console.log("listadoArchivos : ", this.listadoArchivos);
         },
         error: (err) => {
-          //this.setSpinner(false);
+            this.setSpinner(false);
+          this.serviceSharedApp.messageToast();
+        },
+        complete: () => { }
+      });
+    this.$listSubcription.push($listarArchivos)
+  }
+
+  getListaArchivosProc() {
+    this.setSpinner(true);
+
+    const objeto = {
+        //idmovasset: data.idmovasset,
+        idoportunidad: this.config.data.data.idoportunidad,
+        codtipoproc: this.I_Quote,
+        idnroproceso: this.I_CodCotiza
+      }
+
+    const $listarArchivos = this.serviceOportunidad.ListarAdjuntoProc(objeto)
+      .subscribe({
+        next: (rpta: any) => {
+            this.setSpinner(false);
+          let dataTmp: any[] = [];
+          rpta.forEach((item: any) => {
+            const { nombre, extension } = this.separarNombreYExtension(item.nomasset.trim());
+            const tipoArchivoLowerCase = extension.toLowerCase();
+            const extensiones = this.extensionesPorTipo[tipoArchivoLowerCase];
+            dataTmp.push({
+              ...item,
+              nombreFile: nombre,
+              extensionFile: this.asignarIconArchivo(extension),
+              colorExtFile: this.colorIconArchivo(extension)
+            });
+          });
+          this.listadoArchivos = dataTmp;
+        },
+        error: (err) => {
+            this.setSpinner(false);
           this.serviceSharedApp.messageToast();
         },
         complete: () => { }
@@ -88,7 +149,8 @@ export class CListadoFileComponent implements OnInit, OnDestroy {
             summary:rpta.procesoSwitch ==respuestaProceso.ConExito?'Exito':'Aviso',
             detail: rpta.mensaje
           })
-          this.getListaArchivos();
+          this.Listar();
+          //this.getListaArchivos();
         },
         error: (err) => {
           //this.setSpinner(false);
@@ -162,26 +224,52 @@ export class CListadoFileComponent implements OnInit, OnDestroy {
     const año = fechaActual.getFullYear();
     const fechaFormateada = `${año}/${mes}/${dia}`;
 
+    if (this.data.codtipoproc == 1) {
+        this._idnroproceso = this.data.idnroproceso;
+        this._codtipoproc = this.data.codtipoproc;
+        this._idoportunidad = this.data.idoportunidad;
+    }
+    else{
+        this._idnroproceso = this.I_CodCotiza;
+        this._codtipoproc = this.I_Quote;
+        this._idoportunidad = this.config.data.data.idoportunidad;
+    }
+
+    // if (this.lstCotizacionItem.length == 0) {
+    //     this.serviceSharedApp.messageToast({ severity: 'info', summary: 'Validación...', detail: "Debe Ingresar Items..." });
+    //     return;
+    // }
+
+    console.log('this._codtipoproc...',this._codtipoproc);
+    console.log('this._idnroproceso...',this._idnroproceso);
+    console.log('this._idoportunidad...',this._idoportunidad);
+
     event.files.forEach((file: any) => {
-      formData.append('idasset', '0');
-      formData.append('file', file);
-      formData.append('nomasset', file.name);
-      formData.append('idoportunidad', this.data.codigoOportunidad.toString());
-      formData.append('codtipodoc', 'null');
-      formData.append('nrodoc', '');
-      formData.append('fechadoc', fechaFormateada);
-      formData.append('idusuario', '0');
-      formData.append('descripcion', this.descripcion.value)
+        formData.append('idasset', '0');
+        formData.append('file', file);
+        formData.append('nomasset', file.name);
+        formData.append('idnroproceso', this._idnroproceso.toString());
+        formData.append('codtipoproc', this._codtipoproc.toString());
+        formData.append('idoportunidad', this._idoportunidad.toString());
+        formData.append('codtipodoc', this.tipodoc.value);
+        formData.append('nrodoc', '');
+        formData.append('fechadoc', fechaFormateada);
+        formData.append('idusuario', '0');
+        formData.append('descripcion', this.descripcion.value);
     });
     fubauto.clear();
 
+    this.setSpinner(true);
     this.serviceOportunidad.subirArchivo(formData)
       .subscribe({
         next: (rpta: any) => {
+            this.setSpinner(false);
           this.descripcion.setValue("");
-          this.getListaArchivos();
+          this.Listar();
+          //this.getListaArchivos();
         },
         error: (err) => {
+            this.setSpinner(false);
           this.serviceSharedApp.messageToast();
         },
         complete: () => { }
@@ -250,6 +338,49 @@ export class CListadoFileComponent implements OnInit, OnDestroy {
       if (value.length > 4){
         this.disabUpload = false;
       }
+    });
+  }
+
+  listaTipoDocumento() {
+    let idtabla = 101;
+    const $listaTipo = this.serviceOportunidad.obtenerTipoDocumento(idtabla).subscribe({
+      next: (rpta: any) => {
+        console.log('listaTipoDocumento...', rpta);
+        this.lstTipoDocumento = rpta;
+      },
+      error: (err) => {
+        this.serviceSharedApp.messageToast()
+      },
+      complete: () => {
+      },
+    });
+    this.$listSubcription.push($listaTipo);
+
+  }
+
+  editarRegistro(data: any) {
+    this.mensajeSpinner = "Actualizando...";
+    console.log('editarRegistro...', data);
+    this.setSpinner(true);
+
+    let object ={
+        idmovasset : data.idmovasset,
+        detalleasset : data.descripcion,
+    }
+    this.serviceOportunidad.editarArchivo(object)
+    .subscribe({
+      next: (rpta: any) => {
+        this.setSpinner(false);
+        console.log('rpta...', rpta);
+        this.descripcion.setValue("");
+        //this.getListaArchivos();
+        this.Listar();
+      },
+      error: (err) => {
+        this.setSpinner(false);
+        this.serviceSharedApp.messageToast();
+      },
+      complete: () => { }
     });
   }
 

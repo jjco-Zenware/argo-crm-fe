@@ -245,7 +245,7 @@ export class ClistaOporComponent implements OnInit, OnDestroy {
     anexos(dato: any) {
         console.log("anexos : ", dato);
         const ref = this.dialogService.open(CListadoFileComponent, {
-            data: { codigoOportunidad: dato.id },
+            data: { idoportunidad: dato.id , codtipoproc: 1, idnroproceso: 0},
             header: dato.title,
             styleClass: 'testDialog',
             closeOnEscape: false,
