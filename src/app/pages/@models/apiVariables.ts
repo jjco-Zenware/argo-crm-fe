@@ -63,7 +63,10 @@ export const constantesApiWeb = {
     descargaradjunto: controllerArchivo + '/descargaradjunto/',
     listaArchivos: controllerArchivo + '/ListarFile/',
     eliminaradjunto: controllerArchivo + '/eliminaradjunto/',
+    editarAdjunto: controllerArchivo + '/editaradjunto/',
+    listarAdjuntoProc: controllerArchivo + '/listaradjuntoproc/',
 
     TraerDashboardIndicadores: controllerCRM + '/traerdashboardindicadores/',
+    listaTipoDocumento: controllerMain + '/listaritems/',
 
 }

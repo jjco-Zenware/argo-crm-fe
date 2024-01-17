@@ -121,6 +121,7 @@ export class OportunidadService {
     }
 
     subirArchivo(objeto: any) {
+        console.log('subirArchivo...',objeto);
         const url = `${constantesApiWeb.uploadfile}`;
         return this.http.post<any>(url, objeto);
     }
@@ -140,12 +141,27 @@ export class OportunidadService {
             'Content-Type': 'application/json; charset=utf-8',
             //Accept: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
           });
-      
+
           const url = `${constantesApiWeb.descargaradjunto}`;
           return this.http.post(url,objeto, {
             headers: headers,
             observe: 'response',
             responseType: 'blob'
           })
+    }
+
+    obtenerTipoDocumento(idtabla: number) {
+        const url = `${constantesApiWeb.listaTipoDocumento}${idtabla}`;
+        return this.http.get<any>(url);
+    }
+
+    editarArchivo(objeto: any) {
+        const url = `${constantesApiWeb.editarAdjunto}`;
+        return this.http.post<any>(url, objeto);
+    }
+
+    ListarAdjuntoProc(objeto: any) {
+        const url = `${constantesApiWeb.listarAdjuntoProc}`;
+        return this.http.post<any>(url, objeto);
     }
 }

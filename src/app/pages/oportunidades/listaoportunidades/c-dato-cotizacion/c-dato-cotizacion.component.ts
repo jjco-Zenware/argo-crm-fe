@@ -2,8 +2,8 @@ import { WorkBook } from './../../../../../../node_modules/xlsx/types/index.d';
 import * as  XLSX  from 'xlsx';
 import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { constantesLocalStorage, mensajesQuestion, mensajesSpinner } from '@constantes';
-import { Cliente, CotizacionItem, Moneda } from '@interfaces';
+import { constantesLocalStorage, mensajesSpinner } from '@constantes';
+import { Cliente, CotizacionItem, Moneda, TipoDocumento } from '@interfaces';
 import { SharedAppService } from '@sharedAppService';
 import { DynamicDialogRef, DynamicDialogConfig, DialogService } from 'primeng/dynamicdialog';
 import { Subscription } from 'rxjs';
@@ -11,6 +11,7 @@ import { MantenimientoService } from 'src/app/pages/mantenimiento/service/manten
 import { UtilitariosService } from 'src/app/services/utilitarios.service';
 import { OportunidadService } from '../service/oportunidad.service';
 import { CItemCotizacionComponent } from '../c-item-cotizacion/c-item-cotizacion.component';
+import { MessageService } from 'primeng/api';
 
 
 @Component({
@@ -24,13 +25,18 @@ export class CDatoCotizacionComponent implements OnInit, OnDestroy {
   lstCotizacionItem: CotizacionItem[] = [];
   lstProveedores: Cliente[] = [];
   lstMonedas: Moneda[] = [];
+  lstTipoDocumento: TipoDocumento[] = [];
+
   idOportunidad: number = 0;
   idCotiza: number = 0;
+  nrodocumentoadd: string = "";
 
   blockedDocument: boolean = false;
   mensajeSpinner: string = "";
 
   ExcelData: any;
+  i_valor: number = 2;
+  visibleDocument: boolean = true;
 
   constructor(
     private cdr: ChangeDetectorRef,
@@ -42,6 +48,7 @@ export class CDatoCotizacionComponent implements OnInit, OnDestroy {
     private serviceOportunidad: OportunidadService,
     private serviceUtilitario: UtilitariosService,
     private serviceMantenimiento: MantenimientoService,
+    private messageService: MessageService,
   ) { }
 
   setSpinner(valor: boolean) {
@@ -86,6 +93,7 @@ export class CDatoCotizacionComponent implements OnInit, OnDestroy {
       garantia: [{ value: 0, disabled: false }],
       nrodocumentoadd: [{ value: '0', disabled: false }],
       servicionombre: [{ value: '0', disabled: false }],
+
     })
   }
 
@@ -94,6 +102,10 @@ export class CDatoCotizacionComponent implements OnInit, OnDestroy {
     this.frmDatosCot.patchValue(this.param.data);
     this.idOportunidad = this.param.data.idoportunidad;
     this.idCotiza = this.param.data.idcotiza;
+    console.log("params idCotiza: ", this.idCotiza);
+    if (this.idCotiza > 0) {
+        this.visibleDocument = false;
+    }
     this.lstCotizacionItem = this.param.data['items'] && this.param.data['items'].length > 0 ? this.param.data.items : [];
   }
 
@@ -138,6 +150,11 @@ export class CDatoCotizacionComponent implements OnInit, OnDestroy {
       return;
     }
 
+    if (this.lstCotizacionItem.length == 0) {
+        this.serviceSharedApp.messageToast({ severity: 'info', summary: 'Validación...', detail: "Debe Ingresar Items..." });
+        return;
+    }
+
     this.setSpinner(true);
     this.mensajeSpinner = mensajesSpinner.msjProcesando
 
@@ -148,17 +165,13 @@ export class CDatoCotizacionComponent implements OnInit, OnDestroy {
       items: this.lstCotizacionItem
     }
 
-    console.log('cotizacion...', cotizacion);
-
     const $procesarCotizacion = this.serviceOportunidad.procesarCotizacion(cotizacion)
       .subscribe({
         next: (rpta: any) => {
           this.setSpinner(false);
-          console.log("rpta procesarCotizacion : ", rpta);
           if (rpta.procesoSwitch == 0) {
             this.destroy();
           }
-
           this.serviceSharedApp.messageToast({
             severity: rpta.procesoSwitch == 0 ? 'success' : 'error',
             summary: rpta.procesoSwitch == 0 ? 'Exito' : 'Info',
@@ -174,7 +187,6 @@ export class CDatoCotizacionComponent implements OnInit, OnDestroy {
       });
     this.$listSubcription.push($procesarCotizacion);
   }
-
 
   getItem(data: any) {
     data.idcotiza = this.param.data.idcotiza;;
@@ -221,50 +233,32 @@ export class CDatoCotizacionComponent implements OnInit, OnDestroy {
     //         this.lstCotizacionItem.splice(_posAll, 1)
     //       }
     // }
-
-    const _posAll: number = this.lstCotizacionItem.findIndex((x => x.idcotizaitem == data.idcotizaitem))
-    if (_posAll != -1) {
-      this.lstCotizacionItem.splice(_posAll, 1)
-    }
+        if (data.idcotizaitem > 0) {
+            const _posAll: number = this.lstCotizacionItem.findIndex((x => x.idcotizaitem == data.idcotizaitem))
+            if (_posAll != -1) {
+            this.lstCotizacionItem.splice(_posAll, 1)
+            }
+        }else{
+            const _posAll: number = this.lstCotizacionItem.findIndex((x => x.idnvoitem == data.idnvoitem))
+            if (_posAll != -1) {
+            this.lstCotizacionItem.splice(_posAll, 1)
+            }
+        }
   }
 
   destroy() {
     this.refCtz.close();
   }
 
-  obtenerDatosClipboard() {
-    this.serviceUtilitario.obtenerDatosClipboard()
-      .subscribe({
-        next: (data: string[][]) => {
+ReadExcel(event: any, fubauto: any){
+    let file = event.files[0];
+    let s_nombre = file.name.split('.').pop();
 
-          //const data = filas.slice(1);
-          data.forEach(item => {
-            this.lstCotizacionItem.push({
-              idcotiza: 0,
-              idcotizaitem: 0,
-              nomtipoprod: item[0],
-              nommarca: item[1],
-              descripcion: item[2],
-              cantidad: parseInt(item[3]),
-              preciocosto: parseInt(item[4]),
-              preciocostototal: parseInt(item[5])
-            });
-          })
-        },
-        error: (err) => {
-          //console.error('Error: ', err);
-          this.serviceSharedApp.messageToast({
-            severity: 'error',
-            summary: 'Error',
-            detail: mensajesQuestion.msgErrorGenerico
-          });
-        },
-        complete: () => { }
-      });
-  }
-
-  ReadExcel(event:any){
-    let file = event.target.files[0];
+    if (s_nombre != "xlsx") {
+        this.messageService.add({severity: 'info', summary: 'Info', detail: "Archivo Incorrecto..." });
+        fubauto.clear();
+        return;
+    }
 
     let fileReader = new FileReader();
     fileReader.readAsBinaryString(file);
@@ -274,7 +268,12 @@ export class CDatoCotizacionComponent implements OnInit, OnDestroy {
         var sheetNames = workBook.SheetNames;
         this.ExcelData = XLSX.utils.sheet_to_json(workBook.Sheets[sheetNames[0]])
         console.log(this.ExcelData);
-    }
-  }
 
+        this.ExcelData.forEach((item: any) => {
+            this.lstCotizacionItem.push(item)
+        });
+        console.log( 'listaitems...' ,this.lstCotizacionItem);
+    }
+    fubauto.clear();
+  }
 }

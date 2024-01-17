@@ -305,6 +305,7 @@ export interface Cotizacion {
     nrodocumentoadd?: string;
     idusuario?: number;
     items:CotizacionItem[];
+    nomempresa: string;
 }
 
 export interface CotizacionItem{
@@ -315,10 +316,10 @@ export interface CotizacionItem{
     descripcion?: string;
     cantidad?: number;
     codunidad?: string;
-    preciocosto? : number;
+    preciocosto : number;
     descuento?:number;
     margen? :number;
-    precioventa ?:number;
+    precioventa :number;
     indvig ?:boolean;
     iduserreg?:number;
     fecreg ?:Date;
@@ -328,11 +329,13 @@ export interface CotizacionItem{
     idmarca?: number;
     nomprod?: string;
     nommarca?: string;
-    preciocostototal?: number;
-    precioventatotal?: number;
-    preprofit?: number;
+    preciocostototal: number;
+    precioventatotal: number;
+    preprofit: number;
     nomtipoprod?: string;
     nomproveedor?: string;
+    badgeColor?: string;
+    idnvoitem:number;
 }
 
 export interface Marca{
@@ -410,4 +413,9 @@ export interface dashboardIndicadores {
     icono: string,
     overviewChartData:any[],
     overviewChartOptions: any[],
+}
+
+export interface TipoDocumento{
+    iditem: number;
+    valoritem: string;
 }

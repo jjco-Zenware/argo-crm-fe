@@ -14,21 +14,21 @@ export class CBusinessCaseComponent implements OnInit, OnChanges, OnDestroy {
   @Input() IS_codigo: string = '';
   @Output() OB_back = new EventEmitter<boolean>();
   $listSubcription: Subscription[] = [];
-  filteredProd: CotizacionItem[] = [];
+  filteredProd!: CotizacionItem[];
   filteredProdAll: CotizacionItem[] = [];
   selectedProd!: number;
   selectedProdColor: string = "";
   lstCasoNegocio: CasoNegocio[] = [];
   lstSecciones: Secciones[] = [];
-  lstCotizacionItem: any[] = [];
+  lstCotizacionItem: CotizacionItem[] = [];
   cotizacionItemNew!: CotizacionItem;
   headCliente: string = '';
   headDescrip!: string;
   headMoneda!: string;
   headFecha!: string;
-  preVtaUnitario: any;
-  preVtaTotal: any;
-  preProfit: any;
+  preVtaUnitario!: number;
+  preVtaTotal!: number;
+  preProfit!: number;
   titleTabla:string='';
   totalSecciones:number=0;
   titleBusinessCase: string = "";
@@ -37,11 +37,20 @@ export class CBusinessCaseComponent implements OnInit, OnChanges, OnDestroy {
   mensajeSpinner: string = "Cargando...";
 
 
-  headTipoCambio: number = 0;
-  headImporte!: number;
-  headMargen: number = 0;
-  headProfit!: number;
-  headNomCreador!: string;
+    headTipoCambio: number = 0;
+    headImporte!: number;
+    headMargen: number = 0;
+    headProfit!: number;
+    headNomCreador!: string;
+    mostrarPorProducto: boolean = true;
+    mostrarResumen: boolean = false;
+
+    totalPrecioventatotal!: number;
+    totalPreprofit!: number;
+    totalPreciocosto!:  number;
+    totalPreciocostototal!: number;
+    totalPrecioventa!: number;
+
 
   constructor(
     private cdr: ChangeDetectorRef,
@@ -119,10 +128,12 @@ export class CBusinessCaseComponent implements OnInit, OnChanges, OnDestroy {
 
     if (this.lstCotizacionItem.length > 0) {
         this.filteredProd = this.lstCotizacionItem.filter(item => item.idtipoprod === this.selectedProd);
+        this.calcularTotales();
       }
 
     const _totalSecciones =this.lstCotizacionItem.length > 0 ? this.lstCotizacionItem.filter(item => item.idtipoprod === this.selectedProd):[];
     this.titleTabla = this.lstSecciones[0].nomtipoproducto.concat('( ',_totalSecciones.length.toString(),')')
+
   }
 
   cargarCabecera() {
@@ -142,19 +153,127 @@ export class CBusinessCaseComponent implements OnInit, OnChanges, OnDestroy {
   }
 
   itemsFilter(team: any) {
+    console.log('team...', team);
     this.filteredProd = [];
     this.selectedProd = team.idtipoprod;
     this.selectedProdColor = team.badgeColor;
-    this.filteredProd = this.lstCotizacionItem.filter(item => item.idtipoprod === this.selectedProd);
+
+    if (team.idtipoprod == 6) {
+        console.log('this.lstCotizacionItem...', this.lstCotizacionItem);
+        this.mostrarPorProducto = false;
+        this.mostrarResumen = true;
+        this.filteredProd = this.lstCotizacionItem;
+    }
+    else{
+        this.mostrarPorProducto = true;
+        this.mostrarResumen = false;
+        this.filteredProd = this.lstCotizacionItem.filter(item => item.idtipoprod === this.selectedProd);
+    }
+
     this.titleTabla = team.nomtipoproducto.concat('( ',this.filteredProd.length.toString(),')')
+    this.calcularTotales();
+
   }
 
+  calcularTotales() {
+        console.log('this.filteredProd...', this.filteredProd);
+        let totalpreventot = 0;
+        let totalprofit = 0;
+        let totalprecosto = 0;
+        let totalprecostotot = 0;
+        let totalpreve = 0;
+
+        for (let lstCotiza of this.filteredProd) {
+            totalpreventot = totalpreventot + lstCotiza.precioventatotal;
+            totalprofit = totalprofit + lstCotiza.preprofit;
+            totalprecosto = totalprecosto + lstCotiza.preciocosto;
+            totalprecostotot = totalprecostotot + lstCotiza.preciocostototal;
+            totalpreve = totalpreve +lstCotiza.precioventa;
+        }
+
+        this.totalPrecioventatotal = totalpreventot;
+        this.totalPreprofit = totalprofit;
+        this.totalPreciocosto = totalprecosto;
+        this.totalPreciocostototal = totalprecostotot;
+        this.totalPrecioventa = totalpreve;
+    }
+
+    calcularPreciocosto(id: number) {
+        let total = 0;
+
+        if (this.filteredProd) {
+            for (let lstTipiProd of this.filteredProd) {
+                if (lstTipiProd.idtipoprod === id) {
+                    total = total + lstTipiProd.preciocosto;
+                }
+            }
+        }
+
+        return total;
+    }
+
+    calcularPreciocostoTotal(id: number) {
+        let total = 0;
+
+        if (this.filteredProd) {
+            for (let lstTipiProd of this.filteredProd) {
+                if (lstTipiProd.idtipoprod === id) {
+                    total = total + lstTipiProd.preciocostototal;
+                }
+            }
+        }
+
+        return total;
+    }
+
+    calcularPrecioVenta(id: number) {
+        let total = 0;
+
+        if (this.filteredProd) {
+            for (let lstTipiProd of this.filteredProd) {
+                if (lstTipiProd.idtipoprod === id) {
+                    total = total + lstTipiProd.precioventa;
+                }
+            }
+        }
+
+        return total;
+    }
+
+    calcularPrecioVentaTotal(id: number) {
+        let total = 0;
+
+        if (this.filteredProd) {
+            for (let lstTipiProd of this.filteredProd) {
+                if (lstTipiProd.idtipoprod === id) {
+                    total = total + lstTipiProd.precioventatotal;
+                }
+            }
+        }
+
+        return total;
+    }
+
+    calcularProfit(id: number) {
+        let total = 0;
+
+        if (this.filteredProd) {
+            for (let lstTipiProd of this.filteredProd) {
+                if (lstTipiProd.idtipoprod === id) {
+                    total = total + lstTipiProd.preprofit;
+                }
+            }
+        }
+
+        return total;
+    }
+
   calcularMargen(event: any) {
-    this.preVtaUnitario = (event.preciocosto / (1 - (event.margen) / 100)).toFixed(2);
+    this.preVtaUnitario =  parseInt((event.preciocosto / (1 - (event.margen) / 100)).toFixed(2));
 
-    this.preVtaTotal = (event.cantidad * this.preVtaUnitario).toFixed(2);
+    this.preVtaTotal = parseInt((event.cantidad * this.preVtaUnitario).toFixed(2));
 
-    this.preProfit = (this.preVtaTotal - event.preciocostototal).toFixed(2);
+    this.preProfit = parseInt((this.preVtaTotal - event.preciocostototal).toFixed(2));
     let _posicion:number=this.filteredProd.findIndex((x=>x.idcotizaitem == event.idcotizaitem))
 
     this.filteredProd[_posicion].margen = event.margen;
@@ -162,11 +281,17 @@ export class CBusinessCaseComponent implements OnInit, OnChanges, OnDestroy {
     this.filteredProd[_posicion].precioventatotal = this.preVtaTotal;
     this.filteredProd[_posicion].preprofit = this.preProfit;
 
+    console.log('this.filteredProd[_posicion]...', this.filteredProd[_posicion]);
+
+    this.calcularTotales();
+
     let _posAll:number=this.filteredProdAll.findIndex((x=>x.idcotizaitem == event.idcotizaitem))
     if (_posAll != -1){
       this.filteredProdAll.splice(_posAll, 1)
     }
     this.filteredProdAll.push(this.filteredProd[_posicion]);
+
+
   }
 
   async procesarQuoteItem() {

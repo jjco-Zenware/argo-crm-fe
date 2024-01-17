@@ -14,6 +14,10 @@
                     inputStyleClass="w-full cursor-pointer" appendTo="body"></p-calendar>
                 </span>
             </div>
+            <div class="col-6 sm:col-12 lg:col-3 md:col-12">
+                <label for="start" class="font-semibold">N° Referencia</label>
+                <input pInputText type="text" class="mt-1" formControlName="nrodocumentoadd"/>
+            </div>
         </div>
         <div class="flex grid col-12">
             <div class="col-6 sm:col-6 lg:col-6 md:col-6">
@@ -31,47 +35,62 @@
         </div>
     </form>
 </div>
-<div class="p-fluid p-3">
-    <div class="flex align-items-center mt-3 ml-2">
-        <span class="font-semibold text-900 text-lg">Lista de Items</span>
-        <i class="pi pi-plus-circle cursor-pointer text-blue-600" style="margin-left: 20px;" pTooltip="Nueva Item" (click)="getItem([])" tooltipPosition="right" ></i>
-        <!-- <i class="pi pi-paperclip cursor-pointer text-blue-600" style="margin-left: 20px;" pTooltip="Pegar desde Clipboard" (click)="obtenerDatosClipboard()" tooltipPosition="right" ></i> -->
 
-        <!-- <input type="file" (change)="ReadExcel($event)"> -->
 
-    </div>
-    <p-table [value]="lstCotizacionItem" class="ml-2" responsiveLayout="stack" [breakpoint]="'960px'" [tableStyle]="{'min-width': '50rem'}"
-     [scrollable]="true"  styleClass="p-datatable-sm">
-        <ng-template pTemplate="header">
-            <tr>
-                <th class="surface-200">Producto</th>
-                <th class="surface-200">Marca</th>
-                <th class="surface-200">Descripción</th>
-                <th class="surface-200">Cant</th>
-                <th class="surface-200">c/u</th>
-                <th class="surface-200">Total</th>
-                <th class="surface-200"></th>
-            </tr>
-        </ng-template>
-        <ng-template pTemplate="body" let-product>
-            <tr>
-                <td>{{ product.nomtipoprod }}</td>
-                <td>{{ product.nommarca }}</td>
-                <td>{{ product.descripcion }}</td>
-                <td>{{ product.cantidad }}</td>
-                <td>{{ product.preciocosto | number: '0.2'}}</td>
-                <td>{{ product.preciocostototal | number: '0.2'}}</td>
-                <td>
-                    <div class="flex justify-content-end">
-                        <button pButton pRipple icon="pi pi-pencil" pTooltip="Editar Item" tooltipPosition="left" (click)="getItem(product)" class="p-button-text p-button-rounded text-900 text-blue-600"></button>
-                        <button pButton pRipple icon="pi pi-trash" pTooltip="Eliminar Item" tooltipPosition="left" (click)="eliminarItem(product)" class="p-button-text p-button-rounded text-900 text-red-600"></button>
+    <div class="p-fluid p-3 p-card mt-3 mb-1">
+        <p-tabView>
+            <p-tabPanel header="Items">
+
+                    <div class="flex align-items-center mt-3 ml-2">
+                        <span class="font-semibold text-900 text-lg">Lista de Items</span>
+                        <i class="pi pi-plus-circle cursor-pointer text-blue-600" style="margin-left: 20px;" pTooltip="Nueva Item" (click)="getItem([])" tooltipPosition="right" ></i>
+                        <p-fileUpload #fubauto name="files[]" mode="basic" [customUpload]="true"
+                                        (uploadHandler)="ReadExcel($event, fubauto)" [auto]="true"
+                                        chooseIcon="pi pi-file-excel" class="text-sm ml-3" pTooltip="Agregar Archivo Excel">
+                                    </p-fileUpload>
 
                     </div>
-                </td>
-            </tr>
-        </ng-template>
-    </p-table>
-</div>
+                    <p-table [value]="lstCotizacionItem" class="ml-2" responsiveLayout="stack" [breakpoint]="'960px'" [tableStyle]="{'min-width': '50rem'}"
+                    [scrollable]="true"  styleClass="p-datatable-sm">
+                        <ng-template pTemplate="header">
+                            <tr>
+                                <th class="surface-200">Producto</th>
+                                <th class="surface-200">Marca</th>
+                                <th class="surface-200">Descripción</th>
+                                <th class="surface-200">Cant</th>
+                                <th class="surface-200">c/u</th>
+                                <th class="surface-200">Total</th>
+                                <th class="surface-200"></th>
+                            </tr>
+                        </ng-template>
+                        <ng-template pTemplate="body" let-product>
+                            <tr>
+                                <td>{{ product.nomtipoprod }}</td>
+                                <td>{{ product.nommarca }}</td>
+                                <td>{{ product.descripcion }}</td>
+                                <td>{{ product.cantidad }}</td>
+                                <td>{{ product.preciocosto | number: '0.2'}}</td>
+                                <td>{{ product.preciocostototal | number: '0.2'}}</td>
+                                <td>
+                                    <div class="flex justify-content-end">
+                                        <button pButton pRipple icon="pi pi-pencil" pTooltip="Editar Item" tooltipPosition="left" (click)="getItem(product)" class="p-button-text p-button-rounded text-900 text-blue-600"></button>
+                                        <button pButton pRipple icon="pi pi-trash" pTooltip="Eliminar Item" tooltipPosition="left" (click)="eliminarItem(product)" class="p-button-text p-button-rounded text-900 text-red-600"></button>
+
+                                    </div>
+                                </td>
+                            </tr>
+                        </ng-template>
+                    </p-table>
+
+            </p-tabPanel>
+
+            <p-tabPanel header="Documentos" [disabled]=visibleDocument>
+                <app-c-listado-file [I_CodCotiza] = idCotiza [I_Quote] = i_valor/>
+            </p-tabPanel>
+        </p-tabView>
+    </div>
+
+
 <div class="flex justify-content-end flex-wrap p-dialog-footer">
     <div class="flex">
         <button pButton icon="pi pi-save" label="Grabar" (click)="grabarCotizacion()" class="p-button-primary"></button>
