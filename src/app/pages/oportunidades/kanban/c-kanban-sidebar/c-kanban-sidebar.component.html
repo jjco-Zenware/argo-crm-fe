@@ -38,24 +38,37 @@
                          [ngModelOptions]="{standalone: true}" optionValue="idcliente" (onChange)="getContactos($event.value)" [disabled]="disabledCli"></p-dropdown>
                     </span>
                 </div>
-                <div class="col field px-5 -mb-3 grid justify-content-between ">
+                <div class="col-12 field px-5 -mb-3 grid justify-content-between ">
 
-                    <div class="px-3 field flex gap-3">
+                    <div class="px-3 field flex gap-3 col-12">
                         <div>
                             <label for="start" class="block text-900 font-semibold">Moneda</label>
                             <div class="mt-1 w-full">
                                 <p-dropdown [options]="Monedas" [(ngModel)]="formValue.idmoneda" optionLabel="simbmoneda"
-                                [ngModelOptions]="{standalone: true}" optionValue="idmoneda" ></p-dropdown>
+                                [ngModelOptions]="{standalone: true}" optionValue="idmoneda" (onChange)="cambioDolares($event.value)" ></p-dropdown>
                             </div>
                         </div>
                         <div class="flex-1">
                             <label for="start" class="block text-900 font-semibold ">Monto</label>
-                            <p-inputNumber class="mt-1" [(ngModel)]="formValue.monto" locale="es-PE" mode="decimal" [minFractionDigits]="2" name="monto"></p-inputNumber>
+                            <p-inputNumber class="mt-1" [(ngModel)]="formValue.monto" locale="es-PE" mode="decimal" [minFractionDigits]="2" name="monto"
+                            (onInput)="calcularDolaresM($event)" ></p-inputNumber>
                         </div>
                         <div class="flex-1">
-                            <label for="start" class="block text-900 font-semibold ">Tipo de Cambio </label>
-                            <p-inputNumber class="mt-1" [(ngModel)]="formValue.tipocambio" locale="es-PE" mode="decimal" [minFractionDigits]="2" name="tipocambio"></p-inputNumber>
+                            <label for="start" class="block text-900 font-semibold ">TC </label>
+                            <span class="p-fluid">
+                                <p-inputNumber class="mt-1" [(ngModel)]="formValue.tipocambio" locale="es-PE" mode="decimal" [minFractionDigits]="2" name="tipocambio"
+                                (onInput)="calcularDolaresT($event)" ></p-inputNumber>
+                            </span>
+
                         </div>
+                        <div class="flex-1" *ngIf="formValue.idmoneda === 1">
+                            <label for="start" class="block text-900 font-semibold ">Monto Dolares </label>
+
+                                <p-inputNumber [readonly]="true" class="mt-1" [(ngModel)]="formValue.montodolar" locale="es-PE" mode="decimal" [minFractionDigits]="2"
+                                name="montodolar"></p-inputNumber>
+
+                        </div>
+                        <div class="flex-1" *ngIf="formValue.idmoneda !== 1"></div>
                     </div>
 
                 </div>
@@ -79,7 +92,8 @@
                         <span class="p-input-icon-left w-full" style="height: 3.5rem;">
                             <i class="pi pi-clock z-1" style="left: 1.5rem;"></i>
                             <p-calendar name="startDate" [appendTo]="sidebar" dataType="string" dateFormat="dd/mm/yy" [showTime]="false" [showIcon]="true" [required]="true" inputId="start"
-                            inputStyleClass="w-full pl-7 cursor-pointer" styleClass="w-full" [inputStyle]="{'height':'3.5rem'}" [(ngModel)]="formValue.startDate"></p-calendar>
+                            inputStyleClass="w-full pl-7 cursor-pointer" styleClass="w-full" [inputStyle]="{'height':'3.5rem'}" [(ngModel)]="formValue.startDate"
+                            [maxDate]="maxDateValue" (onSelect)="setFechaMin($event)"></p-calendar>
                         </span>
                     </div>
                     <div class="flex flex-column field w-full">
@@ -87,7 +101,8 @@
                         <span class="p-input-icon-left w-full" style="height: 3.5rem;">
                             <i class="pi pi-clock z-1" style="left: 1.5rem;"></i>
                             <p-calendar name="endDate" [appendTo]="sidebar" dateFormat="dd/mm/yy" [showTime]="false" [showIcon]="true" [required]="true" inputId="due"
-                            inputStyleClass="w-full pl-7 cursor-pointer" styleClass="w-full" [inputStyle]="{'height':'3.5rem'}" [(ngModel)]="formValue.dueDate"></p-calendar>
+                            inputStyleClass="w-full pl-7 cursor-pointer" styleClass="w-full" [inputStyle]="{'height':'3.5rem'}" [(ngModel)]="formValue.dueDate"
+                            [minDate]="minDateValue" (onSelect)="setFechaMax($event)"></p-calendar>
                         </span>
                     </div>
                 </div>
@@ -265,7 +280,7 @@
                 </div>
             </div>
             <div class="flex w-full justify-content-end border-top-1 surface-border py-5 px-5 gap-3">
-                <button pButton pRipple type="button" icon="pi pi-paperclip" class="p-button-outlined p-button-secondary surface-border text-900 w-3rem h-3rem"></button>
+                <!-- <button pButton pRipple type="button" icon="pi pi-paperclip" class="p-button-outlined p-button-secondary surface-border text-900 w-3rem h-3rem"></button> -->
                 <button pButton pRipple type="button" icon="pi pi-trash" class="p-button-outlined p-button-secondary surface-border text-900 w-3rem h-3rem" (click)="eliminarCard($event)"></button>
                 <button pButton pRipple type="submit" [loading]="isLoading" icon="pi pi-save" label="Grabar" class="p-button-primary h-3rem"></button>
             </div>

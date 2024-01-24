@@ -7,39 +7,37 @@
             <div class="flex flex-column justify-content-between gap-1">
                 <span class="font-bold text-900">Reuniones</span>
                 <span class="text-color-secondary text-sm"><span class="font-bold text-900">{{totalReunion}}</span>
-                    Eventos del día</span>
+                    Eventos</span>
             </div>
         </div>
         <div class="flex gap-3">
             <button pButton pRipple type="button" icon="pi pi-plus" class="p-button-outlined" (click)="crearReunion()"></button>
         </div>
     </div>
-    <div *ngFor="let item of dailyReunion" class="flex justify-content-between p-3 surface-card text-color-secondary border-round-md mx-4 hover:surface-card hover:shadow-2">
-        <div class="flex gap-3 ">
-            <div>
-                <i class="pi pi-video text-primary text-2xl"></i>
-            </div>
-            <div class="flex flex-column gap-2 md:col-12">
-                <span class="font-medium text-1xl">{{item.titulo }}</span>
-                <div class="flex gap-2 align-items-center">
-                    <span class="flex align-items-center font-medium gap-1 text-color-secondary text-xs">
-                        <i class="pi pi-calendar"></i> {{item.fechaini | date: "dd/MM/yyyy"}}</span>
-                    <span class="flex align-items-center font-medium gap-1 text-color-secondary text-xs">
-                        <i class="pi pi-clock"></i> {{item.horaini}}</span>
 
-                    <span class="font-bold text-primary"> <i class="pi pi-arrow-right"></i> </span>
+    <div class="flex flex-column gap-2 overflow-auto -mb-4 w-full h-full">
+        <div *ngFor="let item of dailyReunion"
+        class="flex justify-content-between p-3 border-round-md mx-4 hover:surface-card hover:shadow-2 bg-blue-50 border-1 surface-border">
 
-                    <span class="flex align-items-center font-medium gap-1 text-color-secondary text-xs">
-                        <i class="pi pi-calendar"></i>  {{item.fechafin | date: "dd/MM/yyyy"}} </span>
-                    <span class="flex align-items-center font-medium gap-1 text-color-secondary text-xs">
-                        <i class="pi pi-clock"></i> {{item.horafin}}</span>
+                <div>
+                    <i class="pi pi-video text-primary text-2xl"></i>
                 </div>
-            </div>
+                <div class="flex flex-column gap-2 md:col-12">
+                    <span class="font-medium text-1xl">{{item.titulo }}</span>
+                    <div class="flex gap-2 align-items-center">
+                        <span class="flex align-items-center font-medium gap-1 text-color-secondary text-xs">
+                            <i class="pi pi-calendar"></i> {{item.fechaini | date: "dd/MM/yyyy"}}</span>
+                        <span class="flex align-items-center font-medium gap-1 text-color-secondary text-xs">
+                            <i class="pi pi-clock"></i> {{item.horaini}}</span>
+
+                        <span class="font-bold text-primary"> <i class="pi pi-arrow-right"></i> </span>
+
+                        <span class="flex align-items-center font-medium gap-1 text-color-secondary text-xs">
+                            <i class="pi pi-calendar"></i>  {{item.fechafin | date: "dd/MM/yyyy"}} </span>
+                        <span class="flex align-items-center font-medium gap-1 text-color-secondary text-xs">
+                            <i class="pi pi-clock"></i> {{item.horafin}}</span>
+                    </div>
+                </div>
         </div>
-        <!-- <div class="flex gap-3">
-            <div class="flex align-items-center">
-                <i class="pi pi-ellipsis-h text-color-secondary"></i>
-            </div>
-        </div> -->
     </div>
 </div>

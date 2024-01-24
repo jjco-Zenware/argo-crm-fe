@@ -1,5 +1,5 @@
-<div class="card md:w-25rem overflow-hidden">
-    <div class="flex justify-content-center align-items-center w-full h-3rem border-round border-1 surface-border bg-blue-50">
+<div class="card md:w-25rem " style="height: 700px; overflow: auto">
+    <div class="flex justify-content-center align-items-center w-full h-3rem border-round border-1 surface-border bg-blue-50 ">
         <span class="custom-marker shadow-2" [style.backgroundColor]="list.bgcolor">
             <i [ngClass]="list.bgicon"></i>
         </span>
@@ -11,10 +11,12 @@
     </div>
     <div [id]="list.listId" class="flex flex-column gap-5 overflow-y-auto  mt-4 scrollable kanban-list" cdkDropList (cdkDropListDropped)="dropCard($event)"
         (cdkDropListEntered)="insertHeight($event)" (cdkDropListExited)="removeHeight($event)" [cdkDropListData]="list.cards" [cdkDropListConnectedTo]="listIds"
-         #listEl style="min-height:2rem">
+            #listEl style="min-height:2rem">
         <c-kanban-card *ngFor="let card of list.cards" [card]="card" [listId]="list.listId" (click)="onCardClick($event, card)" cdkDrag cdkDragHandle [cdkDragDisabled]="isMobileDevice"></c-kanban-card>
     </div>
 </div>
+
+
 
 <app-c-progress-spinner *ngIf="blockedDocument" [IS_mensaje]="mensajeSpinner"></app-c-progress-spinner>
 <!-- <p-toast></p-toast> -->

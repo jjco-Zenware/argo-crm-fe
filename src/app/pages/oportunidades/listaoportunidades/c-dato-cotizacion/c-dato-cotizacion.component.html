@@ -42,7 +42,7 @@
             <p-tabPanel header="Items">
 
                     <div class="flex align-items-center mt-3 ml-2">
-                        <span class="font-semibold text-900 text-lg">Lista de Items</span>
+                        <!-- <span class="font-semibold text-900 text-lg">Lista de Items</span> -->
                         <i class="pi pi-plus-circle cursor-pointer text-blue-600" style="margin-left: 20px;" pTooltip="Nueva Item" (click)="getItem([])" tooltipPosition="right" ></i>
                         <p-fileUpload #fubauto name="files[]" mode="basic" [customUpload]="true"
                                         (uploadHandler)="ReadExcel($event, fubauto)" [auto]="true"

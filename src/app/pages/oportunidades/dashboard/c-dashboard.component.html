@@ -16,13 +16,13 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="flex flex-column gap-2 mt-6 md:mt-0 px-2">
-                            <span class="text-lg font-semibold text-600">Estadisticas del mes Actual</span>
+                        <div class="flex flex-column gap-2 md:mt-0 px-2">
+                            <span class="text-lg font-semibold text-600">Estadisticas del Mes</span>
                         </div>
                     </div>
                 </div>
             </div>
-            <app-c-estadistica />
+            <app-c-estadistica/>
             <div class="col-12">
                 <div class="flex justify-content-between align-items-center">
                     <div class="p-2 h-full w-full flex flex-column justify-content-between">
@@ -30,15 +30,14 @@
                             <span class="text-lg font-semibold text-600">Espacio de Trabajo</span>
                         </div>
                         <div class="grid">
-                            <div class="col-12 md:col-4">
+                            <div class="col-12 md:col-4" style="height: 500px; overflow: auto">
                                 <app-c-meta />
                             </div>
-                            <div class="col-12 md:col-4">
+                            <div class="col-12 md:col-4" style="height: 500px; overflow: auto">
                                 <!-- <app-c-tarea-dia [tareasDias]="tareasDias"/> -->
                                 <app-c-tarea-dia/>
-
                             </div>
-                            <div class="col-12 md:col-4">
+                            <div class="col-12 md:col-4" style="height: 500px; overflow: auto">
                                 <app-c-reunion />
                             </div>
                         </div>

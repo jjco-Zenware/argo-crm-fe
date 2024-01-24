@@ -11,31 +11,32 @@ import { SharedAppService } from '@sharedAppService';
   styleUrls: ['./c-business-case.component.scss'],
 })
 export class CBusinessCaseComponent implements OnInit, OnChanges, OnDestroy {
-  @Input() IS_codigo: string = '';
-  @Output() OB_back = new EventEmitter<boolean>();
-  $listSubcription: Subscription[] = [];
-  filteredProd!: CotizacionItem[];
-  filteredProdAll: CotizacionItem[] = [];
-  selectedProd!: number;
-  selectedProdColor: string = "";
-  lstCasoNegocio: CasoNegocio[] = [];
-  lstSecciones: Secciones[] = [];
-  lstCotizacionItem: CotizacionItem[] = [];
-  cotizacionItemNew!: CotizacionItem;
-  headCliente: string = '';
-  headDescrip!: string;
-  headMoneda!: string;
-  headFecha!: string;
-  preVtaUnitario!: number;
-  preVtaTotal!: number;
-  preProfit!: number;
-  titleTabla:string='';
-  totalSecciones:number=0;
-  titleBusinessCase: string = "";
+    @Input() IS_codigo: string = '';
+    @Output() OB_back = new EventEmitter<boolean>();
+    $listSubcription: Subscription[] = [];
+    filteredProd!: CotizacionItem[];
+    filteredProdAll: CotizacionItem[] = [];
+    selectedProd!: number;
+    selectedProdColor: string = "";
+    lstCasoNegocio: CasoNegocio[] = [];
+    lstSecciones: Secciones[] = [];
+    lstCotizacionItem: CotizacionItem[] = [];
+    cotizacionItemNew!: CotizacionItem;
+    headCliente: string = '';
+    headDescrip!: string;
+    headMoneda!: string;
+    headFecha!: string;
+    preVtaUnitario!: number;
+    preVtaTotal!: number;
+    preProfit!: number;
+    titleTabla:string='';
+    totalSecciones:number=0;
+    titleBusinessCase: string = "";
 
-  blockedDocument: boolean = false;
-  mensajeSpinner: string = "Cargando...";
+    blockedDocument: boolean = false;
+    mensajeSpinner: string = "Cargando...";
 
+    codestadoBC: boolean = true;
 
     headTipoCambio: number = 0;
     headImporte!: number;
@@ -127,12 +128,17 @@ export class CBusinessCaseComponent implements OnInit, OnChanges, OnDestroy {
     }
 
     if (this.lstCotizacionItem.length > 0) {
-        this.filteredProd = this.lstCotizacionItem.filter(item => item.idtipoprod === this.selectedProd);
+        console.log('this.lstCotizacionItem', this.lstCotizacionItem);
+        this.mostrarPorProducto = false;
+        this.mostrarResumen = true;
+        //this.filteredProd = this.lstCotizacionItem.filter(item => item.idtipoprod === this.selectedProd);
+        this.filteredProd = this.lstCotizacionItem;
+        //this.titleTabla = team.nomtipoproducto.concat('( ',this.filteredProd.length.toString(),')')
         this.calcularTotales();
       }
 
-    const _totalSecciones =this.lstCotizacionItem.length > 0 ? this.lstCotizacionItem.filter(item => item.idtipoprod === this.selectedProd):[];
-    this.titleTabla = this.lstSecciones[0].nomtipoproducto.concat('( ',_totalSecciones.length.toString(),')')
+    //const _totalSecciones =this.lstCotizacionItem.length > 0 ? this.lstCotizacionItem.filter(item => item.idtipoprod === this.selectedProd):[];
+    this.titleTabla = this.lstSecciones[0].nomtipoproducto.concat('( ',this.filteredProd.length.toString(),')')
 
   }
 
@@ -158,7 +164,7 @@ export class CBusinessCaseComponent implements OnInit, OnChanges, OnDestroy {
     this.selectedProd = team.idtipoprod;
     this.selectedProdColor = team.badgeColor;
 
-    if (team.idtipoprod == 6) {
+    if (team.idtipoprod == 0) {
         console.log('this.lstCotizacionItem...', this.lstCotizacionItem);
         this.mostrarPorProducto = false;
         this.mostrarResumen = true;
@@ -170,7 +176,23 @@ export class CBusinessCaseComponent implements OnInit, OnChanges, OnDestroy {
         this.filteredProd = this.lstCotizacionItem.filter(item => item.idtipoprod === this.selectedProd);
     }
 
+    // this.mostrarPorProducto = true;
+    //     this.mostrarResumen = false;
+    //     this.filteredProd = this.lstCotizacionItem.filter(item => item.idtipoprod === this.selectedProd);
+
     this.titleTabla = team.nomtipoproducto.concat('( ',this.filteredProd.length.toString(),')')
+    this.calcularTotales();
+
+  }
+
+  verResumen() {
+    this.mostrarPorProducto = false;
+    this.mostrarResumen = true;
+    this.filteredProd = this.lstCotizacionItem;
+    this.selectedProdColor = "bg-primary-900";
+    let titulo="Resumen Business Case";
+
+    this.titleTabla = titulo.concat('( ',this.filteredProd.length.toString(),')')
     this.calcularTotales();
 
   }

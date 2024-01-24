@@ -252,7 +252,7 @@ export class UtilitariosService {
       this.clipboardData = this.formatearData(data);
       return this.clipboardData;
     });
-  } 
+  }
 
   private formatearData(data: string): string[][] {
     const filas = data.split('\n');
@@ -262,9 +262,19 @@ export class UtilitariosService {
     });
     return resultado;
   }
-  
+
   private errorClipboard(error: any) {
     return throwError(error);
   }
+
+  formatFecha(fecha: string) {
+    let mes = fecha.substring(3,5);
+    let dia = fecha.substring(0,2);
+    let anio = fecha.substring(6,10);
+
+    let _fecha = anio+'/'+mes+'/'+dia;
+    return _fecha;
+  }
+
 
 }

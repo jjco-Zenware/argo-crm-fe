@@ -1,11 +1,11 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { Reunion, Assignees, Hora, Integrante } from '@interfaces';
+import {  Assignees, Hora, Integrante } from '@interfaces';
 import { SharedAppService } from '@sharedAppService';
 import { Subscription } from 'rxjs';
 import { UtilitariosService } from 'src/app/services/utilitarios.service';
 import { DashboardService } from '../dashboard.service';
 import { DynamicDialogConfig, DynamicDialogRef } from 'primeng/dynamicdialog';
-import { mensajesSpinner, respuestaProceso } from '@constantes';
+import { constantesLocalStorage, mensajesSpinner, respuestaProceso } from '@constantes';
 
 @Component({
   selector: 'app-c-dato-reunion',
@@ -13,6 +13,9 @@ import { mensajesSpinner, respuestaProceso } from '@constantes';
   styleUrls: ['./c-dato-reunion.component.scss']
 })
 export class CDatoReunionComponent implements OnInit, OnDestroy {
+
+
+
   $listSubcription: Subscription[] = [];
   data: any;
   blockedDocument: boolean = false;
@@ -32,6 +35,7 @@ export class CDatoReunionComponent implements OnInit, OnDestroy {
   horaFinal!: string;
   integrantes: Integrante[] = [];
   errorMensaje: string = '';
+
 
   constructor(
     private serviceDashboard: DashboardService,
@@ -137,20 +141,19 @@ export class CDatoReunionComponent implements OnInit, OnDestroy {
     }
 
     const rpta = await this.serviceSharedApp.confirmDialog({message: '¿Desea crear la reunion?'});
-  
-    if (!rpta) return;
 
+    if (!rpta) return;
     this.setSpinner(true);
     this.mensajeSpinner = mensajesSpinner.msjGuardar;
 
     const objeto = {
       idreunion: 0,
-      idorganizador: 1,
+      idorganizador: constantesLocalStorage.idusuario,
       titulo: this.titulo,
       descripcion: this.descripcion,
-      s_fechaini: this.fechaIni,
+      s_fechaini: this.utilitariosService.formatFecha(this.fechaIni),
       s_horaini: this.horaInicio,
-      s_fechafin: this.fechaFin,
+      s_fechafin: this.utilitariosService.formatFecha(this.fechaFin),
       s_horafin: this.horaFinal,
       integrantes: this.integrantes,
       indvig: true,
@@ -161,7 +164,7 @@ export class CDatoReunionComponent implements OnInit, OnDestroy {
     const $prcReunion = this.serviceDashboard.prcReunion(objeto).subscribe({
       next: (rpta: any) => {
         this.setSpinner(false);
-        this.serviceSharedApp.messageToast({ 
+        this.serviceSharedApp.messageToast({
           severity: rpta.procesoSwitch == respuestaProceso.ConExito ? 'success' : 'error',
           summary:rpta.procesoSwitch == respuestaProceso.ConExito ? 'Exito' : 'Info',
           detail: rpta.mensaje
