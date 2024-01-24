@@ -9,6 +9,8 @@ import { ActivatedRoute } from '@angular/router';
 })
 
 export class CDashboardComponent implements OnInit {
+
+
     //tareasDias:any;
     nomUsuario!: string;
 

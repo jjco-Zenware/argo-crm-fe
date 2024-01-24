@@ -41,8 +41,9 @@ export class ClistaOporComponent implements OnInit, OnDestroy {
     visOportunidad: boolean = true;
     visBussines: boolean = false;
     visQuote: boolean = false;
-    codigoBC:string = '';
+    //codigoBC:string = '';
     dataCT:any;
+    dataBC:any;
     events: any;
     selectedProdColor: string = "#27ECCB";
 
@@ -60,6 +61,7 @@ export class ClistaOporComponent implements OnInit, OnDestroy {
     servisible: boolean = false;
     capvisible: boolean = false;
     otrvisible: boolean = false;
+    codigoBC: string = '';
 
     constructor(
         private serviceSharedApp: SharedAppService,
@@ -229,7 +231,12 @@ export class ClistaOporComponent implements OnInit, OnDestroy {
         this.visOportunidad = false;
         this.visQuote =  false;
         this.visBussines = true;
+
         this.codigoBC = data.id;
+        //this.codestadoBC = true;
+
+        // const {id, indestado_qu} = data;
+        // this.dataBC = {id, indestado_qu};
     }
 
     quote(data: KanbanCard) {

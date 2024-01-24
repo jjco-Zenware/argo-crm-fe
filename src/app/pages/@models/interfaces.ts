@@ -85,7 +85,7 @@ export interface KanbanCard {
     priority?: object;
     attachments?: number;
     taskList: TaskList;
-    monto?: number;
+    monto: number;
     idlista?: number;
     razonsocial?: string;
     simbmoneda?: string;
@@ -99,10 +99,15 @@ export interface KanbanCard {
     acciones?: Acciones[]|undefined;
     bgcolor?: string;
     bgicon?: string;
-    tipocambio?: number;
+    tipocambio: number;
     nomcreador?: string;
     tipoproducto?: undefined;
     nommoneda?: string;
+    indestado_qu?: boolean;
+    indestado_bc?: boolean;
+    nomestado_qu?: string;
+    nomestado_bc?: string;
+    montodolar?: number;
 }
 
 export interface KanbanList {
@@ -391,6 +396,8 @@ export interface DailyTask {
     idtarea: number;
     estado: boolean;
     text: string;
+    idoportunidad: number;
+    fechafin: string;
 }
 
 export interface Hora {

@@ -5,6 +5,7 @@ import { DashboardService } from '../dashboard.service';
 import { SharedAppService } from '@sharedAppService';
 import { DialogService} from 'primeng/dynamicdialog';
 import { CDatoReunionComponent } from '../c-dato-reunion/c-dato-reunion.component';
+import { constantesLocalStorage } from '@constantes';
 
 @Component({
   selector: 'app-c-reunion',
@@ -17,7 +18,7 @@ export class CReunionComponent implements OnInit, OnDestroy {
   totalReunion: number = 0;
 
   constructor(
-    private serviceDashboard: DashboardService, 
+    private serviceDashboard: DashboardService,
     private serviceSharedApp: SharedAppService,
     public dialogService: DialogService) { }
 
@@ -32,7 +33,7 @@ export class CReunionComponent implements OnInit, OnDestroy {
   }
 
   listarReunion() {
-    const $listarReunion = this.serviceDashboard.listarReunion(1).subscribe({
+    const $listarReunion = this.serviceDashboard.listarReunion(constantesLocalStorage.idusuario).subscribe({
       next: (rpta: any) => {
         this.dailyReunion = rpta
         this.totalReunion = this.dailyReunion.length;
@@ -50,6 +51,7 @@ export class CReunionComponent implements OnInit, OnDestroy {
       data: { },
       header: 'Reuniones',
       width: '40%',
+      styleClass: 'testDialog',
       //height: '38%',
       closeOnEscape: false,
       closable: true,
@@ -57,7 +59,7 @@ export class CReunionComponent implements OnInit, OnDestroy {
     ref.onClose.subscribe(() => {
       this.listarReunion();
     });
-    
+
   }
 
   /*async signIn() {

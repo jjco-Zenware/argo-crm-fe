@@ -4,6 +4,7 @@ import { DailyTask } from '@interfaces';
 import { Subscription } from 'rxjs';
 import { DashboardService } from '../dashboard.service';
 import { SharedAppService } from '@sharedAppService';
+import { UtilitariosService } from 'src/app/services/utilitarios.service';
 
 @Component({
   selector: 'app-c-tarea-dia',
@@ -17,7 +18,9 @@ export class CTareaDiaComponent implements OnDestroy {
   completeTask: number = 0;
   dailyTasks: DailyTask[] = [];
 
-  constructor(private serviceDashboard: DashboardService, private serviceSharedApp: SharedAppService) {
+  constructor(private serviceDashboard: DashboardService,
+    private utilitariosService: UtilitariosService,
+    private serviceSharedApp: SharedAppService) {
     this.listaTareasDia();
   }
 
@@ -37,15 +40,16 @@ export class CTareaDiaComponent implements OnDestroy {
 
   listaTareasDia() {
     const objeto = {
-        idusuario: constantesLocalStorage.idusuario
+        idusuario: constantesLocalStorage.idusuario,
+        fechaini: this.utilitariosService.obtenerFechaInicioMes(),
+        fechafin: this.utilitariosService.obtenerFechaFinMes()
       }
 
     const $listaTareasDia = this.serviceDashboard.listaTareasDia(objeto).subscribe({
       next: (rpta: any) => {
-        console.log('listaTareasDia...',rpta);
+        //console.log('listaTareasDia...',rpta);
         this.dailyTasks = rpta;
        this.getTareasDia(this.dailyTasks);
-        //this.totalReunion = this.dailyReunion.length;
       },
       error: (err) => {
         this.serviceSharedApp.messageToast();
