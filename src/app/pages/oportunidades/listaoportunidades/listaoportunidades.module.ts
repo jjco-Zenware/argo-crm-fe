@@ -21,6 +21,7 @@ import { DynamicDialogRef, DynamicDialogConfig } from 'primeng/dynamicdialog';
 import { CDatoCotizacionComponent } from './c-dato-cotizacion/c-dato-cotizacion.component';
 import { CItemCotizacionComponent } from './c-item-cotizacion/c-item-cotizacion.component';
 import { ListaKanbanService } from '../../configuracion/kanbanestados/service/listakanban.service';
+import { KanbanService } from '../kanban/service/kanban.service';
 
 @NgModule({
   imports: [
@@ -44,6 +45,6 @@ import { ListaKanbanService } from '../../configuracion/kanbanestados/service/li
     CItemCotizacionComponent
   ],
   providers: [SharedAppService, OportunidadService, MantenimientoService, DynamicDialogRef,
-    DynamicDialogConfig,ListaKanbanService]
+    DynamicDialogConfig,ListaKanbanService, KanbanService]
 })
 export class ListaoportunidadesModule { }

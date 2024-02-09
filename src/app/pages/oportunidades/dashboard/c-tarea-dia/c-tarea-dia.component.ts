@@ -47,7 +47,7 @@ export class CTareaDiaComponent implements OnDestroy {
 
     const $listaTareasDia = this.serviceDashboard.listaTareasDia(objeto).subscribe({
       next: (rpta: any) => {
-        //console.log('listaTareasDia...',rpta);
+        console.log('listaTareasDia...',rpta);
         this.dailyTasks = rpta;
        this.getTareasDia(this.dailyTasks);
       },

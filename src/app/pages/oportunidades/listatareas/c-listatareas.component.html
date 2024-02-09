@@ -11,13 +11,13 @@
             <div class="field col-12 md:col-2">
                 <label htmlFor="fechaInicio" class="font-semibold">Desde</label>
                 <p-calendar dateFormat="dd/mm/yy" [showIcon]="true" inputId="fechaInicio" formControlName="fechaini"
-                    [readonlyInput]="true">
+                    [readonlyInput]="true" appendTo="body">
                 </p-calendar>
             </div>
             <div class="field col-12 md:col-2">
                 <label htmlFor="fechaFin" class="font-semibold">Hasta</label>
                 <p-calendar dateFormat="dd/mm/yy" [showIcon]="true" inputId="fechaFin" formControlName="fechafin"
-                    [readonlyInput]="true"></p-calendar>
+                    [readonlyInput]="true" appendTo="body"></p-calendar>
             </div>
             <div class="field col-12 md:col-2">
                 <button pButton type="button" label="Buscar" (click)="getBuscar()" [loading]="btnBuscar"
