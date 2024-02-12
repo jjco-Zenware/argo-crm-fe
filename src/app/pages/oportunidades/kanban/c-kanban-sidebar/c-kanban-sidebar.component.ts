@@ -75,6 +75,7 @@ export class CKanbanSidebarComponent implements OnDestroy {
     isLoading: boolean = false;
     minDateValue!: Date;
     maxDateValue!: Date;
+    etiquetaMonto: string = "";
 
     dropdownItemsTipPer = [
         { name: 'Jurídica', code: 'J' },
@@ -122,7 +123,8 @@ export class CKanbanSidebarComponent implements OnDestroy {
                 }
 
                 this.formValue = { ...data };
-                if(data.id == '0'){this.addTaskDefault();}
+                if(data.id == '0'){this.addTaskDefault();}else{
+                    this.cambioDolares(data.idmoneda);}
                 console.log('this.formValue...', this.formValue );
             }
         );
@@ -881,8 +883,17 @@ export class CKanbanSidebarComponent implements OnDestroy {
 
     cambioDolares(id: any) {
        console.log('cambioDolares', id);
-       if (this.formValue.monto > 0 && this.formValue.tipocambio > 0 ) {
-        this.formValue.montodolar = this.formValue.monto * this.formValue.tipocambio;
+       if (id == 1) {
+        this.etiquetaMonto="Monto Dolares";
+        if (this.formValue.monto > 0 && this.formValue.tipocambio > 0 ) {
+            this.formValue.montodolar = this.formValue.monto / this.formValue.tipocambio;
+           }
+       }
+       if (id == 2) {
+        this.etiquetaMonto="Monto Soles";
+        if (this.formValue.monto > 0 && this.formValue.tipocambio > 0 ) {
+            this.formValue.montodolar = this.formValue.monto * this.formValue.tipocambio;
+           }
        }
     }
 

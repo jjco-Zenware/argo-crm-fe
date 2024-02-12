@@ -2,7 +2,7 @@ import { WorkBook } from './../../../../../../node_modules/xlsx/types/index.d';
 import * as  XLSX  from 'xlsx';
 import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { constantesLocalStorage, mensajesSpinner } from '@constantes';
+import { constantesLocalStorage, mensajesQuestion, mensajesSpinner } from '@constantes';
 import { Cliente, CotizacionItem, Moneda, TipoDocumento } from '@interfaces';
 import { SharedAppService } from '@sharedAppService';
 import { DynamicDialogRef, DynamicDialogConfig, DialogService } from 'primeng/dynamicdialog';
@@ -12,6 +12,7 @@ import { UtilitariosService } from 'src/app/services/utilitarios.service';
 import { OportunidadService } from '../service/oportunidad.service';
 import { CItemCotizacionComponent } from '../c-item-cotizacion/c-item-cotizacion.component';
 import { MessageService } from 'primeng/api';
+import { KanbanService } from '../../kanban/service/kanban.service';
 
 
 @Component({
@@ -37,6 +38,26 @@ export class CDatoCotizacionComponent implements OnInit, OnDestroy {
   ExcelData: any;
   i_valor: number = 2;
   visibleDocument: boolean = true;
+  registerFormCliente: any = FormGroup;
+  proveedorVisible: boolean = false;
+    personaNatural: boolean = false;
+    submitted = false;
+    headerTitle: string = '';
+
+    dropdownItemsTipPer = [
+        { name: 'Jurídica', code: 'J' },
+        { name: 'Natural', code: 'N' }
+    ];
+
+    dropdownItemsNac = [
+        { name: 'Extranjero', code: '0' },
+        { name: 'Nacional', code: '1' }
+    ];
+
+    dropdownItemsTipNro = [
+        { name: 'RUC', code: 'RUC' },
+        { name: 'DNI', code: 'DNI' }
+    ];
 
   constructor(
     private cdr: ChangeDetectorRef,
@@ -49,6 +70,7 @@ export class CDatoCotizacionComponent implements OnInit, OnDestroy {
     private serviceUtilitario: UtilitariosService,
     private serviceMantenimiento: MantenimientoService,
     private messageService: MessageService,
+    private kanbanService: KanbanService
   ) { }
 
   setSpinner(valor: boolean) {
@@ -61,6 +83,7 @@ export class CDatoCotizacionComponent implements OnInit, OnDestroy {
     this.getRegistro();
     this.listaMonedas();
     this.listaProveedores();
+    this.createFormProveedor();
   }
 
   ngOnDestroy() {
@@ -70,6 +93,7 @@ export class CDatoCotizacionComponent implements OnInit, OnDestroy {
   }
 
   get formCot() { return this.frmDatosCot.controls; }
+  get formProveedor() { return this.registerFormCliente.controls; }
 
   createFrm() {
     this.frmDatosCot = this.fb.group({
@@ -96,6 +120,40 @@ export class CDatoCotizacionComponent implements OnInit, OnDestroy {
 
     })
   }
+
+  createFormProveedor() {
+    //Agregar validaciones de formulario
+    this.registerFormCliente = this.fb.group({
+    idrolpersona: [{ value: 'PRO', disabled: false }],
+    tipopersona :  [{ value: 'J', disabled: false }],
+    tipoalta : [{ value: 'NOR', disabled: false }],
+    indnacionalidad: [{ value: null, disabled: false }, [Validators.required]],
+    idpais: [{ value: '1', disabled: false }],
+    idtipodoc: [{ value: null, disabled: false }, [Validators.required]],
+    nrodocumento: [{ value: null, disabled: false }, [Validators.required]],
+    appaterno: [{ value: null, disabled: false }, [Validators.required]],
+    apmaterno: [{ value: null, disabled: false }, [Validators.required]],
+    apcasada: [{ value: null, disabled: false }],
+    nombres: [{ value: null, disabled: false }, [Validators.required]],
+    razonsocial: [{ value: null, disabled: false }, [Validators.required]],
+    nomcomercial: [{ value: null, disabled: false }],
+    direcresumen: [{ value: null, disabled: false }, [Validators.required]],
+    telefresumen: [{ value: null, disabled: false }],
+    email: ['', [Validators.required, Validators.email]],
+    paginaweb: [{ value: null, disabled: false }],
+    facebook: [{ value: null, disabled: false }],
+    youtube: [{ value: null, disabled: false }],
+    indmigrado :  [{ value: false, disabled: false }],
+    indestado:  [{ value: '1', disabled: false }],
+    indvig :  [{ value: true, disabled: false }],
+    fechareg: [{ value: new Date(), disabled: false }],
+    iduserreg : [{ value: 1, disabled: false }],
+    fechaact: [{ value: new Date(), disabled: false }],
+    iduseract: [{ value: 1, disabled: false }],
+    idpersona: [{ value: 0, disabled: false }],
+    tipocambio: [{ value: 0, disabled: false }],
+    });
+}
 
   getRegistro() {
     console.log("params dato: ", this.param);
@@ -162,12 +220,14 @@ export class CDatoCotizacionComponent implements OnInit, OnDestroy {
       ...this.frmDatosCot.getRawValue(),
       idoportunidad: this.idOportunidad,
       idcotiza: this.idCotiza,
+      fechaingreso: this.serviceUtilitario.formatFecha(this.frmDatosCot.get('fechaingreso')?.getRawValue()),
       items: this.lstCotizacionItem
     }
 
     const $procesarCotizacion = this.serviceOportunidad.procesarCotizacion(cotizacion)
       .subscribe({
         next: (rpta: any) => {
+            console.log('grabarCotizacion...', rpta);
           this.setSpinner(false);
           if (rpta.procesoSwitch == 0) {
             this.destroy();
@@ -276,4 +336,95 @@ ReadExcel(event: any, fubauto: any){
     }
     fubauto.clear();
   }
+
+  /*INICIO PRC PROVEEDOR*/
+  NuevoProveedor()  {
+    this.cambioTipoPer('J');
+    this.submitted = false;
+    this.headerTitle= 'Nuevo Proveedor' ;
+    this.proveedorVisible = true;
+}
+
+cambioTipoPer(dato: any) {
+  if (dato === 'J') {
+    this.personaNatural = false;
+
+    this.registerFormCliente.get('razonsocial')?.clearValidators();
+    this.registerFormCliente.get('razonsocial')?.setValidators(Validators.required);
+    this.registerFormCliente.get('razonsocial')?.updateValueAndValidity();
+
+    this.registerFormCliente.get('nombres')?.clearValidators();
+    this.registerFormCliente.get('nombres')?.updateValueAndValidity();
+
+    this.registerFormCliente.get('appaterno')?.clearValidators();
+    this.registerFormCliente.get('appaterno')?.updateValueAndValidity();
+
+    this.registerFormCliente.get('apmaterno')?.clearValidators();
+    this.registerFormCliente.get('apmaterno')?.updateValueAndValidity();
+      }else{
+    this.personaNatural = true;
+
+    this.registerFormCliente.get('nombres')?.clearValidators();
+    this.registerFormCliente.get('nombres')?.setValidators(Validators.required);
+    this.registerFormCliente.get('nombres')?.updateValueAndValidity();
+
+    this.registerFormCliente.get('appaterno')?.clearValidators();
+    this.registerFormCliente.get('appaterno')?.setValidators(Validators.required);
+    this.registerFormCliente.get('appaterno')?.updateValueAndValidity();
+
+    this.registerFormCliente.get('apmaterno')?.clearValidators();
+    this.registerFormCliente.get('apmaterno')?.setValidators(Validators.required);
+    this.registerFormCliente.get('apmaterno')?.updateValueAndValidity();
+
+    this.registerFormCliente.get('razonsocial')?.clearValidators();
+    this.registerFormCliente.get('razonsocial')?.updateValueAndValidity();
+}
+}
+
+cambioTipoDoc(dato: any) {
+    if (dato == 'RUC') {
+        //this.idtipodoc
+    }else{
+        //this.cliente.tipopersona == 'N';
+    }
+}
+
+guardarProveedor() {
+    this.submitted = true;
+    console.log('guardarProveedor...', this.registerFormCliente.getRawValue());
+
+    // deténgase aquí si el formulario no es válido
+    if (this.registerFormCliente.invalid) {
+        console.log('deténgase aquí si el formulario no es válido');
+        return;
+    }
+
+    //Verdadero si todos los campos están llenos
+    if(this.submitted)
+    {
+        this.kanbanService.prcClientes(this.registerFormCliente.getRawValue())
+            .subscribe({
+            next: (rpta:any) => {
+                console.log("rpta prcClientes : ", rpta);
+                if (rpta.procesoSwitch == 0){
+                    this.messageService.add({severity: 'success', detail: "Operación exitosa" });
+                    this.listaProveedores();
+                    this.proveedorVisible = false;
+                    }
+            },
+            error:(err)=>{
+                console.error('error : ',err)
+                this.messageService.clear();
+                this.messageService.add({
+                    severity: 'error',
+                    summary: 'Error',
+                    detail: mensajesQuestion.msgErrorGenerico
+                })
+            },
+            complete:() => {}
+            });
+    }
+}
+
+/*FIN PRC PROVEEDOR */
 }

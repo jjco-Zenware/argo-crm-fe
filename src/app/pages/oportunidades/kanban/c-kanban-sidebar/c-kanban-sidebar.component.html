@@ -61,8 +61,8 @@
                             </span>
 
                         </div>
-                        <div class="flex-1" *ngIf="formValue.idmoneda === 1">
-                            <label for="start" class="block text-900 font-semibold ">Monto Dolares </label>
+                        <div class="flex-1" >
+                            <label for="start" class="block text-900 font-semibold ">{{this.etiquetaMonto}} </label>
 
                                 <p-inputNumber [readonly]="true" class="mt-1" [(ngModel)]="formValue.montodolar" locale="es-PE" mode="decimal" [minFractionDigits]="2"
                                 name="montodolar"></p-inputNumber>
@@ -242,7 +242,7 @@
                                         <br>
                                         <div class="flex align-items-center text-900">
                                             <i class="pi pi-envelope font-semibold" style="left: 1.5rem; margin-left: 15px;"></i>
-                                            <span style="margin-left: 10px;">d{{contac.email}}</span>
+                                            <span style="margin-left: 10px;">{{contac.email}}</span>
                                         </div>
                                         <br><br>
                                         <div class="flex justify-content-end">

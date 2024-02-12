@@ -108,6 +108,7 @@ export interface KanbanCard {
     nomestado_qu?: string;
     nomestado_bc?: string;
     montodolar?: number;
+    nomcomercial?: string;
 }
 
 export interface KanbanList {
