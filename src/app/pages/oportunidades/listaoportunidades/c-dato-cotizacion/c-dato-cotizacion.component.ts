@@ -163,6 +163,8 @@ export class CDatoCotizacionComponent implements OnInit, OnDestroy {
     console.log("params idCotiza: ", this.idCotiza);
     if (this.idCotiza > 0) {
         this.visibleDocument = false;
+    }else{
+        this.idCotiza = 0;
     }
     this.lstCotizacionItem = this.param.data['items'] && this.param.data['items'].length > 0 ? this.param.data.items : [];
   }
@@ -202,7 +204,9 @@ export class CDatoCotizacionComponent implements OnInit, OnDestroy {
   }
 
   grabarCotizacion() {
-
+    console.log('frmDatosCot...', this.frmDatosCot.getRawValue());
+    console.log('this.idCotiza...', this.idCotiza);
+    console.log('fechaingreso...', this.frmDatosCot.get('fechaingreso')?.getRawValue());
     if (this.frmDatosCot.invalid) {
       console.log('formulario invalido...', this.frmDatosCot.invalid);
       return;
@@ -213,6 +217,13 @@ export class CDatoCotizacionComponent implements OnInit, OnDestroy {
         return;
     }
 
+    let  fechaingreso_;
+    if (this.idCotiza > 0) {
+        fechaingreso_ = this.serviceUtilitario.formatFecha(this.frmDatosCot.get('fechaingreso')?.getRawValue())
+    }else{
+        fechaingreso_ =this.frmDatosCot.get('fechaingreso')?.getRawValue()
+    }
+
     this.setSpinner(true);
     this.mensajeSpinner = mensajesSpinner.msjProcesando
 
@@ -220,9 +231,12 @@ export class CDatoCotizacionComponent implements OnInit, OnDestroy {
       ...this.frmDatosCot.getRawValue(),
       idoportunidad: this.idOportunidad,
       idcotiza: this.idCotiza,
-      fechaingreso: this.serviceUtilitario.formatFecha(this.frmDatosCot.get('fechaingreso')?.getRawValue()),
+      fechaingreso: fechaingreso_,
+      //fechaingreso: this.serviceUtilitario.formatFecha(this.frmDatosCot.get('fechaingreso')?.getRawValue()),
       items: this.lstCotizacionItem
     }
+
+    console.log('grabarCotizacion...', cotizacion);
 
     const $procesarCotizacion = this.serviceOportunidad.procesarCotizacion(cotizacion)
       .subscribe({
