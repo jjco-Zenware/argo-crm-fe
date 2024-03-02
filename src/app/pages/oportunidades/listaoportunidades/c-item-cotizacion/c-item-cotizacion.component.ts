@@ -17,6 +17,7 @@ export class CItemCotizacionComponent implements OnInit, OnDestroy {
   param: any;
   frmDatosItem!: FormGroup;
   lstTipoProducto: TipoProducto[] = [];
+  lstTipoProductoTot: TipoProducto[] = [];
   lstMarcas: Marca[] = [];
 
   constructor(
@@ -83,7 +84,8 @@ export class CItemCotizacionComponent implements OnInit, OnDestroy {
   listarTipoProducto() {
     const $listarTipoProducto = this.serviceOportunidad.obtenerTipoProducto().subscribe({
       next: (rpta: any) => {
-        this.lstTipoProducto = rpta;
+        this.lstTipoProductoTot = rpta;
+        this.lstTipoProducto = this.lstTipoProductoTot.filter(x => x.idtipoprod !== 0);
       },
       error: (err) => {
         console.info('error : ', err);

@@ -97,7 +97,7 @@ export class CEstadisticaComponent implements OnInit, OnDestroy {
           labels: ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Setiembre', 'Octubre', 'Noviembre', 'Diciembre'],
           datasets: [
             {
-              data: [11, 30, 52, 35, 39, 20, 14, 18, 29, 0, 20, 80],
+              data: [11, 30, 52, 35, 39, 20, 14, 18, 29, 10, 20, 80],
               borderColor: [
                 '#4DD0E1',
               ],
@@ -145,7 +145,7 @@ export class CEstadisticaComponent implements OnInit, OnDestroy {
           labels: ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Setiembre', 'Octubre', 'Noviembre', 'Diciembre'],
           datasets: [
             {
-              data: [20, 29, 39, 36, 45, 24, 28, 20, 15, 0, 70, 50],
+              data: [20, 29, 39, 36, 45, 24, 28, 20, 15, 20, 70, 50],
               borderColor: [
                 '#4DD0E1',
               ],
@@ -173,7 +173,7 @@ export class CEstadisticaComponent implements OnInit, OnDestroy {
             }
           },
           tooltips: {
-            enabled: false
+            enabled: true
           },
           elements: {
             point: {
@@ -193,7 +193,7 @@ export class CEstadisticaComponent implements OnInit, OnDestroy {
           labels: ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Setiembre', 'Octubre', 'Noviembre', 'Diciembre'],
           datasets: [
             {
-              data: [30, 39, 50, 21, 33, 18, 10, 24, 20, 0, 60, 50],
+              data: [30, 39, 50, 21, 33, 18, 10, 24, 20, 30, 60, 50],
               borderColor: [
                 '#4DD0E1',
               ],
