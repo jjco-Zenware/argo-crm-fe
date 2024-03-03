@@ -109,6 +109,8 @@ export interface KanbanCard {
     nomestado_bc?: string;
     montodolar?: number;
     nomcomercial?: string;
+    nompreventa?: string;
+    nomproveedor?: string;
 }
 
 export interface KanbanList {
@@ -399,6 +401,8 @@ export interface DailyTask {
     text: string;
     idoportunidad: number;
     fechafin: string;
+    cliente: string;
+    oportunidad: string;
 }
 
 export interface Hora {

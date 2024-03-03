@@ -111,10 +111,6 @@ export class CKanbanSidebarComponent implements OnDestroy {
                     data.startDate = this.utilitariosService.obtenerFechaActualFormat();
                     this.minDateValue = this.utilitariosService.obtenerFechaActual();
 
-                    //data.idmoneda = 2;
-                    //data.dueDate = this.utilitariosService.obtenerFechaActualFormat();
-                    //this.addTaskDefault();
-
                 }else{
                     this.disabledCli = true;
                     this.contacs = data.contactos!;
@@ -123,8 +119,12 @@ export class CKanbanSidebarComponent implements OnDestroy {
                 }
 
                 this.formValue = { ...data };
-                if(data.id == '0'){this.addTaskDefault();}else{
-                    this.cambioDolares(data.idmoneda);}
+                if(data.id == '0'){
+                    this.addTaskDefault();
+                    this.etiquetaMonto="Monto Dolares";
+                }else{
+                    this.cambioDolares(data.idmoneda);
+                }
                 console.log('this.formValue...', this.formValue );
             }
         );
@@ -447,9 +447,9 @@ export class CKanbanSidebarComponent implements OnDestroy {
     }
 
     changeHeaderTitle(arg: number, contac: any) {
-        console.log('changeHeaderTitle...',this.IdCliente );
+        console.log('changeHeaderTitle...',this.formValue.idcliente );
 
-        if (this.IdCliente == undefined) {
+        if (this.formValue.idcliente === 0) {
             this.messageService.add({severity: 'info', detail: "Debe elegir un cliente" });
             return;
         }

@@ -26,22 +26,37 @@
         <p-table #dt1 [value]="cardList" [rows]="10" [rowHover]="true" responsiveLayout="stack" [tableStyle]="{'min-width': '50rem'}"
             [paginator]="true" [showCurrentPageReport]="true" [resizableColumns]="true" [rowsPerPageOptions]="[10,25,50]" responsiveLayout="scroll"
             currentPageReportTemplate="Mostrando {first} al {last} de {totalRecords} Registros" dataKey="id" stateStorage="session"
-            [globalFilterFields]="['title','razonsocial','nomlista','startDate']" styleClass="p-datatable-sm">
-            <ng-template pTemplate="header" let-columns >
+            [globalFilterFields]="['title','razonsocial','nomlista','startDate','nompreventa','nomproveedor','simbmoneda','monto']" styleClass="p-datatable-sm">
+            <ng-template pTemplate="header">
                 <tr>
                     <th style="width: 40px;" class="surface-200">
                         <div class="flex justify-content-between align-items-center">
                             N°
                         </div>
                     </th>
-                    <th class="surface-200" >
+                    <th style="width: 400px;"  class="surface-200" >
                         <div class="justify-content-between align-items-center">
                             OPORTUNIDAD
                         </div>
                     </th>
                     <th style="width: 250px;" class="surface-200" >
                         <div class="justify-content-between align-items-center">
+                            PREVENTA
+                        </div>
+                    </th>
+                    <th style="width: 250px;" class="surface-200" >
+                        <div class="justify-content-between align-items-center">
                             CLIENTE
+                        </div>
+                    </th>
+                    <th style="width: 250px;" class="surface-200" >
+                        <div class="justify-content-between align-items-center">
+                            PROVEEDOR
+                        </div>
+                    </th>
+                    <th style="width: 250px;" class="surface-200" >
+                        <div class="justify-content-between align-items-center">
+                            MONTO
                         </div>
                     </th>
                     <th style="width: 100px;" class="surface-200">
@@ -57,7 +72,7 @@
                             DETALLE
                         </div>
                     </th>
-                    <th style="width: 100px;" class="surface-200">
+                    <th style="width: 80px;" class="surface-200">
                         <div class="flex justify-content-between align-items-center">
                             ACCIONES
                         </div>
@@ -65,6 +80,12 @@
                 </tr>
              <tr >
                 <th></th>
+                <th >
+                    <input pInputText type="text" (input)="dt1.filterGlobal($any($event.target).value, 'contains')" class="w-full h-2rem">
+                </th>
+                <th>
+                    <input pInputText type="text" (input)="dt1.filterGlobal($any($event.target).value, 'contains')" class="w-full h-2rem">
+                </th>
                 <th>
                     <input pInputText type="text" (input)="dt1.filterGlobal($any($event.target).value, 'contains')" class="w-full h-2rem">
                 </th>
@@ -89,7 +110,16 @@
                         {{data.id +' - '+  data.title | uppercase}}
                     </td>
                     <td>
+                        {{data.nompreventa | uppercase}}
+                    </td>
+                    <td>
                         {{data.nomcomercial | uppercase}}
+                    </td>
+                    <td>
+                        {{data.nomproveedor | uppercase}}
+                    </td>
+                    <td>
+                        {{data.simbmoneda +' '+ data.monto }}
                     </td>
                     <td>
                         <div class="justify-content-start align-items-center flex">

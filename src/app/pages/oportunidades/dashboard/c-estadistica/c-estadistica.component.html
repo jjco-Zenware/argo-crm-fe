@@ -1,18 +1,18 @@
 <div class="grid px-4">
     <div *ngFor="let item of listaEstadisticas" class="col-12 md:col-6 lg:col-3">
-        <div class="card flex flex-column">
+        <div class="card flex flex-column bg-blue-50">
             <div class="flex align-items-center text-gray-700">
                 <i [ngClass]="item.icono"></i>
                 <!-- <i class="pi pi-dollar text-color"></i> -->
                 <h6 class="m-0 text-color pl-2">{{item.titulo}}</h6>
             </div>
             <div class="flex justify-content-between mt-3 flex-wrap">
-                <div class="flex flex-column" style="width: 80px">
-                    <span class="mb-1 text-4xl">{{item.porcentaje}}</span>
+                <div class="flex flex-column">
+                    <span class="mb-1 text-3xl">{{item.porcentaje}}</span>
                     <span class="font-medium border-round text-white p-1 {{item.colorfondo}} text-sm">{{item.total}}</span>
                 </div>
                 <div class="flex align-items-end">
-                    <p-chart type="line" [data]="item.overviewChartData" [options]="item.overviewChartOptions"
+                    <p-chart type="bar" [data]="item.overviewChartData" [options]="item.overviewChartOptions"
                         [responsive]="true" height="80px" width="160px"></p-chart>
                 </div>
             </div>

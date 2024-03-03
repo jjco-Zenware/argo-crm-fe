@@ -38,39 +38,31 @@
                          [ngModelOptions]="{standalone: true}" optionValue="idcliente" (onChange)="getContactos($event.value)" [disabled]="disabledCli"></p-dropdown>
                     </span>
                 </div>
-                <div class="col-12 field px-5 -mb-3 grid justify-content-between ">
-
-                    <div class="px-3 field flex gap-3 col-12">
-                        <div>
-                            <label for="start" class="block text-900 font-semibold">Moneda</label>
-                            <div class="mt-1 w-full">
-                                <p-dropdown [options]="Monedas" [(ngModel)]="formValue.idmoneda" optionLabel="simbmoneda"
-                                [ngModelOptions]="{standalone: true}" optionValue="idmoneda" (onChange)="cambioDolares($event.value)" ></p-dropdown>
-                            </div>
+                <div class="col-12 field px-5 -mb-3 gap-2 flex">
+                    <div class="flex-1">
+                        <label for="start" class="text-900 font-semibold">Moneda</label>
+                        <div class="mt-1 w-full">
+                            <p-dropdown [options]="Monedas" [(ngModel)]="formValue.idmoneda" optionLabel="simbmoneda"
+                            [ngModelOptions]="{standalone: true}" optionValue="idmoneda" (onChange)="cambioDolares($event.value)" ></p-dropdown>
                         </div>
-                        <div class="flex-1">
-                            <label for="start" class="block text-900 font-semibold ">Monto</label>
-                            <p-inputNumber class="mt-1" [(ngModel)]="formValue.monto" locale="es-PE" mode="decimal" [minFractionDigits]="2" name="monto"
-                            (onInput)="calcularDolaresM($event)" ></p-inputNumber>
-                        </div>
-                        <div class="flex-1">
-                            <label for="start" class="block text-900 font-semibold ">TC </label>
-                            <span class="p-fluid">
-                                <p-inputNumber class="mt-1" [(ngModel)]="formValue.tipocambio" locale="es-PE" mode="decimal" [minFractionDigits]="2" name="tipocambio"
-                                (onInput)="calcularDolaresT($event)" ></p-inputNumber>
-                            </span>
-
-                        </div>
-                        <div class="flex-1" >
-                            <label for="start" class="block text-900 font-semibold ">{{this.etiquetaMonto}} </label>
-
-                                <p-inputNumber [readonly]="true" class="mt-1" [(ngModel)]="formValue.montodolar" locale="es-PE" mode="decimal" [minFractionDigits]="2"
-                                name="montodolar"></p-inputNumber>
-
-                        </div>
-                        <div class="flex-1" *ngIf="formValue.idmoneda !== 1"></div>
                     </div>
-
+                    <div class="flex-1">
+                        <label for="start" class="text-900 font-semibold">Monto</label>
+                        <p-inputNumber class="mt-1" [(ngModel)]="formValue.monto" locale="es-PE" mode="decimal" [minFractionDigits]="2" name="monto"
+                        (onInput)="calcularDolaresM($event)" ></p-inputNumber>
+                    </div>
+                    <div class="flex-1">
+                        <label for="start" class="text-900 font-semibold">TC </label>
+                        <div class="p-fluid">
+                            <p-inputNumber class="mt-1" [(ngModel)]="formValue.tipocambio" locale="es-PE" mode="decimal" [minFractionDigits]="2" name="tipocambio"
+                            (onInput)="calcularDolaresT($event)" ></p-inputNumber>
+                        </div>
+                    </div>
+                    <div class="flex-1">
+                        <label for="start" class="text-900 font-semibold ">{{this.etiquetaMonto}} </label>
+                        <p-inputNumber [readonly]="true" class="mt-1" [(ngModel)]="formValue.montodolar" locale="es-PE" mode="decimal" [minFractionDigits]="2"
+                            name="montodolar"></p-inputNumber>
+                    </div>
                 </div>
                 <div class="col-12 field px-5 -mb-3">
                     <label for="start" class="block text-900 font-semibold ">Descripción</label>

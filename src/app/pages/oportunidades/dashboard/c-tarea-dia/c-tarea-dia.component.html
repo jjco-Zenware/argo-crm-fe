@@ -19,7 +19,7 @@
     </div>
 
     <div class="flex flex-column gap-2 overflow-auto -mb-4 w-full">
-        <div *ngFor="let task of dailyTasks" pTooltip="Mostrar Usuario"
+        <div *ngFor="let task of dailyTasks" pTooltip="{{'CLIENTE: ' + task.cliente + '\n' +'OPORTUNIDAD: '+ task.oportunidad + '\n' +'ASIGNADO: '}}"
             class="flex justify-content-between p-3 text-color-secondary border-round-md mx-4 hover:surface-card hover:shadow-2 bg-blue-50 border-1 surface-border">
             <div class="flex gap-3" >
                 <div>
