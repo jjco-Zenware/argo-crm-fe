@@ -1,6 +1,6 @@
 import { I_rptaDataLogin } from "@interfaces"
 
-export const moduloAPP =  'CRM';
+export const moduloAPP =  '2'; //'CRM';
 
 export const constantesLocalStorage: I_rptaDataLogin = {
   nombreUsuario: "",
