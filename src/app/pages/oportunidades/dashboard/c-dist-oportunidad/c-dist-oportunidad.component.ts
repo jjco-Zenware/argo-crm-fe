@@ -2,6 +2,7 @@ import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { UIChart } from 'primeng/chart';
 import { Subscription } from 'rxjs';
 import { DashboardService } from '../dashboard.service';
+import { Customer } from '@interfaces';
 
 @Component({
   selector: 'app-c-dist-oportunidad',
@@ -18,6 +19,7 @@ export class CDistOportunidadComponent implements OnInit, OnDestroy {
   chartOptionsData: number[] = [];
   chartOptionsLabel: string[] = [];
   chartOptions = {};
+  customers!: Customer[];
 
   constructor(private serviceDashboard: DashboardService,) { }
 
@@ -156,7 +158,7 @@ export class CDistOportunidadComponent implements OnInit, OnDestroy {
         this.chartOptionsData.push(item.y)
         if (item.name === 'CLOSED WON') {
             this.totalCloWon = item.y;
-  
+
         }
         if (item.name === 'CLOSED LOST') {
             this.totalCloLos = item.y;
