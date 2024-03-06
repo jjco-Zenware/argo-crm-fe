@@ -217,7 +217,7 @@ export class ClistaOporComponent implements OnInit, OnDestroy {
     }
 
     onVer(data: KanbanCard) {
-        console.log('data...', data);
+        console.log('dataxxxxxxx...', data);
         const ref = this.dialogService.open(CDetalleOportunidadComponent, {
             data: data,
             header: 'N° ' + data.id +' - '+ data.title,

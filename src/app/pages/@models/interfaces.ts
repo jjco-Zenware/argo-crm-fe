@@ -135,6 +135,7 @@ export interface Comments {
     name: string;
     image?: string;
     text: string;
+    fechareg: string;
 }
 
 export interface ListName {
@@ -374,6 +375,7 @@ export interface CasoNegocio{
     profit: number;
     nomcreador: string;
     nomusuariocomercial:string;
+    nomusuariopreventa:string;
 }
 
 export interface Secciones{

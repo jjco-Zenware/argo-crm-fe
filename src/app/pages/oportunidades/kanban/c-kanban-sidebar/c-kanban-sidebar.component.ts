@@ -6,7 +6,7 @@ import {  ConfirmationService, MenuItem, Message, MessageService } from 'primeng
 import { KanbanService } from '../service/kanban.service';
 import { MemberService } from '../service/member.service';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { mensajesQuestion } from '@constantes';
+import { constantesLocalStorage, mensajesQuestion } from '@constantes';
 import { UtilitariosService } from 'src/app/services/utilitarios.service';
 
 @Component({
@@ -31,7 +31,7 @@ export class CKanbanSidebarComponent implements OnDestroy {
     contacto: Contacto = {idcontacto: 0, idcliente:0, nombrecontacto: '', cargo: '',image:'', telefono:'' };
     clientes: any[] = [];
     filteredClientes: any[] = [];
-    newComment: Comments = { idcomentario:0, name: 'Juan José', text: '', image:'ivanmagalhaes.png' };
+    newComment: Comments = { idcomentario:0, name: constantesLocalStorage.nombreUsuario, text: '', image:'ivanmagalhaes.png', fechareg:'' };
     newTask: Tasks = { idtarea:0, text: '', completed: false, fechafin: '', asignados: []};
     comment: string = '';
     taskContent: string = '';
@@ -122,8 +122,9 @@ export class CKanbanSidebarComponent implements OnDestroy {
                 if(data.id == '0'){
                     this.addTaskDefault();
                     this.etiquetaMonto="Monto Dolares";
+                    this.formValue.montodolar = 0;
                 }else{
-                    this.cambioDolares(data.idmoneda);
+                    this.cambioDolaresK(data.idmoneda);
                 }
                 console.log('this.formValue...', this.formValue );
             }
@@ -235,8 +236,18 @@ export class CKanbanSidebarComponent implements OnDestroy {
     }
 
     close() {
-        this.parent.sidebarVisible = false;
-        this.resetForm();
+        this.confirmationService.confirm({
+            key: 'confirm1',
+            header: 'Confirmación',
+            //target: event.target || new EventTarget,
+            message: '¿Estás seguro Salir de la Oportunidad?',
+            //icon: 'pi pi-exclamation-triangle text-6xl',
+            accept: () => {
+                this.parent.sidebarVisible = false;
+                this.resetForm();
+            }
+        });
+
     }
 
     filterAssignees(event: any) {
@@ -290,9 +301,10 @@ export class CKanbanSidebarComponent implements OnDestroy {
     }
 
     onComment(event: Event) {
+        const desdeStr = this.utilitariosService.obtenerFechaActualFormat();
         event.preventDefault();
         if (this.comment.trim().length > 0) {
-            this.newComment = { ...this.newComment, text: this.comment };
+            this.newComment = { ...this.newComment, text: this.comment, fechareg: desdeStr};
             this.formValue?.comments?.unshift(this.newComment);
             this.comment = '';
         }
@@ -337,7 +349,9 @@ export class CKanbanSidebarComponent implements OnDestroy {
                     })
                 },
                 complete:() => {
-                    this.close();
+                    //this.close();
+                    this.parent.sidebarVisible = false;
+                this.resetForm();
                  }
             });
     }
@@ -367,7 +381,9 @@ export class CKanbanSidebarComponent implements OnDestroy {
                 },
                 complete:() => {
                     console.log("rpta deleteCard complete ");
-                    this.close();
+                    //this.close();
+                    this.parent.sidebarVisible = false;
+                this.resetForm();
                  }
             });
     }
@@ -399,22 +415,24 @@ export class CKanbanSidebarComponent implements OnDestroy {
         event.preventDefault();
         const desdeStr = this.utilitariosService.obtenerFechaActualFormat();
 
-        if (this.taskContent.trim().length > 0) {
+        if (this.taskContent.trim().length > 10) {
             this.newTask = { idtarea:0, text: this.taskContent, completed: false, fechafin: desdeStr, asignados: [] };
             this.formValue.taskList?.tasks.unshift(this.newTask);
             this.taskContent = '';
             this.calculateProgress();
+        }else{
+            this.messageService.add({severity: 'info', detail: "Debe Ingresar más de 10 Carácteres." });
         }
     }
 
     addTaskDefault() {
         const desdeStr = this.utilitariosService.obtenerFechaActualFormat();
         let lstTask = [
-            { idtarea:0, text: 'Elaboracion de propuesta preliminar', completed: false, fechafin: desdeStr, asignados: [] },
-            { idtarea:0, text: 'Solicitar cotizaciones a proveedor', completed: false, fechafin: desdeStr, asignados: []},
-            { idtarea:0, text: 'Diseño de Solución - Arquitectura según EETT', completed: false, fechafin: desdeStr, asignados: []},
             { idtarea:0, text: 'Revisión de especificaciones técnicas', completed: false, fechafin: desdeStr, asignados: []},
-            { idtarea:0, text: 'Elaborar BC', completed: false, fechafin: desdeStr, asignados: []}
+            { idtarea:0, text: 'Diseño de Solución - Arquitectura según EETT', completed: false, fechafin: desdeStr, asignados: []},
+            { idtarea:0, text: 'Solicitar cotizaciones a proveedor', completed: false, fechafin: desdeStr, asignados: []},
+            { idtarea:0, text: 'Elaborar BC', completed: false, fechafin: desdeStr, asignados: []},
+            { idtarea:0, text: 'Elaboracion de propuesta preliminar', completed: false, fechafin: desdeStr, asignados: [] },
         ];
         this.formValue.taskList.tasks = lstTask;
     }
@@ -498,6 +516,42 @@ export class CKanbanSidebarComponent implements OnDestroy {
         this.filteredClientes = filtered;
     }
 
+    // calculateProgressAss(tarea: any) {
+    //     console.log('calculateProgressAss...', tarea);
+
+    //     if (tarea.asignados.length > 0 ) {
+
+    //     }else{
+    //         for (let i = 0; i < this.formValue.taskList.tasks.length; i++) {
+    //             if (this.formValue.taskList.tasks[i].idtarea = tarea.idtarea)  {
+    //                 this.formValue.taskList.tasks[i].completed = false;
+    //             }
+    //         }
+
+    //         // let listaTareas = this.formValue.taskList.tasks;
+    //         // this.formValue.taskList.tasks = [];
+    //         //  this.formValue.taskList.tasks = listaTareas;
+    //         //this.TaskList.emit(this.formValue.taskList?.tasks);
+    //         //console.log('listaTareas...', listaTareas);
+    //         this.messageService.add({severity: 'info', detail: "La Tarea no tiene un Usuario Asignado." });
+    //         return;
+    //     }
+
+    //     if (this.formValue.taskList) {
+    //         let completed = this.formValue.taskList.tasks.filter(
+    //             (t: { completed: any; }) => t.completed
+    //         ).length;
+
+    //         if (this.formValue.taskList.tasks.length == 0) {
+    //             this.formValue.progress = 0;
+    //         } else {
+    //             this.formValue.progress = Math.round(
+    //                 100 * (completed / this.formValue.taskList.tasks.length)
+    //             );
+    //         }
+    //     }
+    // }
+
     calculateProgress() {
         console.log('Cálculo...');
         if (this.formValue.taskList) {
@@ -511,11 +565,11 @@ export class CKanbanSidebarComponent implements OnDestroy {
                 this.formValue.progress = Math.round(
                     100 * (completed / this.formValue.taskList.tasks.length)
                 );
-                console.log('Cálculo...' , completed / this.formValue.taskList.tasks.length);
+                //console.log('Cálculo...' , completed / this.formValue.taskList.tasks.length);
             }
 
-           console.log('completas...' ,completed);
-           console.log('tareas...' ,this.formValue.taskList.tasks.length);
+           //console.log('completas...' ,completed);
+           //console.log('tareas...' ,this.formValue.taskList.tasks.length);
            //console.log('Cálculo...' , completed / this.formValue.taskList.tasks.length);
         }
     }
@@ -881,30 +935,64 @@ export class CKanbanSidebarComponent implements OnDestroy {
         this.maxDateValue = event;
     }
 
+    cambioDolaresK(id: any) {
+        this.formValue.montodolar = 0;
+        if (id === 1) {
+         this.etiquetaMonto="Monto Dolares";
+         if (this.formValue.monto > 0 && this.formValue.tipocambio > 0 ) {
+             this.formValue.montodolar = this.formValue.monto / this.formValue.tipocambio;
+            }
+        }
+        if (id === 2) {
+         this.etiquetaMonto="Monto Soles";
+         if (this.formValue.monto > 0 && this.formValue.tipocambio > 0 ) {
+             this.formValue.montodolar = this.formValue.monto * this.formValue.tipocambio;
+            }
+        }
+     }
+
     cambioDolares(id: any) {
        console.log('cambioDolares', id);
-       if (id == 1) {
+       this.formValue.montodolar = 0;
+       this.formValue.tipocambio = 0;
+       this.formValue.monto = 0;
+
+       if (id === 1) {
         this.etiquetaMonto="Monto Dolares";
-        if (this.formValue.monto > 0 && this.formValue.tipocambio > 0 ) {
-            this.formValue.montodolar = this.formValue.monto / this.formValue.tipocambio;
-           }
+        // if (this.formValue.monto > 0 && this.formValue.tipocambio > 0 ) {
+        //     this.formValue.montodolar = this.formValue.monto / this.formValue.tipocambio;
+        //    }
        }
-       if (id == 2) {
+       if (id === 2) {
         this.etiquetaMonto="Monto Soles";
-        if (this.formValue.monto > 0 && this.formValue.tipocambio > 0 ) {
-            this.formValue.montodolar = this.formValue.monto * this.formValue.tipocambio;
-           }
+        // if (this.formValue.monto > 0 && this.formValue.tipocambio > 0 ) {
+        //     this.formValue.montodolar = this.formValue.monto * this.formValue.tipocambio;
+        //    }
        }
     }
 
     calcularDolaresM(event: any) {
         console.log('calcularDolaresM', event.value);
-        this.formValue.montodolar = event.value * this.formValue.tipocambio;
+        if (this.formValue.tipocambio == 0) {
+            return;
+        }
+        if (this.formValue.idmoneda == 1) {
+            this.formValue.montodolar = event.value / this.formValue.tipocambio;
+        }else{
+            this.formValue.montodolar = event.value * this.formValue.tipocambio;
+        }
     }
 
     calcularDolaresT(event: any) {
         console.log('calcularDolaresT', event.value);
-        this.formValue.montodolar = this.formValue.monto * event.value;
+        if (this.formValue.monto == 0) {
+            return;
+        }
+        if (this.formValue.idmoneda == 1) {
+            this.formValue.montodolar = this.formValue.monto / event.value;
+        }else{
+            this.formValue.montodolar = this.formValue.monto * event.value;
+        }
     }
 }
 
