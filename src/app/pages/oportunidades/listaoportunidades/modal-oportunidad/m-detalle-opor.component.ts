@@ -215,4 +215,18 @@ export class CDetalleOportunidadComponent implements OnInit,OnDestroy {
 
         return total;
     }
+
+    calcularProfit(id: number) {
+        let total = 0;
+
+        if (this.filteredProd) {
+            for (let lstTipiProd of this.filteredProd) {
+                if (lstTipiProd.idtipoprod === id) {
+                    total = total + lstTipiProd.preprofit;
+                }
+            }
+        }
+
+        return total;
+    }
 }

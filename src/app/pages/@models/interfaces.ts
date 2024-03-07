@@ -345,6 +345,7 @@ export interface CotizacionItem{
     nomproveedor?: string;
     badgeColor?: string;
     idnvoitem:number;
+    nroindex:number;
 }
 
 export interface Marca{
