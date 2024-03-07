@@ -175,6 +175,8 @@ export class CDatoCotizacionComponent implements OnInit, OnDestroy {
       idusuario: constantesLocalStorage.idusuario
     }
 
+    console.log('listaProveedores', objeto);
+
     const $getClientes = this.serviceMantenimiento.ListaClientes(objeto).subscribe({
       next: (rpta: any) => {
         this.lstProveedores = rpta;
