@@ -17,12 +17,14 @@ export class AppTopbarComponent {
 
     activeItem!: number;
     nomUsuario: string = '';
+    nomImagen: string = '';
 
     constructor(public layoutService: LayoutService, public el: ElementRef,
         private confirmationService: ConfirmationService,
     private localStorageService:LocalStorageService,
     protected router: Router,) {
         this.nomUsuario = constantesLocalStorage.nombreUsuario;
+        this.nomImagen = constantesLocalStorage.imagen;
     }
 
 
