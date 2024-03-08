@@ -1,39 +1,13 @@
-<p-sidebar *ngIf="formValue" #sidebar [closeOnEscape]="false" [dismissible]="false" [(visible)]="parent.sidebarVisible" position="right" [baseZIndex]="1000" styleClass="w-full md:w-8 lg:w-6 xl:w-5 mt-7 pb-3" [showCloseIcon]="true">
+<p-sidebar *ngIf="formValue" #sidebar [closeOnEscape]="false" [dismissible]="false" [(visible)]="parent.sidebarVisible" position="right" [baseZIndex]="1000" styleClass="w-full md:w-8 lg:w-6 xl:w-5 mt-7 pb-3" >
     <ng-template pTemplate="content">
         <form (submit)="onSave()">
-            <!-- <p-messages [(value)]="msgs1" [enableService]="false"></p-messages> -->
-
-
-            <!-- <div class="px-4 py-6 border-bottom-1 surface-border flex align-items-center justify-content-end h-1rem">
-                <button pButton pRipple type="button" icon="pi pi-times text-700" class="p-button-rounded p-button-text " (click)="close()"></button>
-
-                <p-inplace #inplace [closable]="true" closeIcon="pi pi-check" styleClass="h-3rem" (onActivate)="focus(1)" styleClass="white-space-normal">
-                    <ng-template pTemplate="display">
-                        <span class="block text-900 font-semibold text-lg pl-2" pTooltip="Click para Editar">{{formValue.title ? formValue.title : 'Oportunidad sin título'}}</span>
-                    </ng-template>
-                    <ng-template pTemplate="content">
-                        <input #inputTitle type="text" name="title" [(ngModel)]="formValue.title" pInputText class="w-13rem sm:w-18rem h-3rem text-900 text-lg" (keydown.enter)="inplace.deactivate()">
-                    </ng-template>
-                </p-inplace>
-                <div class="flex">
-                    <button pButton pRipple type="button" icon="pi pi-times text-700" class="p-button-rounded p-button-text " (click)="close()"></button>
-                </div>
-            </div>-->
             <div class="grid grid-nogutter gap-5 pt-5 flex-wrap flex-1 flex flex-column -mb-3">
                 <div class="col-12 field px-5 -mb-3">
-                    <div class="flex justify-content-between">
-                        <label  class="block text-900 font-semibold mb-1">Título</label>
+                    <div class="flex justify-content-between align-items-center -mb-1">
+                        <label  class="block text-900 font-semibold ">Título</label>
                         <button pButton pRipple type="button" icon="pi pi-times text-700" class="p-button-rounded p-button-text " (click)="close()"></button>
                     </div>
-                    <!-- <label  class="block text-900 font-semibold mb-3">Título</label> -->
-                    <p-inplace #inplace [closable]="true" closeIcon="pi pi-check" styleClass="h-3rem" (onActivate)="focus(1)" styleClass="white-space-normal">
-                        <ng-template pTemplate="display">
-                            <span class="block text-900 font-semibold text-lg" tooltipPosition="left" pTooltip="Click para Editar">{{formValue.title ? formValue.title : 'Oportunidad sin título'}}</span>
-                        </ng-template>
-                        <ng-template pTemplate="content">
-                            <input #inputTitle type="text" name="title" [(ngModel)]="formValue.title" pInputText class="w-30rem h-3rem text-900 text-lg" (keydown.enter)="inplace.deactivate()">
-                        </ng-template>
-                    </p-inplace>
+                    <input pInputText type="text" class="w-full" [(ngModel)]="formValue.title" [ngModelOptions]="{standalone: true}"/>
                 </div>
                 <div class="col-12 field px-5 -mb-3">
                     <div class="flex">
@@ -62,7 +36,7 @@
                     <div class="flex-1">
                         <label  class="text-900 font-semibold">TC </label>
                         <div class="p-fluid">
-                            <p-inputNumber class="mt-1" [(ngModel)]="formValue.tipocambio" locale="es-PE" mode="decimal" [minFractionDigits]="2" name="tipocambio"
+                            <p-inputNumber class="mt-1" [(ngModel)]="formValue.tipocambio" locale="es-PE" mode="decimal" [minFractionDigits]="4" name="tipocambio"
                             (onInput)="calcularDolaresT($event)" ></p-inputNumber>
                         </div>
                     </div>
@@ -114,65 +88,110 @@
                     </div>
                     <p-progressBar name="progress" [value]="formValue.progress" [showValue]="false"></p-progressBar>
                 </div>
-                <!-- *ngIf="formValue.taskList.tasks.length || showTaskContainer" -->
-                <div class="col-12 flex flex-column px-5 -mb-3">
-                    <div class="h-4rem -mb-5">
-                        <div class="flex mt-3">
-                            <label class="block text-900 font-semibold">Tareas</label>
-                            <i class="pi pi-check-square" style="margin-left: 10px;"></i>
-                        </div>
-                        <!-- <span class="block text-900 font-semibold text-lg mt-3 h-3rem" tooltipPosition="left">Tareas</span> -->
-                        <!--<p-inplace #inplace2 [closable]="true" closeIcon="pi pi-check" styleClass="h-4rem" (onActivate)="focus(2)">
-                            <ng-template pTemplate="display">
-                                <span class="block text-900 font-semibold text-lg mt-3" pTooltip="Click to edit" tooltipPosition="left">{{formValue.taskList.title}}</span>
-                            </ng-template>
-                            <ng-template pTemplate="content">
-                                <input #inputTaskListTitle type="text" name="title" [(ngModel)]="formValue.taskList.title" pInputText class="w-20rem h-3rem text-900 mt-2 text-lg" (keydown.enter)="inplace2.deactivate()">
-                            </ng-template>
-                        </p-inplace>-->
-                    </div>
-                    <textarea type="text" pInputTextarea name="taskContent" [(ngModel)]="taskContent" style="resize: none" class="w-full mt-3" placeholder="Agregar Tarea" (keydown.enter)="addTask($event)"></textarea>
+                <p-fieldset legend="Tareas" [toggleable]="true" [collapsed]="true" class="px-5 mt-2">
+                    <div class="col-12 flex flex-column -mr-9 -ml-3">
+                        <!-- <div class="h-4rem -mb-5">
+                            <div class="flex mt-3">
+                                <label class="block text-900 font-semibold">Tareas</label>
+                                <i class="pi pi-check-square" style="margin-left: 10px;"></i>
+                            </div>
+                        </div> -->
+                        <textarea type="text" pInputTextarea name="taskContent" [(ngModel)]="taskContent" style="resize: none" class="w-full -mt-3 mb-3" placeholder="Agregar Tarea" (keydown.enter)="addTask($event)"></textarea>
+                        <!-- <ul *ngIf="formValue.taskList?.tasks?.length !== 0" class="list-none p-4 flex flex-column gap-3 surface-border border-1 border-round">
+                            <li class="flex w-full align-items-start gap-3 h-3rem" *ngFor="let task of formValue.taskList?.tasks;let i=index" >
 
-                    <ul *ngIf="formValue.taskList?.tasks?.length !== 0" class="list-none p-4 flex flex-column gap-3 surface-border border-1 border-round">
-                        <li class="flex w-full align-items-start gap-3 h-3rem" *ngFor="let task of formValue.taskList?.tasks;let i=index">
+                                <i *ngIf="task.idtarea !== 0" class="pi pi-users cursor-pointer mt-1" pTooltip="Asignar Tarea" tooltipPosition="left"
+                                    (click)="AsignarTarea(task);"></i>
 
-                            <i *ngIf="task.idtarea !== 0" class="pi pi-users cursor-pointer mt-1" pTooltip="Asignar Tarea" tooltipPosition="left"
-                                (click)="AsignarTarea(task);"></i>
+                                <p-checkbox *ngIf="task.asignados.length > 0 && task.idtarea !== 0" [name]="task.text + i"
+                                    pTooltip="Completar Tarea" [(ngModel)]="task.completed" [binary]="true" [inputId]="task.text" (onChange)="calculateProgress()"></p-checkbox>
 
-                            <p-checkbox *ngIf="task.asignados.length > 0 && task.idtarea !== 0" [name]="task.text + i"
+                                <div class="w-full flex-column">
+                                    <p-inplace #inplace3 [closable]="true" closeIcon="pi pi-check" styleClass="h-3rem" (onActivate)="focus(3)" styleClass="white-space-nowrap">
+                                        <ng-template pTemplate="display">
+                                            <span style="white-space: pre-line" pTooltip="Click para Editar" [ngClass]="{'text-600 line-through': task.completed, 'text-900': !task.completed}">
+                                                {{task.text}}
+                                            </span>
+                                        </ng-template>
+                                        <ng-template pTemplate="content">
+                                            <input #inputTaskList type="text" [value]="task.text" name="text" [(ngModel)]="task.text" pInputText class="w-18rem h-3rem text-900 text-lg" (keydown.enter)="inplace3.deactivate()">
+                                        </ng-template>
+                                    </p-inplace>
+                                </div>
+                                <div class="flex -mt-2">
+                                    <span class="p-input-icon-left surface-ground -ml-5" style="height: 3rem;">
+                                        <i class="pi pi-clock z-1" pTooltip="Fecha final de Tarea" tooltipPosition="left" style="left: 2.5rem;"></i>
+                                        <p-calendar [name]="task.fechafin + i" dataType="string" dateFormat="dd/mm/yy" [showTime]="false" [required]="true"
+                                            [inputId]="task.fechafin" inputStyleClass="w-full pl-7 text-600 border-0 cursor-pointer" styleClass="w-full myClass" [inputStyle]="{'height':'3rem'}"
+                                            [(ngModel)]="task.fechafin"></p-calendar>
+                                    </span>
+                                </div>
+                                <div *ngIf="task.idtarea === 0" class="flex mb-3">
+                                    <button pRipple pButton type="button" icon="pi pi-trash text-700" pTooltip="Eliminar Tarea" tooltipPosition="left" class="p-button-rounded p-button-text mr-2 -mt-2" (click)="removeTask(i)"></button>
+                                </div>
+
+
+                            </li>
+                        </ul> -->
+
+                        <div class="w-full align-items-start gap-3 h-8rem surface-border border-2 border-round p-4 mt-2" pDraggable="ouch" *ngFor="let task of formValue.taskList?.tasks;let i=index"
+                            (onDragStart)="dragStart(task, i)" (onDragEnd)="dragEnd()" pDroppable="ouch" (onDrop)="drop($event, i)" >
+
+                            <div class="justify-content-between flex field gap-5">
+                                 <!-- *ngIf="task.asignados.length > 0 && task.idtarea !== 0" -->
+                                <p-checkbox [name]="task.text + i"
                                 pTooltip="Completar Tarea" [(ngModel)]="task.completed" [binary]="true" [inputId]="task.text" (onChange)="calculateProgress()"></p-checkbox>
 
-                            <!-- <span style="word-break: break-all;" [ngClass]="{'text-600 line-through': task.completed, 'text-900': !task.completed}">
-                                {{task.text}}
-                            </span> -->
-                            <div class="w-full flex-column">
-                                <p-inplace #inplace3 [closable]="true" closeIcon="pi pi-check" styleClass="h-3rem" (onActivate)="focus(3)" styleClass="white-space-nowrap">
-                                    <ng-template pTemplate="display">
-                                        <span style="white-space: pre-line" pTooltip="Click para Editar" [ngClass]="{'text-600 line-through': task.completed, 'text-900': !task.completed}">
-                                            {{task.text}}
+                                <i class="pi pi-users cursor-pointer mt-2" pTooltip="Asignar Tarea" tooltipPosition="left" (click)="AsignarTarea(task);"></i>
+
+                                <div class="w-full flex-column">
+                                    <p-inplace #inplace3 [closable]="true" closeIcon="pi pi-check" styleClass="h-3rem" (onActivate)="focus(3)" styleClass="white-space-nowrap">
+                                        <ng-template pTemplate="display">
+                                            <span style="white-space: pre-line" pTooltip="Click para Editar" [ngClass]="{'text-600 line-through': task.completed, 'text-900': !task.completed}">
+                                                {{task.text}}
+                                            </span>
+                                        </ng-template>
+                                        <ng-template pTemplate="content">
+                                            <input #inputTaskList type="text" [value]="task.text" name="text" [(ngModel)]="task.text" pInputText class="w-full h-3rem text-900 text-lg -mr-5" (keydown.enter)="inplace3.deactivate()">
+                                        </ng-template>
+                                    </p-inplace>
+                                </div>
+                                <div *ngIf="task.idtarea === 0" class="flex">
+                                    <button pRipple pButton type="button" icon="pi pi-trash text-700" pTooltip="Eliminar Tarea" tooltipPosition="left" class="p-button-rounded p-button-text mr-2 -mt-2" (click)="removeTask(i)"></button>
+                                </div>
+                            </div>
+                            <div class="flex gap-3 justify-content-between">
+                                <div ></div>
+                                <p-avatarGroup class="-ml-5">
+                                    <p-avatar *ngFor="let assignee of formValue.taskList.tasks[i].asignados | slice:0:3" image="assets/demo/images/avatar/{{assignee.image}}" shape="circle" styleClass="border-2 surface-border"></p-avatar>
+                                    <p-avatar *ngIf="formValue.taskList.tasks[i].asignados && formValue.taskList.tasks[i].asignados.length > 3" label="+ {{formValue.taskList.tasks[i].asignados.length - 1}}" shape="circle" styleClass="border-2 surface-border mb-1 surface-ground"></p-avatar>
+                                </p-avatarGroup>
+                                <div class="justify-content-end flex gap-5">
+                                    <div class="flex -mt-2">
+                                        <span class="p-input-icon-left surface-ground -ml-9" style="height: 3rem;">
+                                            <i class="pi pi-clock z-1" pTooltip="Fecha Inicial de Tarea" tooltipPosition="left" style="left: 2.5rem;"></i>
+                                            <p-calendar [name]="task.fechaini + i" dataType="string" dateFormat="dd/mm/yy" [showTime]="false" [required]="true"
+                                                [inputId]="task.fechaini" inputStyleClass="w-full pl-7 text-600 border-0 cursor-pointer" styleClass="w-full myClass" [inputStyle]="{'height':'3rem'}"
+                                                [(ngModel)]="task.fechaini" [ngModelOptions]="{standalone: true}" appendTo="body" [maxDate]="maxDateValueTarea" (onSelect)="setFechaMinTarea($event)"></p-calendar>
                                         </span>
-                                    </ng-template>
-                                    <ng-template pTemplate="content">
-                                        <input #inputTaskList type="text" [value]="task.text" name="text" [(ngModel)]="task.text" pInputText class="w-18rem h-3rem text-900 text-lg" (keydown.enter)="inplace3.deactivate()">
-                                    </ng-template>
-                                </p-inplace>
-                            </div>
-                            <div class="flex -mt-2">
-                                <span class="p-input-icon-left surface-ground -ml-5" style="height: 3rem;">
-                                    <i class="pi pi-clock z-1" pTooltip="Fecha final de Tarea" tooltipPosition="left" style="left: 2.5rem;"></i>
-                                    <p-calendar [name]="task.fechafin + i" dataType="string" dateFormat="dd/mm/yy" [showTime]="false" [required]="true"
-                                        [inputId]="task.fechafin" inputStyleClass="w-full pl-7 text-600 border-0 cursor-pointer" styleClass="w-full myClass" [inputStyle]="{'height':'3rem'}"
-                                        [(ngModel)]="task.fechafin"></p-calendar>
-                                </span>
-                            </div>
-                            <div *ngIf="task.idtarea === 0" class="flex mb-3">
-                                <button pRipple pButton type="button" icon="pi pi-trash text-700" pTooltip="Eliminar Tarea" tooltipPosition="left" class="p-button-rounded p-button-text mr-2 -mt-2" (click)="removeTask(i)"></button>
+                                    </div>
+                                    <div class="flex -mt-2">
+                                        <span class="p-input-icon-left surface-ground -ml-5" style="height: 3rem;">
+                                            <i class="pi pi-clock z-1" pTooltip="Fecha final de Tarea" tooltipPosition="left" style="left: 2.5rem;"></i>
+                                            <p-calendar [name]="task.fechafin + i" dataType="string" dateFormat="dd/mm/yy" [showTime]="false" [required]="true"
+                                                [inputId]="task.fechafin" inputStyleClass="w-full pl-7 text-600 border-0 cursor-pointer" styleClass="w-full myClass" [inputStyle]="{'height':'3rem'}"
+                                                [(ngModel)]="task.fechafin" [ngModelOptions]="{standalone: true}" appendTo="body" [minDate]="minDateValueTarea" (onSelect)="setFechaMaxTarea($event)"></p-calendar>
+                                        </span>
+                                    </div>
+                                </div>
+
                             </div>
 
 
-                        </li>
-                    </ul>
-                </div>
+                        </div>
+                    </div>
+                </p-fieldset>
+
 
                 <div class="col-12 flex flex-column field px-5 -mb-3">
                     <label for="assignees" class="block text-900 font-semibold mb-3">Vinculados</label>
@@ -261,7 +280,7 @@
                         </ng-template>
                     </p-autoComplete>
                 </div>
-                <div class="col-12 flex flex-column row-gap-4 px-5 mb-6">
+                <div *ngIf="formValue.id !== '0'" class="col-12 flex flex-column row-gap-4 px-5 mb-6">
                     <span class="block text-900 font-semibold">Comentarios de la Oportunidad</span>
                     <div class="flex align-items-center">
                         <!-- <p-avatar icon="pi pi-user" class="mr-3" shape="circle" size="large"></p-avatar> -->
@@ -280,7 +299,7 @@
                     </div>
                 </div>
             </div>
-            <div class="flex w-full justify-content-end border-top-1 surface-border py-5 px-5 gap-3">
+            <div class="flex w-full justify-content-end border-top-1 surface-border py-5 px-5 gap-3 mt-2">
                 <!-- <button pButton pRipple type="button" icon="pi pi-paperclip" class="p-button-outlined p-button-secondary surface-border text-900 w-3rem h-3rem"></button> -->
                 <button pButton pRipple type="button" icon="pi pi-trash" class="p-button-outlined p-button-secondary surface-border text-900 w-3rem h-3rem" (click)="eliminarCard($event)"></button>
                 <button pButton pRipple type="submit" [loading]="isLoading" icon="pi pi-save" label="Grabar" class="p-button-primary h-3rem"></button>

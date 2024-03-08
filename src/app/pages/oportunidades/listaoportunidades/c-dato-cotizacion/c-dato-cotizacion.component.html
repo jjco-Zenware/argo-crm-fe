@@ -4,8 +4,12 @@
     <form [formGroup]="frmDatosCot">
         <div class="flex grid col-12 -mt-2 field h-6rem" >
             <div class="col-6 sm:col-12 lg:col-3 md:col-12">
-                <label class="font-semibold">N° Cotización</label>
+                <label class="font-semibold">N° Cotización Sistema</label>
                 <input pInputText type="text" class="mt-1" formControlName="idcotiza"/>
+            </div>
+            <div class="col-6 sm:col-12 lg:col-3 md:col-12">
+                <label  class="font-semibold">N° Cot Proveedor</label>
+                <input pInputText type="text" placeholder="N° de Cotización de Proveedor" class="mt-1" formControlName="nrodocumentoadd"/>
             </div>
             <div class="col-6 sm:col-12 lg:col-3 md:col-12">
                 <label class="block text-900 font-semibold">Fecha</label>
@@ -13,10 +17,6 @@
                     <p-calendar formControlName="fechaingreso" dateFormat="dd/mm/yy" [showTime]="false" [showIcon]="true" [required]="true" inputId="start"
                     inputStyleClass="w-full cursor-pointer" appendTo="body"></p-calendar>
                 </span>
-            </div>
-            <div class="col-6 sm:col-12 lg:col-3 md:col-12">
-                <label  class="font-semibold">N° Referencia</label>
-                <input pInputText type="text" class="mt-1" formControlName="nrodocumentoadd"/>
             </div>
         </div>
         <div class="flex grid col-12">
@@ -28,13 +28,14 @@
                         tooltipPosition="right" (click)="NuevoProveedor();"></i>
                 </div>
                 <div class="mt-1">
-                    <p-dropdown [options]="lstProveedores" placeholder="Seleccionar Proveedor" formControlName="idproveedor" optionLabel="razonsocial" optionValue="idcliente"></p-dropdown>
+                    <p-dropdown [options]="lstProveedores" placeholder="Seleccionar Proveedor"  [editable]="true" formControlName="idproveedor" optionLabel="razonsocial" optionValue="idcliente"></p-dropdown>
+
                 </div>
             </div>
             <div class="col-6 sm:col-6 lg:col-3 md:col-3">
                 <label class="block text-900 font-semibold">Moneda</label>
                 <div class="mt-3">
-                    <p-dropdown [options]="lstMonedas" formControlName="idmoneda" placeholder="Seleccionar Moneda" optionLabel="desmoneda" optionValue="idmoneda" ></p-dropdown>
+                    <p-dropdown [options]="lstMonedas" formControlName="idmoneda" placeholder="Seleccionar Moneda"  [editable]="true" optionLabel="desmoneda" optionValue="idmoneda" ></p-dropdown>
                 </div>
             </div>
         </div>

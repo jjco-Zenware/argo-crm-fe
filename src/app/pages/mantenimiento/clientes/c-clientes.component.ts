@@ -171,7 +171,7 @@ export class ClientesComponent {
                         this.messageService.add({severity: 'success', detail: "Operación exitosa" });
                         this.getClientes();
                         }else{
-                            this.messageService.add({severity: 'error', detail: "Ocurrio un Error" });
+                            this.messageService.add({severity: 'error', detail: rpta.mensaje });
                         }
                 },
                 error:(err)=>{

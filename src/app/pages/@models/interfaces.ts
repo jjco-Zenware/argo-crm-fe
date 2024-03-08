@@ -12,6 +12,7 @@ export interface I_respuestaLogin {
 export interface I_rptaDataLogin {
     nombreUsuario: string;
     login: string;
+    imagen:string;
     estado: number;
     idusuario: number;
     mensaje: string;
@@ -152,10 +153,14 @@ export interface TaskList {
 
 export interface Tasks {
     idtarea: number;
+    sidtarea: string;
     text: string;
     completed: boolean;
     fechafin: string;
     asignados: TareaAsignado[];
+    asignados_str?: string;
+    nroorden?: number;
+    fechaini: string;
 }
 
 export interface Assignees {

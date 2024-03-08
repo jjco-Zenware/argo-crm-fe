@@ -15,6 +15,7 @@ import { OnlyNumberPipe } from '../../pipes/ruc-case-pipe';
 import { SharedAppModule } from 'src/app/shared/shared-App.module';
 import { SharedAppService } from '@sharedAppService';
 import { OportunidadService } from '../listaoportunidades/service/oportunidad.service';
+import {DragDropModule} from 'primeng/dragdrop';
 
 
 @NgModule({
@@ -25,6 +26,7 @@ import { OportunidadService } from '../listaoportunidades/service/oportunidad.se
         SharedprimeNgModule,
         ReactiveFormsModule,
         SharedAppModule,
+        DragDropModule
     ],
     declarations: [
         CKanbanAppComponent,

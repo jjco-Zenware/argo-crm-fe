@@ -23,10 +23,12 @@
             </div>
         </div>
 
+
         <p-table #dt1 [value]="cardList" [rows]="10" [rowHover]="true" responsiveLayout="stack" [tableStyle]="{'min-width': '50rem'}"
-            [paginator]="true" [showCurrentPageReport]="true" [resizableColumns]="true" [rowsPerPageOptions]="[10,25,50]" responsiveLayout="scroll"
+            [paginator]="true" [showCurrentPageReport]="true" [resizableColumns]="true" [rowsPerPageOptions]="[10,25,50]"
             currentPageReportTemplate="Mostrando {first} al {last} de {totalRecords} Registros" dataKey="id" stateStorage="session"
-            [globalFilterFields]="['title','razonsocial','nomlista','startDate','nompreventa','nomproveedor','simbmoneda','monto','nomcreador']" styleClass="p-datatable-sm">
+            [globalFilterFields]="['title','razonsocial','nomlista','startDate','nompreventa','nomproveedor','simbmoneda','monto','nomcreador']"
+            styleClass="p-datatable-sm">
             <ng-template pTemplate="header">
                 <tr>
                     <th style="width: 40px;" class="surface-200">
@@ -83,7 +85,12 @@
                         </div>
                     </th>
                 </tr>
-             <tr >
+                <!-- <tr>
+                    <th *ngFor="let col of cols">
+                        <input pInputText type="text" (input)="dt1.filterGlobal($any($event.target).value, col.field)" />
+                    </th>
+                </tr> -->
+                <tr >
                 <th></th>
                 <th >
                     <input pInputText type="text" (input)="dt1.filterGlobal($any($event.target).value, 'contains')" class="w-full h-2rem">

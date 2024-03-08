@@ -32,7 +32,7 @@ export class CKanbanSidebarComponent implements OnDestroy {
     clientes: any[] = [];
     filteredClientes: any[] = [];
     newComment: Comments = { idcomentario:0, name: constantesLocalStorage.nombreUsuario, text: '', image:'ivanmagalhaes.png', fechareg:'' };
-    newTask: Tasks = { idtarea:0, text: '', completed: false, fechafin: '', asignados: []};
+    newTask: Tasks = { idtarea:0,sidtarea:'', text: '', completed: false, fechafin: '',fechaini: '',  asignados: []};
     comment: string = '';
     taskContent: string = '';
     timeout: any = null;
@@ -76,6 +76,8 @@ export class CKanbanSidebarComponent implements OnDestroy {
     minDateValue!: Date;
     maxDateValue!: Date;
     etiquetaMonto: string = "";
+    minDateValueTarea!: Date;
+    maxDateValueTarea!: Date;
 
     dropdownItemsTipPer = [
         { name: 'Jurídica', code: 'J' },
@@ -120,7 +122,7 @@ export class CKanbanSidebarComponent implements OnDestroy {
 
                 this.formValue = { ...data };
                 if(data.id == '0'){
-                    this.addTaskDefault();
+                    //this.addTaskDefault();
                     this.etiquetaMonto="Monto Dolares";
                     this.formValue.montodolar = 0;
                 }else{
@@ -312,6 +314,7 @@ export class CKanbanSidebarComponent implements OnDestroy {
 
     onSave() {
         this.isLoading = true;
+
         //event.preventDefault();
         if (this.validarDatos())
         {
@@ -325,6 +328,11 @@ export class CKanbanSidebarComponent implements OnDestroy {
             color : "",
             title : "",
         }
+
+        for (let i = 0; i < this.formValue.taskList.tasks.length; i++) {
+            this.formValue.taskList.tasks[i].nroorden = i + 1;
+        }
+        console.log('this.formValue.taskList', this.formValue.taskList);
 
         this.card = { ...this.formValue };
         this.card.priority = objectPriority;
@@ -415,8 +423,13 @@ export class CKanbanSidebarComponent implements OnDestroy {
         event.preventDefault();
         const desdeStr = this.utilitariosService.obtenerFechaActualFormat();
 
+        this.minDateValueTarea = this.utilitariosService.obtenerFechaActual();;
+
+        console.log('this.minDateValueTarea...', this.minDateValueTarea);
+        console.log('desdeStr...', desdeStr);
+
         if (this.taskContent.trim().length > 10) {
-            this.newTask = { idtarea:0, text: this.taskContent, completed: false, fechafin: desdeStr, asignados: [] };
+            this.newTask = { idtarea:0, sidtarea:'', text: this.taskContent, completed: false, fechafin: '',fechaini: desdeStr,  asignados: [ { idasignado: constantesLocalStorage.idusuario, name: constantesLocalStorage.nombreUsuario, image:"asiyajavayant.png", idtarea:0 }] };
             this.formValue.taskList?.tasks.unshift(this.newTask);
             this.taskContent = '';
             this.calculateProgress();
@@ -425,17 +438,16 @@ export class CKanbanSidebarComponent implements OnDestroy {
         }
     }
 
-    addTaskDefault() {
-        const desdeStr = this.utilitariosService.obtenerFechaActualFormat();
-        let lstTask = [
-            { idtarea:0, text: 'Revisión de especificaciones técnicas', completed: false, fechafin: desdeStr, asignados: []},
-            { idtarea:0, text: 'Diseño de Solución - Arquitectura según EETT', completed: false, fechafin: desdeStr, asignados: []},
-            { idtarea:0, text: 'Solicitar cotizaciones a proveedor', completed: false, fechafin: desdeStr, asignados: []},
-            { idtarea:0, text: 'Elaborar BC', completed: false, fechafin: desdeStr, asignados: []},
-            { idtarea:0, text: 'Elaboracion de propuesta preliminar', completed: false, fechafin: desdeStr, asignados: [] },
-        ];
-        this.formValue.taskList.tasks = lstTask;
-    }
+    // addTaskDefault() {
+    //     let lstTask = [
+    //         { idtarea:0, sidtarea:'', text: 'Revisión de especificaciones técnicas', completed: false, fechafin: '', fechaini: '', asignados: []},
+    //         { idtarea:0, sidtarea:'', text: 'Diseño de Solución - Arquitectura según EETT', completed: false, fechafin: '',fechaini: '',  asignados: []},
+    //         { idtarea:0, sidtarea:'', text: 'Solicitar cotizaciones a proveedor', completed: false, fechafin: '',fechaini: '',  asignados: []},
+    //         { idtarea:0, sidtarea:'', text: 'Elaborar BC', completed: false, fechafin: '',fechaini: '',  asignados: [], nrorden:4},
+    //         { idtarea:0, sidtarea:'', text: 'Elaboracion de propuesta preliminar', completed: false, fechafin: '',fechaini: '',  asignados: []},
+    //     ];
+    //     this.formValue.taskList.tasks = lstTask;
+    // }
 
     removeTask(index:number) {
         this.formValue.taskList.tasks.splice(index, 1);
@@ -578,7 +590,7 @@ export class CKanbanSidebarComponent implements OnDestroy {
         let _error = false;
         this.errorMensaje="";
 
-           if (this.formValue.title === "Oportunidad sin título")
+           if (this.formValue.title === "" || this.formValue.title === " ")
            {
                 this.errorMensaje="Ingresar Titulo...!";
                 _error = true;
@@ -624,6 +636,20 @@ export class CKanbanSidebarComponent implements OnDestroy {
                 this.errorMensaje="Ingresar como Mínimo una Tarea...!";
                 _error = true;
            }
+
+           if (!_error) {
+            for (let i = 0; i < this.formValue.taskList.tasks.length; i++) {
+                if (this.formValue.taskList.tasks[i].fechaini === "" ||this.formValue.taskList.tasks[i].fechaini === " " ) {
+                   this.errorMensaje="Ingresar Fecha Inicial de la Tarea...!";
+                   _error = true;
+                }
+                if (this.formValue.taskList.tasks[i].fechafin === "" ||this.formValue.taskList.tasks[i].fechafin === " " ) {
+                   this.errorMensaje="Ingresar Fecha Final de la Tarea...!";
+                   _error = true;
+                }
+              }
+           }
+
            //this.formValue.taskList?.tasks
            return _error;
          }
@@ -861,6 +887,8 @@ export class CKanbanSidebarComponent implements OnDestroy {
                         this.messageService.add({severity: 'success', detail: "Operación exitosa" });
                         this.listaClientes();
                         this.clienteVisible = false;
+                        }else{
+                            this.messageService.add({severity: 'error', detail: rpta.mensaje });
                         }
                 },
                 error:(err)=>{
@@ -889,11 +917,25 @@ export class CKanbanSidebarComponent implements OnDestroy {
     }
 
     aceptarAsignado()  {
+        console.log(' this.asignadosTareas.length....', this.asignadosTareas.length);
 
-        //for (let i = 0; i < this.formValue.taskList?.tasks.length; i++) {
-        //     this.formValue.taskList?.tasks[i].asignados.pop();
-        // }
+        // for (let i = 0; i < this.asignadosTareas.length; i++) {
+        //     this.asignadosTareas[i].idtarea = this.idtarea
 
+        //     for (let x = 0; x < this.formValue.taskList?.tasks.length; x++) {
+
+        //         if (this.formValue.taskList?.tasks[x].idtarea == this.idtarea) {
+
+        //             for (let z = 0; z < this.formValue.taskList?.tasks[x].asignados.length; z++) {
+        //                 //this.formValue.taskList?.tasks[x].asignados.pop();
+        //                 if (this.formValue.taskList?.tasks[x].asignados[z].idasignado == (this.asignadosTareas[i].idasignado)){
+        //                     //this.formValue.taskList?.tasks[x].asignados.pop();
+        //                     delete this.formValue.taskList?.tasks[x].asignados[z];
+        //                 }
+        //             }
+        //         }
+        //     }
+        //    }
 
         if (this.asignadosTareas.length > 0) {
 
@@ -905,7 +947,6 @@ export class CKanbanSidebarComponent implements OnDestroy {
                 if (this.formValue.taskList?.tasks[x].idtarea == this.idtarea) {
 
                     for (let z = 0; z < this.formValue.taskList?.tasks[x].asignados.length; z++) {
-                        //this.formValue.taskList?.tasks[x].asignados.pop();
                         if (this.formValue.taskList?.tasks[x].asignados[z].idasignado == (this.asignadosTareas[i].idasignado)){
                             this.formValue.taskList?.tasks[x].asignados.pop();
                         }
@@ -915,13 +956,6 @@ export class CKanbanSidebarComponent implements OnDestroy {
             }
            }
         }
-
-
-        // if (this.asignadosTareas.length > 0) {
-        //     for (let i = 0; i < this.formValue.taskList?.tasks.length; i++) {
-
-        //     }
-        // }
 
         console.log('this.formValue.taskList?.tasks....',this.formValue.taskList?.tasks);
         this.asignadosTareaVisible = false;
@@ -993,6 +1027,34 @@ export class CKanbanSidebarComponent implements OnDestroy {
         }else{
             this.formValue.montodolar = this.formValue.monto * event.value;
         }
+    }
+
+    selectedCities: any[] = [];
+    draggedBlock : any;
+    starter: number = 0;
+
+    dragStart(task: any, i:  number) {
+        this.draggedBlock = task;
+        this.starter = i;
+        console.log("Start: " + i);
+    }
+
+    dragEnd() {
+        this.draggedBlock = null;
+    }
+
+    drop(event: any,  i:  number) {
+        console.log("Drop: " + i);
+        this.formValue.taskList.tasks.splice(this.starter, 1);
+        this.formValue.taskList?.tasks.splice(i, 0, this.draggedBlock);
+    }
+
+    setFechaMinTarea(event: Date){
+        this.minDateValueTarea = event;
+    }
+
+    setFechaMaxTarea(event: Date){
+        this.maxDateValueTarea = event;
     }
 }
 

@@ -9,6 +9,7 @@ export class LocalStorageService {
   constructor() { }
 
   setearLocalStorage(respuestaData: I_rptaDataLogin) {
+    console.log('setearLocalStorage', respuestaData );
     localStorage.setItem('ZENWARE_OPOR', JSON.stringify(respuestaData));
   }
 
