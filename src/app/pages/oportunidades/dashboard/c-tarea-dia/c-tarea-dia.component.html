@@ -24,7 +24,7 @@
             <div class="flex gap-3" >
                 <div>
                     <p-checkbox (onChange)="changeChecked(task.idtarea)" [(ngModel)]="task.estado"
-                        [binary]="true"></p-checkbox>
+                        [binary]="true" [disabled]="true" ></p-checkbox>
                 </div>
                 <div class="flex flex-column gap-2">
                     <span class="font-medium">{{task.text}}</span>

@@ -1,10 +1,4 @@
 <p-card >
-    <!-- <ng-template pTemplate="header">
-        <div style="display: flex; justify-content: end;">
-            <button pButton class="w-full sm:w-auto flex-order-0 sm:flex-order-0 mr-5 mt-3" icon="pi pi-backward" label="Regresar"
-            pTooltip="Regresar" tooltipPosition="left" (click)="getBack()"></button>
-        </div>
-    </ng-template> -->
     <div class="justify-content-between">
         <div class="p-3">
             <div class="flex justify-content-between">
@@ -16,10 +10,6 @@
                     pTooltip="Regresar a Bandeja" tooltipPosition="left" (click)="getBack()" ></button>
                 </div>
             </div>
-
-             <!-- <div class="mb-1 border-bottom-1 surface-border py-3 h-3rem flex justify-content-between -mt-3 p-2">
-                <span class="text-lg font-semibold">  {{titleBusinessCase}}</span>
-             </div> -->
             <div class="col-12 border-1 surface-border border-round -mb-2 bg-blue-50 mt-2">
                 <div class="flex grid">
                     <div class="col-12 sm:col-12 lg:col-4 flex-wrap">
@@ -53,6 +43,11 @@
                             <label for="start" class="font-semibold text-600 ml-3 text-sm"> {{this.headMoneda |
                                 uppercase}}
                             </label>
+                        </div>
+                        <div class="py-0">
+                            <i class="pi pi-user text-primary text-1xl"></i>
+                            <span class="font-semibold text-900 text-lg ml-3">PreVenta : </span>
+                            <label for="start" class="font-semibold text-600 ml-3 text-sm"> {{ headNomPreventa | uppercase }} </label>
                         </div>
                     </div>
                     <div class="col-12 sm:col-12 lg:col-4 flex-wrap">
@@ -90,11 +85,7 @@
                     <div class="col-12 md:col-3 border-1 surface-border border-round mt-3" style="height: 450px; overflow: auto">
                         <div class="surface-border ml-3 border-round-md flex flex-column gap-3">
                             <div class="flex flex-column gap-1">
-                                <!-- <button pButton class="sm:w-auto flex-order-0 sm:flex-order-0 fonthead h-3rem bg-blue-50"
-                                    icon="pi pi-spin pi-cog" iconPos="right"
-                                    label="Resumen Business Case" pTooltip="Ver Resumen" tooltipPosition="right" (click)="verResumen()">
-                                </button> -->
-                                <div (click)="itemsFilter(team)" *ngFor="let team of lstSecciones"
+                               <div (click)="itemsFilter(team)" *ngFor="let team of lstSecciones"
                                     class="flex justify-content-between align-items-center border-1 border-transparent border-round-md p-3 cursor-pointer hover:surface-hover"
                                     [ngClass]="{'bg-primary-50 border-primary-100':selectedProd === team.idtipoprod }">
                                     <div class="flex align-items-center gap-3 ml-2 text-sm">

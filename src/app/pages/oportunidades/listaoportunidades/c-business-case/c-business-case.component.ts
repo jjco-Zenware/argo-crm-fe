@@ -45,6 +45,7 @@ export class CBusinessCaseComponent implements OnInit, OnChanges, OnDestroy {
     headNomCreador!: string;
     mostrarPorProducto: boolean = true;
     mostrarResumen: boolean = false;
+    headNomPreventa!: string;
 
     totalPrecioventatotal!: number;
     totalPreprofit!: number;
@@ -154,6 +155,7 @@ export class CBusinessCaseComponent implements OnInit, OnChanges, OnDestroy {
     this.headMargen = this.lstCasoNegocio[0].margen;
     this.headProfit = this.lstCasoNegocio[0].profit;
     this.headNomCreador = this.lstCasoNegocio[0].nomusuariocomercial;
+    this.headNomPreventa = this.lstCasoNegocio[0].nomusuariopreventa;
     this.titleBusinessCase = 'Business Case de Oportunidad N° - ' + this.lstCasoNegocio[0].idoportunidad ;
     this.cdr.detectChanges();
   }

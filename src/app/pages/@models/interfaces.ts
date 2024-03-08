@@ -136,6 +136,7 @@ export interface Comments {
     name: string;
     image?: string;
     text: string;
+    fechareg: string;
 }
 
 export interface ListName {
@@ -345,6 +346,7 @@ export interface CotizacionItem{
     nomproveedor?: string;
     badgeColor?: string;
     idnvoitem:number;
+    nroindex:number;
 }
 
 export interface Marca{
@@ -375,6 +377,7 @@ export interface CasoNegocio{
     profit: number;
     nomcreador: string;
     nomusuariocomercial:string;
+    nomusuariopreventa:string;
 }
 
 export interface Secciones{

@@ -49,7 +49,8 @@ export class CEstadisticaComponent implements OnInit, OnDestroy {
           labels: ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Setiembre', 'Octubre', 'Noviembre', 'Diciembre'],
           datasets: [
             {
-              data: [2, 64, 32, 24, 18, 27, 100, 36, 30, 20, 80 ,30],
+              //data: [2, 64, 32, 24, 18, 27, 100, 36, 30, 20, 80 ,30],
+              data: [0,0,0,0,0,0,0,0,0,0,0,0],
               borderColor: [
                 '#4DD0E1',
               ],
@@ -97,7 +98,8 @@ export class CEstadisticaComponent implements OnInit, OnDestroy {
           labels: ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Setiembre', 'Octubre', 'Noviembre', 'Diciembre'],
           datasets: [
             {
-              data: [11, 30, 52, 35, 39, 20, 14, 18, 29, 10, 20, 80],
+              //data: [11, 30, 52, 35, 39, 20, 14, 18, 29, 10, 20, 80],
+              data: [0,0,0,0,0,0,0,0,0,0,0,0],
               borderColor: [
                 '#4DD0E1',
               ],
@@ -145,7 +147,8 @@ export class CEstadisticaComponent implements OnInit, OnDestroy {
           labels: ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Setiembre', 'Octubre', 'Noviembre', 'Diciembre'],
           datasets: [
             {
-              data: [20, 29, 39, 36, 45, 24, 28, 20, 15, 20, 70, 50],
+              //data: [20, 29, 39, 36, 45, 24, 28, 20, 15, 20, 70, 50],
+              data: [0,0,0,0,0,0,0,0,0,0,0,0],
               borderColor: [
                 '#4DD0E1',
               ],
@@ -193,7 +196,8 @@ export class CEstadisticaComponent implements OnInit, OnDestroy {
           labels: ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Setiembre', 'Octubre', 'Noviembre', 'Diciembre'],
           datasets: [
             {
-              data: [30, 39, 50, 21, 33, 18, 10, 24, 20, 30, 60, 50],
+              //data: [30, 39, 50, 21, 33, 18, 10, 24, 20, 30, 60, 50],
+              data: [0,0,0,0,0,0,0,0,0,0,0,0],
               borderColor: [
                 '#4DD0E1',
               ],

@@ -129,15 +129,21 @@ export class CItemCotizacionComponent implements OnInit, OnDestroy {
   }
 
   guardarItem() {
-    console.log('frmDatosItem...', this.frmDatosItem.getRawValue());
+    //console.log('frmDatosItem...', this.frmDatosItem.getRawValue());
 
-    if (this.frmDatosItem.get('preciocosto')?.value == 0) {
-        this.messageService.add({severity: 'info', summary: 'Validación...', detail: 'Agregar Precio'});
+    // if (this.frmDatosItem.get('descripcion')?.value == "") {
+    //     this.messageService.add({severity: 'info', summary: 'Validación...', detail: 'Agregar Descripción'});
+    //     return;
+    //   }
+
+      if (this.frmDatosItem.get('preciocosto')?.value == 0) {
+        this.messageService.add({severity: 'info', summary: 'Validación...', detail: 'Agregar Precio Costo'});
         return;
       }
 
     if (this.frmDatosItem.invalid) {
-      console.log('invalid...', this.frmDatosItem.invalid);
+      //console.log('invalid...', this.frmDatosItem.invalid);
+      this.serviceSharedApp.messageToast({ severity: 'info', summary: 'Validación...', detail: "Falta Ingresar Datos ..." });
       return;
     }
 

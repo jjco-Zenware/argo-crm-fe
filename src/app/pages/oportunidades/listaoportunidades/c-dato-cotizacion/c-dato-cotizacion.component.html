@@ -4,18 +4,18 @@
     <form [formGroup]="frmDatosCot">
         <div class="flex grid col-12 -mt-2 field h-6rem" >
             <div class="col-6 sm:col-12 lg:col-3 md:col-12">
-                <label for="start" class="font-semibold">N° Cotización</label>
+                <label class="font-semibold">N° Cotización</label>
                 <input pInputText type="text" class="mt-1" formControlName="idcotiza"/>
             </div>
             <div class="col-6 sm:col-12 lg:col-3 md:col-12">
-                <label for="start" class="block text-900 font-semibold">Fecha</label>
+                <label class="block text-900 font-semibold">Fecha</label>
                 <span class="p-input-icon-left w-full mt-1" style="height: 3.5rem;">
                     <p-calendar formControlName="fechaingreso" dateFormat="dd/mm/yy" [showTime]="false" [showIcon]="true" [required]="true" inputId="start"
                     inputStyleClass="w-full cursor-pointer" appendTo="body"></p-calendar>
                 </span>
             </div>
             <div class="col-6 sm:col-12 lg:col-3 md:col-12">
-                <label for="start" class="font-semibold">N° Referencia</label>
+                <label  class="font-semibold">N° Referencia</label>
                 <input pInputText type="text" class="mt-1" formControlName="nrodocumentoadd"/>
             </div>
         </div>
@@ -23,18 +23,18 @@
             <div class="col-6 sm:col-6 lg:col-6 md:col-6">
                 <!-- <label for="start" class="block text-900 font-semibold">Proveedor</label> -->
                 <div class="flex">
-                    <label for="start" class="block text-900 font-semibold mb-3">Proveedor</label>
+                    <label class="block text-900 font-semibold mb-3">Proveedor</label>
                     <i class="pi pi-user-plus cursor-pointer" style="margin-left: 10px;" pTooltip="Nuevo Proveedor"
                         tooltipPosition="right" (click)="NuevoProveedor();"></i>
                 </div>
                 <div class="mt-1">
-                    <p-dropdown [options]="lstProveedores" formControlName="idproveedor" optionLabel="razonsocial" optionValue="idcliente"></p-dropdown>
+                    <p-dropdown [options]="lstProveedores" placeholder="Seleccionar Proveedor" formControlName="idproveedor" optionLabel="razonsocial" optionValue="idcliente"></p-dropdown>
                 </div>
             </div>
             <div class="col-6 sm:col-6 lg:col-3 md:col-3">
-                <label for="start" class="block text-900 font-semibold">Moneda</label>
+                <label class="block text-900 font-semibold">Moneda</label>
                 <div class="mt-3">
-                    <p-dropdown [options]="lstMonedas" formControlName="idmoneda" optionLabel="desmoneda" optionValue="idmoneda" ></p-dropdown>
+                    <p-dropdown [options]="lstMonedas" formControlName="idmoneda" placeholder="Seleccionar Moneda" optionLabel="desmoneda" optionValue="idmoneda" ></p-dropdown>
                 </div>
             </div>
         </div>
@@ -48,7 +48,7 @@
 
                     <div class="flex align-items-center mt-3 ml-2">
                         <!-- <span class="font-semibold text-900 text-lg">Lista de Items</span> -->
-                        <i class="pi pi-plus-circle cursor-pointer text-blue-600" style="margin-left: 20px;" pTooltip="Nueva Item" (click)="getItem([])" tooltipPosition="right" ></i>
+                        <i class="pi pi-plus-circle cursor-pointer text-blue-600" style="margin-left: 20px;" pTooltip="Nueva Item" (click)="getItem([],0)" tooltipPosition="right" ></i>
                         <p-fileUpload #fubauto name="files[]" mode="basic" [customUpload]="true"
                                         (uploadHandler)="ReadExcel($event, fubauto)" [auto]="true"
                                         chooseIcon="pi pi-file-excel" class="text-sm ml-3" pTooltip="Agregar Archivo Excel">
@@ -68,7 +68,7 @@
                                 <th class="surface-200"></th>
                             </tr>
                         </ng-template>
-                        <ng-template pTemplate="body" let-product>
+                        <ng-template pTemplate="body" let-product let-rowIndex="rowIndex">
                             <tr>
                                 <td>{{ product.nomtipoprod }}</td>
                                 <td>{{ product.nommarca }}</td>
@@ -78,7 +78,7 @@
                                 <td>{{ product.preciocostototal | number: '0.2'}}</td>
                                 <td>
                                     <div class="flex justify-content-end">
-                                        <button pButton pRipple icon="pi pi-pencil" pTooltip="Editar Item" tooltipPosition="left" (click)="getItem(product)" class="p-button-text p-button-rounded text-900 text-blue-600"></button>
+                                        <button pButton pRipple icon="pi pi-pencil" pTooltip="Editar Item" tooltipPosition="left" (click)="getItem(product, rowIndex)" class="p-button-text p-button-rounded text-900 text-blue-600"></button>
                                         <button pButton pRipple icon="pi pi-trash" pTooltip="Eliminar Item" tooltipPosition="left" (click)="eliminarItem(product)" class="p-button-text p-button-rounded text-900 text-red-600"></button>
 
                                     </div>

@@ -20,26 +20,26 @@ import { KanbanService } from '../../kanban/service/kanban.service';
   templateUrl: './c-dato-cotizacion.component.html'
 })
 export class CDatoCotizacionComponent implements OnInit, OnDestroy {
-  $listSubcription: Subscription[] = [];
-  param: any;
-  frmDatosCot!: FormGroup;
-  lstCotizacionItem: CotizacionItem[] = [];
-  lstProveedores: Cliente[] = [];
-  lstMonedas: Moneda[] = [];
-  lstTipoDocumento: TipoDocumento[] = [];
+    $listSubcription: Subscription[] = [];
+    param: any;
+    frmDatosCot!: FormGroup;
+    lstCotizacionItem: CotizacionItem[] = [];
+    lstProveedores: Cliente[] = [];
+    lstMonedas: Moneda[] = [];
+    lstTipoDocumento: TipoDocumento[] = [];
 
-  idOportunidad: number = 0;
-  idCotiza: number = 0;
-  nrodocumentoadd: string = "";
+    idOportunidad: number = 0;
+    idCotiza: number = 0;
+    nrodocumentoadd: string = "";
 
-  blockedDocument: boolean = false;
-  mensajeSpinner: string = "";
+    blockedDocument: boolean = false;
+    mensajeSpinner: string = "";
 
-  ExcelData: any;
-  i_valor: number = 2;
-  visibleDocument: boolean = true;
-  registerFormCliente: any = FormGroup;
-  proveedorVisible: boolean = false;
+    ExcelData: any;
+    i_valor: number = 2;
+    visibleDocument: boolean = true;
+    registerFormCliente: any = FormGroup;
+    proveedorVisible: boolean = false;
     personaNatural: boolean = false;
     submitted = false;
     headerTitle: string = '';
@@ -175,6 +175,8 @@ export class CDatoCotizacionComponent implements OnInit, OnDestroy {
       idusuario: constantesLocalStorage.idusuario
     }
 
+    console.log('listaProveedores', objeto);
+
     const $getClientes = this.serviceMantenimiento.ListaClientes(objeto).subscribe({
       next: (rpta: any) => {
         this.lstProveedores = rpta;
@@ -209,6 +211,7 @@ export class CDatoCotizacionComponent implements OnInit, OnDestroy {
     console.log('fechaingreso...', this.frmDatosCot.get('fechaingreso')?.getRawValue());
     if (this.frmDatosCot.invalid) {
       console.log('formulario invalido...', this.frmDatosCot.invalid);
+      this.serviceSharedApp.messageToast({ severity: 'info', summary: 'Validación...', detail: "Falta Ingresar Datos ..." });
       return;
     }
 
@@ -262,9 +265,12 @@ export class CDatoCotizacionComponent implements OnInit, OnDestroy {
     this.$listSubcription.push($procesarCotizacion);
   }
 
-  getItem(data: any) {
-    data.idcotiza = this.param.data.idcotiza;;
+  getItem(data: any,index: number) {
+    data.idcotiza = this.param.data.idcotiza;
+    data.nroindex = index;
     console.log("getItem : ", data);
+    console.log("this.lstCotizacionItem : ", this.lstCotizacionItem);
+    console.log("index : ", index);
     const refItem = this.dialogService.open(CItemCotizacionComponent, {
       data: data,
       header: data.length == 0 ? "Nuevo Item" : "Editar Item - " + data.idcotizaitem,
@@ -274,22 +280,32 @@ export class CDatoCotizacionComponent implements OnInit, OnDestroy {
       //height: '55%'
     });
     refItem.onClose.subscribe((rpta: any) => {
-      //this.listarCotizaciones();
-      //console.log("getItem modal : ", rpta);
       if (rpta != undefined) {
         console.log("getItem modal 01 : ", rpta.data);
+        console.log("index modal 01 : ", index);
 
-        if (rpta.data.idcotizaitem > 0) {
-          const _posAll: number = this.lstCotizacionItem.findIndex((x => x.idcotizaitem == rpta.data.idcotizaitem))
+          const _posAll: number = this.lstCotizacionItem.findIndex((x => x.nroindex == index))
           if (_posAll != -1) {
             this.lstCotizacionItem.splice(_posAll, 1)
           }
-        }
+
+        //if (rpta.data.idcotizaitem > 0) {
+        //   this.lstCotizacionItem.splice(index, 1)
+        //   const _posAll: number = this.lstCotizacionItem.findIndex((x => x.idcotizaitem == rpta.data.idcotizaitem))
+        //   if (_posAll != -1) {
+        //     this.lstCotizacionItem.splice(_posAll, 1)
+        //   }
+        //}
+        // else{
+        //     const _posAll: number = this.lstCotizacionItem.findIndex((x => x.idnvoitem == data.idnvoitem))
+        //     if (_posAll != -1) {
+        //     this.lstCotizacionItem.splice(_posAll, 1)
+        //     }
+        // }
+
         this.lstCotizacionItem.push(rpta.data);
 
-        //this.lstCotizacionItem = this.lstCotizacionItem;
-
-        console.log("getItem this.lstCotizacionItem : ", this.lstCotizacionItem);
+        //console.log("getItem this.lstCotizacionItem : ", this.lstCotizacionItem);
 
       }
     });
@@ -352,7 +368,7 @@ ReadExcel(event: any, fubauto: any){
   }
 
   /*INICIO PRC PROVEEDOR*/
-  NuevoProveedor()  {
+NuevoProveedor()  {
     this.cambioTipoPer('J');
     this.submitted = false;
     this.headerTitle= 'Nuevo Proveedor' ;
@@ -410,6 +426,7 @@ guardarProveedor() {
     // deténgase aquí si el formulario no es válido
     if (this.registerFormCliente.invalid) {
         console.log('deténgase aquí si el formulario no es válido');
+        this.serviceSharedApp.messageToast({ severity: 'info', summary: 'Validación...', detail: "Falta Ingresar Datos ..." });
         return;
     }
 
