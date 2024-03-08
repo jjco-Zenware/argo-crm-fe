@@ -52,6 +52,15 @@
                 </div>
                 <div class="col-12 field px-5 -mb-3">
                     <div class="flex">
+                        <label class="block text-900 font-semibold mb-3">Vendedor</label>
+                    </div>
+                    <span class="p-fluid">
+                        <input [disabled]="true" pInputText type="text" class="w-full" [(ngModel)]="formValue.nomcreador"
+                        [ngModelOptions]="{standalone: true}"/>
+                    </span>
+                </div>
+                <div class="col-12 field px-5 -mb-3">
+                    <div class="flex">
                         <label class="block text-900 font-semibold mb-3">Pre-Venta</label>
                         <i class="pi pi-user" style="margin-left: 10px;"></i>
                     </div>
@@ -88,7 +97,11 @@
                     </div>
                     <p-progressBar name="progress" [value]="formValue.progress" [showValue]="false"></p-progressBar>
                 </div>
-                <p-fieldset legend="Tareas" [toggleable]="true" [collapsed]="true" class="px-5 mt-2">
+                <div class="col-12 flex flex-column px-5 mt-4 -mb-7">
+                    <label  class="block text-900 font-semibold ">{{ 'Tareas ' + '(' +formValue.taskList.tasks.length+')' }}</label>
+                </div>
+
+                <p-fieldset [toggleable]="true" [collapsed]="true" class="px-5 mt-5">
                     <div class="col-12 flex flex-column -mr-9 -ml-3">
                         <!-- <div class="h-4rem -mb-5">
                             <div class="flex mt-3">

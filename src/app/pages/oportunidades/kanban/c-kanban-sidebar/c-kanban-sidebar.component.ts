@@ -125,6 +125,7 @@ export class CKanbanSidebarComponent implements OnDestroy {
                     //this.addTaskDefault();
                     this.etiquetaMonto="Monto Dolares";
                     this.formValue.montodolar = 0;
+                    this.formValue.nomcreador = constantesLocalStorage.nombreUsuario;
                 }else{
                     this.cambioDolaresK(data.idmoneda);
                 }
@@ -1007,9 +1008,17 @@ export class CKanbanSidebarComponent implements OnDestroy {
 
     calcularDolaresM(event: any) {
         console.log('calcularDolaresM', event.value);
+
+        // if (event.value > 900000000) {
+        //     this.messageService.add({severity: 'info', detail: "Tipo de Cambio no debe ser mayor a 9" });
+        //     return;
+        // }
+
         if (this.formValue.tipocambio == 0) {
             return;
         }
+
+
         if (this.formValue.idmoneda == 1) {
             this.formValue.montodolar = event.value / this.formValue.tipocambio;
         }else{
@@ -1019,9 +1028,15 @@ export class CKanbanSidebarComponent implements OnDestroy {
 
     calcularDolaresT(event: any) {
         console.log('calcularDolaresT', event.value);
+        // if (event.value > 9) {
+        //     this.messageService.add({severity: 'info', detail: "Tipo de Cambio no debe ser mayor a 9" });
+        //     return;
+        // }
+
         if (this.formValue.monto == 0) {
             return;
         }
+
         if (this.formValue.idmoneda == 1) {
             this.formValue.montodolar = this.formValue.monto / event.value;
         }else{
