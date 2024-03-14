@@ -26,7 +26,7 @@
         <p-table #dt1 [value]="cardList" [rows]="10" [rowHover]="true" responsiveLayout="stack" [tableStyle]="{'min-width': '50rem'}"
             [paginator]="true" [showCurrentPageReport]="true" [resizableColumns]="true" [rowsPerPageOptions]="[10,25,50]"
             currentPageReportTemplate="Mostrando {first} al {last} de {totalRecords} Registros" dataKey="id" stateStorage="session"
-            [globalFilterFields]="['title','razonsocial','nomlista','startDate','nompreventa','nomproveedor','simbmoneda','monto','nomcreador']"
+            [globalFilterFields]="['title','nomcreador','nompreventa','nomcomercial','nomproveedor','monto']"
             styleClass="p-datatable-sm">
             <ng-template pTemplate="header">
                 <tr>

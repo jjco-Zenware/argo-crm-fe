@@ -323,6 +323,7 @@ export interface Cotizacion {
     nomempresa: string;
     s_monto: string;
     simbmoneda: string;
+    condicionescomerciales: string;
 }
 
 export interface CotizacionItem{
@@ -354,6 +355,10 @@ export interface CotizacionItem{
     badgeColor?: string;
     idnvoitem:number;
     nroindex:number;
+    nrocontrato?: string;
+    nromeses:number;
+    sku?: string;
+    serialnumber?: string;
 }
 
 export interface Marca{

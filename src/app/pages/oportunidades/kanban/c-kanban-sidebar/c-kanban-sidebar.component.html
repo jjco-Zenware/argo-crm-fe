@@ -268,12 +268,18 @@
                     <div *ngFor="let comment of formValue.comments" class="flex align-items-center border-round">
                         <p-avatar *ngIf="comment.image" image="assets/demo/images/avatar/{{comment.image}}" class="mb-4" shape="circle" size="large"></p-avatar>
                         <p-avatar *ngIf="!comment.image" icon="pi pi-user" class="mb-4" shape="circle" size="large"></p-avatar>
+
                         <div class="ml-3 w-full">
                             <div class="flex justify-content-between mb-2">
                                 <span class="block text-900">{{comment.name}}</span>
                                 <span class="block text-700">{{comment.fechareg}}</span>
+
                             </div>
-                            <span class="block text-900 border-1 surface-ground surface-border p-2 border-round" style="word-break: break-all;">{{comment?.text}}</span>
+                            <div class="flex justify-content-between mb-2">
+                                <span class="w-full text-900 border-1 surface-ground surface-border p-2 border-round" style="word-break: break-all;">{{comment?.text}}</span>
+                                <button  *ngIf="comment.idcomentario !== 0" pRipple pButton type="button" icon="pi pi-paperclip text-700" pTooltip="Agregar Adjunto a Comentario" tooltipPosition="left" class="p-button-rounded p-button-text" (click)="anexosC(comment)"></button>
+                            </div>
+
                         </div>
                     </div>
                 </div>
@@ -473,7 +479,7 @@
 
                 <div class="flex justify-content-end flex-wrap mt-2">
 
-                        <button pButton icon="pi pi-check" label="Asignar" (click)="aceptarAsignado()"
+                        <button pButton icon="pi pi-check" label="Aceptar" (click)="aceptarAsignado()"
                             class="w-full sm:w-auto flex-order-0 sm:flex-order-0 p-button-primary"></button>
 
                 </div>

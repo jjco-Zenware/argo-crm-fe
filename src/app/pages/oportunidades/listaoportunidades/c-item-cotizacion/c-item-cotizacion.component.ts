@@ -77,8 +77,12 @@ export class CItemCotizacionComponent implements OnInit, OnDestroy {
       preciocostototal: [{ value: 0, disabled: true }],
       precioventatotal: [{ value: 0, disabled: true }],
       preprofit: [{ value: 0, disabled: true }],
-      nomtipoprod: [{ value: null, disabled: false }],
-      nomproveedor: [{ value: null, disabled: false }]
+      nomtipoprod: [{ value: '', disabled: false }],
+      nomproveedor: [{ value: '', disabled: false }],
+      serialnumber: [{ value: '', disabled: false }],
+      sku: [{ value: '', disabled: false }],
+      nrocontrato: [{ value: '', disabled: false }],
+      nromeses: [{ value: 0, disabled: false }]
     })
   }
 

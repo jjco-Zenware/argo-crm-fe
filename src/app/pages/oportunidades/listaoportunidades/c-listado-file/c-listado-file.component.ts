@@ -52,7 +52,7 @@ export class CListadoFileComponent implements OnInit, OnDestroy {
     console.log('this.I_Quote...',this.I_Quote);
     // console.log('this.config.data...',this.config.data);
     this.data = this.config.data;
-    this.nomTarea = "TAREA: " + this.data.texto;
+    this.nomTarea = "Titulo: " + this.data.texto;
     console.log('this.data...',this.data);
 
     this.Listar();

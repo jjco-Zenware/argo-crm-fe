@@ -117,7 +117,7 @@ export class CDatoCotizacionComponent implements OnInit, OnDestroy {
       garantia: [{ value: 0, disabled: false }],
       nrodocumentoadd: [{ value: null, disabled: false }],
       servicionombre: [{ value: '0', disabled: false }],
-
+      condicionescomerciales:[{value: '', disabled: false }]
     })
   }
 

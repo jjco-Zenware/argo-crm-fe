@@ -163,8 +163,8 @@ export class ClistaOporComponent implements OnInit, OnDestroy {
                 }
 
                 this.serviceSharedApp.messageToast({
-                    severity: rpta.procesoSwitch == "0" ? 'success' : 'error',
-                    summary: rpta.procesoSwitch == "0" ? 'Exito' : 'Info',
+                    severity: rpta.procesoSwitch === "0" ? 'success' : 'info',
+                    summary: rpta.procesoSwitch === "0" ? 'Exito' : 'Validación...!',
                     detail: rpta.mensaje
                 });
             },

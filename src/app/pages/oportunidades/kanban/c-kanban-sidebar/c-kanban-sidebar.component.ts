@@ -846,6 +846,10 @@ export class CKanbanSidebarComponent implements OnDestroy {
 
     aceptarAsignado()  {
         console.log(' this.asignadosTareas.length....', this.asignadosTareas.length);
+        if (this.asignadosTareas.length === 0) {
+            this.messageService.add({severity: 'info', detail: "Como mínimo la tarea debe tener un Asignado" });
+            return;
+        }
         for (let x = 0; x < this.formValue.taskList?.tasks.length; x++) {
             if (this.formValue.taskList.tasks[x].idtarea == this.idtarea
              && this.formValue.taskList.tasks[x].nroorden == this._nroorden)
@@ -995,6 +999,17 @@ export class CKanbanSidebarComponent implements OnDestroy {
 
     Quote(dato: any) {
 
+    }
+
+    anexosC(dato: any) {
+        console.log("Comentario : ", dato);
+        const ref = this.dialogService.open(CListadoFileComponent, {
+            data: { idoportunidad: this.formValue.id , codtipoproc: 4, idnroproceso: dato.idcomentario, texto: dato.text},
+            header: this.formValue.title,
+            styleClass: 'testDialog',
+            closeOnEscape: false,
+            closable: true,
+        });
     }
 }
 

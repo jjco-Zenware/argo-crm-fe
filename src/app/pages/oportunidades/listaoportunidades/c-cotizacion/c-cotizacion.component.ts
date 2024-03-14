@@ -111,6 +111,8 @@ export class CCotizacionComponent implements OnInit, OnChanges, OnDestroy {
             this.cargarFilterItems();
             this.calcularPreciocosto(this.lstCotizacion[0].idcotiza);
             this.calcularPreciocostoTotal(this.lstCotizacion[0].idcotiza);
+
+
         },
         error: (err) => {
             this.setSpinner(false);
@@ -212,7 +214,7 @@ export class CCotizacionComponent implements OnInit, OnChanges, OnDestroy {
       header: data.length == 0 ? "Nuevo Quote" : "Editar Quote N° - " + data.idcotiza,
       closeOnEscape: false,
       styleClass: 'testDialog',
-      width: '60%',
+      width: '50%',
       //height: '60%'
     });
 
