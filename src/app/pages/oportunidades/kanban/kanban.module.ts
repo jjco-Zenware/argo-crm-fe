@@ -16,6 +16,7 @@ import { SharedAppModule } from 'src/app/shared/shared-App.module';
 import { SharedAppService } from '@sharedAppService';
 import { OportunidadService } from '../listaoportunidades/service/oportunidad.service';
 import {DragDropModule} from 'primeng/dragdrop';
+import { InputNumberModule } from 'primeng/inputnumber';
 
 
 @NgModule({
@@ -26,7 +27,8 @@ import {DragDropModule} from 'primeng/dragdrop';
         SharedprimeNgModule,
         ReactiveFormsModule,
         SharedAppModule,
-        DragDropModule
+        DragDropModule,
+        InputNumberModule
     ],
     declarations: [
         CKanbanAppComponent,

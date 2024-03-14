@@ -5,12 +5,17 @@
                 <div class="col-12 sm:col-12 lg:col-7 md:col-12">
                     <label class="block text-900 font-semibold">Producto</label>
                     <p-dropdown [options]="lstTipoProducto" formControlName="idtipoprod" optionLabel="nomtipoprod"
-                        optionValue="idtipoprod" placeholder="Seleccionar Producto" [editable]="true"></p-dropdown>
+                        optionValue="idtipoprod" placeholder="Seleccionar Producto"></p-dropdown>
                 </div>
                 <div class="col-12 sm:col-12 lg:col-5 md:col-12">
-                    <label class="block text-900 font-semibold">Marca</label>
+                    <!-- <label class="block text-900 font-semibold">Marca</label> -->
+                    <div class="flex">
+                        <label class="block text-900 font-semibold">Marca</label>
+                        <i class="pi pi-tag cursor-pointer" style="margin-left: 10px;" pTooltip="Agregar Marca"
+                            tooltipPosition="right" (click)="NuevaMarca();"></i>
+                    </div>
                     <p-dropdown [options]="lstMarcas" formControlName="idmarca" optionLabel="nommarca"
-                        optionValue="idmarca" placeholder="Seleccionar Marca" [editable]="true"></p-dropdown>
+                        optionValue="idmarca" placeholder="Seleccionar Marca"></p-dropdown>
                 </div>
             </div>
             <div class="flex grid col-12 ">
@@ -29,7 +34,7 @@
                     <label class="font-semibold">Precio</label>
                     <p-inputNumber (onInput)="calcularBCPu($event)" formControlName="preciocosto" mode="decimal" locale="en-US" [minFractionDigits]="2"></p-inputNumber>
                 </div>
-                <div class="col-5 sm:col-12 lg:col-5 md:col-12">
+                <div class="col-4 sm:col-12 lg:col-5 md:col-12">
                     <label class="font-semibold">Total</label>
                     <p-inputNumber class="surface-100 font-bold" formControlName="preciocostototal" mode="decimal" locale="en-US" [minFractionDigits]="2"></p-inputNumber>
                 </div>
@@ -43,6 +48,22 @@
         </div>
     </div>
 </div>
+
+<p-dialog [(visible)]="marcaVisible" [modal]="true" [closeOnEscape]="false" showEffect="fade" [style]="{width: '20vw'}" [breakpoints]="{'960px': '75vw'}">
+    <p-header styleClass="testDialog"> <i class="pi pi-tag" style="margin-right: 10px;"></i>{{ headerTitle }} </p-header>
+        <form [formGroup]="registerFormMarca" (ngSubmit)="guardarMarca()">
+            <div class="p-fluid py-4 border-1 surface-border mb-3 bg-blue-50 p-3 border-round mt-2">
+                <div class="mb-3 field">
+                    <label class="font-semibold">Marca</label>
+                    <input pInputText type="text" formControlName="nommarca" id="nommarca"/>
+                    <!-- <p class="text-red-600" *ngIf="submitted && formContacto.nombrecontacto.errors">* Debe ingresar Marca</p> -->
+                </div>
+            </div>
+            <div class="flex justify-content-end">
+                <button pButton icon="pi pi-check" label="Guardar" type="submit" class="p-button-primary"></button>
+            </div>
+        </form>
+</p-dialog>
 
 
 

@@ -51,7 +51,7 @@
                         </div>
                         <div class="py-0">
                             <i class="pi pi-money-bill text-primary text-1xl"></i>
-                            <span class="font-semibold text-900 text-lg ml-3">Total Quote: </span>
+                            <span class="font-semibold text-900 text-lg ml-3">Total Quotes: </span>
                             <label for="start" class="font-semibold text-600 ml-3"> {{headTotalQuote | number: '0.2'}} </label>
                         </div>
                     </div>
@@ -72,11 +72,12 @@
                     <div class="col-12 md:col-3 border-1 surface-border border-round mt-3" style="height: 450px; overflow: auto" >
                         <div class="surface-border ml-3 border-round-md flex flex-column gap-3">
                             <div class="flex flex-column gap-1">
-                                <div class="flex align-items-center">
-                                    <span class="font-semibold text-900 text-lg">Quote</span>
-                                    <i class="pi pi-plus-circle cursor-pointer text-blue-600" style="margin-left: 20px; " pTooltip="Nueva Cotización" tooltipPosition="right" (click)="getCotizacion([])" ></i>
+                                <div class="flex justify-content-between align-items-center mb-2">
+                                    <span class="font-semibold text-900 text-lg">Quote </span>
+                                    <button pButton class="font-semibold p-button-outlined" icon="pi pi-folder" label="Nuevo Quote" (click)="getCotizacion([])" ></button>
+                                    <!-- <i class="pi pi-plus-circle cursor-pointer text-blue-600" style="margin-left: 20px; " pTooltip="Nueva Cotización" tooltipPosition="right" (click)="getCotizacion([])" ></i> -->
                                 </div>
-                                <span class="text-sm text-color-secondary">{{titleQuote}} </span>
+                                <!-- <span class="text-sm text-color-secondary">{{titleQuote}} </span> -->
                             </div>
                         </div>
                         <div class="surface-border ml-3 border-round-md flex flex-column gap-3">
@@ -84,7 +85,8 @@
                                 <div (click)="cotizaFilter(team)" *ngFor="let team of lstCotizacion" class="flex justify-content-between align-items-center border-1 border-transparent border-round-md p-3 -mx-2 cursor-pointer hover:surface-hover" [ngClass]="{'bg-primary-50 border-primary-100':selectedCoti === team.idcotiza }">
                                     <div class="flex align-items-center gap-3 text-600 font-semibold">
                                         <span>{{nroCotizacion + team.idcotiza}}</span>
-                                        <span class="text-blue-600">{{" (" + team.items.length + ")"}}</span>
+                                        <span class="font-semibold -mr-2">{{ team.simbmoneda }}</span>
+                                        <span class="font-semibold">{{ team.s_monto | number: '0.2' }}</span>
                                     </div>
                                     <div class="flex gap-2 align-items-center">
                                         <i class="pi pi-pencil cursor-pointer text-blue-600" style="margin-left: 20px;" pTooltip="Editar Cotización" tooltipPosition="right" (click)="getCotizacion(team)" ></i>
@@ -95,20 +97,23 @@
                         </div>
                     </div>
                     <div class="col-12 md:col-9 border-1 surface-border border-round mt-3" style="height: 450px; overflow: auto">
-                        <div class="flex align-items-center h-3rem border-primary-100 border-1 border-round px-3 fonthead text-sm">
-                            <div class="col-7 md:col-7 ">
-                                <span class="font-semibold">{{ nroCotizacion + selectedCoti + ' - ' + nomproveedor | uppercase}}</span>
+                        <div class="flex align-items-center h-3rem border-primary-100 border-1 border-round px-3 fonthead">
+                            <div class="col-7 md:col-7 text-sm">
+                                <span class="font-semibold">{{nroCotizacion + selectedCoti + ' - ' + nomproveedor | uppercase}}</span>
+                                <span class="font-semibold"> - </span>
+                                <span class="font-semibold mr-1 text-base">{{ simbmoneda}}</span>
+                                        <span class="font-semibold text-base">{{ smonto | number: '0.2' }}</span>
                             </div>
                             <div class="col-5 md:col-5 -ml-3">
-                                <div class="flex justify-content-between gap-2 flex-1 font-semibold">
+                                <div class="flex justify-content-between gap-2 flex-1 font-semibold text-sm">
                                     <div class="flex flex-column justify-content-between" style="flex-basis: 100%;">
-                                        <span>CANT</span>
+                                        <span>CANTIDAD</span>
                                     </div>
                                     <div class="flex flex-column justify-content-between" style="flex-basis: 100%;">
-                                        <span >C/U</span>
+                                        <span >COSTO {{ simbmoneda}}</span>
                                     </div>
                                     <div class="flex flex-column justify-content-between" style="flex-basis: 100%;">
-                                        <span >TOT</span>
+                                        <span >TOTAL  {{ simbmoneda}}</span>
                                     </div>
                                 </div>
                             </div>
@@ -127,8 +132,8 @@
                                 </div>
                                 <div class="col-5 md:col-5">
                                     <div class="flex justify-content-between gap-2 flex-1 text-left">
-                                        <div style="flex-basis: 100%;">
-                                            <label>{{member.cantidad}}</label>
+                                        <div class="aling-content-end" style="flex-basis: 100%;">
+                                            <label>1</label>
                                         </div>
                                         <div  style="flex-basis: 100%;">
                                             <span >{{member.preciocosto | number: '0.2'}}</span>
@@ -140,17 +145,19 @@
                                 </div>
                             </div>
                             <div class="col-12 flex">
-                                <div class="col-7"> </div>
-                                <div class=" col-5">
+                                <div class="col-6"> </div>
+                                <div class=" col-6">
                                     <div class="flex justify-content-between font-semibold gap-2 flex-1 text-left">
-                                        <div style="flex-basis: 100%;">
+                                        <div style="flex-basis: 50%;">
                                             <label>TOTALES : </label>
                                         </div>
-                                        <div  style="flex-basis: 100%;">
-                                            <span >{{Preciocosto | number: '0.2'}}</span>
+                                        <div style="flex-basis: 100%;">
+                                            <span >{{Cantidad | number}}</span>
+                                        </div>
+                                        <div style="flex-basis: 140%;">
                                         </div>
                                         <div style="flex-basis: 100%;">
-                                            <span >{{PreciocostoTotal | number: '0.2'}}</span>
+                                            <span >{{ simbmoneda | uppercase}} {{PreciocostoTotal | number: '0.2'}}</span>
                                         </div>
                                     </div>
                                  </div>

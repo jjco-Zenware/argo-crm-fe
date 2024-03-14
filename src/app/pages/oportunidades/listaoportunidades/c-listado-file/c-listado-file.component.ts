@@ -6,6 +6,7 @@ import { OportunidadService } from '../service/oportunidad.service';
 import { respuestaProceso } from '@constantes';
 import { I_RespuestaProceso, TipoDocumento } from '@interfaces';
 import { FormControl } from '@angular/forms';
+import { ConfirmationService } from 'primeng/api';
 
 @Component({
   selector: 'app-c-listado-file',
@@ -27,6 +28,7 @@ export class CListadoFileComponent implements OnInit, OnDestroy {
 
   blockedDocument: boolean = false;
   mensajeSpinner: string = "Cargando...";
+  nomTarea: string = "";
 
   _idnroproceso:number = 0;
   _codtipoproc:number = 0;
@@ -36,7 +38,9 @@ export class CListadoFileComponent implements OnInit, OnDestroy {
     public ref: DynamicDialogRef,
     public config: DynamicDialogConfig,
     private serviceSharedApp: SharedAppService,
-    private serviceOportunidad: OportunidadService
+    private serviceOportunidad: OportunidadService,
+    private confirmationService: ConfirmationService
+
   ) { }
 
   setSpinner(valor: boolean) {
@@ -44,17 +48,21 @@ export class CListadoFileComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
-    // console.log('this.I_CodCotiza...',this.I_CodCotiza);
-    // console.log('this.I_Quote...',this.I_Quote);
+    //console.log('this.I_CodCotiza...',this.I_CodCotiza);
+    console.log('this.I_Quote...',this.I_Quote);
     // console.log('this.config.data...',this.config.data);
     this.data = this.config.data;
+    this.nomTarea = "TAREA: " + this.data.texto;
     console.log('this.data...',this.data);
+
     this.Listar();
     this.getValueDescrip();
     this.listaTipoDocumento();
   }
 
   Listar(){
+
+    console.log('Parametros para listar adjuntos', this.data.codtipoproc);
     if (this.data.codtipoproc == 1) {
         this.getListaArchivos();
     }
@@ -103,9 +111,9 @@ export class CListadoFileComponent implements OnInit, OnDestroy {
 
     const objeto = {
         //idmovasset: data.idmovasset,
-        idoportunidad: this.config.data.data.idoportunidad,
-        codtipoproc: this.I_Quote,
-        idnroproceso: this.I_CodCotiza
+        idoportunidad: this.data.idoportunidad,
+        codtipoproc: this.data.codtipoproc, //this.I_Quote,
+        idnroproceso: this.data.idnroproceso, //this.I_CodCotiza
       }
 
     const $listarArchivos = this.serviceOportunidad.ListarAdjuntoProc(objeto)
@@ -136,85 +144,160 @@ export class CListadoFileComponent implements OnInit, OnDestroy {
   }
 
   async deleteArchivo(idmovasset: number) {
-    const rpta = await this.serviceSharedApp.confirmDialog({message: '¿Desea Eliminar Adjunto?'});
+    if (this.data.parametro =='B') {
+        const rpta = await this.serviceSharedApp.confirmDialog({message: '¿Desea Eliminar Adjunto?'});
+        if (!rpta) return;
 
-    if (!rpta) return;
+        const $eliminarArchivo = this.serviceOportunidad.eliminarArchivo({idmovasset})
+        .subscribe({
+            next: (rpta: I_RespuestaProceso) => {
+            console.log("eliminar archivo : ", rpta);
+            this.serviceSharedApp.messageToast({
+                severity:rpta.procesoSwitch ==respuestaProceso.ConExito?'success':'info',
+                summary:rpta.procesoSwitch ==respuestaProceso.ConExito?'Exito':'Aviso',
+                detail: rpta.mensaje
+            })
+            this.Listar();
+            //this.getListaArchivos();
+            },
+            error: (err) => {
+            //this.setSpinner(false);
+            this.serviceSharedApp.messageToast();
+            },
+            complete: () => { }
+        });
+        this.$listSubcription.push($eliminarArchivo)
+    }
+    else{
+        this.confirmationService.confirm({
+            key: 'confirm1',
+            header: 'Confirmación',
+            message: '¿Estás seguro de Eliminar el Adjunto?...',
+            accept: () => {
+                const $eliminarArchivo = this.serviceOportunidad.eliminarArchivo({idmovasset})
+                    .subscribe({
+                        next: (rpta: I_RespuestaProceso) => {
+                        console.log("eliminar archivo : ", rpta);
+                        this.serviceSharedApp.messageToast({
+                            severity:rpta.procesoSwitch ==respuestaProceso.ConExito?'success':'info',
+                            summary:rpta.procesoSwitch ==respuestaProceso.ConExito?'Exito':'Aviso',
+                            detail: rpta.mensaje
+                        })
+                        this.Listar();
+                        //this.getListaArchivos();
+                        },
+                        error: (err) => {
+                        //this.setSpinner(false);
+                        this.serviceSharedApp.messageToast();
+                        },
+                        complete: () => { }
+                    });
+                    this.$listSubcription.push($eliminarArchivo)
+            }
+        });
+    }
 
-    const $eliminarArchivo = this.serviceOportunidad.eliminarArchivo({idmovasset})
-      .subscribe({
-        next: (rpta: I_RespuestaProceso) => {
-          console.log("eliminar archivo : ", rpta);
-          this.serviceSharedApp.messageToast({
-            severity:rpta.procesoSwitch ==respuestaProceso.ConExito?'success':'info',
-            summary:rpta.procesoSwitch ==respuestaProceso.ConExito?'Exito':'Aviso',
-            detail: rpta.mensaje
-          })
-          this.Listar();
-          //this.getListaArchivos();
-        },
-        error: (err) => {
-          //this.setSpinner(false);
-          this.serviceSharedApp.messageToast();
-        },
-        complete: () => { }
-      });
-    this.$listSubcription.push($eliminarArchivo)
+
   }
 
   async download(data: any) {
-    const rpta = await this.serviceSharedApp.confirmDialog({message: '¿Desea Descargar Adjunto?'});
+    if (this.data.parametro =='B'){
+        const rpta = await this.serviceSharedApp.confirmDialog({message: '¿Desea Descargar Adjunto?'});
+        if (!rpta) return;
 
-    if (!rpta) return;
+        const objeto = {
+        idoportunidad: data.idoportunidad,
+        urlasset: data.urlasset
+        }
+        const $downloadArchivo = this.serviceOportunidad.downloadArchivo(objeto)
+        .subscribe({
+            next: (rpta: any) => {
+            console.log("download archivo : ", rpta);
 
-    const objeto = {
-      //idmovasset: data.idmovasset,
-      idoportunidad: data.idoportunidad,
-      urlasset: data.urlasset
+            const mediaType = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+            const blob = new Blob([rpta.body], { type: mediaType });
+            const filename = data.nomasset;
+
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.target = '_blank';
+            a.click();
+
+            setTimeout(() => {
+                document.body.removeChild(a);
+                window.URL.revokeObjectURL(url);
+            }, 100);
+            },
+            error: (err) => {
+            //this.setSpinner(false);
+            this.serviceSharedApp.messageToast();
+            },
+            complete: () => { }
+        });
+        this.$listSubcription.push($downloadArchivo)
+    }else{
+        this.confirmationService.confirm({
+            key: 'confirm1',
+            header: 'Confirmación',
+            message: '¿Estás seguro de Descargar el Adjunto?...',
+            accept: () => {
+                const objeto = {
+                    idoportunidad: data.idoportunidad,
+                    urlasset: data.urlasset
+                    }
+                const $downloadArchivo = this.serviceOportunidad.downloadArchivo(objeto)
+                .subscribe({
+                    next: (rpta: any) => {
+                    console.log("download archivo : ", rpta);
+
+                    const mediaType = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+                    const blob = new Blob([rpta.body], { type: mediaType });
+                    const filename = data.nomasset;
+
+                    const url = window.URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = filename;
+                    document.body.appendChild(a);
+                    a.target = '_blank';
+                    a.click();
+
+                    setTimeout(() => {
+                        document.body.removeChild(a);
+                        window.URL.revokeObjectURL(url);
+                    }, 100);
+                    },
+                    error: (err) => {
+                    //this.setSpinner(false);
+                    this.serviceSharedApp.messageToast();
+                    },
+                    complete: () => { }
+                });
+                this.$listSubcription.push($downloadArchivo)
+            }
+        });
     }
-    const $downloadArchivo = this.serviceOportunidad.downloadArchivo(objeto)
-      .subscribe({
-        next: (rpta: any) => {
-          console.log("download archivo : ", rpta);
-
-          const mediaType = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
-          const blob = new Blob([rpta.body], { type: mediaType });
-          const filename = data.nomasset;
-
-          const url = window.URL.createObjectURL(blob);
-          const a = document.createElement('a');
-          a.href = url;
-          a.download = filename;
-          document.body.appendChild(a);
-          a.target = '_blank';
-          a.click();
-
-          setTimeout(() => {
-              document.body.removeChild(a);
-              window.URL.revokeObjectURL(url);
-          }, 100);
-        },
-        error: (err) => {
-          //this.setSpinner(false);
-          this.serviceSharedApp.messageToast();
-        },
-        complete: () => { }
-      });
-    this.$listSubcription.push($downloadArchivo)
   }
 
-  async onUpload(event: any, fubauto: any) {
-    if(this.descripcion.value == null){
-      this.serviceSharedApp.messageToast({
-        severity: 'info',
-        summary:'Aviso',
-        detail: 'Ingrese Descripción'
-      })
-      return;
-    }
+  onUpload(event: any, fubauto: any) {
+    // if(this.descripcion.value == null){
+    //   this.serviceSharedApp.messageToast({
+    //     severity: 'info',
+    //     summary:'Aviso',
+    //     detail: 'Ingrese Descripción'
+    //   })
+    //   return;
+    // }
 
-    const rpta = await this.serviceSharedApp.confirmDialog({});
+    // if (this.data.parametro =='B'){
 
-    if (!rpta) return;
+    // }
+
+    // const rpta = await this.serviceSharedApp.confirmDialog({});
+    // if (!rpta) return;
 
     const formData = new FormData();
     const fechaActual = new Date();
@@ -224,16 +307,20 @@ export class CListadoFileComponent implements OnInit, OnDestroy {
     const año = fechaActual.getFullYear();
     const fechaFormateada = `${año}/${mes}/${dia}`;
 
-    if (this.data.codtipoproc == 1) {
-        this._idnroproceso = this.data.idnroproceso;
+    this._idnroproceso = this.data.idnroproceso;
         this._codtipoproc = this.data.codtipoproc;
         this._idoportunidad = this.data.idoportunidad;
-    }
-    else{
-        this._idnroproceso = this.I_CodCotiza;
-        this._codtipoproc = this.I_Quote;
-        this._idoportunidad = this.config.data.data.idoportunidad;
-    }
+
+    // if (this.data.codtipoproc == 1) {
+    //     this._idnroproceso = this.data.idnroproceso;
+    //     this._codtipoproc = this.data.codtipoproc;
+    //     this._idoportunidad = this.data.idoportunidad;
+    // }
+    // else{
+    //     this._idnroproceso = this.I_CodCotiza;
+    //     this._codtipoproc = this.data.codtipoproc;
+    //     this._idoportunidad = this.data.idoportunidad;
+    // }
 
     // if (this.lstCotizacionItem.length == 0) {
     //     this.serviceSharedApp.messageToast({ severity: 'info', summary: 'Validación...', detail: "Debe Ingresar Items..." });
@@ -258,7 +345,7 @@ export class CListadoFileComponent implements OnInit, OnDestroy {
         formData.append('descripcion', this.descripcion.value);
     });
     fubauto.clear();
-
+console.log('onUpload',formData);
     this.setSpinner(true);
     this.serviceOportunidad.subirArchivo(formData)
       .subscribe({

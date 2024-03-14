@@ -19,6 +19,10 @@ export class CItemCotizacionComponent implements OnInit, OnDestroy {
   lstTipoProducto: TipoProducto[] = [];
   lstTipoProductoTot: TipoProducto[] = [];
   lstMarcas: Marca[] = [];
+    marcaVisible?: boolean;
+    headerTitle?: string;
+    submitted?: boolean;
+    registerFormMarca: any = FormGroup;
 
   constructor(
     private fb: FormBuilder,
@@ -31,9 +35,12 @@ export class CItemCotizacionComponent implements OnInit, OnDestroy {
     private messageService: MessageService,
   ) { }
 
+  get formContacto() { return this.registerFormMarca.controls; }
+
   ngOnInit(): void {
     this.param = this.config.data;
     this.createFrm();
+    this.createFormContacto();
     this.getRegistro();
     this.listarTipoProducto();
     this.listarMarcas();
@@ -74,6 +81,13 @@ export class CItemCotizacionComponent implements OnInit, OnDestroy {
       nomproveedor: [{ value: null, disabled: false }]
     })
   }
+
+  createFormContacto() {
+    //Agregar validaciones de formulario
+    this.registerFormMarca = this.fb.group({
+    nommarca: ['', [Validators.required]],
+    });
+}
 
   getRegistro(){
     console.log("params item : ", this.param);
@@ -159,4 +173,44 @@ export class CItemCotizacionComponent implements OnInit, OnDestroy {
   cerrar(data:any) {
     this.refDatoItem.close({data});
   }
+
+  NuevaMarca()  {
+        this.submitted = false;
+        this.headerTitle= 'Nueva Marca' ;
+        this.marcaVisible = true;
+    }
+
+    guardarMarca() {
+        this.submitted = true;
+
+        if (this.registerFormMarca.invalid) {
+            this.serviceSharedApp.messageToast({ severity: 'info', summary: 'Validación...', detail: "Falta Ingresar Datos ..." });
+            return;
+        }
+
+        if(this.submitted)
+        {
+            const objeto = {
+                idmarca: 0,
+                nommarca: this.registerFormMarca.value.nommarca,
+                idproveedor: 0
+              }
+
+              const $prcMarcas = this.serviceOportunidad.procesarMarca(objeto).subscribe({
+                next: (rpta: any) => {
+                    console.log('guardarMarca', rpta);
+                  this.listarMarcas();
+                },
+                error: (err) => {
+                  console.info('error : ', err);
+                  this.serviceSharedApp.messageToast()
+                },
+                complete: () => {
+                },
+              });
+              this.$listSubcription.push($prcMarcas);
+
+            this.marcaVisible=false;
+        }
+    }
 }

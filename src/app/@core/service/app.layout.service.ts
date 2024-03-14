@@ -42,7 +42,7 @@ export class LayoutService {
         //menuMode: 'static',
         colorScheme: 'light',
         componentTheme: 'indigo',
-        scale: 13,
+        scale: 12,
         menuTheme: 'light',
         topbarTheme: 'indigo',
         menuProfilePosition: 'end'

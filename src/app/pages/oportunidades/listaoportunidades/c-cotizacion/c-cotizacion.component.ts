@@ -20,7 +20,7 @@ export class CCotizacionComponent implements OnInit, OnChanges, OnDestroy {
 
   filteredCotizaItems: CotizacionItem[] = [];
   selectedCoti: number = 0;
-  nroCotizacion: string = 'Quote N° ';
+  nroCotizacion: string = 'Quote ';
   nomproveedor!: string ;
   idoportunidad: number = 0;
   headerTitleProducto!: string;
@@ -40,8 +40,10 @@ export class CCotizacionComponent implements OnInit, OnChanges, OnDestroy {
 
   headTipoCambio: number = 0;
   headNomCreador!: string;
-  Preciocosto: number = 0;
+  Cantidad: number = 0;
   PreciocostoTotal: number = 0;
+  smonto!: string ;
+    simbmoneda!: string;
 
   constructor(
     private cdr: ChangeDetectorRef,
@@ -62,6 +64,7 @@ export class CCotizacionComponent implements OnInit, OnChanges, OnDestroy {
     if (changes['IA_data']) {
         this.cargarCabecera();
       this.listarCotizaciones();
+      this.ObtenerMonto();
     }
   }
 
@@ -102,8 +105,9 @@ export class CCotizacionComponent implements OnInit, OnChanges, OnDestroy {
             console.log('listarCotizaciones', rpta);
             this.lstCotizacion = rpta.quotes;
             this.selectedCoti = this.lstCotizacion[0].idcotiza;
-            this.nomproveedor = this.lstCotizacion[0].nomempresa;
-
+            this.nomproveedor = this.lstCotizacion[0].nomempresa ;
+            this.smonto = this.lstCotizacion[0].s_monto;
+            this.simbmoneda = this.lstCotizacion[0].simbmoneda;
             this.cargarFilterItems();
             this.calcularPreciocosto(this.lstCotizacion[0].idcotiza);
             this.calcularPreciocostoTotal(this.lstCotizacion[0].idcotiza);
@@ -136,14 +140,15 @@ export class CCotizacionComponent implements OnInit, OnChanges, OnDestroy {
           if (this.lstCotizacionItem.length > 0) {
             this.filteredCotizaItems = this.lstCotizacionItem.filter(item => item.idcotiza === this.selectedCoti);
           }
-          this.titleQuote = this.lstCotizacion.length.toString().concat(' Items')
+          this.titleQuote = "Quote (" + this.lstCotizacion.length.toString()+ ")";
     }
-    this.calcularTotalQuote();
+    //this.calcularTotalQuote();
+    this.ObtenerMonto();
     this.cdr.detectChanges();
   }
 
   calcularTotalQuote() {
-    console.log('this.lstCotizacionItem...',this.lstCotizacionItem);
+    //console.log('this.lstCotizacionItem...',this.lstCotizacionItem);
         let total = 0;
 
         if (this.lstCotizacionItem) {
@@ -159,11 +164,11 @@ export class CCotizacionComponent implements OnInit, OnChanges, OnDestroy {
         if (this.lstCotizacionItem) {
             for (let lstTipiProd of this.lstCotizacionItem) {
                 if (lstTipiProd.idcotiza === id) {
-                    total = total + lstTipiProd.preciocosto;
+                    total = total + lstTipiProd.cantidad;
                 }
             }
         }
-        this.Preciocosto = total;
+        this.Cantidad = total;
     }
 
     calcularPreciocostoTotal(id: any) {
@@ -182,6 +187,8 @@ export class CCotizacionComponent implements OnInit, OnChanges, OnDestroy {
     console.log('dato...',dato);
     this.selectedCoti = dato.idcotiza;
     this.nomproveedor = dato.nomempresa;
+    this.smonto = dato.s_monto;
+            this.simbmoneda = dato.simbmoneda;
 
     this.calcularPreciocosto(dato.idcotiza);
     this.calcularPreciocostoTotal(dato.idcotiza);
@@ -212,5 +219,22 @@ export class CCotizacionComponent implements OnInit, OnChanges, OnDestroy {
     ref.onClose.subscribe(() => {
       this.listarCotizaciones();
     });
+  }
+
+  ObtenerMonto() {
+    const $ObtenerMonto = this.serviceOportunidad.obtenerMontoOportunidad(this.IA_data.id)
+      .subscribe({
+        next: (rpta: any) => {
+            console.log('ObtenerMonto', rpta);
+            this.headTotalQuote = rpta.montototalquotes;
+        },
+        error: (err) => {
+          console.error('error : ', err)
+          this.serviceSharedApp.messageToast()
+        },
+        complete: () => {
+        }
+      });
+    this.$listSubcription.push($ObtenerMonto);
   }
 }

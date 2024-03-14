@@ -8,6 +8,8 @@ import { MemberService } from '../service/member.service';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { constantesLocalStorage, mensajesQuestion } from '@constantes';
 import { UtilitariosService } from 'src/app/services/utilitarios.service';
+import { CListadoFileComponent } from '../../listaoportunidades/c-listado-file/c-listado-file.component';
+import { DialogService } from 'primeng/dynamicdialog';
 
 @Component({
     selector: 'c-kanban-sidebar',
@@ -32,7 +34,7 @@ export class CKanbanSidebarComponent implements OnDestroy {
     clientes: any[] = [];
     filteredClientes: any[] = [];
     newComment: Comments = { idcomentario:0, name: constantesLocalStorage.nombreUsuario, text: '', image:'ivanmagalhaes.png', fechareg:'' };
-    newTask: Tasks = { idtarea:0,sidtarea:'', text: '', completed: false, fechafin: '',fechaini: '',  asignados: []};
+    newTask: Tasks = { idtarea:0,sidtarea:'', text: '', completed: false, fechafin: '',fechaini: '', nroorden:0,  asignados: []};
     comment: string = '';
     taskContent: string = '';
     timeout: any = null;
@@ -56,6 +58,7 @@ export class CKanbanSidebarComponent implements OnDestroy {
     asignadosTareaVisible: boolean = false;
     filteredAsignadosTareas: TareaAsignado[] = [];
     idtarea: number = 0;
+    _nroorden: number = 0;
 
     @ViewChild('inputTitle') inputTitle!: ElementRef;
     @ViewChild('inputTaskListTitle') inputTaskListTitle!: ElementRef;
@@ -78,6 +81,11 @@ export class CKanbanSidebarComponent implements OnDestroy {
     etiquetaMonto: string = "";
     minDateValueTarea!: Date;
     maxDateValueTarea!: Date;
+    mensajeSpinner: string = "Actualizando...!";
+    headerTarea?: string;
+    setSpinner(valor: boolean) {
+        this.blockedDocument = valor;
+        }
 
     dropdownItemsTipPer = [
         { name: 'Jurídica', code: 'J' },
@@ -101,6 +109,7 @@ export class CKanbanSidebarComponent implements OnDestroy {
         private confirmationService: ConfirmationService,
         private messageService: MessageService,
         private formBuilder: FormBuilder,
+        public dialogService: DialogService,
         private utilitariosService: UtilitariosService
     ) {
         this.cardSubscription = this.kanbanService.selectedCard$.subscribe(
@@ -299,7 +308,6 @@ export class CKanbanSidebarComponent implements OnDestroy {
                 filtered.push(asignadotar);
             }
         }
-
         this.filteredAsignadosTareas = filtered;
     }
 
@@ -314,6 +322,7 @@ export class CKanbanSidebarComponent implements OnDestroy {
     }
 
     onSave() {
+        this.setSpinner(true);
         this.isLoading = true;
 
         //event.preventDefault();
@@ -333,7 +342,6 @@ export class CKanbanSidebarComponent implements OnDestroy {
         for (let i = 0; i < this.formValue.taskList.tasks.length; i++) {
             this.formValue.taskList.tasks[i].nroorden = i + 1;
         }
-        console.log('this.formValue.taskList', this.formValue.taskList);
 
         this.card = { ...this.formValue };
         this.card.priority = objectPriority;
@@ -342,9 +350,16 @@ export class CKanbanSidebarComponent implements OnDestroy {
         const $updateCard = this.kanbanService.prcCard(this.card, this.listId)
             .subscribe({
                 next: (rpta:any) => {
-                   if (rpta.procesoSwitch == 0){
+                    console.log('onSave', rpta);
+                   if (rpta.procesoSwitch === 0){
                     this.isLoading = false;
                     this.actualizarKanban.emit();
+                    this.setSpinner(false);
+                    this.messageService.add({ severity: 'success', summary: 'OK...', detail: rpta.mensaje });
+                   }else{
+                    this.isLoading = false;
+                    this.setSpinner(false);
+                    this.messageService.add({ severity: 'error', summary: 'Error...', detail: rpta.mensaje });
                    }
                 },
                 error:(err)=>{
@@ -359,8 +374,8 @@ export class CKanbanSidebarComponent implements OnDestroy {
                 },
                 complete:() => {
                     //this.close();
-                    this.parent.sidebarVisible = false;
-                this.resetForm();
+                    //this.parent.sidebarVisible = false;
+                //this.resetForm();
                  }
             });
     }
@@ -376,7 +391,7 @@ export class CKanbanSidebarComponent implements OnDestroy {
                 next: (rpta:any) => {
                    console.log("rpta deleteCard : ", rpta);
                    if (rpta.resultProceso == "0"){
-                    this.actualizarKanban.emit(rpta.resultProceso);
+                    //this.actualizarKanban.emit(rpta.resultProceso);
                    }
                 },
                 error:(err)=>{
@@ -390,9 +405,8 @@ export class CKanbanSidebarComponent implements OnDestroy {
                 },
                 complete:() => {
                     console.log("rpta deleteCard complete ");
-                    //this.close();
                     this.parent.sidebarVisible = false;
-                this.resetForm();
+                    this.resetForm();
                  }
             });
     }
@@ -406,7 +420,7 @@ export class CKanbanSidebarComponent implements OnDestroy {
             //icon: 'pi pi-exclamation-triangle text-6xl',
             accept: () => {
                 this.onDelete();
-                this.resetForm();
+                //this.resetForm();
             }
         });
     }
@@ -423,14 +437,14 @@ export class CKanbanSidebarComponent implements OnDestroy {
     addTask(event: Event) {
         event.preventDefault();
         const desdeStr = this.utilitariosService.obtenerFechaActualFormat();
-
-        this.minDateValueTarea = this.utilitariosService.obtenerFechaActual();;
-
+        this.minDateValueTarea = this.utilitariosService.obtenerFechaActual();
         console.log('this.minDateValueTarea...', this.minDateValueTarea);
         console.log('desdeStr...', desdeStr);
 
+        const inroorden = this.formValue.taskList.tasks.length + 1;
+
         if (this.taskContent.trim().length > 10) {
-            this.newTask = { idtarea:0, sidtarea:'', text: this.taskContent, completed: false, fechafin: '',fechaini: desdeStr,  asignados: [ { idasignado: constantesLocalStorage.idusuario, name: constantesLocalStorage.nombreUsuario, image:"asiyajavayant.png", idtarea:0 }] };
+            this.newTask = { idtarea:0, sidtarea:'', text: this.taskContent, completed: false, fechafin: '',fechaini: desdeStr, nroorden:inroorden,  asignados: [ { idasignado: constantesLocalStorage.idusuario, name: constantesLocalStorage.nombreUsuario, image:"asiyajavayant.png", idtarea:0 }] };
             this.formValue.taskList?.tasks.unshift(this.newTask);
             this.taskContent = '';
             this.calculateProgress();
@@ -438,17 +452,6 @@ export class CKanbanSidebarComponent implements OnDestroy {
             this.messageService.add({severity: 'info', detail: "Debe Ingresar más de 10 Carácteres." });
         }
     }
-
-    // addTaskDefault() {
-    //     let lstTask = [
-    //         { idtarea:0, sidtarea:'', text: 'Revisión de especificaciones técnicas', completed: false, fechafin: '', fechaini: '', asignados: []},
-    //         { idtarea:0, sidtarea:'', text: 'Diseño de Solución - Arquitectura según EETT', completed: false, fechafin: '',fechaini: '',  asignados: []},
-    //         { idtarea:0, sidtarea:'', text: 'Solicitar cotizaciones a proveedor', completed: false, fechafin: '',fechaini: '',  asignados: []},
-    //         { idtarea:0, sidtarea:'', text: 'Elaborar BC', completed: false, fechafin: '',fechaini: '',  asignados: [], nrorden:4},
-    //         { idtarea:0, sidtarea:'', text: 'Elaboracion de propuesta preliminar', completed: false, fechafin: '',fechaini: '',  asignados: []},
-    //     ];
-    //     this.formValue.taskList.tasks = lstTask;
-    // }
 
     removeTask(index:number) {
         this.formValue.taskList.tasks.splice(index, 1);
@@ -497,15 +500,6 @@ export class CKanbanSidebarComponent implements OnDestroy {
         }
         if (arg == 2) {
             this.headerTitle = "Editar Contacto";
-            console.log(contac.idcontacto);
-            console.log(contac.nombrecontacto);
-            console.log(contac.email);
-            console.log(contac.telefono);
-            console.log(contac.cargo);
-
-            //this.registerForm.nombre = contac.nombrecontacto;
-
-            //this.registerForm.get('idcontacto').setValue(contac.idcontacto);
             this.IdContacto = contac.idcontacto;
             this.registerFormContacto.get('nombrecontacto').setValue(contac.nombrecontacto);
             this.registerFormContacto.get('email').setValue(contac.email);
@@ -528,42 +522,6 @@ export class CKanbanSidebarComponent implements OnDestroy {
 
         this.filteredClientes = filtered;
     }
-
-    // calculateProgressAss(tarea: any) {
-    //     console.log('calculateProgressAss...', tarea);
-
-    //     if (tarea.asignados.length > 0 ) {
-
-    //     }else{
-    //         for (let i = 0; i < this.formValue.taskList.tasks.length; i++) {
-    //             if (this.formValue.taskList.tasks[i].idtarea = tarea.idtarea)  {
-    //                 this.formValue.taskList.tasks[i].completed = false;
-    //             }
-    //         }
-
-    //         // let listaTareas = this.formValue.taskList.tasks;
-    //         // this.formValue.taskList.tasks = [];
-    //         //  this.formValue.taskList.tasks = listaTareas;
-    //         //this.TaskList.emit(this.formValue.taskList?.tasks);
-    //         //console.log('listaTareas...', listaTareas);
-    //         this.messageService.add({severity: 'info', detail: "La Tarea no tiene un Usuario Asignado." });
-    //         return;
-    //     }
-
-    //     if (this.formValue.taskList) {
-    //         let completed = this.formValue.taskList.tasks.filter(
-    //             (t: { completed: any; }) => t.completed
-    //         ).length;
-
-    //         if (this.formValue.taskList.tasks.length == 0) {
-    //             this.formValue.progress = 0;
-    //         } else {
-    //             this.formValue.progress = Math.round(
-    //                 100 * (completed / this.formValue.taskList.tasks.length)
-    //             );
-    //         }
-    //     }
-    // }
 
     calculateProgress() {
         console.log('Cálculo...');
@@ -784,39 +742,6 @@ export class CKanbanSidebarComponent implements OnDestroy {
 
     /*INICIO PRC CLIENTE*/
     NuevoCliente()  {
-        // this.cliente = {
-        //     apcasada:'',
-        //     appaterno:'',
-        //     apmaterno:'',
-        //     direcresumen:'',
-        //     email:'',
-        //     facebook:'',
-        //     fechaact: new Date(),
-        //     fechareg: new Date(),
-        //     idcliente: 0,
-        //     idpais:'1',
-        //     idrolpersona:"CLI",
-        //     idtipodoc  :"",
-        //     iduseract : 1,
-        //     iduserreg :  1,
-        //     indestado:  "1",
-        //     indmigrado :  false,
-        //     indnacionalidad :  '',
-        //     indvig :  true,
-        //     nombres :  "",
-        //     nomcomercial :  "",
-        //     nrodocumento : "",
-        //     paginaweb :  "",
-        //     razonsocial: "",
-        //     telefresumen :  "",
-        //     tipoalta : "NOR",
-        //     tipopersona :  "J",
-        //     youtube:   '',
-        //     idpersona: 0,
-        // };
-        //console.log('cambioTipoPer',this.registerFormCliente.get('tipopersona').value);
-        //this.formCliente.tipopersona === 'J';
-        //this.registerFormCliente.get('tipopersona').setValue('J');
         this.cambioTipoPer('J');
         this.submitted = false;
         this.headerTitle= 'Nuevo Cliente' ;
@@ -912,53 +837,26 @@ export class CKanbanSidebarComponent implements OnDestroy {
         console.log('task...' ,task);
         this.asignadosTareas=[];
         this.idtarea = task.idtarea;
+        this._nroorden = task.nroorden;
         this.asignadosTareas = task.asignados;
-        this.headerTitle= 'Responsable de Tarea';
+        this.headerTitle= 'Asignados de la Tarea';
+        this.headerTarea= 'Tarea: ' + task.text;
         this.asignadosTareaVisible = true;
     }
 
     aceptarAsignado()  {
         console.log(' this.asignadosTareas.length....', this.asignadosTareas.length);
-
-        // for (let i = 0; i < this.asignadosTareas.length; i++) {
-        //     this.asignadosTareas[i].idtarea = this.idtarea
-
-        //     for (let x = 0; x < this.formValue.taskList?.tasks.length; x++) {
-
-        //         if (this.formValue.taskList?.tasks[x].idtarea == this.idtarea) {
-
-        //             for (let z = 0; z < this.formValue.taskList?.tasks[x].asignados.length; z++) {
-        //                 //this.formValue.taskList?.tasks[x].asignados.pop();
-        //                 if (this.formValue.taskList?.tasks[x].asignados[z].idasignado == (this.asignadosTareas[i].idasignado)){
-        //                     //this.formValue.taskList?.tasks[x].asignados.pop();
-        //                     delete this.formValue.taskList?.tasks[x].asignados[z];
-        //                 }
-        //             }
-        //         }
-        //     }
-        //    }
-
-        if (this.asignadosTareas.length > 0) {
-
-           for (let i = 0; i < this.asignadosTareas.length; i++) {
-            this.asignadosTareas[i].idtarea = this.idtarea
-
-            for (let x = 0; x < this.formValue.taskList?.tasks.length; x++) {
-
-                if (this.formValue.taskList?.tasks[x].idtarea == this.idtarea) {
-
-                    for (let z = 0; z < this.formValue.taskList?.tasks[x].asignados.length; z++) {
-                        if (this.formValue.taskList?.tasks[x].asignados[z].idasignado == (this.asignadosTareas[i].idasignado)){
-                            this.formValue.taskList?.tasks[x].asignados.pop();
-                        }
-                    }
-                    this.formValue.taskList?.tasks[x].asignados.unshift(this.asignadosTareas[i]);
+        for (let x = 0; x < this.formValue.taskList?.tasks.length; x++) {
+            if (this.formValue.taskList.tasks[x].idtarea == this.idtarea
+             && this.formValue.taskList.tasks[x].nroorden == this._nroorden)
+             {    //identificamos la tarea
+                this.formValue.taskList.tasks[x].asignados=[]; //limpiamos array de asigandos de la tarea
+                for (let z = 0; z < this.asignadosTareas.length; z++) {
+                    this.formValue.taskList.tasks[x].asignados.unshift(this.asignadosTareas[z]); //agregamos asignados a la tarea
                 }
             }
-           }
         }
-
-        console.log('this.formValue.taskList?.tasks....',this.formValue.taskList?.tasks);
+        console.log('this.formValue.taskList?.tasks....',this.formValue.taskList.tasks);
         this.asignadosTareaVisible = false;
     }
 
@@ -1007,12 +905,13 @@ export class CKanbanSidebarComponent implements OnDestroy {
     }
 
     calcularDolaresM(event: any) {
-        console.log('calcularDolaresM', event.value);
+        //console.log('calcularDolaresM', event.value);
 
-        // if (event.value > 900000000) {
-        //     this.messageService.add({severity: 'info', detail: "Tipo de Cambio no debe ser mayor a 9" });
-        //     return;
-        // }
+        if (event.value > 900000000) {
+            this.messageService.add({severity: 'info', detail: "Tipo de Cambio no debe ser mayor a " });
+            this.formValue.monto = 0
+            return;
+        }
 
         if (this.formValue.tipocambio == 0) {
             return;
@@ -1027,11 +926,12 @@ export class CKanbanSidebarComponent implements OnDestroy {
     }
 
     calcularDolaresT(event: any) {
-        console.log('calcularDolaresT', event.value);
-        // if (event.value > 9) {
-        //     this.messageService.add({severity: 'info', detail: "Tipo de Cambio no debe ser mayor a 9" });
-        //     return;
-        // }
+        //console.log('calcularDolaresT', event.value);
+        if (event.value > 9) {
+            this.messageService.add({severity: 'info', detail: "Tipo de Cambio no debe ser mayor a 9" });
+            this.formValue.tipocambio = 0
+            return;
+        }
 
         if (this.formValue.monto == 0) {
             return;
@@ -1070,6 +970,31 @@ export class CKanbanSidebarComponent implements OnDestroy {
 
     setFechaMaxTarea(event: Date){
         this.maxDateValueTarea = event;
+    }
+
+    anexosT(dato: any, param: string) {
+        console.log("anexos : ", dato);
+        const ref = this.dialogService.open(CListadoFileComponent, {
+            data: { idoportunidad: this.formValue.id , codtipoproc: 3, idnroproceso: dato.idtarea, parametro: param, texto: dato.text},
+            header: this.formValue.title,
+            styleClass: 'testDialog',
+            closeOnEscape: false,
+            closable: true,
+        });
+    }
+
+    anexosK(dato: any, param: string) {
+        const ref = this.dialogService.open(CListadoFileComponent, {
+            data: { idoportunidad: this.formValue.id , codtipoproc: 1, idnroproceso: 0, parametro: param},
+            header: this.formValue.title,
+            styleClass: 'testDialog',
+            closeOnEscape: false,
+            closable: true,
+        });
+    }
+
+    Quote(dato: any) {
+
     }
 }
 

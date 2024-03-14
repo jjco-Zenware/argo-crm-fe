@@ -72,7 +72,7 @@ export class CDetalleOportunidadComponent implements OnInit,OnDestroy {
         this.finOportunidad = data.dueDate;
         this.nomCliente = data.razonsocial;
         this.monto = data.monto;
-        this.moneda = data.simbmoneda;
+        this.moneda = data.nommoneda;
         this.members = data.assignees;
         this.tareas = data.taskList;
         this.adjuntos = data.adjuntos;

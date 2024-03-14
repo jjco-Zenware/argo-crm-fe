@@ -11,9 +11,9 @@
                 <label  class="font-semibold">N° Cot Proveedor</label>
                 <input pInputText type="text" placeholder="N° de Cotización de Proveedor" class="mt-1" formControlName="nrodocumentoadd"/>
             </div>
-            <div class="col-6 sm:col-12 lg:col-3 md:col-12">
+            <div class="col-6 sm:col-12 lg:col-2 md:col-12">
                 <label class="block text-900 font-semibold">Fecha</label>
-                <span class="p-input-icon-left w-full mt-1" style="height: 3.5rem;">
+                <span class="p-input-icon-left w-auto mt-1" style="height: 3.5rem;">
                     <p-calendar formControlName="fechaingreso" dateFormat="dd/mm/yy" [showTime]="false" [showIcon]="true" [required]="true" inputId="start"
                     inputStyleClass="w-full cursor-pointer" appendTo="body"></p-calendar>
                 </span>
@@ -28,14 +28,14 @@
                         tooltipPosition="right" (click)="NuevoProveedor();"></i>
                 </div>
                 <div class="mt-1">
-                    <p-dropdown [options]="lstProveedores" placeholder="Seleccionar Proveedor"  [editable]="true" formControlName="idproveedor" optionLabel="razonsocial" optionValue="idcliente"></p-dropdown>
+                    <p-dropdown [options]="lstProveedores" placeholder="Seleccionar Proveedor"  formControlName="idproveedor" optionLabel="razonsocial" optionValue="idcliente"></p-dropdown>
 
                 </div>
             </div>
-            <div class="col-6 sm:col-6 lg:col-3 md:col-3">
+            <div class="col-6 sm:col-6 lg:col-2 md:col-3">
                 <label class="block text-900 font-semibold">Moneda</label>
                 <div class="mt-3">
-                    <p-dropdown [options]="lstMonedas" formControlName="idmoneda" placeholder="Seleccionar Moneda"  [editable]="true" optionLabel="desmoneda" optionValue="idmoneda" ></p-dropdown>
+                    <p-dropdown [options]="lstMonedas" formControlName="idmoneda" placeholder="Seleccionar Moneda" optionLabel="desmoneda" optionValue="idmoneda" ></p-dropdown>
                 </div>
             </div>
         </div>
@@ -49,10 +49,12 @@
 
                     <div class="flex align-items-center mt-3 ml-2">
                         <!-- <span class="font-semibold text-900 text-lg">Lista de Items</span> -->
-                        <i class="pi pi-plus-circle cursor-pointer text-blue-600" style="margin-left: 20px;" pTooltip="Nueva Item" (click)="getItem([],0)" tooltipPosition="right" ></i>
+                        <button pButton class="font-semibold p-button-outlined w-auto" pTooltip="Agregar Nuevo Item" icon="pi pi-folder" label="Nuevo" (click)="getItem([],0)" ></button>
+
+                        <!-- <i class="pi pi-plus-circle cursor-pointer text-blue-600" style="margin-left: 20px;" pTooltip="Nueva Item" (click)="getItem([],0)" tooltipPosition="right" ></i> -->
                         <p-fileUpload #fubauto name="files[]" mode="basic" [customUpload]="true"
                                         (uploadHandler)="ReadExcel($event, fubauto)" [auto]="true"
-                                        chooseIcon="pi pi-file-excel" class="text-sm ml-3" pTooltip="Agregar Archivo Excel">
+                                        chooseIcon="pi pi-cloud-download" class="text-sm ml-3" pTooltip="Importar Archivo">
                                     </p-fileUpload>
 
                     </div>

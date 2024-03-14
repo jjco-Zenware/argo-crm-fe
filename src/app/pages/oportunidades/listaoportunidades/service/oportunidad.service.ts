@@ -164,4 +164,16 @@ export class OportunidadService {
         const url = `${constantesApiWeb.listarAdjuntoProc}`;
         return this.http.post<any>(url, objeto);
     }
+
+    obtenerMontoOportunidad(idOportunidad:string) {
+        const url = `${constantesApiWeb.obtenerMonto}${idOportunidad}`;
+        return this.http.get<any>(url);
+    }
+
+    procesarMarca(objeto:any) {
+        const url = `${constantesApiWeb.prcMarca}`;
+        console.log('procesarMarca...', url);
+        console.log('objeto...', objeto);
+            return  this.http.post<any>(url, objeto)
+    }
 }

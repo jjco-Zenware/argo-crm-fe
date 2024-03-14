@@ -22,6 +22,8 @@ import { CDatoCotizacionComponent } from './c-dato-cotizacion/c-dato-cotizacion.
 import { CItemCotizacionComponent } from './c-item-cotizacion/c-item-cotizacion.component';
 import { ListaKanbanService } from '../../configuracion/kanbanestados/service/listakanban.service';
 import { KanbanService } from '../kanban/service/kanban.service';
+import { DropdownModule } from 'primeng/dropdown';
+
 
 @NgModule({
   imports: [
@@ -32,7 +34,8 @@ import { KanbanService } from '../kanban/service/kanban.service';
     SharedAppModule,
     SharedprimeNgModule,
     PipesAppModule,
-    TimelineModule
+    TimelineModule,
+    DropdownModule
   ],
   declarations: [
     ListaoportunidadesComponent,

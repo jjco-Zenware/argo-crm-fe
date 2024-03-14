@@ -1,42 +1,49 @@
 
 <div class="grid p-fluid formgrid col-12 ml-1 mr-2 bg-blue-50 border-1 surface-border border-round mt-2">
-
+    <div class="col-9 field">
+        <label for="description" class="text-900 font-semibold">CLIENTE</label>
+        <div class="mr-2">
+            <span>{{nomCliente}}</span>
+        </div>
+    </div>
+    <div class="col-3 field">
+        <label for="description" class="text-900 font-semibold">CREADO POR</label>
+        <div class="mr-2">
+            <span>{{nomCreador}}</span>
+        </div>
+    </div>
     <div class="col-12 field">
         <label for="description" class="text-900 font-semibold">DESCRIPCIÓN</label>
         <div class="mr-2">
             <span>{{desOportunidad}}</span>
         </div>
     </div>
-    <div class="col-12 field">
-        <label for="description" class="text-900 font-semibold">CLIENTE</label>
+    <div class="col-3 field">
+        <label for="description" class="text-900 font-semibold">MONEDA</label>
         <div class="mr-2">
-            <span>{{nomCliente}}</span>
+            <span>{{moneda}}</span>
         </div>
     </div>
-    <div class="col-6 field">
+    <div class="col-3 field">
         <label for="description" class="text-900 font-semibold">MONTO</label>
         <div class="mr-2">
-            <span>{{moneda}} {{monto | number: '3.2'}}</span>
+            <span>{{monto | number: '3.2'}}</span>
         </div>
     </div>
-    <div class="col-6 field">
-        <label for="description" class="text-900 font-semibold">CREADOR</label>
-        <div class="mr-2">
-            <span>{{nomCreador}}</span>
-        </div>
-    </div>
-    <div class="col-6 field mt-0">
-        <label for="start" class="text-900 font-semibold">DESDE</label>
+
+    <div class="col-3 field mt-0">
+        <label for="start" class="text-900 font-semibold">FECHA DE REGISTRO</label>
         <div>
             <span>{{iniOportunidad}}</span>
         </div>
     </div>
-    <div class="col-6 field mt-0">
-        <label for="end" class="text-900 font-semibold">HASTA</label>
+    <div class="col-3 field mt-0">
+        <label for="end" class="text-900 font-semibold">FECHA DE CIERRE</label>
         <div>
             <span>{{finOportunidad}}</span>
         </div>
     </div>
+
     <div class="col-12 field card">
         <label for="members" class="text-900 font-semibold mt-2"> {{ titleTabla | uppercase}}</label>
         <p-table #dt2 [value]="filteredProd" [rowHover]="true" responsiveLayout="stack"
@@ -105,18 +112,18 @@
                         </div>
 
                     </td>
-                    <td colspan="2" class="text-right">Total : </td>
-                    <td>{{calcularPreciocosto(customer.idtipoprod) | number: '0.2'}}</td>
-                    <td>{{calcularPreciocostoTotal(customer.idtipoprod) | number: '0.2'}}</td>
                     <td></td>
-                    <td>{{calcularPrecioVenta(customer.idtipoprod) | number: '0.2'}}</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td colspan="2" class="text-right">Total : </td>
                     <td>{{calcularPrecioVentaTotal(customer.idtipoprod) | number: '0.2'}}</td>
                     <td>{{calcularProfit(customer.idtipoprod) | number: '0.2'}}</td>
 
                 </tr>
             </ng-template>
             <ng-template pTemplate="rowexpansion" let-data let-rowIndex="rowIndex">
-                <tr>
+                <tr class="bg-bluegray-50">
                     <td></td>
                     <td>
                         <div class="flex flex-column flex-wrap text-sm">

@@ -68,5 +68,7 @@ export const constantesApiWeb = {
 
     TraerDashboardIndicadores: controllerCRM + '/traerdashboardindicadores/',
     listaTipoDocumento: controllerMain + '/listaritems/',
+    obtenerMonto: controllerComercial + '/CalculaTotalQuotes/',
+    prcMarca: controllerComercial + '/marcaprc',
 
 }

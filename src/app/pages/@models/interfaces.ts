@@ -124,6 +124,7 @@ export interface KanbanList {
     indvig: boolean;
     bgcolor: string;
     bgicon: string;
+    creaOportunidad: number;
 }
 
 export interface Acciones {
@@ -159,7 +160,7 @@ export interface Tasks {
     fechafin: string;
     asignados: TareaAsignado[];
     asignados_str?: string;
-    nroorden?: number;
+    nroorden: number;
     fechaini: string;
 }
 
@@ -320,15 +321,17 @@ export interface Cotizacion {
     idusuario?: number;
     items:CotizacionItem[];
     nomempresa: string;
+    s_monto: string;
+    simbmoneda: string;
 }
 
 export interface CotizacionItem{
     idcotizaitem?: number;
     idcotiza?: number;
-    idtipoprod?: number;
+    idtipoprod: number;
     idprod?: number;
     descripcion?: string;
-    cantidad?: number;
+    cantidad: number;
     codunidad?: string;
     preciocosto : number;
     descuento?:number;

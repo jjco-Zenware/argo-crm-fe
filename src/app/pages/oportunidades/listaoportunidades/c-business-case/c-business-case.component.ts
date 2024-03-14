@@ -190,7 +190,9 @@ export class CBusinessCaseComponent implements OnInit, OnChanges, OnDestroy {
   verResumen() {
     this.mostrarPorProducto = false;
     this.mostrarResumen = true;
-    this.filteredProd = this.lstCotizacionItem;
+    this.filteredProd = this.lstCotizacionItem.sort((a, b) => {{a.idtipoprod > b.idtipoprod?1:-1}
+     return 0;
+    });
     this.selectedProdColor = "bg-primary-900";
     let titulo="Resumen Business Case";
 

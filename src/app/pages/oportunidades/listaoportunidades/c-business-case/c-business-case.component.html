@@ -217,11 +217,11 @@
                                     </ng-template>
                                     <ng-template pTemplate="footer">
                                         <tr>
-                                            <td colspan="3" class="text-right">Totales: </td>
-                                            <td>{{totalPreciocosto | number: '0.2'}}</td>
-                                            <td>{{totalPreciocostototal | number: '0.2'}}</td>
                                             <td></td>
-                                            <td>{{totalPrecioventa | number: '0.2'}}</td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td colspan="3" class="text-right">Totales: </td>
                                             <td>{{totalPrecioventatotal | number: '0.2'}}</td>
                                             <td>{{totalPreprofit | number: '0.2'}}</td>
                                         </tr>
@@ -435,17 +435,18 @@
                                                 </div>
 
                                             </td>
-                                            <td colspan="2" class="text-right">Total : </td>
-                                            <td>{{calcularPreciocosto(customer.idtipoprod) | number: '0.2'}}</td>
-                                            <td>{{calcularPreciocostoTotal(customer.idtipoprod) | number: '0.2'}}</td>
                                             <td></td>
-                                            <td>{{calcularPrecioVenta(customer.idtipoprod) | number: '0.2'}}</td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td colspan="2" class="text-right">Total : </td>
+                                            <!-- <td>{{calcularPrecioVenta(customer.idtipoprod) | number: '0.2'}}</td> -->
                                             <td>{{calcularPrecioVentaTotal(customer.idtipoprod) | number: '0.2'}}</td>
                                             <td>{{calcularProfit(customer.idtipoprod) | number: '0.2'}}</td>
                                         </tr>
                                     </ng-template>
                                     <ng-template pTemplate="rowexpansion" let-data let-rowIndex="rowIndex">
-                                        <tr>
+                                        <tr class="bg-bluegray-50">
                                             <td></td>
                                             <td>
                                                 <div class="flex flex-column flex-wrap text-sm">
@@ -490,11 +491,11 @@
                                     </ng-template>
                                      <ng-template pTemplate="footer">
                                         <tr>
-                                            <td colspan="3" class="text-right">Totales: </td>
-                                            <td>{{totalPreciocosto | number: '0.2'}}</td>
-                                            <td>{{totalPreciocostototal | number: '0.2'}}</td>
                                             <td></td>
-                                            <td>{{totalPrecioventa | number: '0.2'}}</td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td colspan="3" class="text-right">Totales: </td>
                                             <td>{{totalPrecioventatotal | number: '0.2'}}</td>
                                             <td>{{totalPreprofit | number: '0.2'}}</td>
                                         </tr>
