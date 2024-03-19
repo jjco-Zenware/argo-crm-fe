@@ -14,7 +14,7 @@ import { AuthService } from '../auth/auth.service';
 
 @NgModule({
   declarations: [
-    CPagesComponent
+    CPagesComponent,
   ],
   imports: [
     CommonModule,

@@ -24,7 +24,7 @@
         </div>
 
         <p-table #dt1 [value]="cardList" [rows]="10" [rowHover]="true" responsiveLayout="stack" [tableStyle]="{'min-width': '50rem'}"
-            [paginator]="true" [showCurrentPageReport]="true" [resizableColumns]="true" [rowsPerPageOptions]="[10,25,50]"
+            [paginator]="true" [showCurrentPageReport]="true" [resizableColumns]="true" [rowsPerPageOptions]="[10,25,50]" selectionMode="single"
             currentPageReportTemplate="Mostrando {first} al {last} de {totalRecords} Registros" dataKey="id" stateStorage="session"
             [globalFilterFields]="['title','nomcreador','nompreventa','nomcomercial','nomproveedor','monto']"
             styleClass="p-datatable-sm">
@@ -116,7 +116,7 @@
 
             </ng-template>
             <ng-template pTemplate="body" let-data let-rowIndex="rowIndex">
-                <tr>
+                <tr [pSelectableRow]="data">
                     <td>
                         {{rowIndex + 1}}
                     </td>
@@ -200,7 +200,8 @@
 </ng-template>
 
 
-<p-dialog [(visible)]="modalvisible" styleClass="testDialog" [modal]="true" [closeOnEscape]="false" showEffect="fade" [style]="{width: '40vw'}" [breakpoints]="{'900px': '90vw'}" >
+<p-dialog [(visible)]="modalvisible" styleClass="testDialog" [modal]="true" [closeOnEscape]="false" [style]="{width: '40vw'}"
+    selectionMode="single" [breakpoints]="{'900px': '90vw'}" >
     <p-header> {{ headerTitleAccion}} </p-header>
     <ng-template pTemplate="content">
         <div class="p-fluid py-3 mb-3">

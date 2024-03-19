@@ -120,9 +120,9 @@
                     <div class="ng-hidden">
                         <ul class="list-none p-0 m-0">
                             <li>
-                                <a class="cursor-pointer flex align-items-center py-2 hover:surface-hover transition-duration-150 transition-all px-3 py-2" pRipple>
-                                    <i class="pi pi-compass mr-2"></i>
-                                    <span>Soporte</span>
+                                <a (click)="verPerfil()" class="cursor-pointer flex align-items-center py-2 hover:surface-hover transition-duration-150 transition-all px-3 py-2" pRipple>
+                                    <i class="pi pi-user-edit mr-2"></i>
+                                    <span>Perfil</span>
                                 </a>
                             </li>
                             <li>
@@ -179,3 +179,45 @@
         </div>
     </div>
 </div>
+
+<p-sidebar [(visible)]="visible" #sidebar [closeOnEscape]="false" [dismissible]="false" position="right" [baseZIndex]="10000" styleClass="md:w-7 lg:w-5 xl:w-4 mt-7 pb-3">
+<div class="p-4">
+    <span class="text-900 text-xl font-bold mb-4 block">Editar Perfil</span>
+    <div class="grid">
+        <div class="col-12 lg:col-12">
+            <div class="grid formgrid p-fluid">
+                <div class="field mb-4 col-12">
+                    <label for="avatar" class="font-medium text-900">Avatar</label>
+                    <p-fileUpload mode="basic" name="avatar" url="./upload.php" accept="image/*" [maxFileSize]="1000000" styleClass="p-button-outlined p-button-plain" chooseLabel="Upload Image"></p-fileUpload>
+                </div>
+                <div class="field mb-4 col-12">
+                    <label for="nickname" class="font-medium text-900">Nombre</label>
+                    <input id="nickname" type="text" pInputText>
+                </div>
+                <div class="field mb-4 col-12 md:col-6">
+                    <label for="email" class="font-medium text-900">Email</label>
+                    <input id="email" type="text" pInputText>
+                </div>
+                <div class="field mb-4 col-12 md:col-6">
+                    <label for="city" class="font-medium text-900">City</label>
+                    <input id="city" type="text" pInputText>
+                </div>
+                <div class="field mb-4 col-12 md:col-6">
+                    <label for="state" class="font-medium text-900">State</label>
+                    <input id="state" type="text" pInputText>
+                </div>
+                <div class="field mb-4 col-12">
+                    <label for="website" class="font-medium text-900">Website</label>
+                    <div class="p-inputgroup">
+                        <span class="p-inputgroup-addon">www</span>
+                        <input id="website" type="text" pInputText>
+                    </div>
+                </div>
+            </div>
+            <div class="flex w-full justify-content-end align-content-end" >
+                <button pButton pRipple label="Guardar" icon="pi pi-save" class="w-auto mt-3"></button>
+            </div>
+        </div>
+    </div>
+</div>
+</p-sidebar>

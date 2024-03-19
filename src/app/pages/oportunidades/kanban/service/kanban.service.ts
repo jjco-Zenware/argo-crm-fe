@@ -192,6 +192,11 @@ export class KanbanService {
         return text;
     }
 
+    oportunidadTraeruno(idportunidad:string) {
+        const url = `${constantesApiWeb.kanbanOportunidadUno}${idportunidad}`;
+        return this.http.get<any>(url);
+    }
+
     obtenerClientes(tipoRol:string) {
         const url = `${constantesApiWeb.kanbanListaClientes}${tipoRol}`;
         return this.http.get<any>(url);

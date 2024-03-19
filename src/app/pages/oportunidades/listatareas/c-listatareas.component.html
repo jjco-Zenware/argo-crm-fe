@@ -2,12 +2,15 @@
 <app-c-progress-spinner *ngIf="blockedDocument" [IS_mensaje]="mensajeSpinner"></app-c-progress-spinner>
 
 <div class="card">
-    <div class="text-900 font-semibold text-lg -mt-4 mb-3 border-bottom-1 surface-border py-3">
+    <!-- <div class="text-900 font-semibold text-lg -mt-4 mb-3 border-bottom-1 surface-border py-3">
         <span class="text-900 text-xl font-semibold">Lista de Tareas</span>
+    </div> -->
+    <div class="mb-1 border-1 surface-border py-3 h-3rem flex border-round -mt-3 p-2 bg-blue-100 w-full">
+        <span class="text-lg font-semibold">Lista de Tareas</span>
     </div>
 
     <form [formGroup]="frmDatos">
-        <div class="p-fluid p-formgrid grid col-8 -mb-5 -mt-5">
+        <div class="p-fluid p-formgrid grid col-8 -mb-3 -mt-3">
             <div class="field col-12 md:col-2">
                 <label htmlFor="fechaInicio" class="font-semibold">Desde</label>
                 <p-calendar dateFormat="dd/mm/yy" [showIcon]="true" inputId="fechaInicio" formControlName="fechaini"

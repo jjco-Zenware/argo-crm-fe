@@ -23,6 +23,7 @@ import { CItemCotizacionComponent } from './c-item-cotizacion/c-item-cotizacion.
 import { ListaKanbanService } from '../../configuracion/kanbanestados/service/listakanban.service';
 import { KanbanService } from '../kanban/service/kanban.service';
 import { DropdownModule } from 'primeng/dropdown';
+import { TableModule } from 'primeng/table';
 
 
 @NgModule({
@@ -35,7 +36,9 @@ import { DropdownModule } from 'primeng/dropdown';
     SharedprimeNgModule,
     PipesAppModule,
     TimelineModule,
-    DropdownModule
+    DropdownModule,
+    TableModule
+
   ],
   declarations: [
     ListaoportunidadesComponent,
@@ -43,6 +46,11 @@ import { DropdownModule } from 'primeng/dropdown';
     CDetalleOportunidadComponent,
     CListadoFileComponent,
     CBusinessCaseComponent,
+    CCotizacionComponent,
+    CDatoCotizacionComponent,
+    CItemCotizacionComponent
+  ],
+  exports:[
     CCotizacionComponent,
     CDatoCotizacionComponent,
     CItemCotizacionComponent

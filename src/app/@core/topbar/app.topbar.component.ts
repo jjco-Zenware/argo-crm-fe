@@ -18,6 +18,7 @@ export class AppTopbarComponent {
     activeItem!: number;
     nomUsuario: string = '';
     nomImagen: string = '';
+visible: boolean = false;
 
     constructor(public layoutService: LayoutService, public el: ElementRef,
         private confirmationService: ConfirmationService,
@@ -114,6 +115,12 @@ export class AppTopbarComponent {
 
         this.localStorageService.limpiar();
         this.router.navigate(['/']);
+
+      }
+
+      verPerfil(){
+
+        this.visible = true
 
       }
 }

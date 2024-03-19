@@ -17,6 +17,7 @@ import { SharedAppService } from '@sharedAppService';
 import { OportunidadService } from '../listaoportunidades/service/oportunidad.service';
 import {DragDropModule} from 'primeng/dragdrop';
 import { InputNumberModule } from 'primeng/inputnumber';
+import { ListaoportunidadesModule } from '../listaoportunidades/listaoportunidades.module';
 
 
 @NgModule({
@@ -28,20 +29,21 @@ import { InputNumberModule } from 'primeng/inputnumber';
         ReactiveFormsModule,
         SharedAppModule,
         DragDropModule,
-        InputNumberModule
+        InputNumberModule,
+        ListaoportunidadesModule
     ],
     declarations: [
         CKanbanAppComponent,
         CKanbanListComponent,
         CKanbanSidebarComponent,
         CKanbanCardComponent,
-        OnlyNumberPipe,
+        OnlyNumberPipe
     ],
     exports: [
         CKanbanAppComponent,
         CKanbanListComponent,
-        CKanbanSidebarComponent,
-        CKanbanCardComponent
+        CKanbanSidebarComponent
+
     ],
     providers: [KanbanService, MemberService, MessageService, SharedAppService, OportunidadService]
 })

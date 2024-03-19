@@ -20,6 +20,9 @@ export class CKanbanAppComponent implements OnInit {
     style!: HTMLStyleElement;
     isMobileDevice: boolean = false;
     subscription: any;
+    visOportunidad: boolean = true;
+    visQuote: boolean = false;
+    dataCT:any;
 
     blockedDocument: boolean = false;
     mensajeSpinner: string = "";
@@ -34,6 +37,20 @@ export class CKanbanAppComponent implements OnInit {
         //     this.listIds = this.lists.map(l => l.listId || '');
         // });
         // this.$listSubcription.push($lists)
+    }
+
+    getOportunidadKanban(){
+        this.visOportunidad = true;
+        this.visQuote = false;
+    }
+
+    verQuote(dato: any){
+        console.log(" verQuote :  ", dato);
+        this.visOportunidad = false;
+        this.visQuote = true;
+
+        const {id, razonsocial, description, nommoneda, startDate, nomcreador, tipocambio} = dato;
+        this.dataCT = {id, razonsocial, description, nommoneda, startDate, nomcreador, tipocambio};
     }
 
     actualizarKanban(){

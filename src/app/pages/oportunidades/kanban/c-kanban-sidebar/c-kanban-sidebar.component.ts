@@ -10,6 +10,7 @@ import { constantesLocalStorage, mensajesQuestion } from '@constantes';
 import { UtilitariosService } from 'src/app/services/utilitarios.service';
 import { CListadoFileComponent } from '../../listaoportunidades/c-listado-file/c-listado-file.component';
 import { DialogService } from 'primeng/dynamicdialog';
+import { CCotizacionComponent } from '../../listaoportunidades/c-cotizacion/c-cotizacion.component';
 
 @Component({
     selector: 'c-kanban-sidebar',
@@ -19,6 +20,7 @@ import { DialogService } from 'primeng/dynamicdialog';
 export class CKanbanSidebarComponent implements OnDestroy {
 
     @Output() actualizarKanban = new EventEmitter<string>();
+    @Output() verCotizacion = new EventEmitter<any>();
     card: KanbanCard = {id:'0', monto: 0, tipocambio:0, taskList: {title: 'Lista de tareas sin título', tasks: []}};
     formValue!: KanbanCard;
     listId: string = '';
@@ -83,6 +85,7 @@ export class CKanbanSidebarComponent implements OnDestroy {
     maxDateValueTarea!: Date;
     mensajeSpinner: string = "Actualizando...!";
     headerTarea?: string;
+
     setSpinner(valor: boolean) {
         this.blockedDocument = valor;
         }
@@ -353,7 +356,7 @@ export class CKanbanSidebarComponent implements OnDestroy {
                     console.log('onSave', rpta);
                    if (rpta.procesoSwitch === 0){
                     this.isLoading = false;
-                    this.actualizarKanban.emit();
+                    this.actualizarKanban.emit('');
                     this.setSpinner(false);
                     this.messageService.add({ severity: 'success', summary: 'OK...', detail: rpta.mensaje });
                    }else{
@@ -373,11 +376,32 @@ export class CKanbanSidebarComponent implements OnDestroy {
                     })
                 },
                 complete:() => {
-                    //this.close();
+                    this.oportunidadTraerUno();
                     //this.parent.sidebarVisible = false;
                 //this.resetForm();
                  }
             });
+    }
+
+    oportunidadTraerUno(){
+        this.kanbanService.oportunidadTraeruno(this.formValue.id).subscribe({
+            next: (rpta: any) => {
+                console.log('oportunidadTraerUno', rpta);
+                this.formValue = { ...rpta };
+            },
+                error: (err) => {
+                    this.setSpinner(false);
+                console.info('error : ', err);
+                this.messageService.clear();
+                this.messageService.add({
+                    severity: 'error',
+                    summary: 'Error',
+                    detail: mensajesQuestion.msgErrorGenerico,
+                });
+            },
+                complete: () => {
+            },
+        });
     }
 
     onMove(listId: string) {
@@ -432,6 +456,7 @@ export class CKanbanSidebarComponent implements OnDestroy {
             tipocambio:0,
             taskList: { title: 'Lista de tareas sin título', tasks: [] },
         };
+
     }
 
     addTask(event: Event) {
@@ -997,7 +1022,13 @@ export class CKanbanSidebarComponent implements OnDestroy {
         });
     }
 
-    Quote(dato: any) {
+    Quote(data: any) {
+        //console.log("Quote : ", dato);
+        this.parent.sidebarVisible = false;
+        this.verCotizacion.emit(data);
+
+        // const {id, razonsocial, description, nommoneda, startDate, nomcreador, tipocambio} = data;
+        // this.dataCT = {id, razonsocial, description, nommoneda, startDate, nomcreador, tipocambio};
 
     }
 
