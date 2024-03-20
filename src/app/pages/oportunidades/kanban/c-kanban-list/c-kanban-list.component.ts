@@ -31,7 +31,7 @@ export class CKanbanListComponent implements OnInit, OnDestroy{
     //selectedKanbanCards: KanbanCard[] = [];
     blockedDocument: boolean = false;
     mensajeSpinner: string = "";
-    card : KanbanCard  = {id: "0", title: "", idcliente: 0, description: '', monto: 0, tipocambio: 0,progress: 0, assignees: [], attachments: 0, comments: [], contactos:[], startDate: '', dueDate: '', completed: false, taskList: {title:'Untitled Task List', tasks: []}};
+    card : KanbanCard  = {id: "0", idlista:1,  title: "", idcliente: 0, description: '', monto: 0, tipocambio: 0,progress: 0, assignees: [], attachments: 0, comments: [], contactos:[], startDate: '', dueDate: '', completed: false, taskList: {title:'Untitled Task List', tasks: []}};
     lists: KanbanList[] = [];
 
     setSpinner(valor: boolean) {
@@ -91,8 +91,7 @@ export class CKanbanListComponent implements OnInit, OnDestroy{
 
     insertCard() {
         if (this.list.listId) {
-            console.log('Insertar...');
-            console.log('Insertar...', this.list);
+            //console.log('Insertar...', this.list);
             this.kanbanService.addCard(this.list.listId);
             this.parent.sidebarVisible = true;
         }

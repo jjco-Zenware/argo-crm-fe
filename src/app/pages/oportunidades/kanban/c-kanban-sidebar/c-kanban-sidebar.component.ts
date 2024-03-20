@@ -10,7 +10,6 @@ import { constantesLocalStorage, mensajesQuestion } from '@constantes';
 import { UtilitariosService } from 'src/app/services/utilitarios.service';
 import { CListadoFileComponent } from '../../listaoportunidades/c-listado-file/c-listado-file.component';
 import { DialogService } from 'primeng/dynamicdialog';
-import { CCotizacionComponent } from '../../listaoportunidades/c-cotizacion/c-cotizacion.component';
 
 @Component({
     selector: 'c-kanban-sidebar',
@@ -21,7 +20,7 @@ export class CKanbanSidebarComponent implements OnDestroy {
 
     @Output() actualizarKanban = new EventEmitter<string>();
     @Output() verCotizacion = new EventEmitter<any>();
-    card: KanbanCard = {id:'0', monto: 0, tipocambio:0, taskList: {title: 'Lista de tareas sin título', tasks: []}};
+    card: KanbanCard = {id:'0', idlista:1 , monto: 0, tipocambio:0, taskList: {title: 'Lista de tareas sin título', tasks: []}};
     formValue!: KanbanCard;
     listId: string = '';
     headerTitle: string = '';
@@ -69,7 +68,7 @@ export class CKanbanSidebarComponent implements OnDestroy {
     @Output() TaskList = new EventEmitter<any>();
     @Output() contactos = new EventEmitter<any>();
 
-    blockedDocument: boolean = false;
+    blockedDocumentk: boolean = false;
 
     registerFormContacto: any= FormGroup;
     registerFormCliente: any= FormGroup;
@@ -87,7 +86,7 @@ export class CKanbanSidebarComponent implements OnDestroy {
     headerTarea?: string;
 
     setSpinner(valor: boolean) {
-        this.blockedDocument = valor;
+        this.blockedDocumentk = valor;
         }
 
     dropdownItemsTipPer = [
@@ -359,6 +358,9 @@ export class CKanbanSidebarComponent implements OnDestroy {
                     this.actualizarKanban.emit('');
                     this.setSpinner(false);
                     this.messageService.add({ severity: 'success', summary: 'OK...', detail: rpta.mensaje });
+                    if (this.formValue.id === '0') {
+                        this.formValue.id = rpta.resultProceso;
+                    }
                    }else{
                     this.isLoading = false;
                     this.setSpinner(false);
@@ -384,8 +386,10 @@ export class CKanbanSidebarComponent implements OnDestroy {
     }
 
     oportunidadTraerUno(){
+        this.setSpinner(true);
         this.kanbanService.oportunidadTraeruno(this.formValue.id).subscribe({
             next: (rpta: any) => {
+                this.setSpinner(false);
                 console.log('oportunidadTraerUno', rpta);
                 this.formValue = { ...rpta };
             },
@@ -1023,13 +1027,8 @@ export class CKanbanSidebarComponent implements OnDestroy {
     }
 
     Quote(data: any) {
-        //console.log("Quote : ", dato);
         this.parent.sidebarVisible = false;
         this.verCotizacion.emit(data);
-
-        // const {id, razonsocial, description, nommoneda, startDate, nomcreador, tipocambio} = data;
-        // this.dataCT = {id, razonsocial, description, nommoneda, startDate, nomcreador, tipocambio};
-
     }
 
     anexosC(dato: any) {

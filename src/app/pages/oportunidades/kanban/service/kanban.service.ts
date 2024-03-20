@@ -56,7 +56,7 @@ export class KanbanService {
 
     addCard(listId: string) {
         const cardId = "0";
-        const newCard = {id: cardId,  idcliente: 0, description: '', monto: 0,tipocambio: 0, progress: 0, assignees: [], attachments: 0, comments: [], contactos:[], startDate: '', dueDate: '', completed: false, taskList: {title:'Untitled Task List', tasks: []}};
+        const newCard = {id: cardId, idlista:1,  idcliente: 0, description: '', monto: 0,tipocambio: 0, progress: 0, assignees: [], attachments: 0, comments: [], contactos:[], startDate: '', dueDate: '', completed: false, taskList: {title:'Untitled Task List', tasks: []}};
 
         let lists = [];
         lists = this._lists.map(l => l.listId === listId ? ({...l, cards: [...l.cards || [], newCard]}) : l);

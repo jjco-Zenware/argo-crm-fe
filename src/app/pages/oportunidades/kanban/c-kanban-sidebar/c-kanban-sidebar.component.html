@@ -285,7 +285,7 @@
                 </div>
             </div>
             <div class="flex w-full justify-content-end border-top-0 surface-border py-5 px-5 gap-3 mt-2 align-content-end" >
-                <button pButton pRipple *ngIf="formValue.id !== '0'" pTooltip="Ir a Quote" type="button" icon="pi pi-money-bill" class="p-button-success w-3rem h-3rem" (click)="Quote(formValue)"></button>
+                <button pButton pRipple *ngIf="formValue.id !== '1' && formValue.idlista !== 1" pTooltip="Ir a Quote" type="button" icon="pi pi-money-bill" class="p-button-success w-3rem h-3rem" (click)="Quote(formValue)"></button>
                 <button pButton pRipple *ngIf="formValue.id !== '0'" pTooltip="Adjuntar Archivos" type="button" icon="pi pi-paperclip" class="p-button-outlined p-button-secondary surface-border text-900 w-3rem h-3rem" (click)="anexosK(formValue, 'K')"></button>
                 <button pButton pRipple *ngIf="formValue.id === '0'" type="button" pTooltip="Eliminar Oportunidad" icon="pi pi-trash" class="p-button-danger w-3rem h-3rem" (click)="eliminarCard($event)"></button>
                 <button pButton pRipple type="submit" [loading]="isLoading" icon="pi pi-save" label="Grabar" class="p-button-primary h-3rem"></button>
@@ -490,7 +490,7 @@
     </ng-template>
 </p-sidebar>
 <p-toast></p-toast>
-<app-c-progress-spinner *ngIf="blockedDocument" [IS_mensaje]="mensajeSpinner"></app-c-progress-spinner>
+<app-c-progress-spinner *ngIf="blockedDocumentk" [IS_mensaje]="mensajeSpinner"></app-c-progress-spinner>
 
 
 
