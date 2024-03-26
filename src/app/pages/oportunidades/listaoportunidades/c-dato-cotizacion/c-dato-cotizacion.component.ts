@@ -334,7 +334,7 @@ export class CDatoCotizacionComponent implements OnInit, OnDestroy {
         message: '¿Desea Adjuntar Documentos?',
         accept: () => {
             this.visibleDocument = false;
-            this.listarCotizacionUno();
+            //this.listarCotizacionUno();
         }
     });
   }
@@ -346,7 +346,7 @@ export class CDatoCotizacionComponent implements OnInit, OnDestroy {
         next: (rpta: any) => {
             this.setSpinner(false);
             console.log('listarCotizacionUno', rpta.quotes);
-            //this.lstCotizacionItem = rpta.quotes.items;
+            this.lstCotizacionItem = rpta.quotes.items;
         },
         error: (err) => {
           console.error('error : ', err)
