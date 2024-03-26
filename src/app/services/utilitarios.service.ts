@@ -254,7 +254,7 @@ export class UtilitariosService {
     });
   }
 
-  private formatearData(data: string): string[][] {
+  formatearData(data: string): string[][] {
     const filas = data.split('\n');
     const resultado: string[][] = filas.map(fila => {
       const columnas = fila.split('\t').map(columna => columna.replace(/\r$/, ''));

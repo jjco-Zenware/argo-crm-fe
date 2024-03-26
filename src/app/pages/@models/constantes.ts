@@ -46,3 +46,7 @@ export const mensajesQuestion = {
   msgPreguntaActivar: '¿Desea activar el registro?',
   msgErrorGenerico: 'Lo sentimos ocurrio un error',
 }
+
+export const globalVariable = {
+    codigoId: 0
+  }

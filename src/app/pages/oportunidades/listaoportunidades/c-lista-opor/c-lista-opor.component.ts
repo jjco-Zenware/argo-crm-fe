@@ -232,10 +232,6 @@ export class ClistaOporComponent implements OnInit, OnDestroy {
         this.visBussines = true;
 
         this.codigoBC = data.id;
-        //this.codestadoBC = true;
-
-        // const {id, indestado_qu} = data;
-        // this.dataBC = {id, indestado_qu};
     }
 
     quote(data: KanbanCard) {

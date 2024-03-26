@@ -295,11 +295,11 @@ export class CBusinessCaseComponent implements OnInit, OnChanges, OnDestroy {
     }
 
   calcularMargen(event: any) {
-    this.preVtaUnitario =  parseInt((event.preciocosto / (1 - (event.margen) / 100)).toFixed(2));
+    this.preVtaUnitario =  parseFloat((event.preciocosto / (1 - (event.margen) / 100)).toFixed(2));
 
-    this.preVtaTotal = parseInt((event.cantidad * this.preVtaUnitario).toFixed(2));
+    this.preVtaTotal = parseFloat((event.cantidad * this.preVtaUnitario).toFixed(2));
 
-    this.preProfit = parseInt((this.preVtaTotal - event.preciocostototal).toFixed(2));
+    this.preProfit = parseFloat((this.preVtaTotal - event.preciocostototal).toFixed(2));
     let _posicion:number=this.filteredProd.findIndex((x=>x.idcotizaitem == event.idcotizaitem))
 
     this.filteredProd[_posicion].margen = event.margen;

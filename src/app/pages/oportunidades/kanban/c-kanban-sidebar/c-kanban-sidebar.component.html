@@ -284,11 +284,13 @@
                     </div>
                 </div>
             </div>
-            <div class="flex w-full justify-content-end border-top-0 surface-border py-5 px-5 gap-3 mt-2 align-content-end" >
-                <button pButton pRipple *ngIf="formValue.id !== '1' && formValue.idlista !== 1" pTooltip="Ir a Quote" type="button" icon="pi pi-money-bill" class="p-button-success w-3rem h-3rem" (click)="Quote(formValue)"></button>
+            <div class="flex w-full justify-content-end border-top-0 surface-border p-5 gap-2 mt-2 align-content-end" >
+                <!-- <button pButton pRipple *ngIf="formValue.id !== '1' && formValue.idlista !== 1" pTooltip="Solicitar Orden de Compra" tooltipPosition="left" type="button" icon="pi pi-dollar" class="p-button-success  w-3rem h-3rem" (click)="solicitarOC(formValue)"></button> -->
+                <button pButton pRipple *ngIf="formValue.id !== '1' && formValue.idlista !== 1" pTooltip="Ir a Quote" type="button" icon="pi pi-money-bill" class="p-button-outlined p-button-secondary surface-border text-900 w-3rem h-3rem" (click)="Quote(formValue)"></button>
                 <button pButton pRipple *ngIf="formValue.id !== '0'" pTooltip="Adjuntar Archivos" type="button" icon="pi pi-paperclip" class="p-button-outlined p-button-secondary surface-border text-900 w-3rem h-3rem" (click)="anexosK(formValue, 'K')"></button>
-                <button pButton pRipple *ngIf="formValue.id === '0'" type="button" pTooltip="Eliminar Oportunidad" icon="pi pi-trash" class="p-button-danger w-3rem h-3rem" (click)="eliminarCard($event)"></button>
+                <!-- <button pButton pRipple *ngIf="formValue.id === '0'" type="button" pTooltip="Eliminar Oportunidad" icon="pi pi-trash" class="p-button-danger w-3rem h-3rem" (click)="eliminarCard($event)"></button> -->
                 <button pButton pRipple type="submit" [loading]="isLoading" icon="pi pi-save" label="Grabar" class="p-button-primary h-3rem"></button>
+                <button pButton pRipple  icon="pi pi-fast-backward" label="Salir" class="p-button-danger h-3rem" (click)="salirCard($event)"></button>
             </div>
         </form>
 

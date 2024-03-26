@@ -15,7 +15,7 @@ import { mensajesSpinner } from '@constantes';
 })
 export class CCotizacionComponent implements OnInit, OnChanges, OnDestroy {
   @Input() IA_data: any;
-  @Output() OB_back = new EventEmitter<boolean>();
+  @Output() OB_back = new EventEmitter<any>();
   $listSubcription: Subscription[] = [];
 
   filteredCotizaItems: CotizacionItem[] = [];
@@ -75,7 +75,7 @@ export class CCotizacionComponent implements OnInit, OnChanges, OnDestroy {
   }
 
   getBack() {
-    this.OB_back.emit(true);
+    this.OB_back.emit(this.IA_data);
   }
 
   cargarCabecera() {
@@ -200,12 +200,13 @@ export class CCotizacionComponent implements OnInit, OnChanges, OnDestroy {
     }
   }
 
-  getCotizacion(data: any) {
+  getCotizacion(data: any, idindicador: number) {
     data.idoportunidad = this.idoportunidad;
     console.log('getCotizacion...', data);
 
     const objeto = {
       data,
+      idindicador: idindicador,
       lstCotizacionItem: this.lstCotizacionItem.filter(item => item.idcotiza === data.idcotiza)
     }
 

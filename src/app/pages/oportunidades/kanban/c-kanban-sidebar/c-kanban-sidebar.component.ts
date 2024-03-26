@@ -10,6 +10,7 @@ import { constantesLocalStorage, mensajesQuestion } from '@constantes';
 import { UtilitariosService } from 'src/app/services/utilitarios.service';
 import { CListadoFileComponent } from '../../listaoportunidades/c-listado-file/c-listado-file.component';
 import { DialogService } from 'primeng/dynamicdialog';
+import { CKanbanSolicitudComponent } from '../c-kanban-solicitud/c-kanban-solicitud.component';
 
 @Component({
     selector: 'c-kanban-sidebar',
@@ -20,7 +21,7 @@ export class CKanbanSidebarComponent implements OnDestroy {
 
     @Output() actualizarKanban = new EventEmitter<string>();
     @Output() verCotizacion = new EventEmitter<any>();
-    card: KanbanCard = {id:'0', idlista:1 , monto: 0, tipocambio:0, taskList: {title: 'Lista de tareas sin título', tasks: []}};
+    card: KanbanCard = {id:'0', idlista:1 , monto: 0, tipocambio:0, dueDate:'', taskList: {title: 'Lista de tareas sin título', tasks: []}};
     formValue!: KanbanCard;
     listId: string = '';
     headerTitle: string = '';
@@ -31,7 +32,7 @@ export class CKanbanSidebarComponent implements OnDestroy {
     asignadosTareas: TareaAsignado[] = [];
     contacs: Contacto[] = [];
     lstTotalcontacs: Contacto[] = [];
-    contacto: Contacto = {idcontacto: 0, idcliente:0, nombrecontacto: '', cargo: '',image:'', telefono:'' };
+    contacto: Contacto = {idcontacto: 0, idcliente:0, nombrecontacto: '', cargo: '',image:'', telefono:''};
     clientes: any[] = [];
     filteredClientes: any[] = [];
     newComment: Comments = { idcomentario:0, name: constantesLocalStorage.nombreUsuario, text: '', image:'ivanmagalhaes.png', fechareg:'' };
@@ -331,6 +332,7 @@ export class CKanbanSidebarComponent implements OnDestroy {
         if (this.validarDatos())
         {
             this.isLoading = false;
+            this.setSpinner(false);
             console.log("errorMensaje : ", this.errorMensaje);
             this.messageService.add({severity: 'info', summary: 'Validación', detail: this.errorMensaje });
             return;
@@ -361,6 +363,8 @@ export class CKanbanSidebarComponent implements OnDestroy {
                     if (this.formValue.id === '0') {
                         this.formValue.id = rpta.resultProceso;
                     }
+
+                    this.oportunidadTraerUno();
                    }else{
                     this.isLoading = false;
                     this.setSpinner(false);
@@ -378,7 +382,7 @@ export class CKanbanSidebarComponent implements OnDestroy {
                     })
                 },
                 complete:() => {
-                    this.oportunidadTraerUno();
+                    //this.oportunidadTraerUno();
                     //this.parent.sidebarVisible = false;
                 //this.resetForm();
                  }
@@ -458,6 +462,7 @@ export class CKanbanSidebarComponent implements OnDestroy {
             id: '0',
             monto:0,
             tipocambio:0,
+            dueDate:'',
             taskList: { title: 'Lista de tareas sin título', tasks: [] },
         };
 
@@ -619,6 +624,7 @@ export class CKanbanSidebarComponent implements OnDestroy {
                 this.errorMensaje="Ingresar Fecha de Vencimiento...!";
                 _error = true;
            }
+
            if ( !_error && (this.formValue.taskList?.tasks.length === 0 ))
            {
                 this.errorMensaje="Ingresar como Mínimo una Tarea...!";
@@ -626,7 +632,28 @@ export class CKanbanSidebarComponent implements OnDestroy {
            }
 
            if (!_error) {
+
+            console.log('utilitariosService', this.utilitariosService.obtenerFechaFormateado(this.formValue.dueDate));
+            let fecha = this.utilitariosService.obtenerFechaFormateado(this.formValue.dueDate);
+
+            console.log('this.formValue.dueDate', this.formValue.dueDate);
+            let mes = fecha.substring(3,5);
+            let dia = fecha.substring(0,2);
+            let anio = fecha.substring(6,10);
+            let _fecha = mes+'/'+dia+'/'+anio;
+            var fechaFinOportunidad = new Date(_fecha);
+            console.log('fechaFinOportunidad', fechaFinOportunidad);
+
             for (let i = 0; i < this.formValue.taskList.tasks.length; i++) {
+
+            let _mes = this.formValue.taskList.tasks[i].fechafin.substring(3,5);
+            let _dia = this.formValue.taskList.tasks[i].fechafin.substring(0,2);
+            let _anio = this.formValue.taskList.tasks[i].fechafin.substring(6,10);
+            let _fechax = _mes+'/'+_dia+'/'+_anio;
+
+            var fechaFinTarea = new Date(_fechax);
+            console.log('fechaFinTarea', fechaFinTarea);
+
                 if (this.formValue.taskList.tasks[i].fechaini === "" ||this.formValue.taskList.tasks[i].fechaini === " " ) {
                    this.errorMensaje="Ingresar Fecha Inicial de la Tarea...!";
                    _error = true;
@@ -635,6 +662,11 @@ export class CKanbanSidebarComponent implements OnDestroy {
                    this.errorMensaje="Ingresar Fecha Final de la Tarea...!";
                    _error = true;
                 }
+                if (  fechaFinTarea > fechaFinOportunidad) {
+                    this.errorMensaje="Fecha Final de la Tarea debe ser menor al de la Oportunidad...!";
+                    _error = true;
+                }
+
               }
            }
 
@@ -740,20 +772,8 @@ export class CKanbanSidebarComponent implements OnDestroy {
     listaAsignados() {
         this.kanbanService.obtenerUsuarios().subscribe({
             next: (rpta: any) => {
-            //console.info('next : ', rpta);
-            this.assignees = rpta;
-            this.assigneesTarea = rpta;
-
-            // if (!rpta.estado) {
-            //     this.messageService.clear();
-            //     this.messageService.add({
-            //     severity: 'info',
-            //     summary: 'Info Usuarios',
-            //     detail: mensajesQuestion.msgErrorGenerico,
-            //     });
-            //     return;
-            // }
-
+                this.assignees = rpta;
+                this.assigneesTarea = rpta;
             },
             error: (err) => {
             console.info('error : ', err);
@@ -1027,8 +1047,20 @@ export class CKanbanSidebarComponent implements OnDestroy {
     }
 
     Quote(data: any) {
-        this.parent.sidebarVisible = false;
+        //this.parent.sidebarVisible = false;
         this.verCotizacion.emit(data);
+    }
+
+    solicitarOC(data: any) {
+        // this.parent.sidebarVisible = false;
+        // this.verCotizacion.emit(data);
+        const ref = this.dialogService.open(CKanbanSolicitudComponent, {
+            data: data,
+            header: 'N° ' + data.id +' - '+ data.title,
+            closeOnEscape: false,
+            styleClass: 'testDialog',
+            width: '60%'
+        });
     }
 
     anexosC(dato: any) {
@@ -1039,6 +1071,20 @@ export class CKanbanSidebarComponent implements OnDestroy {
             styleClass: 'testDialog',
             closeOnEscape: false,
             closable: true,
+        });
+    }
+
+    salirCard(event: Event) {
+        event.preventDefault();
+        this.confirmationService.confirm({
+            key: 'confirm1',
+            header: 'Confirmación',
+            //target: event.target || new EventTarget,
+            message: '¿Estás seguro Salir de la Oportunidad?',
+            //icon: 'pi pi-exclamation-triangle text-6xl',
+            accept: () => {
+                this.parent.sidebarVisible = false;
+            }
         });
     }
 }

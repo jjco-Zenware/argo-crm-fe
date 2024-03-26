@@ -3,7 +3,7 @@ import { SharedAppService } from '@sharedAppService';
 import { DynamicDialogRef, DynamicDialogConfig } from 'primeng/dynamicdialog';
 import { Subscription } from 'rxjs';
 import { OportunidadService } from '../service/oportunidad.service';
-import { respuestaProceso } from '@constantes';
+import { globalVariable, respuestaProceso } from '@constantes';
 import { I_RespuestaProceso, TipoDocumento } from '@interfaces';
 import { FormControl } from '@angular/forms';
 import { ConfirmationService } from 'primeng/api';
@@ -41,7 +41,12 @@ export class CListadoFileComponent implements OnInit, OnDestroy {
     private serviceOportunidad: OportunidadService,
     private confirmationService: ConfirmationService
 
-  ) { }
+  ) {
+
+    serviceOportunidad.$emitter.subscribe(() => {
+        this.receiveMessage();
+      });
+  }
 
   setSpinner(valor: boolean) {
     this.blockedDocument = valor;
@@ -50,10 +55,17 @@ export class CListadoFileComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     //console.log('this.I_CodCotiza...',this.I_CodCotiza);
     console.log('this.I_Quote...',this.I_Quote);
+
     // console.log('this.config.data...',this.config.data);
     this.data = this.config.data;
     this.nomTarea = "Titulo: " + this.data.texto;
-    console.log('this.data...',this.data);
+    console.log('this.data...',this.data.data);
+
+    if (this.I_Quote == 2) {
+        this.data.codtipoproc = 2;
+        this.data.idoportunidad = this.data.data.idoportunidad;
+        this.data.idnroproceso = this.data.data.idcotiza;
+    }
 
     this.Listar();
     this.getValueDescrip();
@@ -63,7 +75,7 @@ export class CListadoFileComponent implements OnInit, OnDestroy {
   Listar(){
 
     console.log('Parametros para listar adjuntos', this.data.codtipoproc);
-    if (this.data.codtipoproc == 1) {
+    if (this.data.codtipoproc === 1) {
         this.getListaArchivos();
     }
     else{
@@ -109,11 +121,15 @@ export class CListadoFileComponent implements OnInit, OnDestroy {
   getListaArchivosProc() {
     this.setSpinner(true);
 
+    if (this.data.codtipoproc === 2) {
+        this._idnroproceso = globalVariable.codigoId;
+    }
+
     const objeto = {
         //idmovasset: data.idmovasset,
         idoportunidad: this.data.idoportunidad,
         codtipoproc: this.data.codtipoproc, //this.I_Quote,
-        idnroproceso: this.data.idnroproceso, //this.I_CodCotiza
+        idnroproceso: this._idnroproceso, //this.I_CodCotiza
       }
 
     const $listarArchivos = this.serviceOportunidad.ListarAdjuntoProc(objeto)
@@ -307,7 +323,11 @@ export class CListadoFileComponent implements OnInit, OnDestroy {
     const año = fechaActual.getFullYear();
     const fechaFormateada = `${año}/${mes}/${dia}`;
 
-    this._idnroproceso = this.data.idnroproceso;
+    if (this.data.codtipoproc === 2) {
+        this._idnroproceso = globalVariable.codigoId;
+    }
+
+
         this._codtipoproc = this.data.codtipoproc;
         this._idoportunidad = this.data.idoportunidad;
 
@@ -470,5 +490,12 @@ console.log('onUpload',formData);
       complete: () => { }
     });
   }
+
+  receiveMessage(){
+    console.log("receiveMessage :  ", globalVariable.codigoId);
+    this._idnroproceso = globalVariable.codigoId;
+
+}
+
 
 }

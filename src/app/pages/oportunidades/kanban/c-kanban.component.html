@@ -8,7 +8,7 @@
 </div>
 </ng-container>
 <ng-template #visSecciones>
-    <app-c-cotizacion *ngIf="visQuote" [IA_data]="dataCT" (OB_back)="getOportunidadKanban()"/>
+    <app-c-cotizacion *ngIf="visQuote" [IA_data]="dataCT" (OB_back)="getOportunidadKanban($event)"/>
 </ng-template>
 
 

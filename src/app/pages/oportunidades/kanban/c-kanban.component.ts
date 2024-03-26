@@ -29,7 +29,7 @@ export class CKanbanAppComponent implements OnInit {
 
     constructor(
         private messageService: MessageService,
-        private kanbanService: KanbanService,
+        private kanbanService: KanbanService
     ) {
         //this.getKanbanList();
         // const $lists = this.kanbanService.lists$.subscribe(data => {
@@ -39,9 +39,30 @@ export class CKanbanAppComponent implements OnInit {
         // this.$listSubcription.push($lists)
     }
 
-    getOportunidadKanban(){
+    getOportunidadKanban(dato: any){
+        console.log('getOportunidadKanban retornando del quote... ', dato);
         this.visOportunidad = true;
         this.visQuote = false;
+        this.setSpinner(true);
+
+        this.kanbanService.onCardSeleccionar(dato.id, dato.idlista).subscribe({
+            next: (rpta: any) => {
+                this.setSpinner(false);
+            this.sidebarVisible = true;
+            },
+                error: (err) => {
+                console.info('error : ', err);
+                this.messageService.clear();
+                this.messageService.add({
+                    severity: 'error',
+                    summary: 'Error',
+                    detail: mensajesQuestion.msgErrorGenerico,
+                });
+            },
+                complete: () => {
+            },
+        });
+
     }
 
     verQuote(dato: any){
@@ -49,8 +70,8 @@ export class CKanbanAppComponent implements OnInit {
         this.visOportunidad = false;
         this.visQuote = true;
 
-        const {id, razonsocial, description, nommoneda, startDate, nomcreador, tipocambio} = dato;
-        this.dataCT = {id, razonsocial, description, nommoneda, startDate, nomcreador, tipocambio};
+        const {id, razonsocial, description, nommoneda, startDate, nomcreador, tipocambio, idlista} = dato;
+        this.dataCT = {id, razonsocial, description, nommoneda, startDate, nomcreador, tipocambio, idlista};
     }
 
     actualizarKanban(){
@@ -64,8 +85,8 @@ export class CKanbanAppComponent implements OnInit {
 
     ngOnInit() {
         this.getKanbanList();
-        this.removeLayoutResponsive();
-        this.isMobileDevice = this.kanbanService.isMobileDevice();
+        // this.removeLayoutResponsive();
+        // this.isMobileDevice = this.kanbanService.isMobileDevice();
     }
 
     toggleSidebar() {

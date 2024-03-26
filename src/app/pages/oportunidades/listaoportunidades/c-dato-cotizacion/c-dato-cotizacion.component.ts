@@ -1,9 +1,9 @@
 import { WorkBook } from './../../../../../../node_modules/xlsx/types/index.d';
 import * as  XLSX  from 'xlsx';
-import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnDestroy, OnInit, Output } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { constantesLocalStorage, mensajesQuestion, mensajesSpinner } from '@constantes';
-import { Cliente, CotizacionItem, Moneda, TipoDocumento } from '@interfaces';
+import { constantesLocalStorage,  mensajesQuestion, mensajesSpinner } from '@constantes';
+import { Cliente, Contacto, CotizacionItem, Moneda, TipoDocumento } from '@interfaces';
 import { SharedAppService } from '@sharedAppService';
 import { DynamicDialogRef, DynamicDialogConfig, DialogService } from 'primeng/dynamicdialog';
 import { Subscription } from 'rxjs';
@@ -11,8 +11,9 @@ import { MantenimientoService } from 'src/app/pages/mantenimiento/service/manten
 import { UtilitariosService } from 'src/app/services/utilitarios.service';
 import { OportunidadService } from '../service/oportunidad.service';
 import { CItemCotizacionComponent } from '../c-item-cotizacion/c-item-cotizacion.component';
-import { MessageService } from 'primeng/api';
+import { ConfirmationService, MessageService } from 'primeng/api';
 import { KanbanService } from '../../kanban/service/kanban.service';
+import { respuestaProceso } from '../../../@models/constantes';
 
 
 @Component({
@@ -20,6 +21,8 @@ import { KanbanService } from '../../kanban/service/kanban.service';
   templateUrl: './c-dato-cotizacion.component.html'
 })
 export class CDatoCotizacionComponent implements OnInit, OnDestroy {
+
+
     $listSubcription: Subscription[] = [];
     param: any;
     frmDatosCot!: FormGroup;
@@ -41,8 +44,17 @@ export class CDatoCotizacionComponent implements OnInit, OnDestroy {
     registerFormCliente: any = FormGroup;
     proveedorVisible: boolean = false;
     personaNatural: boolean = false;
-    submitted = false;
     headerTitle: string = '';
+
+    asignadosContacto: Contacto[] = [];
+    filteredContac: Contacto[] = [];
+    lstTotalcontacs: Contacto[] = [];
+    contactoVisible: boolean = false;
+    registerFormContacto: any= FormGroup;
+    submitted = false;
+    IdContacto: number = 0;
+    listaContacInicial: any = undefined;
+    contacto: Contacto = {idcontacto: 0, idcliente:0, nombrecontacto: '', cargo: '',image:'', telefono:'', idcotiza:0 };
 
     dropdownItemsTipPer = [
         { name: 'Jurídica', code: 'J' },
@@ -58,6 +70,7 @@ export class CDatoCotizacionComponent implements OnInit, OnDestroy {
         { name: 'RUC', code: 'RUC' },
         { name: 'DNI', code: 'DNI' }
     ];
+    IdCliente: any;
 
   constructor(
     private cdr: ChangeDetectorRef,
@@ -70,8 +83,13 @@ export class CDatoCotizacionComponent implements OnInit, OnDestroy {
     private serviceUtilitario: UtilitariosService,
     private serviceMantenimiento: MantenimientoService,
     private messageService: MessageService,
-    private kanbanService: KanbanService
+    private kanbanService: KanbanService,
+    private confirmationService: ConfirmationService,
+    private formBuilder: FormBuilder
   ) { }
+
+
+  get formContacto() { return this.registerFormContacto.controls; }
 
   setSpinner(valor: boolean) {
     this.blockedDocument = valor;
@@ -79,7 +97,9 @@ export class CDatoCotizacionComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.param = this.config.data;
+    console.log('ngOnInit', this.param);
     this.createFrm();
+    this.createFormContacto();
     this.getRegistro();
     this.listaMonedas();
     this.listaProveedores();
@@ -121,6 +141,16 @@ export class CDatoCotizacionComponent implements OnInit, OnDestroy {
     })
   }
 
+  createFormContacto() {
+    //Agregar validaciones de formulario
+    this.registerFormContacto = this.formBuilder.group({
+    nombrecontacto: ['', [Validators.required]],
+    email: ['', [Validators.required, Validators.email]],
+    telefono: ['', [Validators.required]],
+    cargo: ['', [Validators.required]],
+    });
+}
+
   createFormProveedor() {
     //Agregar validaciones de formulario
     this.registerFormCliente = this.fb.group({
@@ -158,15 +188,28 @@ export class CDatoCotizacionComponent implements OnInit, OnDestroy {
   getRegistro() {
     console.log("params dato: ", this.param);
     this.frmDatosCot.patchValue(this.param.data);
+
+    console.log("this.param.data.contactos: ", this.param.data.contactos);
+    console.log("idindicador: ", this.param.idindicador);
     this.idOportunidad = this.param.data.idoportunidad;
+
     this.idCotiza = this.param.data.idcotiza;
-    console.log("params idCotiza: ", this.idCotiza);
+    if (this.param.idindicador === 1) {
+
+    console.log("ENTRO idindicador: ", );
+        this.asignadosContacto = this.param.data.contactos;
+        this.listaContacInicial= this.param.data.contactos;
+    }
+
+    //this.getContactos(this.param.data.idcotiza);
     if (this.idCotiza > 0) {
         this.visibleDocument = false;
     }else{
         this.idCotiza = 0;
     }
     this.lstCotizacionItem = this.param.data['items'] && this.param.data['items'].length > 0 ? this.param.data.items : [];
+
+
   }
 
   listaProveedores() {
@@ -235,8 +278,9 @@ export class CDatoCotizacionComponent implements OnInit, OnDestroy {
       idoportunidad: this.idOportunidad,
       idcotiza: this.idCotiza,
       fechaingreso: fechaingreso_,
-      //fechaingreso: this.serviceUtilitario.formatFecha(this.frmDatosCot.get('fechaingreso')?.getRawValue()),
-      items: this.lstCotizacionItem
+      items: this.lstCotizacionItem,
+      contactos: this.asignadosContacto,
+      idusuario: constantesLocalStorage.idusuario
     }
 
     console.log('grabarCotizacion...', cotizacion);
@@ -244,11 +288,29 @@ export class CDatoCotizacionComponent implements OnInit, OnDestroy {
     const $procesarCotizacion = this.serviceOportunidad.procesarCotizacion(cotizacion)
       .subscribe({
         next: (rpta: any) => {
-            console.log('grabarCotizacion...', rpta);
+            console.log('procesarCotizacion rpta...', rpta);
           this.setSpinner(false);
           if (rpta.procesoSwitch == 0) {
-            this.destroy();
+            if (this.idCotiza == 0) {
+                this.idCotiza = rpta.resultProceso;
+                this.serviceOportunidad.emitirEvento(rpta.resultProceso);
+                //this.mensajeEmit.emit(rpta.resultProceso);
+                this.frmDatosCot.get('idcotiza')?.setValue(this.idCotiza);
+                this.getRegistro2();
+
+
+                // const ref = this.dialogService.open(CListadoFileComponent, {
+                //     data: { idoportunidad: this.idOportunidad , codtipoproc: 2, idnroproceso: this.idCotiza},
+                //     header: dato.title,
+                //     styleClass: 'testDialog',
+                //     closeOnEscape: false,
+                //     closable: true,
+                // });
+            }
+
           }
+
+
           this.serviceSharedApp.messageToast({
             severity: rpta.procesoSwitch == 0 ? 'success' : 'error',
             summary: rpta.procesoSwitch == 0 ? 'Exito' : 'Info',
@@ -263,6 +325,37 @@ export class CDatoCotizacionComponent implements OnInit, OnDestroy {
         complete: () => { }
       });
     this.$listSubcription.push($procesarCotizacion);
+  }
+
+  getRegistro2() {
+    this.confirmationService.confirm({
+        key: 'confirm1',
+        header: 'Confirmación',
+        message: '¿Desea Adjuntar Documentos?',
+        accept: () => {
+            this.visibleDocument = false;
+            this.listarCotizacionUno();
+        }
+    });
+  }
+
+  listarCotizacionUno() {
+    this.lstCotizacionItem = [];
+    const $listarCotizacionUno = this.serviceOportunidad.listarCotizacionUno(this.idCotiza)
+      .subscribe({
+        next: (rpta: any) => {
+            this.setSpinner(false);
+            console.log('listarCotizacionUno', rpta.quotes);
+            //this.lstCotizacionItem = rpta.quotes.items;
+        },
+        error: (err) => {
+          console.error('error : ', err)
+          this.serviceSharedApp.messageToast()
+        },
+        complete: () => {
+        }
+      });
+    this.$listSubcription.push($listarCotizacionUno);
   }
 
   getItem(data: any,index: number) {
@@ -288,25 +381,7 @@ export class CDatoCotizacionComponent implements OnInit, OnDestroy {
           if (_posAll != -1) {
             this.lstCotizacionItem.splice(_posAll, 1)
           }
-
-        //if (rpta.data.idcotizaitem > 0) {
-        //   this.lstCotizacionItem.splice(index, 1)
-        //   const _posAll: number = this.lstCotizacionItem.findIndex((x => x.idcotizaitem == rpta.data.idcotizaitem))
-        //   if (_posAll != -1) {
-        //     this.lstCotizacionItem.splice(_posAll, 1)
-        //   }
-        //}
-        // else{
-        //     const _posAll: number = this.lstCotizacionItem.findIndex((x => x.idnvoitem == data.idnvoitem))
-        //     if (_posAll != -1) {
-        //     this.lstCotizacionItem.splice(_posAll, 1)
-        //     }
-        // }
-
         this.lstCotizacionItem.push(rpta.data);
-
-        //console.log("getItem this.lstCotizacionItem : ", this.lstCotizacionItem);
-
       }
     });
   }
@@ -458,4 +533,128 @@ guardarProveedor() {
 }
 
 /*FIN PRC PROVEEDOR */
+
+// listaAsignados() {
+//     this.kanbanService.obtenerUsuarios().subscribe({
+//         next: (rpta: any) => {
+//             this.lstTotalcontacs = rpta;
+//         },
+//         error: (err) => {
+//         console.info('error : ', err);
+//         this.messageService.clear();
+//         this.messageService.add({
+//             severity: 'error',
+//             summary: 'Error',
+//             detail: mensajesQuestion.msgErrorGenerico,
+//         });
+//         },
+//         complete: () => {
+//         },
+//     });
+// }
+
+getContactos(codigo: any) {
+    //this.IdCliente= idcliente;
+    this.kanbanService.obtenerContactos(codigo).subscribe({
+        next: (rpta: any) => {
+            console.log('getContactos',rpta);
+        this.asignadosContacto = rpta;
+        },
+
+        error: (err) => {
+        console.info('error : ', err);
+        this.messageService.clear();
+        this.messageService.add({
+            severity: 'error',
+            summary: 'Error',
+            detail: mensajesQuestion.msgErrorGenerico,
+            });
+        },
+        complete: () => {
+        },
+    });
+}
+
+filterContac(event: any) {
+    let filtered: Contacto[] = [];
+    let query = event.query;
+
+    for (let i = 0; i < this.lstTotalcontacs.length; i++) {
+        let contac = this.lstTotalcontacs[i];
+        if (
+            contac.nombrecontacto &&
+            contac.nombrecontacto.toLowerCase().indexOf(query.toLowerCase()) == 0
+        ) {
+            filtered.push(contac);
+        }
+    }
+    this.filteredContac = filtered;
+}
+
+changeHeaderTitle(arg: number, contac: any) {
+    this.listaContacInicial=[];
+    this.submitted = false;
+    this.registerFormContacto.reset();
+
+    this.listaContacInicial = this.asignadosContacto;
+    console.log('lista contactos', this.listaContacInicial);
+
+    if (arg == 1) {
+        this.headerTitle = "Nuevo Contacto";
+        this.IdContacto = 0;
+    }
+    if (arg == 2) {
+        this.headerTitle = "Editar Contacto";
+        this.IdContacto = contac.idcontacto;
+        this.registerFormContacto.get('nombrecontacto').setValue(contac.nombrecontacto);
+        this.registerFormContacto.get('email').setValue(contac.email);
+        this.registerFormContacto.get('telefono').setValue(contac.telefono);
+        this.registerFormContacto.get('cargo').setValue(contac.cargo);
+
+    }
+    this.contactoVisible=true;
+}
+
+guardarContacto() {
+    this.submitted = true;
+    // deténgase aquí si el formulario no es válido
+    if (this.registerFormContacto.invalid) {
+        return;
+    }
+    //Verdadero si todos los campos están llenos
+    if(this.submitted)
+    {
+        console.log('Id Contacto',this.IdContacto);
+        console.log('this.registerFormContacto',this.registerFormContacto.value);
+        console.log('this.param.data.',this.param.data.idcotiza);
+
+        if (this.IdContacto !== 0) {
+            for (let i = 0; i < this.listaContacInicial.length; i++) {
+                //console.log('en el for', this.listaContacInicial[i].idcontacto);
+                if (this.IdContacto === this.listaContacInicial[i].idcontacto) {
+                    console.log('en el if del for',this.listaContacInicial[i]);
+                    this.asignadosContacto.splice(i, 1);
+                }
+            }
+        }
+        //console.log('lista despues de eliminar', this.listaContacInicial);
+        this.asignadosContacto.unshift(this.contacto ={
+            idcontacto: this.IdContacto,
+            idcliente: this.frmDatosCot.get('idproveedor')?.getRawValue(),// this.registerFormCliente.idproveedor,
+            nombrecontacto : this.registerFormContacto.value.nombrecontacto,
+            email : this.registerFormContacto.value.email,
+            telefono: this.registerFormContacto.value.telefono,
+            cargo:this.registerFormContacto.value.cargo,
+            image: "ivanmagalhaes.png",
+            idcotiza: this.frmDatosCot.get('idcotiza')?.getRawValue(),
+        });
+
+        console.log('this.contacto.',this.contacto);
+        //this.contactos.emit(this.asignadosContacto);
+        this.contactoVisible=false;
+    }
+}
+
+
+
 }

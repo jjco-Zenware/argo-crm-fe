@@ -101,7 +101,7 @@ export class AppConfigComponent implements OnInit {
             {name: 'purple', color: '#9C27B0'},
             {name: 'deeppurple', color: '#673AB7'},
             {name: 'blue', color: '#2196F3'},
-            {name: 'lightblue', color: '#03A9F4'},
+            {name: 'lightblue', color: '#0288d1'},
             {name: 'cyan', color: '#00BCD4'},
             {name: 'teal', color: '#009688'},
             {name: 'green', color: '#4CAF50'},
@@ -162,7 +162,7 @@ export class AppConfigComponent implements OnInit {
         this.layoutService.onColorSchemeChange(colorScheme);
     }
 
-    changeTheme(theme: string) {        
+    changeTheme(theme: string) {
         const themeLink = <HTMLLinkElement>document.getElementById('theme-link');
         const newHref = themeLink.getAttribute('href')!.replace(this.layoutService.config.componentTheme, theme);
         this.layoutService.replaceThemeLink(newHref, () => {
@@ -194,5 +194,5 @@ export class AppConfigComponent implements OnInit {
     applyScale() {
         document.documentElement.style.fontSize = this.scale + 'px';
     }
-    
+
 }

@@ -1,7 +1,28 @@
 
 <ng-container *ngIf="visOportunidad; else visSecciones">
     <div class="card">
-        <div class="grid">
+
+        <div class="grid px-4">
+            <div class="col-9 sm:col-12 lg:col-12 md:col-12 flex-wrap -mb-4">
+                <p-timeline [value]="events" layout="horizontal" align="top">
+                    <ng-template pTemplate="marker" let-event>
+                        <div class="justify-content-start align-items-center flex">
+                            <span class="custom-marker shadow-2" [style.backgroundColor]="event.bgcolor">
+                                <i [ngClass]="event.bgicon"></i>
+                            </span>
+                        </div>
+
+                    </ng-template>
+                    <ng-template pTemplate="opposite" let-event>
+                        {{event.title}}
+                    </ng-template>
+                </p-timeline>
+            </div>
+            <div class="mb-2 py-3 h-3rem flex border-round p-2 fonthead w-full text-base">
+                <span class="font-semibold">OPORTUNIDADES</span>
+            </div>
+        </div>
+        <!-- <div class="grid">
             <div class="col-3 sm:col-12 lg:col-3 md:col-12 flex-wrap align-content-end">
                 <div class="h-3rem m-2"></div>
                 <span class="text-900 text-xl font-semibold">Lista de Oportunidades</span>
@@ -21,7 +42,7 @@
                     </ng-template>
                 </p-timeline>
             </div>
-        </div>
+        </div> -->
 
         <p-table #dt1 [value]="cardList" [rows]="10" [rowHover]="true" responsiveLayout="stack" [tableStyle]="{'min-width': '50rem'}"
             [paginator]="true" [showCurrentPageReport]="true" [resizableColumns]="true" [rowsPerPageOptions]="[10,25,50]" selectionMode="single"

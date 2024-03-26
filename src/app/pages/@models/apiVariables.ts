@@ -70,5 +70,6 @@ export const constantesApiWeb = {
     listaTipoDocumento: controllerMain + '/listaritems/',
     obtenerMonto: controllerComercial + '/CalculaTotalQuotes/',
     prcMarca: controllerComercial + '/marcaprc',
+    lstCotizacionUno: controllerComercial + '/cotizaciontraeruno/',
 
 }

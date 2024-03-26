@@ -76,7 +76,7 @@ export interface KanbanCard {
     title?: string;
     description?: string;
     startDate?: string;
-    dueDate?: string;
+    dueDate: string;
     completed?: boolean;
     progress?: number;
     idcliente?:number;
@@ -189,12 +189,13 @@ export interface Priority {
 
 export interface Contacto {
     idcontacto: number;
-    idcliente: number;
+    idcliente?: number;
     nombrecontacto?: string;
     cargo?: string;
     email?: string;
     telefono?: string;
     image?: string;
+    idcotiza?: number;
 }
 
 export interface Cliente {
@@ -324,6 +325,7 @@ export interface Cotizacion {
     s_monto: string;
     simbmoneda: string;
     condicionescomerciales: string;
+    contactos: Contacto[];
 }
 
 export interface CotizacionItem{

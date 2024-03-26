@@ -1,0 +1,151 @@
+<div class="grid p-fluid formgrid col-12 ml-1 mr-2 bg-blue-50 border-1 surface-border border-round mt-2">
+
+    <div class="col-12 field ">
+        <label for="members" class="text-900 font-semibold mt-2"> {{ titleTabla | uppercase}}</label>
+        <p-table #dt2 [value]="filteredProd" [rowHover]="true" responsiveLayout="stack"
+            [breakpoint]="'960px'" [showCurrentPageReport]="true" styleClass="p-datatable-sm"
+            [resizableColumns]="true" responsiveLayout="scroll"
+            rowGroupMode="subheader" groupRowsBy="nomtipoprod" sortField="nomtipoprod" dataKey="nomtipoprod"
+            sortMode="single">
+            <ng-template pTemplate="header">
+                <tr class="text-sm">
+                    <th style="width: 5%;" class="surface-200">
+                        <div class="flex justify-content-between align-items-center">
+
+                        </div>
+                    </th>
+                    <th style="min-width: 10rem" class="surface-200">
+                        <div class="flex justify-content-between align-items-center content font-bold">
+                            PRODUCTO
+                        </div>
+                    </th>
+                    <th style="width: 10%;" class="surface-200">
+                        <div class="flex justify-content-between align-items-center font-bold">
+                            CANTIDAD
+                        </div>
+                    </th>
+                    <th style="width: 10%;" class="surface-200">
+                        <div class="flex justify-content-between align-items-center font-bold">
+                            PC UNI
+                        </div>
+                    </th>
+                    <th style="width: 10%;" class="surface-200">
+                        <div class="flex justify-content-between align-items-center font-bold">
+                            PC TOT
+                        </div>
+                    </th>
+                    <th style="width: 10%;" class="surface-200">
+                        <div class="flex justify-content-between align-items-center font-bold">
+                            MARGEN %
+                        </div>
+                    </th>
+                    <th style="width: 10%;" class="surface-200">
+                        <div class="flex justify-content-between align-items-center font-bold">
+                            PV UNI
+                        </div>
+                    </th>
+                    <th style="width: 10%;" class="surface-200">
+                        <div class="flex justify-content-between align-items-center font-bold">
+                            PV TOT
+                        </div>
+                    </th>
+                    <th style="min-width: 10%" class="surface-200">
+                        <div class="flex justify-content-between align-items-center font-bold">
+                            PROFIT
+                        </div>
+                    </th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="groupheader" let-customer let-rowIndex="rowIndex" let-expanded="expanded">
+                <tr class="font-bold text-sm">
+                    <td>
+                        <div class="justify-content-start flex align-items-center">
+                            <button type="button" pButton pRipple [pRowToggler]="customer" class="p-button-text p-button-rounded p-button-plain mr-2" [icon]="expanded ? 'pi pi-chevron-down' : 'pi pi-chevron-right'"></button>
+                            <div style="width:9px;height:9px;" class="border-round border-bottom-1 mt-1"
+                                [class]="customer.badgeColor">
+                            </div>
+                            <span class="font-bold ml-2 text-sm">{{customer.nomtipoprod}}</span>
+                        </div>
+
+                    </td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td colspan="2" class="text-right">Total : </td>
+                    <td>{{calcularPrecioVentaTotal(customer.idtipoprod) | number: '0.2'}}</td>
+                    <td>{{calcularProfit(customer.idtipoprod) | number: '0.2'}}</td>
+
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="rowexpansion" let-data let-rowIndex="rowIndex">
+                <tr class="bg-bluegray-50">
+                    <td></td>
+                    <td>
+                        <div class="flex flex-column flex-wrap text-sm">
+                            <span class="font-semibold">{{ data.descripcion | uppercase }}</span>
+                            <div class="flex-wrap text-sm">
+                                <span>{{ data.nommarca | uppercase}}</span>
+                                <span> - </span>
+                                <span>{{ data.nomproveedor | uppercase}}</span>
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <span>{{ data.cantidad}}</span>
+                    </td>
+                    <td>
+                        <span>{{data.preciocosto | number: '0.2'}}</span>
+                    </td>
+                    <td>
+                        <span>{{data.preciocostototal | number: '0.2'}}</span>
+                    </td>
+                    <td>
+                        <span>{{data.margen | number: '0.0'}}</span>
+                    </td>
+                    <td>
+                        <div class="flex flex-column" style="flex-basis: 100%;">
+                            <span>{{data.precioventa | number: '0.2'}}</span>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="flex flex-column" style="flex-basis: 100%;">
+                            <span>{{data.precioventatotal | number: '0.2'}}</span>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="flex flex-column" style="flex-basis: 100%;">
+                            <span>{{data.preprofit | number: '0.2'}}</span>
+                        </div>
+                    </td>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="footer">
+                <tr>
+                    <td colspan="3" class="text-right">Totales: </td>
+                    <td></td>
+                    <!-- <td>{{totalPreciocosto | number: '0.2'}}</td> -->
+                    <td>{{totalPreciocostototal | number: '0.2'}}</td>
+                    <td></td>
+                    <td>{{totalPrecioventa | number: '0.2'}}</td>
+                    <td>{{totalPrecioventatotal | number: '0.2'}}</td>
+                    <td>{{totalPreprofit | number: '0.2'}}</td>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="emptymessage">
+                <tr>
+                    <td colspan="9">No existe Items.</td>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="loadingbody">
+                <tr>
+                    <td colspan="9">Cargando datos. Espere por favor.</td>
+                </tr>
+            </ng-template>
+        </p-table>
+    </div>
+
+
+
+
+</div>

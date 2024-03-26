@@ -18,6 +18,7 @@ import { OportunidadService } from '../listaoportunidades/service/oportunidad.se
 import {DragDropModule} from 'primeng/dragdrop';
 import { InputNumberModule } from 'primeng/inputnumber';
 import { ListaoportunidadesModule } from '../listaoportunidades/listaoportunidades.module';
+import { CKanbanSolicitudComponent } from './c-kanban-solicitud/c-kanban-solicitud.component';
 
 
 @NgModule({
@@ -37,7 +38,8 @@ import { ListaoportunidadesModule } from '../listaoportunidades/listaoportunidad
         CKanbanListComponent,
         CKanbanSidebarComponent,
         CKanbanCardComponent,
-        OnlyNumberPipe
+        OnlyNumberPipe,
+        CKanbanSolicitudComponent
     ],
     exports: [
         CKanbanAppComponent,

@@ -1,6 +1,7 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { Injectable } from '@angular/core';
+import { EventEmitter, Injectable } from '@angular/core';
 import { constantesApiWeb } from '@apiVariables';
+import { globalVariable } from '@constantes';
 import { DialogConfig, I_RespuestaProceso, KanbanCard } from '@interfaces';
 import { BehaviorSubject, Subject, tap } from 'rxjs';
 
@@ -14,6 +15,8 @@ export class OportunidadService {
     };
 
     cards: KanbanCard[] = [];
+
+    $emitter = new EventEmitter();
 
     private cardSource = new BehaviorSubject<KanbanCard[]>(this.cards);
 
@@ -90,8 +93,6 @@ export class OportunidadService {
 
     procesarCotizacion(objeto:any) {
         const url = `${constantesApiWeb.prcCotizacion}`;
-        console.log('procesarCotizacion...', url);
-        console.log('objeto...', objeto);
             return  this.http.post<any>(url, objeto)
     }
 
@@ -175,5 +176,17 @@ export class OportunidadService {
         console.log('procesarMarca...', url);
         console.log('objeto...', objeto);
             return  this.http.post<any>(url, objeto)
+    }
+
+    listarCotizacionUno(idcotiza:number) {
+        const url = `${constantesApiWeb.lstCotizacionUno}${idcotiza}`;
+        return this.http.get<any>(url);
+    }
+
+    emitirEvento(dato:any) {
+        console.log('emitirEvento...', dato);
+
+        globalVariable.codigoId =  dato;
+        this.$emitter.emit(dato);
     }
 }
