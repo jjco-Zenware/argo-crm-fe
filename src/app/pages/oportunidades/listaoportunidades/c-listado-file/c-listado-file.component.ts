@@ -122,6 +122,12 @@ export class CListadoFileComponent implements OnInit, OnDestroy {
     this.setSpinner(true);
 
     if (this.data.codtipoproc === 2) {
+        console.log('this.data.idoportunidad', globalVariable.oportunidadId);
+        console.log('this.data.codtipoproc', this.data.codtipoproc);
+        console.log('globalVariable.codigoId', globalVariable.codigoId);
+        console.log('idindicador', this.data.idindicador);
+
+        this.data.idoportunidad = globalVariable.oportunidadId;
         this._idnroproceso = globalVariable.codigoId;
     }
 

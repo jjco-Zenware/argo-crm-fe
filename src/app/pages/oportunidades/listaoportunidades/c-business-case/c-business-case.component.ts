@@ -1,9 +1,11 @@
 import { ChangeDetectorRef, Component, EventEmitter, Input, OnChanges, OnDestroy, OnInit, Output, SimpleChanges } from '@angular/core';
 import { OportunidadService } from '../service/oportunidad.service';
-import { constantesLocalStorage, mensajesQuestion, mensajesSpinner, respuestaProceso } from '@constantes';
+import { constantesLocalStorage, globalVariable, mensajesQuestion, mensajesSpinner, respuestaProceso } from '@constantes';
 import { CotizacionItem, CasoNegocio, Secciones } from '@interfaces';
 import { Subscription } from 'rxjs';
 import { SharedAppService } from '@sharedAppService';
+import { DialogService } from 'primeng/dynamicdialog';
+import { CDatoCotizacionViewComponent } from '../c-dato-cotizacion-view/c-dato-cotizacion-view.component';
 
 @Component({
   selector: 'app-c-business-case',
@@ -45,6 +47,7 @@ export class CBusinessCaseComponent implements OnInit, OnChanges, OnDestroy {
     headNomCreador!: string;
     mostrarPorProducto: boolean = true;
     mostrarResumen: boolean = false;
+    mostrarPorProveedor: boolean = false;
     headNomPreventa!: string;
 
     totalPrecioventatotal!: number;
@@ -52,12 +55,16 @@ export class CBusinessCaseComponent implements OnInit, OnChanges, OnDestroy {
     totalPreciocosto!:  number;
     totalPreciocostototal!: number;
     totalPrecioventa!: number;
+    headSimbMoneda!: string;
+
+    dataVerQuote: any;
 
 
   constructor(
     private cdr: ChangeDetectorRef,
     private serviceOportunidad: OportunidadService,
     private serviceSharedApp: SharedAppService,
+    public dialogService: DialogService,
   ) { }
 
   setSpinner(valor: boolean) {
@@ -149,6 +156,7 @@ export class CBusinessCaseComponent implements OnInit, OnChanges, OnDestroy {
     this.headDescrip = this.lstCasoNegocio[0].descripcion;
     this.headMoneda = this.lstCasoNegocio[0].desmoneda;
     this.headFecha = this.lstCasoNegocio[0].fecoportunidad;
+    this.headSimbMoneda  = this.lstCasoNegocio[0].simbmoneda + ' ';
 
     this.headTipoCambio = this.lstCasoNegocio[0].tipocambio;
     this.headImporte = this.lstCasoNegocio[0].monto;
@@ -166,21 +174,39 @@ export class CBusinessCaseComponent implements OnInit, OnChanges, OnDestroy {
     this.selectedProd = team.idtipoprod;
     this.selectedProdColor = team.badgeColor;
 
-    if (team.idtipoprod == 0) {
-        console.log('this.lstCotizacionItem...', this.lstCotizacionItem);
-        this.mostrarPorProducto = false;
-        this.mostrarResumen = true;
-        this.filteredProd = this.lstCotizacionItem;
-    }
-    else{
-        this.mostrarPorProducto = true;
-        this.mostrarResumen = false;
-        this.filteredProd = this.lstCotizacionItem.filter(item => item.idtipoprod === this.selectedProd);
+    switch (team.idtipoprod) {
+        case 0:
+            this.mostrarPorProducto = false;
+            this.mostrarResumen = true;
+            this.mostrarPorProveedor = false
+            this.filteredProd = this.lstCotizacionItem;
+        break;
+        case 8:
+            this.mostrarPorProducto = false;
+            this.mostrarResumen = false;
+            this.mostrarPorProveedor = true
+            this.filteredProd = this.lstCotizacionItem;
+        break;
+
+        default:
+            this.mostrarPorProducto = true;
+            this.mostrarResumen = false;
+            this.mostrarPorProveedor = false
+            this.filteredProd = this.lstCotizacionItem.filter(item => item.idtipoprod === this.selectedProd);
+        break;
     }
 
-    // this.mostrarPorProducto = true;
+    // if (team.idtipoprod == 0) {
+    //     console.log('this.lstCotizacionItem...', this.lstCotizacionItem);
+    //     this.mostrarPorProducto = false;
+    //     this.mostrarResumen = true;
+    //     this.filteredProd = this.lstCotizacionItem;
+    // }
+    // else{
+    //     this.mostrarPorProducto = true;
     //     this.mostrarResumen = false;
     //     this.filteredProd = this.lstCotizacionItem.filter(item => item.idtipoprod === this.selectedProd);
+    // }
 
     this.titleTabla = team.nomtipoproducto.concat('( ',this.filteredProd.length.toString(),')')
     this.calcularTotales();
@@ -358,4 +384,47 @@ export class CBusinessCaseComponent implements OnInit, OnChanges, OnDestroy {
   getBack(){
     this.OB_back.emit(true);
   }
+
+
+  verQuoteItems(data: any)
+    {
+        const $listarCotizacionUno = this.serviceOportunidad.listarCotizacionUno(data.idcotiza)
+          .subscribe({
+            next: (rpta: any) => {
+                console.log('listarCotizacionUno', rpta.quotes);
+                this.verDetalle(rpta.quotes);
+            },
+            error: (err) => {
+              console.error('error : ', err)
+              this.serviceSharedApp.messageToast()
+            },
+            complete: () => {
+            }
+          });
+        this.$listSubcription.push($listarCotizacionUno);
+    }
+
+    verDetalle(data: any) {
+
+        console.log('verDetalle...', data, this.lstCasoNegocio[0].idoportunidad);
+        globalVariable.codigoId = data[0].idcotiza;
+        globalVariable.oportunidadId = this.lstCasoNegocio[0].idoportunidad;
+
+         const objeto = {
+            data: data[0],
+            idindicador: 3,
+            lstCotizacionItem: data[0].items,
+            idoportunidad: this.lstCasoNegocio[0].idoportunidad,
+            idnroproceso: data[0].idcotiza
+          }
+
+          console.log('objeto........', objeto);
+          const ref = this.dialogService.open(CDatoCotizacionViewComponent, {
+            data: objeto,
+            header: "Cotización N° - " + data[0].idcotiza,
+            closeOnEscape: false,
+            styleClass: 'testDialog',
+            width: '50%',
+          });
+      }
 }

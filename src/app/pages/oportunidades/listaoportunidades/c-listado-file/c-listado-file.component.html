@@ -1,10 +1,10 @@
 
 <div class="mt-2" ></div>
 
-<p-card >
+<p-card *ngIf="this.data.idindicador !== 3" >
     <label *ngIf="this.data.codtipoproc === 3 || this.data.codtipoproc === 4" for="start" class="block text-900 font-semibold">{{nomTarea}}</label>
 
-    <p-fieldset legend="Agregar" [toggleable]="true" [collapsed]="true">
+    <p-fieldset  legend="Agregar" [toggleable]="true" [collapsed]="true">
         <!-- <div class="col sm:col-6 lg:col-6 md:col-6 -mt-4 field h-6rem">
             <label for="start" class="block text-900">Tipo Documento</label>
             <span class="col-12">
@@ -37,7 +37,7 @@
 </p-card>
 
 
-<p-divider></p-divider>
+<p-divider *ngIf="this.data.idindicador !== 3"></p-divider>
 <p-card>
     <p-table #dt1 [value]="listadoArchivos" [rows]="5" [rowHover]="true" responsiveLayout="stack"
         [tableStyle]="{'min-width': '50rem'}" [paginator]="true" [showCurrentPageReport]="true"
@@ -120,7 +120,7 @@
                 </td>
                 <td>
                     <div class="flex align-items-center m:justify-content-end">
-                        <button pButton pRipple type="button" icon="pi pi-trash" tooltipPosition="left"
+                        <button  pButton pRipple type="button" icon="pi pi-trash" tooltipPosition="left"
                             pTooltip="eliminar" class="p-button-rounded p-button-text -mt-1 text-red-500"
                             (click)="deleteArchivo(data.idmovasset)"></button>
                         <button pButton pRipple type="button" icon="pi pi-cloud-download" tooltipPosition="left"

@@ -145,6 +145,16 @@
                         </td>
                     </tr>
                 </ng-template>
+                <ng-template pTemplate="footer">
+                    <tr>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td colspan="1" class="text-right">Total: </td>
+                        <td>{{montoTotal | number: '0.2'}}</td>
+                    </tr>
+                </ng-template>
             </p-table>
         </p-tabPanel>
         <p-tabPanel header="Documentos" [disabled]=visibleDocument >

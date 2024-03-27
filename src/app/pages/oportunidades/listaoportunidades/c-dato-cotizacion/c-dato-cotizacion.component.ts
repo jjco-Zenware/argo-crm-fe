@@ -55,6 +55,7 @@ export class CDatoCotizacionComponent implements OnInit, OnDestroy {
     IdContacto: number = 0;
     listaContacInicial: any = undefined;
     contacto: Contacto = {idcontacto: 0, idcliente:0, nombrecontacto: '', cargo: '',image:'', telefono:'', idcotiza:0 };
+    montoTotal: number = 0;
 
     dropdownItemsTipPer = [
         { name: 'Jurídica', code: 'J' },
@@ -194,7 +195,7 @@ export class CDatoCotizacionComponent implements OnInit, OnDestroy {
     this.idOportunidad = this.param.data.idoportunidad;
 
     this.idCotiza = this.param.data.idcotiza;
-    if (this.param.idindicador === 1) {
+    if (this.param.data.contactos !== null) {
 
     console.log("ENTRO idindicador: ", );
         this.asignadosContacto = this.param.data.contactos;
@@ -209,6 +210,7 @@ export class CDatoCotizacionComponent implements OnInit, OnDestroy {
     }
     this.lstCotizacionItem = this.param.data['items'] && this.param.data['items'].length > 0 ? this.param.data.items : [];
 
+    this.calcularTotales() ;
 
   }
 
@@ -656,5 +658,14 @@ guardarContacto() {
 }
 
 
+calcularTotales() {
+    console.log('this.filteredProd...', this.lstCotizacionItem);
+    let totalpreventot = 0;
 
+    for (let lstCotiza of this.lstCotizacionItem) {
+        totalpreventot = totalpreventot + lstCotiza.preciocostototal;
+    }
+
+    this.montoTotal = totalpreventot;
+}
 }

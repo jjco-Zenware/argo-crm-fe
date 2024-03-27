@@ -24,6 +24,7 @@ import { ListaKanbanService } from '../../configuracion/kanbanestados/service/li
 import { KanbanService } from '../kanban/service/kanban.service';
 import { DropdownModule } from 'primeng/dropdown';
 import { TableModule } from 'primeng/table';
+import { CDatoCotizacionViewComponent } from './c-dato-cotizacion-view/c-dato-cotizacion-view.component';
 
 
 @NgModule({
@@ -48,7 +49,8 @@ import { TableModule } from 'primeng/table';
     CBusinessCaseComponent,
     CCotizacionComponent,
     CDatoCotizacionComponent,
-    CItemCotizacionComponent
+    CItemCotizacionComponent,
+    CDatoCotizacionViewComponent
   ],
   exports:[
     CCotizacionComponent,

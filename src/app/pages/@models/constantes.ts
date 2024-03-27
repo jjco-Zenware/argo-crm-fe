@@ -48,5 +48,6 @@ export const mensajesQuestion = {
 }
 
 export const globalVariable = {
-    codigoId: 0
+    codigoId: 0,
+    oportunidadId: 0
   }

@@ -5,7 +5,7 @@ import { OportunidadService } from '../service/oportunidad.service';
 import { CotizacionItem, Cotizacion } from '@interfaces';
 import { DynamicDialogRef, DynamicDialogConfig, DialogService } from 'primeng/dynamicdialog';
 import { CDatoCotizacionComponent } from '../c-dato-cotizacion/c-dato-cotizacion.component';
-import { mensajesSpinner } from '@constantes';
+import { globalVariable, mensajesSpinner } from '@constantes';
 
 @Component({
   selector: 'app-c-cotizacion',
@@ -203,6 +203,9 @@ export class CCotizacionComponent implements OnInit, OnChanges, OnDestroy {
   getCotizacion(data: any, idindicador: number) {
     data.idoportunidad = this.idoportunidad;
     console.log('getCotizacion...', data);
+
+    globalVariable.codigoId = data.idcotiza;
+    globalVariable.oportunidadId = this.idoportunidad;
 
     const objeto = {
       data,
