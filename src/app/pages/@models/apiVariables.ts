@@ -30,7 +30,7 @@ export const constantesApiWeb = {
     kanbanOportunidadListar: controllerCRM + '/oportunidadlist',
 
     listaTareas: controllerCRM + '/dashboardtareaslist',
-    getDataFunnel: controllerCRM + '/oportunidadfunnnel1/',
+    getDataFunnel: controllerCRM + '/oportunidadfunnnel2',
     listaTareasDia: controllerCRM + '/tarealistardashboard',
     updateTareasDia: controllerCRM + '/tareaupd',
 
@@ -71,5 +71,9 @@ export const constantesApiWeb = {
     obtenerMonto: controllerComercial + '/CalculaTotalQuotes/',
     prcMarca: controllerComercial + '/marcaprc',
     lstCotizacionUno: controllerComercial + '/cotizaciontraeruno/',
+
+    obtenerDataDasboard: controllerCRM + '/oportunidadlist02',
+    getDataFunnel1: controllerCRM + '/oportunidadfunnnel3',
+    getDataFunnel2: controllerCRM + '/oportunidadfunnnel4',
 
 }

@@ -189,4 +189,9 @@ export class OportunidadService {
         globalVariable.codigoId =  dato;
         this.$emitter.emit(dato);
     }
+
+    obtenerDataDasboard(objeto:any) {
+        const url = `${constantesApiWeb.obtenerDataDasboard}`;
+        return  this.http.post<any>(url, objeto)
+    }
 }

@@ -1,8 +1,11 @@
-import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, Input, OnDestroy, OnInit, SimpleChanges, ViewChild } from '@angular/core';
 import { UIChart } from 'primeng/chart';
 import { Subscription } from 'rxjs';
 import { DashboardService } from '../dashboard.service';
-import { Customer } from '@interfaces';
+import { Customer, Users } from '@interfaces';
+import { MessageService } from 'primeng/api';
+import { KanbanService } from '../../kanban/service/kanban.service';
+import { constantesLocalStorage, mensajesQuestion } from '@constantes';
 
 @Component({
   selector: 'app-c-dist-oportunidad',
@@ -10,6 +13,8 @@ import { Customer } from '@interfaces';
   styleUrls: ['./c-dist-oportunidad.component.scss']
 })
 export class CDistOportunidadComponent implements OnInit, OnDestroy {
+    @Input() IA_data: any;
+  @Input() IS_codigo!: number;
   @ViewChild('doughnut') doughnutViewChild!: UIChart;
   $listSubcription: Subscription[] = [];
   doughnutData: any;
@@ -18,13 +23,73 @@ export class CDistOportunidadComponent implements OnInit, OnDestroy {
   totalCloLos!: number;
   chartOptionsData: number[] = [];
   chartOptionsLabel: string[] = [];
-  chartOptions = {};
   customers!: Customer[];
+  Usuarios: Users []=[];
+  idcomercial!: number;
+  Usuario!: Users;
+  verVendedor: boolean = false;
+  verCliente: boolean = false;
+  verProducto: boolean = false;
+  verSemiFull: boolean = false;
+  tipoChart: string = "";
 
-  constructor(private serviceDashboard: DashboardService,) { }
+  constructor(
+    private serviceDashboard: DashboardService,
+    private messageService: MessageService,
+    private kanbanService: KanbanService) { }
 
   ngOnInit(): void {
-    this.getDataFunnel();
+    this.listaUsuarios();
+    this.verCodigo();
+  }
+
+  verCodigo(){
+    switch (this.IS_codigo) {
+        case 0:
+            this.verVendedor = false;
+            this.verCliente = false;
+            this.verProducto = false;
+            this.tipoChart = "pie";
+            this.verSemiFull = true;
+        break;
+        case 1:
+            this.verVendedor = true;
+            this.verCliente = false;
+            this.verProducto = false;
+            this.tipoChart = "doughnut";
+            this.verSemiFull = false;
+        break;
+        case 2:
+            this.verVendedor = false;
+            this.verCliente = true;
+            this.verProducto = false;
+            this.tipoChart = "doughnut";
+            this.verSemiFull = false;
+        break;
+        // case 3:
+        //     this.verVendedor = false;
+        //     this.verCliente = false;
+        //     this.verProducto = true;
+        //     this.tipoChart = "doughnut";
+        //     this.verSemiFull = false;
+        // break;
+    }
+  }
+
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes['IA_data']) {
+         switch (this.IS_codigo) {
+            case 0:
+                this.getDataFunnel(this.IA_data);
+            break;
+            case 1:
+                this.getDataFunnel1(this.IA_data);
+            break;
+            case 2:
+                this.getDataFunnel2(this.IA_data);
+            break;
+        }
+    }
   }
 
   ngOnDestroy() {
@@ -68,8 +133,7 @@ export class CDistOportunidadComponent implements OnInit, OnDestroy {
   }
 
   getDoughnutData() {
-    const { blueColor, deeppurpleColor, cyanColor, brownColor, greenColor,
-      lightgreenColor, orangeColor } = this.getColors();
+    const { lead, pipeline, upside, strong, commit, won, lost } = this.getColors();
     const borderColor = getComputedStyle(document.body).getPropertyValue('--surface-border') || 'rgba(160, 167, 181, .3)';
 
     return {
@@ -77,7 +141,7 @@ export class CDistOportunidadComponent implements OnInit, OnDestroy {
       datasets: [
         {
           data: this.chartOptionsData, //[11, 29, 71, 33, 28, 95, 6],
-          backgroundColor: [blueColor, deeppurpleColor, cyanColor, brownColor, greenColor, lightgreenColor, orangeColor],
+          backgroundColor: [lead, pipeline, upside, strong, commit, won, lost],
           borderColor
         }
       ]
@@ -107,63 +171,105 @@ export class CDistOportunidadComponent implements OnInit, OnDestroy {
   }
 
   getColors() {
-    const isLight = true;
+    //const isLight = true;
     return {
-      pinkColor: isLight ? '#EC407A' : '#F48FB1',
-      purpleColor: isLight ? '#AB47BC' : '#CE93D8',
-      deeppurpleColor: isLight ? '#7E57C2' : '#B39DDB',
-      indigoColor: isLight ? '#5C6BC0' : '#9FA8DA',
-      blueColor: isLight ? '#42A5F5' : '#90CAF9',
-      lightblueColor: isLight ? '#29B6F6' : '#81D4FA',
-      cyanColor: isLight ? '#00ACC1' : '#4DD0E1',
-      tealColor: isLight ? '#26A69A' : '#80CBC4',
-      greenColor: isLight ? '#66BB6A' : '#A5D6A7',
-      lightgreenColor: isLight ? '#9CCC65' : '#C5E1A5',
-      limeColor: isLight ? '#D4E157' : '#E6EE9C',
-      yellowColor: isLight ? '#FFEE58' : '#FFF59D',
-      amberColor: isLight ? '#FFCA28' : '#FFE082',
-      orangeColor: isLight ? '#FFA726' : '#FFCC80',
-      deeporangeColor: isLight ? '#FF7043' : '#FFAB91',
-      brownColor: isLight ? '#8D6E63' : '#BCAAA4'
+        lead:  '#673AB7',
+      pipeline: '#B39DDB',
+      upside: '#27ECCB',
+      strong:  '#607D8B',
+      commit:  '#FF9800',
+      won:  '#1BA436',
+      lost:  '#F32905',
     };
   }
 
-  getDataFunnel() {
-    //this.setSpinner(true);
-    const obtenerFunnel = this.serviceDashboard.obtenerFunnel(2).subscribe({
+  listaUsuarios() {
+    this.kanbanService.listarUsuarios().subscribe({
+        next: (rpta: any) => {
+        //console.info('next : ', rpta);
+        this.Usuarios = rpta;
+        this.Usuarios.unshift(this.Usuario ={
+            idusuario: 0,
+            name:"TODOS"
+        })
+
+        },
+        error: (err) => {
+        console.info('error : ', err);
+        this.messageService.clear();
+        this.messageService.add({
+            severity: 'error',
+            summary: 'Error',
+            detail: mensajesQuestion.msgErrorGenerico,
+        });
+        },
+        complete: () => {
+        },
+    });
+}
+
+getDataFunnel(datos:any) {
+    datos.tipo =2;
+    const obtenerFunnel = this.serviceDashboard.obtenerFunnel(datos)
+    .subscribe({
       next: (rpta: any) => {
-        this.chartOptions = rpta[0];
+        console.log('getDataFunnel', rpta[0].data[0]);
         this.cargarDataChart(rpta[0].data[0].dataPoints);
-        //this.setSpinner(false);
       },
       error: (err) => {
         console.error('error : ', err);
-        /*this.setSpinner(false);
         this.messageService.clear();
         this.messageService.add({
           severity: 'error',
           summary: 'Error',
           detail: mensajesQuestion.msgErrorGenerico,
-        });*/
+        });
       },
       complete: () => { },
     });
   }
 
-  /*cargarDataChart(data:any){
-    this.chartOptionsLabel = [];
-    this.chartOptionsData = [];
-    data.forEach((item:any) => {
-        this.chartOptionsLabel.push(item.name)
-        this.chartOptionsData.push(item.y)
-        if (item.name === 'CLOSED WON') {
-            this.totalCloWon = item.y;
-
-        }
-        if (item.name === 'CLOSED LOST') {
-            this.totalCloLos = item.y;
-        }
+  getDataFunnel1(datos:any) {
+    datos.tipo =2;
+    const obtenerFunnel = this.serviceDashboard.obtenerFunnel1(datos)
+    .subscribe({
+      next: (rpta: any) => {
+        console.log('getDataFunnel1', rpta[0].data[0]);
+        this.cargarDataChart(rpta[0].data[0].dataPoints);
+      },
+      error: (err) => {
+        console.error('error : ', err);
+        this.messageService.clear();
+        this.messageService.add({
+          severity: 'error',
+          summary: 'Error',
+          detail: mensajesQuestion.msgErrorGenerico,
+        });
+      },
+      complete: () => { },
     });
-    this.doughnutChartInit();
-  }*/
+  }
+
+  getDataFunnel2(datos:any) {
+    datos.tipo =2;
+    const obtenerFunnel = this.serviceDashboard.obtenerFunnel2(datos)
+    .subscribe({
+      next: (rpta: any) => {
+        console.log('getDataFunnel2', rpta[0]);
+        this.cargarDataChart(rpta[0].data[0].dataPoints);
+      },
+      error: (err) => {
+        console.error('error : ', err);
+        this.messageService.clear();
+        this.messageService.add({
+          severity: 'error',
+          summary: 'Error',
+          detail: mensajesQuestion.msgErrorGenerico,
+        });
+      },
+      complete: () => { },
+    });
+  }
+
+
 }

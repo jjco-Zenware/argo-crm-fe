@@ -195,9 +195,8 @@ export class CDatoCotizacionComponent implements OnInit, OnDestroy {
     this.idOportunidad = this.param.data.idoportunidad;
 
     this.idCotiza = this.param.data.idcotiza;
-    if (this.param.data.contactos !== null) {
-
-    console.log("ENTRO idindicador: ", );
+    if (this.param.data.contactos !== undefined) {
+        console.log("ENTRO idindicador: ", );
         this.asignadosContacto = this.param.data.contactos;
         this.listaContacInicial= this.param.data.contactos;
     }
@@ -331,7 +330,7 @@ export class CDatoCotizacionComponent implements OnInit, OnDestroy {
 
   getRegistro2() {
     this.confirmationService.confirm({
-        key: 'confirm1',
+        key: 'confirm2',
         header: 'Confirmación',
         message: '¿Desea Adjuntar Documentos?',
         accept: () => {
@@ -629,6 +628,7 @@ guardarContacto() {
         console.log('Id Contacto',this.IdContacto);
         console.log('this.registerFormContacto',this.registerFormContacto.value);
         console.log('this.param.data.',this.param.data.idcotiza);
+        console.log('this.frmDatosCot',this.frmDatosCot.value);
 
         if (this.IdContacto !== 0) {
             for (let i = 0; i < this.listaContacInicial.length; i++) {

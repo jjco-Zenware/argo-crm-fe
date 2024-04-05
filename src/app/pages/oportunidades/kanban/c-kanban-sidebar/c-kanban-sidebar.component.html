@@ -94,6 +94,104 @@
                     </div>
                 </p-fieldset>
 
+                <!-- <p-fieldset legend="Reg. Oportunidades en Proveedor" [toggleable]="true" [collapsed]="true" class="px-5 m-1">
+                     <p-table #dt1 [value]="lstRegistros" [rows]="5" [rowHover]="true" responsiveLayout="stack"
+                        [tableStyle]="{'min-width': '50rem'}" [paginator]="true" [showCurrentPageReport]="true"
+                        [resizableColumns]="true"responsiveLayout="scroll"
+                        currentPageReportTemplate="Mostrando {first} al {last} de {totalRecords} Registros" dataKey="id"
+                        stateStorage="session" [globalFilterFields]="['title','razonsocial','nomlista','startDate']"
+                        styleClass="p-datatable-sm">
+                        <ng-template pTemplate="header" let-columns>
+                            <tr class="text-sm">
+                                <th style="width:5%;" class="surface-200">
+                                    <div class="flex justify-content-between align-items-center">
+                                        N°
+                                    </div>
+                                </th>
+                                <th class="surface-200">
+                                    <div class="justify-content-between align-items-center ">
+                                        PROVEEDOR
+                                    </div>
+                                </th>
+                                <th class="surface-200">
+                                    <div class="justify-content-between align-items-center ">
+                                        MARCA
+                                    </div>
+                                </th>
+                                <th class="surface-200">
+                                    <div class="justify-content-between align-items-center ">
+                                        N° REG
+                                    </div>
+                                </th>
+                                <th class="surface-200">
+                                    <div class="justify-content-between align-items-center">
+                                        FEC REG
+                                    </div>
+                                </th>
+                                <th class="surface-200">
+                                    <div class="justify-content-between align-items-center">
+                                        FEC VENC.
+                                    </div>
+                                </th>
+                                <th class="surface-200">
+                                    <div class="flex justify-content-between align-items-center">
+                                        ACCIONES
+                                    </div>
+                                </th>
+                            </tr>
+                        </ng-template>
+                        <ng-template pTemplate="body" let-data let-rowIndex="rowIndex">
+                            <tr class="text-sm">
+                                <td>
+                                    {{rowIndex + 1}}
+                                </td>
+                                <td>
+                                    <div [ngStyle]="{'width':'40px'}">
+                                        {{data.nomtipodoc | uppercase}}
+                                    </div>
+                                </td>
+                                <td>
+                                    <div [ngStyle]="{'width':'40px'}">
+                                        {{data.nomtipodoc | uppercase}}
+                                    </div>
+                                </td>
+                                <td>
+                                    <div [ngStyle]="{'width':'40px'}">
+                                        {{data.nomtipodoc | uppercase}}
+                                    </div>
+                                </td>
+                                <td>
+                                    <div [ngStyle]="{'width':'40px'}">
+                                        {{data.fechadoc| date: 'dd/MM/yyyy'}}
+                                    </div>
+                                </td>
+                                <td>
+                                    <div [ngStyle]="{'width':'40px'}">
+                                        {{data.fechadoc| date: 'dd/MM/yyyy'}}
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="flex align-items-center m:justify-content-end" >
+                                        <button  pButton pRipple type="button" icon="pi pi-trash" tooltipPosition="left"
+                                            pTooltip="eliminar" class="p-button-rounded p-button-text -mt-1 text-red-500"></button>
+                                        <button pButton pRipple type="button" icon="pi pi-cloud-download" tooltipPosition="left"
+                                            pTooltip="Descargar" class="p-button-rounded p-button-text z-3 ml-auto sm:ml-0"></button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </ng-template>
+                        <ng-template pTemplate="emptymessage">
+                            <tr>
+                                <td colspan="5">No se encontraron registros.</td>
+                            </tr>
+                        </ng-template>
+                        <ng-template pTemplate="loadingbody">
+                            <tr>
+                                <td colspan="5">Cargando datos. Espere por favor.</td>8
+                            </tr>
+                        </ng-template>
+                    </p-table>
+                </p-fieldset> -->
 
                 <div class="col-12 flex flex-column px-5 -mb-5">
                     <div class="flex justify-content-between mb-3">

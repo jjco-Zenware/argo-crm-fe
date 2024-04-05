@@ -22,33 +22,10 @@
                 <span class="font-semibold">OPORTUNIDADES</span>
             </div>
         </div>
-        <!-- <div class="grid">
-            <div class="col-3 sm:col-12 lg:col-3 md:col-12 flex-wrap align-content-end">
-                <div class="h-3rem m-2"></div>
-                <span class="text-900 text-xl font-semibold">Lista de Oportunidades</span>
-            </div>
-            <div class="col-9 sm:col-12 lg:col-9 md:col-12 flex-wrap">
-                <p-timeline [value]="events" layout="horizontal" align="top">
-                    <ng-template pTemplate="marker" let-event>
-                        <div class="justify-content-start align-items-center flex">
-                            <span class="custom-marker shadow-2" [style.backgroundColor]="event.bgcolor">
-                                <i [ngClass]="event.bgicon"></i>
-                            </span>
-                        </div>
 
-                    </ng-template>
-                    <ng-template pTemplate="opposite" let-event>
-                        {{event.title}}
-                    </ng-template>
-                </p-timeline>
-            </div>
-        </div> -->
-
-        <p-table #dt1 [value]="cardList" [rows]="10" [rowHover]="true" responsiveLayout="stack" [tableStyle]="{'min-width': '50rem'}"
+        <p-table #dt1 [value]="cardList" [rows]="10" styleClass="p-datatable-striped" [rowHover]="true" responsiveLayout="stack" [tableStyle]="{'min-width': '50rem'}"
             [paginator]="true" [showCurrentPageReport]="true" [resizableColumns]="true" [rowsPerPageOptions]="[10,25,50]" selectionMode="single"
-            currentPageReportTemplate="Mostrando {first} al {last} de {totalRecords} Registros" dataKey="id" stateStorage="session"
-            [globalFilterFields]="['title','nomcreador','nompreventa','nomcomercial','nomproveedor','monto']"
-            styleClass="p-datatable-sm">
+            currentPageReportTemplate="Mostrando {first} al {last} de {totalRecords} Registros" dataKey="id" stateStorage="session" styleClass="p-datatable-sm">
             <ng-template pTemplate="header">
                 <tr>
                     <th class="surface-200">
@@ -105,39 +82,17 @@
                         </div>
                     </th>
                 </tr>
-                <!-- <tr>
-                    <th *ngFor="let col of cols">
-                        <input pInputText type="text" (input)="dt1.filterGlobal($any($event.target).value, col.field)" />
-                    </th>
-                </tr> -->
                 <tr >
                     <th></th>
-                    <th >
-                        <input pInputText type="text" (input)="dt1.filterGlobal($any($event.target).value, 'contains')" class="w-full h-2rem">
-                    </th>
-                    <th>
-                        <input pInputText type="text" (input)="dt1.filterGlobal($any($event.target).value, 'contains')" class="w-full h-2rem">
-                    </th>
-                    <th>
-                        <input pInputText type="text" (input)="dt1.filterGlobal($any($event.target).value, 'contains')" class="w-full h-2rem">
-                    </th>
-                    <th>
-                        <input pInputText type="text" (input)="dt1.filterGlobal($any($event.target).value, 'contains')" class="w-full h-2rem">
-                    </th>
-                    <th>
-                        <input pInputText type="text" (input)="dt1.filterGlobal($any($event.target).value, 'contains')" class="w-full h-2rem">
-                    </th>
-                    <th>
-                        <input pInputText type="text" (input)="dt1.filterGlobal($any($event.target).value, 'contains')" class="w-full h-2rem">
-                    </th>
-                    <th>
-                        <input pInputText type="text" (input)="dt1.filterGlobal($any($event.target).value, 'contains')" class="w-full h-2rem">
+                    <th *ngFor="let col of cols">
+                        <input pInputText type="text" (input)="dt1.filter($any($event.target).value, col.field, col.filterMatchMode)" class="w-full h-2rem"/>
                     </th>
                 </tr>
 
             </ng-template>
             <ng-template pTemplate="body" let-data let-rowIndex="rowIndex">
-                <tr [pSelectableRow]="data">
+                <!-- [pSelectableRow]="data" -->
+                <tr >
                     <td>
                         {{rowIndex + 1}}
                     </td>

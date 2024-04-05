@@ -2,38 +2,33 @@
 <app-c-progress-spinner *ngIf="blockedDocument" [IS_mensaje]="mensajeSpinner"></app-c-progress-spinner>
 
 <div class="card">
-    <!-- <div class="text-900 font-semibold text-lg -mt-4 mb-3 border-bottom-1 surface-border py-3">
-        <span class="text-900 text-xl font-semibold">Lista de Tareas</span>
-    </div> -->
-    <div class="mb-1 border-1 surface-border py-3 h-3rem flex border-round -mt-3 p-2 bg-blue-100 w-full">
-        <span class="text-lg font-semibold">Lista de Tareas</span>
-    </div>
-
     <form [formGroup]="frmDatos">
-        <div class="p-fluid p-formgrid grid col-8 -mb-3 -mt-3">
-            <div class="field col-12 md:col-2">
+        <div class="p-fluid p-formgrid grid col-12 -mb-3 -mt-3">
+            <div class="field col-12 md:col-2 sm:col-4">
                 <label htmlFor="fechaInicio" class="font-semibold">Desde</label>
                 <p-calendar dateFormat="dd/mm/yy" [showIcon]="true" inputId="fechaInicio" formControlName="fechaini"
                     [readonlyInput]="true" appendTo="body">
                 </p-calendar>
             </div>
-            <div class="field col-12 md:col-2">
+            <div class="field col-12 md:col-2 sm:col-4">
                 <label htmlFor="fechaFin" class="font-semibold">Hasta</label>
                 <p-calendar dateFormat="dd/mm/yy" [showIcon]="true" inputId="fechaFin" formControlName="fechafin"
                     [readonlyInput]="true" appendTo="body"></p-calendar>
             </div>
-            <div class="field col-12 md:col-2">
-                <button pButton type="button" label="Buscar" (click)="getBuscar()" [loading]="btnBuscar"
-                    class="font-semibold p-button-outlined mt-5 justify-content-center" icon="pi pi-search"></button>
+            <div class="field col-12 md:col-2 sm:col-4">
+                <button pButton type="button" (click)="getBuscar()" [loading]="btnBuscar" pTooltip="Buscar Tareas"
+                    class="font-semibold p-button-outlined mt-4 justify-content-center h-3rem" icon="pi pi-search"></button>
             </div>
         </div>
     </form>
 
+    <div class="mb-2 py-3 h-3rem flex border-round p-2 fonthead w-full text-base">
+        <span class="text-lg font-semibold">TAREAS</span>
+    </div>
 
     <p-table #dt1 [value]="listaTareas" [rows]="10" [rowHover]="true" [paginator]="true"
         [showCurrentPageReport]="true" [rowsPerPageOptions]="[10,25,50]" responsiveLayout="scroll" selectionMode="single"
-        currentPageReportTemplate="Mostrando {first} al {last} de {totalRecords} Registros"
-        [globalFilterFields]="['text','oportunidad','cliente','fechafin']">
+        currentPageReportTemplate="Mostrando {first} al {last} de {totalRecords} Registros">
         <ng-template pTemplate="header">
             <tr>
                 <th style="width: 40px;" class="surface-200">
@@ -42,34 +37,25 @@
                     </div>
                 </th>
                 <th class="surface-200">
-                    Tareas
+                    TAREAS
                 </th>
                 <th style="width: 350px;" class="surface-200">
-                    Oportunidad
+                    OPORTUNIDAD
                 </th>
                 <th style="width: 250px;" class="surface-200">
-                    Cliente
+                    CLIENTE
                 </th>
                 <th style="width: 100px;" class="surface-200">
-                    Fecha
+                    FECHA
                 </th>
                 <th style="width: 100px; align-items: center;" class="surface-200">
-                    Terminado
+                    TERMINADO
                 </th>
             </tr>
             <tr>
                 <th></th>
-                <th>
-                    <input pInputText type="text" (input)="dt1.filterGlobal($any($event.target).value, 'contains')" class="w-full h-2rem"/>
-                </th>
-                <th>
-                    <input pInputText type="text" (input)="dt1.filterGlobal($any($event.target).value, 'contains')" class="w-full h-2rem"/>
-                 </th>
-                <th>
-                    <input pInputText type="text" (input)="dt1.filterGlobal($any($event.target).value, 'contains')" class="w-full h-2rem"/>
-                </th>
-                <th>
-                    <input pInputText type="text" (input)="dt1.filterGlobal($any($event.target).value, 'contains')" class="w-full h-2rem"/>
+                <th *ngFor="let col of cols">
+                    <input pInputText type="text" (input)="dt1.filter($any($event.target).value, col.field, col.filterMatchMode)" class="w-full h-3rem"/>
                 </th>
             </tr>
         </ng-template>

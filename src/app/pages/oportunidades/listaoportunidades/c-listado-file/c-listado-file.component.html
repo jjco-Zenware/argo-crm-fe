@@ -80,8 +80,8 @@
                         FECHA
                     </div>
                 </th>
-                <th style="width: 5%;" class="surface-200">
-                    <div class="flex justify-content-between align-items-center">
+                <th style="width: 5%;" class="surface-200" *ngIf="this.data.idindicador !== 3">
+                    <div class="flex justify-content-between align-items-center" *ngIf="this.ocultarDiv">
                         ACCIONES
                     </div>
                 </th>
@@ -119,7 +119,7 @@
                     {{data.fechadoc| date: 'dd/MM/yyyy'}}
                 </td>
                 <td>
-                    <div class="flex align-items-center m:justify-content-end">
+                    <div class="flex align-items-center m:justify-content-end" *ngIf="this.ocultarDiv">
                         <button  pButton pRipple type="button" icon="pi pi-trash" tooltipPosition="left"
                             pTooltip="eliminar" class="p-button-rounded p-button-text -mt-1 text-red-500"
                             (click)="deleteArchivo(data.idmovasset)"></button>

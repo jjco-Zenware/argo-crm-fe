@@ -1,94 +1,73 @@
 <div class="col-12">
     <div class="flex justify-content-between align-items-center">
         <div class="h-full w-full flex flex-column justify-content-between">
-            <div class="flex align-items-center justify-content-between mb-3 ml-3">
-                <span class="text-lg font-semibold text-600">Distribución de Oportunidades</span>
-            </div>
-            <div class="grid">
-                <div class="col-12 md:col-6">
-                    <div class="flex flex-column gap-3 border-round-md border-1 h-full surface-border">
-                        <div class="border-bottom-1 surface-border text-sm text-color-secondary mb-2 flex align-items-end">
+            <div class="col-12">
+                    <div class="flex flex-column gap-3 h-full ">
+                        <div *ngIf="verSemiFull" class="border-1 surface-border border-round-md text-sm mb-2 flex align-items-end">
                             <button pRipple pButton type="button" label="Semi/Full"
                                 class="p-button-text ml-auto justify-content-end"
                                 (click)="changeDoughnutDataView()"></button>
                         </div>
 
-                        <p-chart #doughnut type="doughnut" [data]="doughnutData" [options]="doughnutOptions"
+                        <div *ngIf="verVendedor" class="flex flex-column justify-content-center p-2 col-6 -mt-1">
+                            <div class="flex ml-1">
+                                <label class="block font-semibold mb-3 text-blue-600">Cliente</label>
+                                <i class="pi pi-user text-blue-600" style="margin-left: 10px;"></i>
+                            </div>
+                            <!-- <span class="p-fluid">
+                                <p-dropdown [options]="Usuarios" [(ngModel)]="idcomercial" placeholder="Seleccionar Vendedor" optionLabel="name"
+                                 [ngModelOptions]="{standalone: true}" optionValue="idusuario" (onChange)="getDataFunnelxUsuario(idcomercial);"></p-dropdown>
+                            </span> -->
+                        </div>
+
+                        <div *ngIf="verCliente" class="flex flex-column justify-content-center p-2 col-6 -mt-1">
+                            <div class="flex ml-1">
+                                <label class="block font-semibold mb-3 text-blue-600">Vendedor</label>
+                                <i class="pi pi-user text-blue-600" style="margin-left: 10px;"></i>
+                            </div>
+                            <!-- <span class="p-fluid">
+                                <p-dropdown [options]="Usuarios" [(ngModel)]="idcomercial" placeholder="Seleccionar Vendedor" optionLabel="name"
+                                 [ngModelOptions]="{standalone: true}" optionValue="idusuario" (onChange)="getDataFunnelxUsuario(idcomercial);"></p-dropdown>
+                            </span> -->
+                        </div>
+
+                        <div *ngIf="verProducto" class="flex flex-column justify-content-center p-2 col-6 -mt-1">
+                            <div class="flex ml-1">
+                                <label class="block font-semibold mb-3 text-blue-600">Tipo Producto</label>
+                            </div>
+                            <!-- <span class="p-fluid">
+                                <p-dropdown [options]="Usuarios" [(ngModel)]="idcomercial" placeholder="Seleccionar Vendedor" optionLabel="name"
+                                 [ngModelOptions]="{standalone: true}" optionValue="idusuario" (onChange)="getDataFunnelxUsuario(idcomercial);"></p-dropdown>
+                            </span> -->
+                        </div>
+
+                        <p-chart class="p-2" #doughnut [type]="tipoChart" [data]="doughnutData" [options]="doughnutOptions"
                             [responsive]="true" height="300px"></p-chart>
 
-                        <div class="flex flex-column justify-content-center">
+                        <div *ngIf="verSemiFull" class="flex flex-column justify-content-center">
                             <div class="flex flex-row align-items-center mt-4 px-3">
-                                <i class="pi pi-thumbs-up p-3 border-circle bg-green-400 text-white"></i>
+                                <i class="pi pi-thumbs-up p-3 border-circle bg-green-500 text-white"></i>
                                 <div class="flex flex-column ml-3">
                                     <span>Oportunidades Ganadas</span>
-                                    <small>CLOSED WON</small>
+                                    <small>WON</small>
                                 </div>
                                 <span class="text-indigo-500 ml-auto">{{totalCloWon | number: '3.2'}}</span>
                             </div>
                             <div class="flex flex-row align-items-center my-4 px-3">
-                                <i class="pi pi-thumbs-down border-circle p-3 bg-orange-400 text-white"></i>
+                                <i class="pi pi-thumbs-down border-circle p-3 bg-red-500 text-white"></i>
                                 <div class="flex flex-column ml-3">
                                     <span>Oportunidades Perdidas</span>
-                                    <small>CLOSED LOST</small>
+                                    <small>LOST</small>
                                 </div>
                                 <span class="text-indigo-500 ml-auto">{{totalCloLos | number: '3.2'}}</span>
                             </div>
                         </div>
                     </div>
                 </div>
-                 <!-- <div class="col-12 md:col-7">
-                    <div class="flex flex-column gap-3 border-round-md border-1 h-full surface-border p-4">
-                    <p-table #dt1 [value]="customers" dataKey="id" [rows]="10" styleClass="p-datatable-sm">
-                    <ng-template pTemplate="caption">
-                        <div class="flex col-6">
-                            <span class="p-input-icon-left ml-auto ">
-                                <i class="pi pi-search"></i>
-                                <input pInputText type="text" (input)="dt1.filterGlobal($any($event.target).value, 'contains')" placeholder="Buscar" />
-                            </span>
-                        </div>
-                    </ng-template>
-                        <ng-template pTemplate="header">
-                            <tr >
-                                <th style="min-width:15rem" class="surface-200">
-                                    <div class="flex align-items-center">
-                                        Objeto
-                                    </div>
-                                </th>
-                                <th style="min-width:15rem" class="surface-200">
-                                    <div class="flex align-items-center">
-                                        Descripción
-                                    </div>
-                                </th>
-                                <th style="min-width:15rem" class="surface-200">
-                                    <div class="flex align-items-center">
-                                        Ubicación
-                                    </div>
-                                </th>
-                            </tr>
-                        </ng-template>
-                        <ng-template pTemplate="body" let-customer>
-                            <tr>
-                                <td>
-                                    {{ customer.name }}
-                                </td>
-                                <td>
-                                    {{ customer.country }}
-                                </td>
-                                <td>
-                                    {{ customer.country }}
-                                </td>
-                            </tr>
-                        </ng-template>
-                        <ng-template pTemplate="emptymessage">
-                            <tr>
-                                <td colspan="7">No se encontraron Detalles.</td>
-                            </tr>
-                        </ng-template>
-                    </p-table>
-                    </div>
-
-                </div> -->
-            </div>
         </div>
     </div>
+    <!-- <app-c-progress-spinner *ngIf="blockedDocumentk" [IS_mensaje]="mensajeSpinner"></app-c-progress-spinner> -->
+
 </div>
+
+

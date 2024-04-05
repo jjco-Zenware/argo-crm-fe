@@ -85,6 +85,7 @@ export class CKanbanSidebarComponent implements OnDestroy {
     maxDateValueTarea!: Date;
     mensajeSpinner: string = "Actualizando...!";
     headerTarea?: string;
+    lstRegistros!: any[];
 
     setSpinner(valor: boolean) {
         this.blockedDocumentk = valor;

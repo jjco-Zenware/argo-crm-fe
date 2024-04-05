@@ -137,6 +137,7 @@ export class CAuthUsuarioComponent implements OnInit, OnDestroy {
           return;
         }
         rpta.nombreUsuario = this.loginUser.value
+        console.log('validarloginAzure', rpta);
         this.localStorage.setearLocalStorage(rpta);
         this.isLoading = false;
         this.router.navigate(['/pages/oportunidades/dashboard'])

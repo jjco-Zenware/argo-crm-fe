@@ -74,6 +74,17 @@ export class ClistaOporComponent implements OnInit, OnDestroy {
 
     ngOnInit(): void {
         this.getListakanban();
+
+        this.cols = [
+            { field: 'title', header: 'OPORTUNIDAD' },
+            { field: 'nomcreador', header: 'VENDEDOR' },
+            { field: 'nompreventa', header: 'PREVENTA' },
+            { field: 'nomcomercial', header: 'CLIENTE' },
+            { field: 'nomproveedor', header: 'PROVEEDOR' },
+            { field: 'monto', header: 'MONTO' },
+            { field: 'nomlista', header: 'ESTADO' },
+            { field: 'startDate', header: 'FECHA' },
+        ];
         // this.cols = [
         //     { field: "title", header: "OPORTUNIDAD" },
         //     { field: "nomcreador", header: "VENDEDOR" },

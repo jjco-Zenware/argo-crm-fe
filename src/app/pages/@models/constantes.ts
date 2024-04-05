@@ -10,7 +10,9 @@ export const constantesLocalStorage: I_rptaDataLogin = {
   estado: 0,
   mensaje: "",
   tipoacceso: "",
-  imagen:""
+  imagen:"",
+  idperfil:0,
+  nomperfil:""
 }
 
 export const mensajesSpinner = {
@@ -49,5 +51,7 @@ export const mensajesQuestion = {
 
 export const globalVariable = {
     codigoId: 0,
-    oportunidadId: 0
+    oportunidadId: 0,
+    idPerfil:0,
+    nomPerfil:""
   }

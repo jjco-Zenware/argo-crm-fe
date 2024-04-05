@@ -21,6 +21,12 @@ import { CDistOportunidadComponent } from './c-dist-oportunidad/c-dist-oportunid
 import { SharedAppService } from '@sharedAppService';
 import { CDatoReunionComponent } from './c-dato-reunion/c-dato-reunion.component';
 import { DialogService } from 'primeng/dynamicdialog';
+import { KanbanService } from '../kanban/service/kanban.service';
+import { CLstOportunidadComponent } from './c-lst-oportunidad/c-lst-oportunidad.component';
+import { OportunidadService } from '../listaoportunidades/service/oportunidad.service';
+import { ListaKanbanService } from '../../configuracion/kanbanestados/service/listakanban.service';
+import { TimelineModule } from 'primeng/timeline';
+import { CCabOportunidadComponent } from './c-cab-oportunidad/c-cab-oportunidad.component';
 
 
 @NgModule({
@@ -33,6 +39,8 @@ import { DialogService } from 'primeng/dynamicdialog';
     CReunionComponent,
     CDistOportunidadComponent,
     CDatoReunionComponent,
+    CLstOportunidadComponent,
+    CCabOportunidadComponent,
   ],
   imports: [
     CommonModule,
@@ -43,12 +51,16 @@ import { DialogService } from 'primeng/dynamicdialog';
     KnobModule,
     FormsModule,
     MsalModule,
-    SharedAppModule
+    SharedAppModule,
+    TimelineModule
   ],
   providers: [
     DashboardService,
     ResolveTareasDias,
-    SharedAppService
+    SharedAppService,
+    KanbanService,
+    OportunidadService,
+    ListaKanbanService
   ]
 })
 export class DashboardModule { }

@@ -14,9 +14,9 @@ export class DashboardService {
         return  this.http.post<any>(url, objeto)
     }
 
-    obtenerFunnel(codigo:number) {
-        const url = `${constantesApiWeb.getDataFunnel}${codigo}`;
-        return  this.http.get<any>(url)
+    obtenerFunnel(objeto:any) {
+        const url = `${constantesApiWeb.getDataFunnel}`;
+        return  this.http.post<any>(url, objeto)
     }
 
     listaTareasDia(objeto:any) {
@@ -48,5 +48,20 @@ export class DashboardService {
     TraerDashboardIndicadores(codigo:number) {
         const url = `${constantesApiWeb.TraerDashboardIndicadores}${codigo}`;
         return  this.http.get<any>(url)
+    }
+
+    obtenerDataDasboard(objeto:any) {
+        const url = `${constantesApiWeb.obtenerDataDasboard}`;
+        return  this.http.post<any>(url, objeto)
+    }
+
+    obtenerFunnel1(objeto:any) {
+        const url = `${constantesApiWeb.getDataFunnel1}`;
+        return  this.http.post<any>(url, objeto)
+    }
+
+    obtenerFunnel2(objeto:any) {
+        const url = `${constantesApiWeb.getDataFunnel2}`;
+        return  this.http.post<any>(url, objeto)
     }
 }

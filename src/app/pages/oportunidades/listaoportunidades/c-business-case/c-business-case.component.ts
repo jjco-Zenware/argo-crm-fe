@@ -141,12 +141,11 @@ export class CBusinessCaseComponent implements OnInit, OnChanges, OnDestroy {
         this.mostrarResumen = true;
         //this.filteredProd = this.lstCotizacionItem.filter(item => item.idtipoprod === this.selectedProd);
         this.filteredProd = this.lstCotizacionItem;
-        //this.titleTabla = team.nomtipoproducto.concat('( ',this.filteredProd.length.toString(),')')
         this.calcularTotales();
       }
 
     //const _totalSecciones =this.lstCotizacionItem.length > 0 ? this.lstCotizacionItem.filter(item => item.idtipoprod === this.selectedProd):[];
-    this.titleTabla = this.lstSecciones[0].nomtipoproducto.concat('( ',this.filteredProd.length.toString(),')')
+    //this.titleTabla = this.lstSecciones[0].nomtipoproducto.concat('( ',this.filteredProd.length.toString(),')',' ', this.headSimbMoneda)
 
   }
 
@@ -165,6 +164,8 @@ export class CBusinessCaseComponent implements OnInit, OnChanges, OnDestroy {
     this.headNomCreador = this.lstCasoNegocio[0].nomusuariocomercial;
     this.headNomPreventa = this.lstCasoNegocio[0].nomusuariopreventa;
     this.titleBusinessCase = 'Business Case de Oportunidad N° - ' + this.lstCasoNegocio[0].idoportunidad ;
+
+    this.titleTabla = this.lstSecciones[0].nomtipoproducto.concat(' (',this.filteredProd.length.toString(),') ',' ', this.headSimbMoneda)
     this.cdr.detectChanges();
   }
 
@@ -208,7 +209,7 @@ export class CBusinessCaseComponent implements OnInit, OnChanges, OnDestroy {
     //     this.filteredProd = this.lstCotizacionItem.filter(item => item.idtipoprod === this.selectedProd);
     // }
 
-    this.titleTabla = team.nomtipoproducto.concat('( ',this.filteredProd.length.toString(),')')
+    this.titleTabla = team.nomtipoproducto.concat(' (',this.filteredProd.length.toString(),') ',' ', this.headSimbMoneda)
     this.calcularTotales();
 
   }
@@ -222,7 +223,7 @@ export class CBusinessCaseComponent implements OnInit, OnChanges, OnDestroy {
     this.selectedProdColor = "bg-primary-900";
     let titulo="Resumen Business Case";
 
-    this.titleTabla = titulo.concat('( ',this.filteredProd.length.toString(),')')
+    this.titleTabla = titulo.concat(' (',this.filteredProd.length.toString(),') ',' ', this.headSimbMoneda)
     this.calcularTotales();
 
   }
@@ -388,11 +389,13 @@ export class CBusinessCaseComponent implements OnInit, OnChanges, OnDestroy {
 
   verQuoteItems(data: any)
     {
+        this.setSpinner(true);
         const $listarCotizacionUno = this.serviceOportunidad.listarCotizacionUno(data.idcotiza)
           .subscribe({
             next: (rpta: any) => {
                 console.log('listarCotizacionUno', rpta.quotes);
                 this.verDetalle(rpta.quotes);
+                this.setSpinner(false);
             },
             error: (err) => {
               console.error('error : ', err)

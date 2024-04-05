@@ -18,6 +18,8 @@ export interface I_rptaDataLogin {
     mensaje: string;
     token: string;
     tipoacceso: string;
+    idperfil: number;
+    nomperfil: string;
 }
 
 export interface I_Menu {

@@ -1,0 +1,207 @@
+import { Component, Input, OnDestroy, OnInit, SimpleChanges, ViewChild } from '@angular/core';
+import { KanbanCard } from '@interfaces';
+import { CDetalleOportunidadComponent } from '../../listaoportunidades/modal-oportunidad/m-detalle-opor.component';
+import { DialogService } from 'primeng/dynamicdialog';
+import { MenuItem, MessageService } from 'primeng/api';
+import { SharedAppService } from '@sharedAppService';
+import { OportunidadService } from '../../listaoportunidades/service/oportunidad.service';
+import { ListaKanbanService } from 'src/app/pages/configuracion/kanbanestados/service/listakanban.service';
+import { CListadoFileComponent } from '../../listaoportunidades/c-listado-file/c-listado-file.component';
+import { Menu } from 'primeng/menu';
+import { Subscription } from 'rxjs';
+import { constantesLocalStorage, mensajesQuestion } from '@constantes';
+
+@Component({
+  selector: 'app-c-lst-oportunidad',
+  templateUrl: './c-lst-oportunidad.component.html',
+  styleUrls: ['./c-lst-oportunidad.component.scss']
+})
+export class CLstOportunidadComponent implements OnInit, OnDestroy{
+    @Input() IA_data: any;
+    $listSubcription: Subscription[] = [];
+    @ViewChild('menu') menu!: Menu;
+    codigoBC: string = '';
+    cardList: any[] = [];
+    dataCT: any;
+    menuItems: MenuItem[] = [];
+    menuItem!: MenuItem;
+    acciones: any;
+    oportunidad!: KanbanCard;
+    tipoproducto: any;
+    events: any;
+    blockedDocumentk: boolean = false;
+  mensajeSpinner: string = "Cargando...!";
+
+constructor(
+    private serviceSharedApp: SharedAppService,
+    private oportunidadService: OportunidadService,
+    public dialogService: DialogService,
+    private listaKanbanService: ListaKanbanService,
+    private messageService: MessageService,
+) { }
+
+setSpinner(valor: boolean) {
+    this.blockedDocumentk = valor;
+    }
+
+ngOnChanges(changes: SimpleChanges): void {
+    if (changes['IA_data']) {
+        //console.log('this.IA_data...', this.IA_data);
+        this.cargarOportunidades(this.IA_data);
+    }
+  }
+
+ngOnInit(): void {
+    this.getListakanban();
+    //this.cargarOportunidades(this.IA_data);
+ }
+
+ngOnDestroy() {
+    if (this.$listSubcription != undefined) {
+        this.$listSubcription.forEach((sub) => sub.unsubscribe());
+    }
+}
+
+onVer(data: KanbanCard) {
+    //console.log('dataxxxxxxx...', data);
+    const ref = this.dialogService.open(CDetalleOportunidadComponent, {
+        data: data,
+        header: 'N° ' + data.id +' - '+ data.title,
+        closeOnEscape: false,
+        styleClass: 'testDialog',
+        width: '60%'
+    });
+}
+
+toggleMenu(event: Event, data: KanbanCard) {
+    console.log('toggleMenu', data);
+
+    if (data.acciones && data.acciones.length > 0) {
+        this.cargarMenu(data.acciones);
+        //console.log('toggleMenu', data);
+        this.oportunidad = data;
+        this.tipoproducto = data.tipoproducto;
+        this.menu.toggle(event);
+    }
+}
+
+cargarMenu(data: any) {
+    this.menuItems = [];
+    data.forEach((item: any) => {
+        this.menuItems.push({
+            label: item.nomtrx,
+            icon: 'pi pi-cog',
+            command: () => this.onAccion(item)
+        })
+    });
+}
+
+onAccion(item: any) {
+    console.log(item);
+    // this.descripcion = "";
+    // this.modalvisible = true;
+
+    // this.headerTitleAccion = item.nomtrx;
+    // this.btnTitleAccion = item.nomtrxbtn;
+    // this.btnIdAccion = item.idtrx;
+    // this.btnIconAccion = item.icono;
+    // this.btnColor = item.clasebtn;
+
+    // if (item.idtrx == 104) {
+    //     this.tipoproducto.forEach((item: any) => {
+    //         console.log('tipoproducto...', item);
+    //         switch (item.nomtipoproducto) {
+    //             case "HARDWARE":
+    //                 this.harvisible = true;
+    //             break;
+    //             case "SOFTWARE":
+    //                 this.sofvisible = true;
+    //             break;
+    //             case "SERVICIOS":
+    //                 this.servisible = true;
+    //             break;
+    //             case "CAPACITACION":
+    //                 this.capvisible = true;
+    //             break;
+    //             case "OTROS":
+    //                 this.otrvisible = true;
+    //             break;
+    //         }
+    //     });
+    // }
+}
+
+businessCase(data: KanbanCard) {
+
+    this.codigoBC = data.id;
+}
+
+quote(data: KanbanCard) {
+    console.log("data : ", data);
+
+    const {id, razonsocial, description, nommoneda, startDate, nomcreador, tipocambio} = data;
+    this.dataCT = {id, razonsocial, description, nommoneda, startDate, nomcreador, tipocambio};
+}
+
+anexos(dato: any, param: string) {
+    console.log("anexos : ", dato);
+    const ref = this.dialogService.open(CListadoFileComponent, {
+        data: { idoportunidad: dato.id , codtipoproc: 1, idnroproceso: 0, parametro: param},
+        header: dato.title,
+        styleClass: 'testDialog',
+        closeOnEscape: false,
+        closable: true,
+    });
+}
+
+cargarOportunidades(datos:any){
+    this.setSpinner(true);
+    //console.log('cargarOportunidades', datos);
+
+      const $listarOportunidad = this.oportunidadService.obtenerDataDasboard(datos)
+        .subscribe({
+            next: (rpta:any) => {
+                this.cardList = rpta;
+                this.setSpinner(false);
+            },
+            error:(err)=>{
+                console.error('error : ',err)
+                this.messageService.clear();
+                this.messageService.add({
+                    severity: 'error',
+                    summary: 'Error',
+                    detail: mensajesQuestion.msgErrorGenerico
+                })
+            },
+            complete:() => {
+             }
+        });
+        this.$listSubcription.push($listarOportunidad);
+
+}
+
+getListakanban(){
+    const $getListakanban = this.listaKanbanService.ListaKanban()
+        .subscribe({
+            next: (rpta:any) => {
+                //console.log("rpta getListakanban : ", rpta);
+                this.events = rpta;
+            },
+            error:(err)=>{
+                console.error('error : ',err);
+                this.messageService.clear();
+                this.messageService.add({
+                    severity: 'error',
+                    summary: 'Error',
+                    detail: mensajesQuestion.msgErrorGenerico
+                })
+            },
+            complete:() => { }
+        });
+        this.$listSubcription.push($getListakanban);
+
+}
+
+
+
+}

@@ -103,7 +103,7 @@ export class CItemCotizacionComponent implements OnInit, OnDestroy {
     const $listarTipoProducto = this.serviceOportunidad.obtenerTipoProducto().subscribe({
       next: (rpta: any) => {
         this.lstTipoProductoTot = rpta;
-        this.lstTipoProducto = this.lstTipoProductoTot.filter(x => x.idtipoprod !== 0);
+        this.lstTipoProducto = this.lstTipoProductoTot.filter(x => x.idtipoprod !== 0 && x.idtipoprod !== 8);
       },
       error: (err) => {
         console.info('error : ', err);

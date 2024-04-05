@@ -8,7 +8,8 @@ import { ListatareasService } from './service/listatareas.service';
 
 @Component({
   selector: 'app-listatareas',
-  templateUrl: './c-listatareas.component.html'
+  templateUrl: './c-listatareas.component.html',
+  styleUrls: ['./c-listatareas.component.scss'],
 })
 
 export class ListatareasComponent implements OnInit, OnDestroy{
@@ -17,6 +18,7 @@ export class ListatareasComponent implements OnInit, OnDestroy{
     frmDatos!: FormGroup;
     listaTareas:any[]=[];
     btnBuscar: boolean = false;
+    cols: any[] = [];
 
     blockedDocument: boolean = false;
     mensajeSpinner: string = "";
@@ -36,6 +38,12 @@ export class ListatareasComponent implements OnInit, OnDestroy{
     ngOnInit(): void {
         this.createFrm();
         this.getBuscar()
+         this.cols = [
+            { field: 'text', header: 'Tareas' },
+            { field: 'oportunidad', header: 'Oportunidad' },
+            { field: 'cliente', header: 'Cliente' },
+            { field: 'fechafin', header: 'Fecha' },
+        ];
       }
 
       ngOnDestroy(): void {

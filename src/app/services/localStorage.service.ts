@@ -1,4 +1,5 @@
 import { Injectable } from '@angular/core';
+import { globalVariable } from '@constantes';
 import { I_rptaDataLogin } from '@interfaces';
 
 @Injectable({
@@ -10,6 +11,9 @@ export class LocalStorageService {
 
   setearLocalStorage(respuestaData: I_rptaDataLogin) {
     console.log('setearLocalStorage', respuestaData );
+
+    globalVariable.idPerfil =  respuestaData.idperfil;
+    globalVariable.nomPerfil =  respuestaData.nomperfil;
     localStorage.setItem('ZENWARE_OPOR', JSON.stringify(respuestaData));
   }
 

@@ -24,6 +24,7 @@ export class CListadoFileComponent implements OnInit, OnDestroy {
   descripcion: FormControl = new FormControl({ value: null, disabled: false });
   tipodoc: FormControl = new FormControl({ value: null, disabled: false });
   disabUpload:boolean = true;
+  ocultarDiv:boolean = true;
   lstTipoDocumento: TipoDocumento[] = [];
 
   blockedDocument: boolean = false;
@@ -65,6 +66,10 @@ export class CListadoFileComponent implements OnInit, OnDestroy {
         this.data.codtipoproc = 2;
         this.data.idoportunidad = this.data.data.idoportunidad;
         this.data.idnroproceso = this.data.data.idcotiza;
+    }
+
+    if (this.data.idindicador === 3) {
+        this.ocultarDiv = false;
     }
 
     this.Listar();
