@@ -69,7 +69,7 @@ export class CLoginComponent implements OnInit, OnDestroy {
             return;
           };
 
-          rpta.nombreUsuario = this.frmDatos.get('loginUser')?.value
+          //rpta.nombreUsuario = this.frmDatos.get('loginUser')?.value
           this.localStorage.setearLocalStorage(rpta);
           this.router.navigate(['/pages/oportunidades/dashboard'])
         },

@@ -34,7 +34,8 @@ export class CDashboardComponent implements OnInit {
     Cliente: any;
     Proveedor: any;
     event: any;
-dataCT: any;
+    dataCT: any;
+    idperfil: number = 0;
 
 
     constructor(private route: ActivatedRoute,
@@ -46,8 +47,8 @@ dataCT: any;
         console.log('constantesLocalStorage', constantesLocalStorage);
 
         this.nomUsuario = constantesLocalStorage.nombreUsuario;
-        constantesLocalStorage.nomperfil = globalVariable.nomPerfil;
-        this.nomPerfil = constantesLocalStorage.nomperfil; //constantesLocalStorage.nomperfil;
+        this.nomPerfil = '@' + constantesLocalStorage.nomperfil;
+        this.idperfil = constantesLocalStorage.idperfil;
 
         // this.route.data.subscribe((data) => {
         //     this.tareasDias = data['dataTareaDias']
@@ -57,7 +58,6 @@ dataCT: any;
 
 
     ngOnInit(): void {
-        this.nomPerfil = globalVariable.nomPerfil;
         this.listaClientes();
         this.listaProveedor();
         this.listaUsuarios();

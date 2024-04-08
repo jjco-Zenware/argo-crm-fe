@@ -32,6 +32,7 @@ export class CDistOportunidadComponent implements OnInit, OnDestroy {
   verProducto: boolean = false;
   verSemiFull: boolean = false;
   tipoChart: string = "";
+  //chartOptionscolor: string[] = [];
 
   constructor(
     private serviceDashboard: DashboardService,
@@ -116,13 +117,18 @@ export class CDistOportunidadComponent implements OnInit, OnDestroy {
     data.forEach((item: any) => {
       this.chartOptionsLabel.push(item.name)
       this.chartOptionsData.push(item.y)
-      if (item.name === 'CLOSED WON') {
-        this.totalCloWon = item.y;
+      //this.chartOptionscolor.push(item.name)
+      if ( this.IS_codigo === 0) {
+        if (item.name === 'WON') {
+            this.totalCloWon = item.y;
 
+          }
+          if (item.name === 'LOST') {
+            this.totalCloLos = item.y;
+          }
       }
-      if (item.name === 'CLOSED LOST') {
-        this.totalCloLos = item.y;
-      }
+
+
     });
     this.doughnutChartInit();
   }
@@ -135,6 +141,9 @@ export class CDistOportunidadComponent implements OnInit, OnDestroy {
   getDoughnutData() {
     const { lead, pipeline, upside, strong, commit, won, lost } = this.getColors();
     const borderColor = getComputedStyle(document.body).getPropertyValue('--surface-border') || 'rgba(160, 167, 181, .3)';
+
+    // console.log('this.this.chartOptionscolor', this.chartOptionscolor);
+    // this.chartOptionscolor = this.getColors();
 
     return {
       labels: this.chartOptionsLabel, //['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],

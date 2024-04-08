@@ -195,7 +195,8 @@ export class CDatoCotizacionComponent implements OnInit, OnDestroy {
     this.idOportunidad = this.param.data.idoportunidad;
 
     this.idCotiza = this.param.data.idcotiza;
-    if (this.param.data.contactos !== undefined) {
+
+    if (this.param.data.contactos !== null && this.param.data.contactos !== undefined) {
         console.log("ENTRO idindicador: ", );
         this.asignadosContacto = this.param.data.contactos;
         this.listaContacInicial= this.param.data.contactos;
