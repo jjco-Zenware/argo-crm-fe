@@ -7,8 +7,8 @@
                         <label  class="block text-900 font-semibold ">Título</label>
                         <button pButton pRipple type="button" icon="pi pi-times text-700" class="p-button-rounded p-button-text" (click)="close()"></button>
                     </div>
-                    <input pInputText type="text" class="w-full" [(ngModel)]="formValue.title" [ngModelOptions]="{standalone: true}"
-                    placeholder="Ingresar Título de la Oportunidad"/>
+                    <input pInputText type="text" class="w-full" [(ngModel)]="formValue.title" [ngModelOptions]="{standalone: true}"/>
+                    <!-- placeholder="Ingresar Título de la Oportunidad" -->
                 </div>
                 <div class="col-12 field px-5 -mb-3">
                     <div class="flex">
@@ -17,8 +17,11 @@
                             tooltipPosition="right" (click)="NuevoCliente();"></i>
                     </div>
                     <span class="p-fluid">
+                        <!-- <p-autoComplete [(ngModel)]="formValue.idcliente" [dropdown]="true" [suggestions]="Clientes" (completeMethod)="filterClientes($event)"
+                        field="razonsocial" [ngModelOptions]="{standalone: true}" (onSelect)="getContactos($event.idcliente)" ></p-autoComplete> -->
+
                         <p-dropdown [options]="Clientes" [(ngModel)]="formValue.idcliente" placeholder="Seleccionar Cliente" optionLabel="razonsocial"
-                         [ngModelOptions]="{standalone: true}" optionValue="idcliente" (onChange)="getContactos($event.value)" [disabled]="disabledCli"></p-dropdown>
+                         [ngModelOptions]="{standalone: true}" optionValue="idcliente" onchange="getContactos($event.value)" [disabled]="disabledCli"></p-dropdown>
                     </span>
                 </div>
 
@@ -32,7 +35,7 @@
                             </div>
                         </div>
                         <div class="flex-1">
-                            <label  class="text-900 font-semibold">Monto</label>
+                            <label  class="text-900 font-semibold">Monto sin IGV</label>
                             <p-inputNumber class="mt-1" [(ngModel)]="formValue.monto" locale="es-PE" mode="decimal" [minFractionDigits]="2" name="monto"
                             (onInput)="calcularDolaresM($event)" [min]="0" [max]="900000000"></p-inputNumber>
                         </div>
@@ -94,104 +97,35 @@
                     </div>
                 </p-fieldset>
 
-                <!-- <p-fieldset legend="Reg. Oportunidades en Proveedor" [toggleable]="true" [collapsed]="true" class="px-5 m-1">
-                     <p-table #dt1 [value]="lstRegistros" [rows]="5" [rowHover]="true" responsiveLayout="stack"
-                        [tableStyle]="{'min-width': '50rem'}" [paginator]="true" [showCurrentPageReport]="true"
-                        [resizableColumns]="true"responsiveLayout="scroll"
-                        currentPageReportTemplate="Mostrando {first} al {last} de {totalRecords} Registros" dataKey="id"
-                        stateStorage="session" [globalFilterFields]="['title','razonsocial','nomlista','startDate']"
-                        styleClass="p-datatable-sm">
-                        <ng-template pTemplate="header" let-columns>
-                            <tr class="text-sm">
-                                <th style="width:5%;" class="surface-200">
-                                    <div class="flex justify-content-between align-items-center">
-                                        N°
-                                    </div>
-                                </th>
-                                <th class="surface-200">
-                                    <div class="justify-content-between align-items-center ">
-                                        PROVEEDOR
-                                    </div>
-                                </th>
-                                <th class="surface-200">
-                                    <div class="justify-content-between align-items-center ">
-                                        MARCA
-                                    </div>
-                                </th>
-                                <th class="surface-200">
-                                    <div class="justify-content-between align-items-center ">
-                                        N° REG
-                                    </div>
-                                </th>
-                                <th class="surface-200">
-                                    <div class="justify-content-between align-items-center">
-                                        FEC REG
-                                    </div>
-                                </th>
-                                <th class="surface-200">
-                                    <div class="justify-content-between align-items-center">
-                                        FEC VENC.
-                                    </div>
-                                </th>
-                                <th class="surface-200">
-                                    <div class="flex justify-content-between align-items-center">
-                                        ACCIONES
-                                    </div>
-                                </th>
-                            </tr>
-                        </ng-template>
-                        <ng-template pTemplate="body" let-data let-rowIndex="rowIndex">
-                            <tr class="text-sm">
-                                <td>
-                                    {{rowIndex + 1}}
-                                </td>
-                                <td>
-                                    <div [ngStyle]="{'width':'40px'}">
-                                        {{data.nomtipodoc | uppercase}}
-                                    </div>
-                                </td>
-                                <td>
-                                    <div [ngStyle]="{'width':'40px'}">
-                                        {{data.nomtipodoc | uppercase}}
-                                    </div>
-                                </td>
-                                <td>
-                                    <div [ngStyle]="{'width':'40px'}">
-                                        {{data.nomtipodoc | uppercase}}
-                                    </div>
-                                </td>
-                                <td>
-                                    <div [ngStyle]="{'width':'40px'}">
-                                        {{data.fechadoc| date: 'dd/MM/yyyy'}}
-                                    </div>
-                                </td>
-                                <td>
-                                    <div [ngStyle]="{'width':'40px'}">
-                                        {{data.fechadoc| date: 'dd/MM/yyyy'}}
-                                    </div>
-                                </td>
-                                <td>
-                                    <div class="flex align-items-center m:justify-content-end" >
-                                        <button  pButton pRipple type="button" icon="pi pi-trash" tooltipPosition="left"
-                                            pTooltip="eliminar" class="p-button-rounded p-button-text -mt-1 text-red-500"></button>
-                                        <button pButton pRipple type="button" icon="pi pi-cloud-download" tooltipPosition="left"
-                                            pTooltip="Descargar" class="p-button-rounded p-button-text z-3 ml-auto sm:ml-0"></button>
-                                    </div>
-                                </td>
-                            </tr>
-                        </ng-template>
-                        <ng-template pTemplate="emptymessage">
-                            <tr>
-                                <td colspan="5">No se encontraron registros.</td>
-                            </tr>
-                        </ng-template>
-                        <ng-template pTemplate="loadingbody">
-                            <tr>
-                                <td colspan="5">Cargando datos. Espere por favor.</td>8
-                            </tr>
-                        </ng-template>
-                    </p-table>
-                </p-fieldset> -->
+                <p-fieldset legend="Registro de Oportunidades en Proveedor" [toggleable]="true" [collapsed]="true" class="px-5 m-1" >
+                    <div class="-mt-4 flex justify-content-end flex-wrap">
+                        <button pButton pRipple pTooltip="Nuevo Registro" tooltipPosition="left" type="button" (click)="crearRegistro()" icon="pi pi-plus"
+                        class="p-button-primary"></button>
+                    </div>
+                    <div class="w-full align-items-start gap-3 h-5rem surface-border border-2 border-round p-4 mt-2"
+                        *ngFor="let task of formValue?.regoportunidadesext; let i=index">
+
+                        <div class="justify-content-between flex field gap-2">
+                            <div class="flex flex-column flex-wrap">
+                                <span class="font-semibold text-sm">{{regoportunidadesext.numregoportunidad}}</span>
+                                <div class="flex-wrap text-sm ">
+                                    <span>{{regoportunidadesext.nomproveedor}}</span>
+                                    <span> - </span>
+                                    <span>{{regoportunidadesext.nommarca}}</span>
+                                </div>
+                            </div>
+                            <div class="flex flex-column flex-wrap">
+                                <span class="font-semibold text-sm" pTooltip="Vencimiento" >{{ regoportunidadesext.fechavence}}</span>
+                            </div>
+                            <div class="flex">
+                                <button pRipple pButton type="button" icon="pi pi-pencil text-700" (click)="editarRegistro(task, i)" pTooltip="Editar" tooltipPosition="left"
+                                    class="p-button-rounded p-button-text -mt-2"></button>
+                                <button pRipple pButton type="button" icon="pi pi-trash text-red-700" (click)="eliminarRegistro(task, i)" pTooltip="Eliminar" tooltipPosition="left"
+                                    class="p-button-rounded p-button-text -mt-2"></button>
+                            </div>
+                        </div>
+                    </div>
+                </p-fieldset>
 
                 <div class="col-12 flex flex-column px-5 -mb-5">
                     <div class="flex justify-content-between mb-3">
@@ -384,7 +318,12 @@
             </div>
             <div class="flex w-full justify-content-end border-top-0 surface-border p-5 gap-2 mt-2 align-content-end" >
                 <!-- <button pButton pRipple *ngIf="formValue.id !== '1' && formValue.idlista !== 1" pTooltip="Solicitar Orden de Compra" tooltipPosition="left" type="button" icon="pi pi-dollar" class="p-button-success  w-3rem h-3rem" (click)="solicitarOC(formValue)"></button> -->
-                <button pButton pRipple *ngIf="formValue.id !== '1' && formValue.idlista !== 1" pTooltip="Ir a Quote" type="button" icon="pi pi-money-bill" class="p-button-outlined p-button-secondary surface-border text-900 w-3rem h-3rem" (click)="Quote(formValue)"></button>
+                <button pButton pRipple *ngIf="formValue.id !== '1' && formValue.idlista !== 1" icon="pi pi-percentage" pTooltip="Ir a Business Case"
+                class="p-button-outlined p-button-secondary surface-border text-900 w-3rem h-3rem" (click)="businessCase(formValue)"></button>
+
+                <button pButton pRipple *ngIf="formValue.id !== '1' && formValue.idlista !== 1" pTooltip="Ir a Quote" type="button" icon="pi pi-money-bill"
+                class="p-button-outlined p-button-secondary surface-border text-900 w-3rem h-3rem" (click)="Quote(formValue)"></button>
+
                 <button pButton pRipple *ngIf="formValue.id !== '0'" pTooltip="Adjuntar Archivos" type="button" icon="pi pi-paperclip" class="p-button-outlined p-button-secondary surface-border text-900 w-3rem h-3rem" (click)="anexosK(formValue, 'K')"></button>
                 <!-- <button pButton pRipple *ngIf="formValue.id === '0'" type="button" pTooltip="Eliminar Oportunidad" icon="pi pi-trash" class="p-button-danger w-3rem h-3rem" (click)="eliminarCard($event)"></button> -->
                 <button pButton pRipple type="submit" [loading]="isLoading" icon="pi pi-save" label="Grabar" class="p-button-primary h-3rem"></button>
@@ -585,6 +524,62 @@
                 </div>
             </div>
 
+
+        </p-dialog>
+
+        <p-dialog [(visible)]="registroVisible" [modal]="true" [closeOnEscape]="false" showEffect="fade" [style]="{width: '30vw'}" [breakpoints]="{'960px': '85vw'}">
+            <p-header styleClass="testDialog"> <i class="pi pi-folder-open" style="margin-right: 10px;"></i>{{ headerTitle }} </p-header>
+
+                <form [formGroup]="registerFormRegistro" (ngSubmit)="guardarRegistro()">
+                    <div class="p-fluid border-1 surface-border mb-3 bg-blue-50 p-2 border-round m-2 grid">
+                        <span [hidden]="true"> {{ IdRegistro }} </span>
+                        <div class="col-6 field ">
+                            <div class="flex">
+                                <label class="block text-900 font-semibold mb-1">Proveedor</label>
+                            </div>
+                            <span class="p-fluid">
+                                <p-dropdown [options]="lstProveedores" formControlName="idproveedor" placeholder="Seleccionar Proveedor" optionLabel="razonsocial"
+                                 optionValue="idcliente" appendTo="body"></p-dropdown>
+                            </span>
+                            <p class="text-red-600" *ngIf="submitted && formRegistro.idproveedor.errors">* Debe Seleccionar Proveedor</p>
+                        </div>
+                        <div class="col-6 field">
+                            <div class="flex">
+                                <label class="block text-900 font-semibold mb-1">Marca</label>
+                            </div>
+                            <span class="p-fluid">
+                                <p-dropdown [options]="lstMarcas" formControlName="idmarca" placeholder="Seleccionar Marca" optionLabel="nommarca"
+                                  optionValue="idmarca" appendTo="body" ></p-dropdown>
+                            </span>
+                            <p class="text-red-600" *ngIf="submitted && formRegistro.idmarca.errors">* Debe Seleccionar Marca</p>
+                        </div>
+                        <div class="col-6 field">
+                            <div class="flex">
+                                <label class="block text-900 font-semibold mb-1">N° Registro</label>
+                            </div>
+                            <span class="p-fluid">
+                                <input pInputText type="text" class="w-full" formControlName="numregoportunidad"/>
+                            </span>
+                            <p class="text-red-600" *ngIf="submitted && formRegistro.numregoportunidad.errors">* Debe Ingresar N° Registro</p>
+                        </div>
+                        <div class="col-6 field">
+                            <div class="flex">
+                                <label class="block text-900 font-semibold mb-1">Vencimiento</label>
+                            </div>
+                            <span class="p-input-icon-left w-full" >
+                                <i class="pi pi-clock z-1" style="left: 1.5rem;"></i>
+                                <p-calendar name="fechavence" [appendTo]="sidebar" dataType="string" dateFormat="dd/mm/yy" [showTime]="false" [showIcon]="true" [required]="true" inputId="fechavence"
+                                inputStyleClass="w-full pl-7 cursor-pointer" styleClass="w-full" formControlName="fechavence"
+                                [maxDate]="maxDateValue" (onSelect)="setFechaMin($event)"></p-calendar>
+                            </span>
+                            <p class="text-red-600" *ngIf="submitted && formRegistro.fechavence.errors">* Debe Ingresar Fecha</p>
+                        </div>
+
+                    </div>
+                    <div class="flex justify-content-end">
+                        <button pButton icon="pi pi-check" label="Guardar" type="submit" class="p-button-primary"></button>
+                    </div>
+                </form>
 
         </p-dialog>
     </ng-template>

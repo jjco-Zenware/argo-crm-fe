@@ -114,6 +114,21 @@ export interface KanbanCard {
     nomcomercial?: string;
     nompreventa?: string;
     nomproveedor?: string;
+    idproveedor?:number;
+    idmarca?:number;
+    regoportunidadesext?: RegOportunidadExt[];
+}
+
+export interface RegOportunidadExt{
+    idregoportunidadext: number;
+    idoportunidad: string;
+    numregoportunidad: string;
+    fechavence: string;
+    idusuario: number;
+    idproveedor?:number;
+    idmarca?:number;
+    nommarca?: string;
+    nomproveedor?: string;
 }
 
 export interface KanbanList {
@@ -363,6 +378,7 @@ export interface CotizacionItem{
     nromeses:number;
     sku?: string;
     serialnumber?: string;
+    idproveedor?: number;
 }
 
 export interface Marca{

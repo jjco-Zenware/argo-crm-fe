@@ -307,6 +307,34 @@ export class CBusinessCaseComponent implements OnInit, OnChanges, OnDestroy {
         return total;
     }
 
+    calcularProfitProvee(id: number) {
+        let total = 0;
+
+        if (this.filteredProd) {
+            for (let lstTipiProd of this.filteredProd) {
+                if (lstTipiProd.idproveedor === id) {
+                    total = total + lstTipiProd.preprofit;
+                }
+            }
+        }
+
+        return total;
+    }
+
+    calcularPrecioVentaTotalProvee(id: number) {
+        let total = 0;
+
+        if (this.filteredProd) {
+            for (let lstTipiProd of this.filteredProd) {
+                if (lstTipiProd.idproveedor === id) {
+                    total = total + lstTipiProd.precioventatotal;
+                }
+            }
+        }
+
+        return total;
+    }
+
     calcularProfit(id: number) {
         let total = 0;
 

@@ -385,6 +385,7 @@ export class CDatoCotizacionComponent implements OnInit, OnDestroy {
           }
         this.lstCotizacionItem.push(rpta.data);
       }
+      this.calcularTotales();
     });
   }
 

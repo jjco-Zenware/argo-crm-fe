@@ -55,7 +55,8 @@ import { CDatoCotizacionViewComponent } from './c-dato-cotizacion-view/c-dato-co
   exports:[
     CCotizacionComponent,
     CDatoCotizacionComponent,
-    CItemCotizacionComponent
+    CItemCotizacionComponent,
+    CBusinessCaseComponent
   ],
   providers: [SharedAppService, OportunidadService, MantenimientoService, DynamicDialogRef,
     DynamicDialogConfig,ListaKanbanService, KanbanService]

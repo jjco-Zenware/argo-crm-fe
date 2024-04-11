@@ -36,6 +36,10 @@ export class CDashboardComponent implements OnInit {
     event: any;
     dataCT: any;
     idperfil: number = 0;
+    verDashboard: boolean = true;
+    visQuote: boolean = false;
+    visBussines: boolean = false;
+    codigoBC:string="";
 
 
     constructor(private route: ActivatedRoute,
@@ -181,6 +185,36 @@ export class CDashboardComponent implements OnInit {
 
             const {idusuario, idvendedor, idpreventa, idtipoprod, idcliente, idlista} = objeto;
             this.dataCT = {idusuario, idvendedor, idpreventa, idtipoprod, idcliente, idlista};
+        }
+
+        verQuote(dato: any){
+            console.log(" verQuote :  ", dato);
+            this.verDashboard = false;
+            this.visQuote = true;
+            this.visBussines = false;
+
+            const {id, razonsocial, description, nommoneda, startDate, nomcreador, tipocambio, idlista} = dato;
+            this.dataCT = {id, razonsocial, description, nommoneda, startDate, nomcreador, tipocambio, idlista};
+        }
+
+        verBussines(dato: any){
+            console.log(" verBussines :  ", dato);
+
+            this.verDashboard = false;
+            this.visBussines = true;
+            this.visQuote = false;
+
+            this.codigoBC = dato.id;
+
+        }
+
+        getOportunidadKanban(dato: any){
+            console.log('getOportunidadKanban retornando del quote... ', dato);
+            this.verDashboard = true;
+            this.visQuote = false;
+            this.visBussines = false;
+            this.getListakanban();
+            this.consultarData();
         }
 
 }

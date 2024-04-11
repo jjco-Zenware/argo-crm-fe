@@ -27,6 +27,7 @@ import { OportunidadService } from '../listaoportunidades/service/oportunidad.se
 import { ListaKanbanService } from '../../configuracion/kanbanestados/service/listakanban.service';
 import { TimelineModule } from 'primeng/timeline';
 import { CCabOportunidadComponent } from './c-cab-oportunidad/c-cab-oportunidad.component';
+import { ListaoportunidadesModule } from '../listaoportunidades/listaoportunidades.module';
 
 
 @NgModule({
@@ -40,7 +41,7 @@ import { CCabOportunidadComponent } from './c-cab-oportunidad/c-cab-oportunidad.
     CDistOportunidadComponent,
     CDatoReunionComponent,
     CLstOportunidadComponent,
-    CCabOportunidadComponent,
+    CCabOportunidadComponent
   ],
   imports: [
     CommonModule,
@@ -52,7 +53,8 @@ import { CCabOportunidadComponent } from './c-cab-oportunidad/c-cab-oportunidad.
     FormsModule,
     MsalModule,
     SharedAppModule,
-    TimelineModule
+    TimelineModule,
+    ListaoportunidadesModule
   ],
   providers: [
     DashboardService,

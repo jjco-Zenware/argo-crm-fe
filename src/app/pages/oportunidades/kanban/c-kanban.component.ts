@@ -22,7 +22,10 @@ export class CKanbanAppComponent implements OnInit {
     subscription: any;
     visOportunidad: boolean = true;
     visQuote: boolean = false;
+    visBussines: boolean = false;
     dataCT:any;
+    codigoBC:string="";
+    datoKanban:any;
 
     blockedDocument: boolean = false;
     mensajeSpinner: string = "";
@@ -40,12 +43,15 @@ export class CKanbanAppComponent implements OnInit {
     }
 
     getOportunidadKanban(dato: any){
-        console.log('getOportunidadKanban retornando del quote... ', dato);
+        //console.log('getOportunidadKanban retornando del quote... ', dato);
+        //console.log('this.datoKanban... ', this.datoKanban);
+
         this.visOportunidad = true;
+        this.visBussines = false;
         this.visQuote = false;
         this.setSpinner(true);
 
-        this.kanbanService.onCardSeleccionar(dato.id, dato.idlista).subscribe({
+        this.kanbanService.onCardSeleccionar(this.datoKanban.id, this.datoKanban.idlista).subscribe({
             next: (rpta: any) => {
                 this.setSpinner(false);
             this.sidebarVisible = true;
@@ -67,11 +73,28 @@ export class CKanbanAppComponent implements OnInit {
 
     verQuote(dato: any){
         console.log(" verQuote :  ", dato);
+
         this.visOportunidad = false;
+        this.visBussines = false;
         this.visQuote = true;
+
+
+        this.datoKanban = dato;
 
         const {id, razonsocial, description, nommoneda, startDate, nomcreador, tipocambio, idlista} = dato;
         this.dataCT = {id, razonsocial, description, nommoneda, startDate, nomcreador, tipocambio, idlista};
+    }
+
+    verBussines(dato: any){
+        console.log(" verBussines :  ", dato);
+        this.datoKanban = dato;
+
+        this.visOportunidad = false;
+        this.visBussines = true;
+        this.visQuote = false;
+
+        this.codigoBC = dato.id;
+
     }
 
     actualizarKanban(){

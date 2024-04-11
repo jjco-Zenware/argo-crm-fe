@@ -17,8 +17,8 @@ import { SharedAppService } from '@sharedAppService';
 import { OportunidadService } from '../listaoportunidades/service/oportunidad.service';
 import {DragDropModule} from 'primeng/dragdrop';
 import { InputNumberModule } from 'primeng/inputnumber';
-import { ListaoportunidadesModule } from '../listaoportunidades/listaoportunidades.module';
 import { CKanbanSolicitudComponent } from './c-kanban-solicitud/c-kanban-solicitud.component';
+import { ListaoportunidadesModule } from '../listaoportunidades/listaoportunidades.module';
 
 
 @NgModule({

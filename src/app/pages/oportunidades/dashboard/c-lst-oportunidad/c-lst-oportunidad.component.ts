@@ -1,4 +1,4 @@
-import { Component, Input, OnDestroy, OnInit, SimpleChanges, ViewChild } from '@angular/core';
+import { Component, EventEmitter, Input, OnDestroy, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core';
 import { KanbanCard } from '@interfaces';
 import { CDetalleOportunidadComponent } from '../../listaoportunidades/modal-oportunidad/m-detalle-opor.component';
 import { DialogService } from 'primeng/dynamicdialog';
@@ -20,6 +20,8 @@ export class CLstOportunidadComponent implements OnInit, OnDestroy{
     @Input() IA_data: any;
     $listSubcription: Subscription[] = [];
     @ViewChild('menu') menu!: Menu;
+    @Output() verCotizacion = new EventEmitter<any>();
+    @Output() verBussines = new EventEmitter<any>();
     codigoBC: string = '';
     cardList: any[] = [];
     dataCT: any;
@@ -132,15 +134,16 @@ onAccion(item: any) {
 }
 
 businessCase(data: KanbanCard) {
-
-    this.codigoBC = data.id;
+    this.verBussines.emit(data);
+    //this.codigoBC = data.id;
 }
 
 quote(data: KanbanCard) {
+    this.verCotizacion.emit(data);
     console.log("data : ", data);
 
-    const {id, razonsocial, description, nommoneda, startDate, nomcreador, tipocambio} = data;
-    this.dataCT = {id, razonsocial, description, nommoneda, startDate, nomcreador, tipocambio};
+    // const {id, razonsocial, description, nommoneda, startDate, nomcreador, tipocambio} = data;
+    // this.dataCT = {id, razonsocial, description, nommoneda, startDate, nomcreador, tipocambio};
 }
 
 anexos(dato: any, param: string) {

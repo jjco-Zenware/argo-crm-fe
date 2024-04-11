@@ -75,11 +75,12 @@ export class CCotizacionComponent implements OnInit, OnChanges, OnDestroy {
   }
 
   getBack() {
+    console.log('getBack...', this.IA_data);
     this.OB_back.emit(this.IA_data);
   }
 
   cargarCabecera() {
-    console.log('this.IA_data...', this.IA_data);
+    //console.log('this.IA_data...', this.IA_data);
 
     this.headCliente = this.IA_data.razonsocial;
     this.headDescrip = this.IA_data.description;

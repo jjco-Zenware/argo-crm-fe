@@ -53,7 +53,7 @@
                     <div class="col-12 sm:col-12 lg:col-4 flex-wrap">
                         <div class="py-0">
                             <i class="pi pi-money-bill text-green-600 text-1xl"></i>
-                            <span class="font-semibold text-900 text-lg ml-3">Monto Global :</span>
+                            <span class="font-semibold text-900 text-lg ml-3">Monto Oportunidad :</span>
                             <label for="start" class="font-semibold text-600 ml-3 text-sm"> {{this.headImporte | number: '0.2'}} </label>
                         </div>
                         <div class="py-0">
@@ -509,8 +509,8 @@
                                             <td></td>
                                             <td colspan="2" class="text-right">Total : </td>
                                             <!-- <td>{{calcularPrecioVenta(customer.idtipoprod) | number: '0.2'}}</td> -->
-                                            <td>{{calcularPrecioVentaTotal(customer.idtipoprod) | number: '0.2'}}</td>
-                                            <td>{{calcularProfit(customer.idtipoprod) | number: '0.2'}}</td>
+                                            <td>{{calcularPrecioVentaTotalProvee(customer.idproveedor) | number: '0.2'}}</td>
+                                            <td>{{calcularProfitProvee(customer.idproveedor) | number: '0.2'}}</td>
                                         </tr>
                                     </ng-template>
                                     <ng-template pTemplate="rowexpansion" let-data let-rowIndex="rowIndex">
