@@ -103,24 +103,24 @@
                         class="p-button-primary"></button>
                     </div>
                     <div class="w-full align-items-start gap-3 h-5rem surface-border border-2 border-round p-4 mt-2"
-                        *ngFor="let task of formValue?.regoportunidadesext; let i=index">
+                        *ngFor="let register of formValue?.regoportunidadesext; let i=index">
 
                         <div class="justify-content-between flex field gap-2">
                             <div class="flex flex-column flex-wrap">
-                                <span class="font-semibold text-sm">{{regoportunidadesext.numregoportunidad}}</span>
+                                <span class="font-semibold text-sm">{{register.numregoportunidad}}</span>
                                 <div class="flex-wrap text-sm ">
-                                    <span>{{regoportunidadesext.nomproveedor}}</span>
+                                    <span>{{register.nomproveedor}}</span>
                                     <span> - </span>
-                                    <span>{{regoportunidadesext.nommarca}}</span>
+                                    <span>{{register.nommarca}}</span>
                                 </div>
                             </div>
                             <div class="flex flex-column flex-wrap">
-                                <span class="font-semibold text-sm" pTooltip="Vencimiento" >{{ regoportunidadesext.fechavence}}</span>
+                                <span class="font-semibold text-sm" pTooltip="Vencimiento" >{{ register.fechavence}}</span>
                             </div>
                             <div class="flex">
-                                <button pRipple pButton type="button" icon="pi pi-pencil text-700" (click)="editarRegistro(task, i)" pTooltip="Editar" tooltipPosition="left"
+                                <button pRipple pButton type="button" icon="pi pi-pencil text-700" (click)="editarRegistro(register, i)" pTooltip="Editar" tooltipPosition="left"
                                     class="p-button-rounded p-button-text -mt-2"></button>
-                                <button pRipple pButton type="button" icon="pi pi-trash text-red-700" (click)="eliminarRegistro(task, i)" pTooltip="Eliminar" tooltipPosition="left"
+                                <button pRipple pButton type="button" icon="pi pi-trash text-red-700" (click)="eliminarRegistro(register, i)" pTooltip="Eliminar" tooltipPosition="left"
                                     class="p-button-rounded p-button-text -mt-2"></button>
                             </div>
                         </div>

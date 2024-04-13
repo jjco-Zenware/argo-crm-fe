@@ -102,7 +102,7 @@ export class CKanbanSidebarComponent implements OnDestroy {
 
 
     listaRegistroInicial: any = undefined;
-    regoportunidadesext: RegOportunidadExt ={ idregoportunidadext: 0, numregoportunidad: '', idoportunidad: '0', fechavence: '', idusuario: 0 };
+    regoportunidadesext: RegOportunidadExt ={ idregoportunidadext: 0, numregoportunidad: '', idoportunidad: '0', fechavence: '', idusuario: 0, idmarca:0, idproveedor:0, nommarca: '', nomproveedor: '' };
     nroindex!: number;
 
     setSpinner(valor: boolean) {
@@ -290,7 +290,10 @@ export class CKanbanSidebarComponent implements OnDestroy {
             const _nomproveedor =this.lstProveedores.filter(x=>x.idcliente === this.registerFormRegistro.value.idproveedor)[0].razonsocial;
             const _nommarca =this.lstMarcas.filter(x=>x.idmarca === this.registerFormRegistro.value.idmarca)[0].nommarca;
 
-            console.log('Id this.nroindex',this.nroindex);
+            console.log('this.IdRegistro',this.IdRegistro);
+            console.log('this.formValue.id',this.formValue.id);
+            console.log('this.registerFormRegistro',this.registerFormRegistro.value);
+
             if (this.IdRegistro !== 0) {
                 for (let i = 0; i < this.listaRegistroInicial.length; i++) {
                     if (this.IdRegistro === this.listaRegistroInicial[i].idregoportunidadext) {
@@ -308,6 +311,9 @@ export class CKanbanSidebarComponent implements OnDestroy {
                     }
                 }
             }
+
+            console.log('this.antes', this.regoportunidadesext);
+
             this.regoportunidadesext ={
                 idregoportunidadext: this.IdRegistro,
                 numregoportunidad : this.registerFormRegistro.value.numregoportunidad,
@@ -319,9 +325,11 @@ export class CKanbanSidebarComponent implements OnDestroy {
                 nommarca:_nommarca,
                 nomproveedor:_nomproveedor
             }
+            console.log('this.regoportunidadesext', this.regoportunidadesext);
+
             this.formValue.regoportunidadesext?.unshift(this.regoportunidadesext);
             console.log('regoportunidadesext', this.formValue.regoportunidadesext);
-            this.registroExt.emit(this.formValue.regoportunidadesext);
+            //this.registroExt.emit(this.formValue.regoportunidadesext);
             this.registroVisible=false;
         }
     }

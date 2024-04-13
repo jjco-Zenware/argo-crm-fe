@@ -229,18 +229,22 @@
                                     <ng-template pTemplate="footer">
                                         <tr>
                                             <td></td>
-                                            <td></td>
-                                            <td></td>
-                                            <td></td>
                                             <td colspan="3" class="text-right">Totales: </td>
                                             <td>
-
+                                                <div class="flex-wrap text-sm">
+                                                    <span class="font-bold text-green-700">{{ headSimbMoneda}}</span>
+                                                    <span>  </span>
+                                                    <span>{{totalPreciocostototal | number: '0.2'}}</span>
+                                                </div>
+                                            </td>
+                                            <td></td>
+                                            <td></td>
+                                            <td>
                                                 <div class="flex-wrap text-sm">
                                                     <span class="font-bold text-green-700">{{ headSimbMoneda}}</span>
                                                     <span>  </span>
                                                     <span>{{totalPrecioventatotal | number: '0.2'}}</span>
                                                 </div>
-
                                             </td>
                                             <td>
                                                 <div class="flex-wrap text-sm">
@@ -338,10 +342,10 @@
 
                                             </td>
                                             <td></td>
-                                            <td></td>
-                                            <td></td>
-                                            <td></td>
                                             <td colspan="2" class="text-right">Total : </td>
+                                            <td>{{calcularPreciocosto(customer.idtipoprod) | number: '0.2'}}</td>
+                                            <td></td>
+                                            <td></td>
                                             <!-- <td>{{calcularPrecioVenta(customer.idtipoprod) | number: '0.2'}}</td> -->
                                             <td>{{calcularPrecioVentaTotal(customer.idtipoprod) | number: '0.2'}}</td>
                                             <td>{{calcularProfit(customer.idtipoprod) | number: '0.2'}}</td>
@@ -398,10 +402,14 @@
                                      <ng-template pTemplate="footer">
                                         <tr>
                                             <td></td>
+                                            <td colspan="3" class="text-right">Totales: </td><td>
+                                                <div class="flex-wrap text-sm">
+                                                    <span class="font-bold text-green-700">{{ headSimbMoneda}}</span>
+                                                    <span>{{totalPreciocostototal | number: '0.2'}}</span>
+                                                </div>
+                                            </td>
                                             <td></td>
                                             <td></td>
-                                            <td></td>
-                                            <td colspan="3" class="text-right">Totales: </td>
                                             <td>
                                                 <div class="flex-wrap text-sm">
                                                     <span class="font-bold text-green-700">{{ headSimbMoneda}}</span>
@@ -501,13 +509,12 @@
                                                     </div> -->
                                                     <span class="font-bold ml-2 text-sm">{{customer.nomproveedor}}</span>
                                                 </div>
-
                                             </td>
                                             <td></td>
-                                            <td></td>
-                                            <td></td>
-                                            <td></td>
                                             <td colspan="2" class="text-right">Total : </td>
+                                            <td>{{calcularPreciocostoProvee(customer.idproveedor) | number: '0.2'}}</td>
+                                            <td></td>
+                                            <td></td>
                                             <!-- <td>{{calcularPrecioVenta(customer.idtipoprod) | number: '0.2'}}</td> -->
                                             <td>{{calcularPrecioVentaTotalProvee(customer.idproveedor) | number: '0.2'}}</td>
                                             <td>{{calcularProfitProvee(customer.idproveedor) | number: '0.2'}}</td>
@@ -564,10 +571,15 @@
                                      <ng-template pTemplate="footer">
                                         <tr>
                                             <td></td>
-                                            <td></td>
-                                            <td></td>
-                                            <td></td>
                                             <td colspan="3" class="text-right">Totales: </td>
+                                            <td>
+                                                <div class="flex-wrap text-sm">
+                                                    <span class="font-bold text-green-700">{{ headSimbMoneda}}</span>
+                                                    <span>{{totalPreciocostototal | number: '0.2'}}</span>
+                                                </div>
+                                            </td>
+                                            <td></td>
+                                            <td></td>
                                             <td>
                                                 <div class="flex-wrap text-sm">
                                                     <span class="font-bold text-green-700">{{ headSimbMoneda}}</span>
