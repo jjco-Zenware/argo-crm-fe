@@ -58,7 +58,9 @@ export class CBusinessCaseComponent implements OnInit, OnChanges, OnDestroy {
     headSimbMoneda!: string;
 
     dataVerQuote: any;
-
+    dialogVisibleProducto: boolean = false;
+    dialogVisibleProveedor: boolean = false;
+    dialogVisibleResumen: boolean = false;
 
   constructor(
     private cdr: ChangeDetectorRef,
@@ -165,7 +167,7 @@ export class CBusinessCaseComponent implements OnInit, OnChanges, OnDestroy {
     this.headNomPreventa = this.lstCasoNegocio[0].nomusuariopreventa;
     this.titleBusinessCase = 'Business Case de Oportunidad N° - ' + this.lstCasoNegocio[0].idoportunidad ;
 
-    this.titleTabla = this.lstSecciones[0].nomtipoproducto.concat(' (',this.filteredProd.length.toString(),') ',' ', this.headSimbMoneda)
+    this.titleTabla = this.lstSecciones[0].nomtipoproducto.concat(' (',this.filteredProd.length.toString(),') ')
     this.cdr.detectChanges();
   }
 
@@ -209,7 +211,7 @@ export class CBusinessCaseComponent implements OnInit, OnChanges, OnDestroy {
     //     this.filteredProd = this.lstCotizacionItem.filter(item => item.idtipoprod === this.selectedProd);
     // }
 
-    this.titleTabla = team.nomtipoproducto.concat(' (',this.filteredProd.length.toString(),') ',' ', this.headSimbMoneda)
+    this.titleTabla = team.nomtipoproducto.concat(' (',this.filteredProd.length.toString(),') ')
     this.calcularTotales();
 
   }
@@ -223,7 +225,7 @@ export class CBusinessCaseComponent implements OnInit, OnChanges, OnDestroy {
     this.selectedProdColor = "bg-primary-900";
     let titulo="Resumen Business Case";
 
-    this.titleTabla = titulo.concat(' (',this.filteredProd.length.toString(),') ',' ', this.headSimbMoneda)
+    this.titleTabla = titulo.concat(' (',this.filteredProd.length.toString(),') ')
     this.calcularTotales();
 
   }
@@ -472,4 +474,29 @@ export class CBusinessCaseComponent implements OnInit, OnChanges, OnDestroy {
             width: '50%',
           });
       }
+
+      showDialog() {
+        switch (this.selectedProd) {
+          case 0:            
+          console.log('showDialog 0');
+            this.dialogVisibleResumen = true;
+            this.dialogVisibleProveedor = false;
+            this.dialogVisibleProducto = false;
+          break;
+          case 8:            
+          console.log('showDialog 8');
+            this.dialogVisibleResumen = false;
+            this.dialogVisibleProveedor = true;
+            this.dialogVisibleProducto = false;
+          break;
+        
+          default:
+            
+            console.log('showDialog yodos');
+            this.dialogVisibleResumen = false;
+            this.dialogVisibleProveedor = false;
+            this.dialogVisibleProducto = true;
+            break;
+        }
+    }
 }
