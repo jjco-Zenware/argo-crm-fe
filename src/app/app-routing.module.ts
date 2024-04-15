@@ -1,8 +1,10 @@
 import { NgModule } from '@angular/core';
 import { ExtraOptions, RouterModule, Routes } from '@angular/router';
+import { BrowserUtils } from '@azure/msal-browser';
 
 const routerOptions: ExtraOptions = {
-    anchorScrolling: 'enabled'
+    anchorScrolling: 'enabled',
+    initialNavigation: !BrowserUtils.isInIframe() && !BrowserUtils.isInPopup() ? 'enabledNonBlocking' : 'disabled' // Set to enabledBlocking to use Angular Universal
 };
 
 const routes: Routes = [

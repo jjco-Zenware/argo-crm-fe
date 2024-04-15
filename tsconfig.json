@@ -19,6 +19,7 @@
     "target": "ES2022",
     "module": "ES2022",
     "useDefineForClassFields": false,
+    "esModuleInterop": true,
     "lib": [
       "ES2022",
       "dom"
@@ -31,7 +32,13 @@
       "@enums":["src/app/pages/@models/enums"],
       "@constantes":["src/app/pages/@models/constantes"],
       "@localStorage":["src/app/services/localStorage.service"],
-      "@sharedAppService":["src/app/shared/sharedApp.service"]
+      "@sharedAppService":["src/app/shared/sharedApp.service"],
+      "@angular/*": [
+        "./node_modules/@angular/*"
+      ],
+      "@azure/msal-angular": [
+        "../../../node_modules/@azure/msal-angular/dist"
+      ]
     }
   },
   "angularCompilerOptions": {

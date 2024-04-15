@@ -1,13 +1,14 @@
-import { Component, EventEmitter, OnDestroy, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Inject, OnDestroy, OnInit, Output } from '@angular/core';
 import { Validators, FormControl } from '@angular/forms';
 import { mensajesQuestion, moduloAPP, tipoAcceso } from '@constantes';
 import { I_rptaDataLogin } from '@interfaces';
 import { MessageService } from 'primeng/api';
-import { Subscription } from 'rxjs';
+import { Subject, Subscription, filter, takeUntil } from 'rxjs';
 import { AuthService } from '../auth.service';
-import { AccountInfo, PublicClientApplication } from '@azure/msal-browser';
+import { AuthenticationResult, InteractionStatus, PopupRequest, EventMessage, EventType } from '@azure/msal-browser';
 import { LocalStorageService } from '@localStorage';
 import { Router } from '@angular/router';
+import { MSAL_GUARD_CONFIG, MsalGuardConfiguration, MsalService, MsalBroadcastService } from '@azure/msal-angular';
 
 @Component({
   selector: 'app-c-auth-usuario',
@@ -20,28 +21,101 @@ export class CAuthUsuarioComponent implements OnInit, OnDestroy {
   @Output() OS_nombreUser = new EventEmitter<string>();
   loginUser: FormControl = new FormControl({ value: null, disabled: false }, [Validators.required]);
   isLoading: boolean = false;
-  msalInstance:any;
-  _homeAccountId:string = '';
+  msalInstance: any;
+  _homeAccountId: string = '';
+
+  isIframe = false;
+  loginDisplay = false;
+  private readonly _destroying$ = new Subject<void>();
 
   constructor(
+
+    @Inject(MSAL_GUARD_CONFIG) private msalGuardConfig: MsalGuardConfiguration,
+    private authService: MsalService,
+    private msalBroadcastService: MsalBroadcastService,
+
     protected router: Router,
     private messageService: MessageService,
-    private authService: AuthService,
-    private localStorage: LocalStorageService
+    private serviceAuth: AuthService,
+    private localStorage: LocalStorageService,
   ) { }
 
-  ngOnInit(): void { }
+  ngOnInit(): void {
+    this.isIframe = window !== window.parent && !window.opener; // Remove this line to use Angular Universal
+    this.setLoginDisplay();
+
+    this.authService.instance.enableAccountStorageEvents(); // Optional - This will enable ACCOUNT_ADDED and ACCOUNT_REMOVED events emitted when a user logs in or out of another tab or window
+    this.msalBroadcastService.msalSubject$
+      .pipe(
+        filter((msg: EventMessage) => msg.eventType === EventType.ACCOUNT_ADDED || msg.eventType === EventType.ACCOUNT_REMOVED),
+      )
+      .subscribe((result: EventMessage) => {
+        if (this.authService.instance.getAllAccounts().length === 0) {
+          window.location.pathname = "/";
+        } else {
+          this.setLoginDisplay();
+        }
+      });
+
+    this.msalBroadcastService.inProgress$
+      .pipe(
+        filter((status: InteractionStatus) => status === InteractionStatus.None),
+        takeUntil(this._destroying$)
+      )
+      .subscribe(() => {
+        this.setLoginDisplay();
+        this.checkAndSetActiveAccount();
+      })
+  }
 
   ngOnDestroy() {
     if (this.$listSubcription != undefined) {
       this.$listSubcription.forEach((sub) => sub.unsubscribe());
+    }
+    this._destroying$.next(undefined);
+    this._destroying$.complete();
+  }
+
+  setLoginDisplay() {
+    this.loginDisplay = this.authService.instance.getAllAccounts().length > 0;
+  }
+
+  checkAndSetActiveAccount() {
+    /**
+     * If no active account set but there are accounts signed in, sets first account to active account
+     * To use active account set here, subscribe to inProgress$ first in your component
+     * Note: Basic usage demonstrated. Your app may require more complicated account selection logic
+     */
+    let activeAccount = this.authService.instance.getActiveAccount();
+
+    if (!activeAccount && this.authService.instance.getAllAccounts().length > 0) {
+      let accounts = this.authService.instance.getAllAccounts();
+      this.authService.instance.setActiveAccount(accounts[0]);
+    }
+  }
+
+  loginPopup() {
+    if (this.msalGuardConfig.authRequest) {
+      this.authService.loginPopup({ ...this.msalGuardConfig.authRequest } as PopupRequest)
+        .subscribe((response: AuthenticationResult) => {
+          this.authService.instance.setActiveAccount(response.account);
+          const { name, username } = response.account
+          this.validarloginAzure(name, username);
+        });
+    } else {
+      this.authService.loginPopup()
+        .subscribe((response: AuthenticationResult) => {
+          this.authService.instance.setActiveAccount(response.account);
+          const { name, username } = response.account
+          this.validarloginAzure(name, username);
+        });
     }
   }
 
   validaNombreUsuario(): void {
     this.isLoading = true;
 
-    const $validaNombreUsuario = this.authService.validaNombreUsuario({ loginUser: this.loginUser.value, moduloAPP })
+    const $validaNombreUsuario = this.serviceAuth.validaNombreUsuario({ loginUser: this.loginUser.value, moduloAPP })
       .subscribe({
         next: (rpta: I_rptaDataLogin) => {
           this.isLoading = false;
@@ -55,7 +129,8 @@ export class CAuthUsuarioComponent implements OnInit, OnDestroy {
             return;
           };
           if (rpta.tipoacceso == tipoAcceso.azure) {
-            this.loginAzure();
+            //this.loginAzure();
+            this.loginPopup()
           } else {
             this.OB_pass.emit(true);
             this.OS_nombreUser.emit(this.loginUser.value)
@@ -75,99 +150,55 @@ export class CAuthUsuarioComponent implements OnInit, OnDestroy {
     this.$listSubcription.push($validaNombreUsuario)
   }
 
-  async loginAzure() {
-    this.msalInstance = new PublicClientApplication({
-      auth: {
-        clientId: '4ef23981-3c3f-49a5-8e58-419ed530d5bb',
-        authority: 'https://login.microsoftonline.com/02157777-a391-40f4-b293-125e2aee9f72',
-        postLogoutRedirectUri: 'http://localhost:4200/',
-      },
-      system: {
-        allowNativeBroker: true,
-      },
-      cache: {
-        cacheLocation: "sessionStorage",
-        storeAuthStateInCookie: true,
-      }
-    });
-
-    try {
-      await this.msalInstance.initialize();
-      const _login = await this.msalInstance.loginPopup();
-      //console.log("_login : ", _login);
-      this.msalInstance.setActiveAccount(_login.account);
-      const _acquireToken = await this.msalInstance.acquireTokenSilent({
-        scopes: ["email", "openid", "profile", "User.Read"]
-      });
-      //console.log("_acquireToken : ", _acquireToken);
-
-      const cuentaUsuario: AccountInfo = this.msalInstance.getAccountByHomeId(_acquireToken.account.homeAccountId)!;
-      const {idToken, homeAccountId, name, username} = cuentaUsuario;
-      //console.log("cuentaUsuario : ", cuentaUsuario);
-      this._homeAccountId = homeAccountId
-      this.validarloginAzure(name, username);
-    } catch (error) {
-      console.log("error : ", error);
-    }
-  }
-
-  validarloginAzure(nombreUser:string|undefined, emailUser:string){
-    const $validarloginAzure = this.authService.validarloginAzure({ loginUser: this.loginUser.value, nombreUser: nombreUser, emailUser: emailUser })
-    .subscribe({
-      next: (rpta: I_rptaDataLogin) => {
-        this.isLoading = false;
-        if (rpta.estado != 1) {
+  validarloginAzure(nombreUser: string | undefined, emailUser: string) {
+    const $validarloginAzure = this.serviceAuth.validarloginAzure({ loginUser: this.loginUser.value, nombreUser: nombreUser, emailUser: emailUser })
+      .subscribe({
+        next: (rpta: I_rptaDataLogin) => {
+          this.isLoading = false;
+          if (rpta.estado != 1) {
+            this.messageService.clear();
+            this.messageService.add({
+              severity: 'error',
+              summary: 'Acceso denegado',
+              detail: rpta.mensaje
+            })
+            this.logout();
+            return;
+          };
+          if (rpta.idusuario == 0) {
+            this.messageService.clear();
+            this.messageService.add({
+              severity: 'error',
+              summary: 'Usuario/Email denegado',
+              detail: rpta.mensaje
+            })
+            this.logout();
+            return;
+          }
+          rpta.nombreUsuario = this.loginUser.value
+          console.log('validarloginAzure', rpta);
+          this.localStorage.setearLocalStorage(rpta);
+          this.isLoading = false;
+          this.router.navigate(['/pages/oportunidades/dashboard'])
+        },
+        error: (err) => {
+          this.logout();
+          this.isLoading = false;
           this.messageService.clear();
           this.messageService.add({
             severity: 'error',
-            summary: 'Acceso denegado',
-            detail: rpta.mensaje
+            summary: 'Error',
+            detail: mensajesQuestion.msgErrorGenerico
           })
-          this.logoutAzure();
-          return;
-        };
-        if (rpta.idusuario == 0){
-          this.messageService.clear();
-          this.messageService.add({
-            severity: 'error',
-            summary: 'Usuario/Email denegado',
-            detail: rpta.mensaje
-          })
-          this.logoutAzure();
-          return;
-        }
-        rpta.nombreUsuario = this.loginUser.value
-        console.log('validarloginAzure', rpta);
-        this.localStorage.setearLocalStorage(rpta);
-        this.isLoading = false;
-        this.router.navigate(['/pages/oportunidades/dashboard'])
-      },
-      error: (err) => {
-        this.logoutAzure();
-        this.isLoading = false;
-        this.messageService.clear();
-        this.messageService.add({
-          severity: 'error',
-          summary: 'Error',
-          detail: mensajesQuestion.msgErrorGenerico
-        })
-      },
-      complete: () => { }
-    });
-  this.$listSubcription.push($validarloginAzure)
+        },
+        complete: () => { }
+      });
+    this.$listSubcription.push($validarloginAzure)
   }
 
-  async logoutAzure() {
-    try {
-      const currentAccount = this.msalInstance.getAccountByHomeId(this._homeAccountId);
-      const logoutRed = await this.msalInstance.logoutPopup({
-        account: currentAccount,
-        postLogoutRedirectUri: 'http://localhost:4200/'
-      });
-      //console.log("logoutRed : ", logoutRed);
-
-    } catch (error) {
-      //console.error("Error al cerrar la sesión: ", error);
-    }
+  logout() {
+    this.authService.logoutPopup({
+      mainWindowRedirectUri: "/"
+    });
   }
 }

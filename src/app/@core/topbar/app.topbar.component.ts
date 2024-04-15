@@ -4,6 +4,7 @@ import { LayoutService } from '../service/app.layout.service';
 import { constantesLocalStorage } from '@constantes';
 import { Router, RouterLinkWithHref } from '@angular/router';
 import { LocalStorageService } from '@localStorage';
+import { MsalService } from '@azure/msal-angular';
 
 @Component({
     selector: 'app-topbar',
@@ -18,12 +19,14 @@ export class AppTopbarComponent {
     activeItem!: number;
     nomUsuario: string = '';
     nomImagen: string = '';
-visible: boolean = false;
+    visible: boolean = false;
 
     constructor(public layoutService: LayoutService, public el: ElementRef,
         private confirmationService: ConfirmationService,
-    private localStorageService:LocalStorageService,
-    protected router: Router,) {
+        private localStorageService: LocalStorageService,
+        protected router: Router,
+        private authService: MsalService,
+    ) {
         this.nomUsuario = constantesLocalStorage.nombreUsuario;
         this.nomImagen = constantesLocalStorage.imagen;
     }
@@ -105,22 +108,26 @@ visible: boolean = false;
         this.layoutService.onTopbarMenuToggle();
     }
 
-    focusSearchInput(){
-       setTimeout(() => {
-         this.searchInput.nativeElement.focus()
-       }, 0);
+    focusSearchInput() {
+        setTimeout(() => {
+            this.searchInput.nativeElement.focus()
+        }, 0);
     }
 
-    logOff(){
+    logOff() {
 
         this.localStorageService.limpiar();
         this.router.navigate(['/']);
 
-      }
+        this.authService.logoutPopup({
+            mainWindowRedirectUri: "/"
+        });
 
-      verPerfil(){
+    }
+
+    verPerfil() {
 
         this.visible = true
 
-      }
+    }
 }
