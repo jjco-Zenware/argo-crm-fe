@@ -17,11 +17,139 @@
                     </ng-template>
                 </p-timeline>
             </div>
-            <div class="mb-2 py-3 h-3rem flex border-round p-2 fonthead w-full text-base">
-                <span class="font-semibold">OPORTUNIDADES</span>
+            <div class="mb-2 py-3 h-3rem flex border-round p-2 w-full text-base">
+                <span class="font-semibold text-blue-600">OPORTUNIDADES</span>
+                <i class="pi pi-external-link font-semibold text-blue-600 cursor-pointer" style="margin-left: 10px;" (click)="showDialog()" pTooltip="Maximizar Tabla"></i>
+
             </div>
         </div>
+        <p-dialog header="OPORTUNIDADES" [resizable]="false" [maximizable]="true" appendTo="body" [(visible)]="dialogVisible">
+            <p-header class="font-semibold text-blue-600"> <i class="pi pi-bars" style="margin-right: 10px;"></i>Oportunidades </p-header>
 
+            <p-table #dt1 [value]="cardList" [rows]="10" [rowHover]="true" responsiveLayout="stack" [tableStyle]="{'min-width': '50rem'}"
+                [paginator]="true" [showCurrentPageReport]="true" [resizableColumns]="true" [rowsPerPageOptions]="[10,25,50]" selectionMode="single"
+                currentPageReportTemplate="Mostrando {first} al {last} de {totalRecords} Registros" dataKey="id" stateStorage="session" styleClass="p-datatable-sm">
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th  class="surface-200" >
+                            <div class="justify-content-between align-items-center">
+                                N°
+                            </div>
+                        </th>
+                        <th  class="surface-200" >
+                            <div class="justify-content-between align-items-center">
+                                TITULO
+                            </div>
+                        </th>
+                        <th class="surface-200" >
+                            <div class="justify-content-between align-items-center">
+                                CLIENTE
+                            </div>
+                        </th>
+                        <th class="surface-200" >
+                            <div class="justify-content-between align-items-center">
+                                PROVEEDOR
+                            </div>
+                        </th>
+                        <th class="surface-200" >
+                            <div class="justify-content-between align-items-center">
+                                ESTADO
+                            </div>
+                        </th>
+                        <th class="surface-200" >
+                            <div class="justify-content-between align-items-center">
+                                MONEDA
+                            </div>
+                        </th>
+                        <th class="surface-200" >
+                            <div class="justify-content-between align-items-center">
+                                MONTO
+                            </div>
+                        </th>
+                        <th class="surface-200" >
+                            Q
+                        </th>
+                        <th class="surface-200">
+                            <div class="flex justify-content-between align-items-center">
+                                ACCIONES
+                            </div>
+                        </th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-data let-rowIndex="rowIndex">
+                    <!-- [pSelectableRow]="data"  -->
+                    <tr >
+                        <td>
+                            <!-- <span class="font-semibold text-primary cursor-pointer" pTooltip="Ver Quote" (click)="verQuoteItems(data)">{{ data.idcotiza}}</span> -->
+
+                            <u [ngStyle]="{'width':'30px'}" class="font-semibold text-primary cursor-pointer" pTooltip="Ir a Business Case" (click)="businessCase(data)">
+                                {{ data.id }}
+                            </u>
+                        </td>
+                        <td >
+                            <div >
+                                {{ data.title | uppercase}}
+                            </div>
+                        </td> 
+                        <td>
+                            <div [ngStyle]="{'width':'100px'}">
+                                {{data.nomcomercial | uppercase}}
+                            </div>
+                        </td>
+                        <td>
+                            <div [ngStyle]="{'width':'100px'}">
+                                {{data.nomproveedor | uppercase}}
+                            </div>
+                        </td>
+                        <td>
+                            <div [ngStyle]="{'width':'120px'}" class="justify-content-start align-items-center flex">
+                                <span class="custom-marker shadow-2 mr-2" [style.backgroundColor]="data.bgcolor">
+                                    <i [ngClass]="data.bgicon"></i>
+                                </span>
+                                <span>{{ data.nomlista | uppercase}}</span>
+                            </div>
+                        </td>
+                        <td>
+                            <div [ngStyle]="{'width':'20px'}">
+                                {{data.simbmoneda | uppercase}}
+                            </div>
+                        </td>
+                        <td>
+                            <div [ngStyle]="{'width':'80px'}">
+                                {{data.monto | number: '0.2'}}
+                            </div>
+                        </td>
+                        <td>
+                            <div [ngStyle]="{'width':'40px'}">0
+                                <!-- {{data.monto }} -->
+                            </div>
+                        </td>
+
+                        <td>
+                            <div class="flex align-items-center m:justify-content-end gap-0" [ngStyle]="{'width':'60px'}">
+                                <button pButton pRipple type="button" icon="pi pi-eye" tooltipPosition="left" pTooltip="ver Detalle" class="p-button-rounded p-button-text z-3 ml-auto sm:ml-0 " (click)="onVer(data)"></button>
+                                <!-- <button pButton pRipple type="button" icon="pi pi-percentage" tooltipPosition="left" pTooltip="Business Case" class="p-button-rounded p-button-text z-3 ml-auto sm:ml-0" (click)="businessCase(data)"></button> -->
+                                <button pButton pRipple type="button" icon="pi pi-money-bill" tooltipPosition="left" pTooltip="Ir a Quote" class="p-button-rounded p-button-text z-3 ml-auto sm:ml-0" (click)="quote(data)"></button>
+                                <!-- <button pButton pRipple type="button" icon="pi pi-paperclip" tooltipPosition="left" pTooltip="Anexos" class="p-button-rounded p-button-text z-3 ml-auto sm:ml-0" (click)="anexos(data, 'B')"></button> -->
+
+                                <!-- <button *ngIf="data.acciones" pButton pRipple type="button" icon="pi pi-ellipsis-v" class="p-button-rounded p-button-text z-3 ml-auto sm:ml-0" (click)="toggleMenu($event, data)"></button>
+                                <p-tieredMenu #menu [model]="menuItems" appendTo="body" [popup]="true"></p-tieredMenu> -->
+                            </div>
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="emptymessage">
+                    <tr>
+                        <td colspan="8">No se encontraron registros.</td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="loadingbody">
+                    <tr>
+                        <td colspan="8">Cargando datos. Espere por favor.</td>8
+                    </tr>
+                </ng-template>
+            </p-table>
+        </p-dialog>
         <p-table #dt1 [value]="cardList" [rows]="10" [rowHover]="true" responsiveLayout="stack" [tableStyle]="{'min-width': '50rem'}"
             [paginator]="true" [showCurrentPageReport]="true" [resizableColumns]="true" [rowsPerPageOptions]="[10,25,50]" selectionMode="single"
             currentPageReportTemplate="Mostrando {first} al {last} de {totalRecords} Registros" dataKey="id" stateStorage="session" styleClass="p-datatable-sm">
@@ -35,6 +163,16 @@
                     <th  class="surface-200" >
                         <div class="justify-content-between align-items-center">
                             TITULO
+                        </div>
+                    </th>
+                    <th class="surface-200" >
+                        <div class="justify-content-between align-items-center">
+                            CLIENTE
+                        </div>
+                    </th>
+                    <th class="surface-200" >
+                        <div class="justify-content-between align-items-center">
+                            PROVEEDOR
                         </div>
                     </th>
                     <th class="surface-200" >
@@ -75,6 +213,16 @@
                     <td >
                         <div >
                             {{ data.title | uppercase}}
+                        </div>
+                    </td>
+                    <td>
+                        <div [ngStyle]="{'width':'100px'}">
+                            {{data.nomcomercial | uppercase}}
+                        </div>
+                    </td>
+                    <td>
+                        <div [ngStyle]="{'width':'100px'}">
+                            {{data.nomproveedor | uppercase}}
                         </div>
                     </td>
                     <td>
@@ -124,7 +272,7 @@
                     <td colspan="8">Cargando datos. Espere por favor.</td>8
                 </tr>
             </ng-template>
-        </p-table>
+        </p-table>       
 
     </div>
 </div>

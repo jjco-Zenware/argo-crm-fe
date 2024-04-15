@@ -33,6 +33,7 @@ export class CLstOportunidadComponent implements OnInit, OnDestroy{
     events: any;
     blockedDocumentk: boolean = false;
   mensajeSpinner: string = "Cargando...!";
+  dialogVisible: boolean = false;
 
 constructor(
     private serviceSharedApp: SharedAppService,
@@ -205,6 +206,8 @@ getListakanban(){
 
 }
 
-
+showDialog() {
+    this.dialogVisible = true;
+}
 
 }

@@ -76,4 +76,6 @@ export const constantesApiWeb = {
     getDataFunnel1: controllerCRM + '/oportunidadfunnnel3',
     getDataFunnel2: controllerCRM + '/oportunidadfunnnel4',
 
+    kanbanListaUsuarioxPerfil: controllerCRM + '/listarusuariosperfil/',
+
 }

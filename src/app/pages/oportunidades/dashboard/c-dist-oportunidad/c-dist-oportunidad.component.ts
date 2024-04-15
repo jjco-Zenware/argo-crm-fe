@@ -112,6 +112,9 @@ export class CDistOportunidadComponent implements OnInit, OnDestroy {
   }
 
   cargarDataChart(data: any) {
+    console.log('cargarDataChart', data);
+    this.totalCloWon=0
+    this.totalCloLos=0
     this.chartOptionsLabel = [];
     this.chartOptionsData = [];
     data.forEach((item: any) => {
@@ -127,6 +130,7 @@ export class CDistOportunidadComponent implements OnInit, OnDestroy {
             this.totalCloLos = item.y;
           }
       }
+      
 
 
     });
