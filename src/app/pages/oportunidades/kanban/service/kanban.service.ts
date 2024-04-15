@@ -240,4 +240,9 @@ export class KanbanService {
         const url = `${constantesApiWeb.kanbanListaPreVenta}`;
         return this.http.get<any>(url);
     }
+
+    listarUsuariosxPerfil(idperfil:any) {
+        const url = `${constantesApiWeb.kanbanListaUsuarioxPerfil}${idperfil}`;
+        return this.http.get<any>(url);
+    }
 }

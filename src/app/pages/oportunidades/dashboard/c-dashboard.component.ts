@@ -21,7 +21,8 @@ export class CDashboardComponent implements OnInit {
     nomPerfil!: string;
 
     $listSubcription: Subscription[] = [];
-    Usuarios: Users []=[];
+    Vendedor: Users []=[];
+    Preventa: Users []=[];
     Usuario!: Users;
     Clientes: any;
     Proveedores: any;
@@ -64,17 +65,43 @@ export class CDashboardComponent implements OnInit {
     ngOnInit(): void {
         this.listaClientes();
         this.listaProveedor();
-        this.listaUsuarios();
+        this.listaVendedor();
+        this.listaPreventa();
         this.getListakanban();
         this.consultarData();
       }
 
-      listaUsuarios() {
-        this.kanbanService.listarUsuarios().subscribe({
+      listaVendedor() {
+        this.kanbanService.listarUsuariosxPerfil(2).subscribe({
             next: (rpta: any) => {
             //console.info('next : ', rpta);
-            this.Usuarios = rpta;
-            this.Usuarios.unshift(this.Usuario ={
+            this.Vendedor = rpta;
+            this.Vendedor.unshift(this.Usuario ={
+                idusuario: 0,
+                name:"TODOS"
+            })
+
+            },
+            error: (err) => {
+            console.info('error : ', err);
+            this.messageService.clear();
+            this.messageService.add({
+                severity: 'error',
+                summary: 'Error',
+                detail: mensajesQuestion.msgErrorGenerico,
+            });
+            },
+            complete: () => {
+            },
+        });
+      }
+
+      listaPreventa() {
+        this.kanbanService.listarUsuariosxPerfil(3).subscribe({
+            next: (rpta: any) => {
+            //console.info('next : ', rpta);
+            this.Preventa = rpta;
+            this.Preventa.unshift(this.Usuario ={
                 idusuario: 0,
                 name:"TODOS"
             })
