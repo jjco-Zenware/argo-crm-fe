@@ -1,6 +1,5 @@
 import { NgModule } from '@angular/core';
 import { ExtraOptions, RouterModule, Routes } from '@angular/router';
-import { MsalGuard } from '@azure/msal-angular';
 import { BrowserUtils } from '@azure/msal-browser';
 
 const routerOptions: ExtraOptions = {
@@ -12,7 +11,7 @@ const routerOptions: ExtraOptions = {
 const routes: Routes = [
     { path: '', redirectTo: '/auth', pathMatch:'full' },
     { path: 'auth', data: { breadcrumb: 'auth' }, loadChildren: () => import('./auth/auth.module').then(m => m.AuthModule) },
-    { path: 'pages', data: { breadcrumb: 'Pages' }, loadChildren: () => import('./pages/pages.module').then(m => m.PagesModule), canActivate: [MsalGuard] }
+    { path: 'pages', data: { breadcrumb: 'Pages' }, loadChildren: () => import('./pages/pages.module').then(m => m.PagesModule) }
 ];
 
 @NgModule({
