@@ -186,8 +186,8 @@ export class CDistOportunidadComponent implements OnInit, OnDestroy {
   getColors() {
     //const isLight = true;
     return {
-        lead:  '#673AB7',
-      pipeline: '#B39DDB',
+        lead:  '#B39DDB', 
+      pipeline: '#673AB7',
       upside: '#27ECCB',
       strong:  '#607D8B',
       commit:  '#FF9800',

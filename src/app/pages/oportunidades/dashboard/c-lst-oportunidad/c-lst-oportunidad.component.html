@@ -23,8 +23,8 @@
 
             </div>
         </div>
-        <p-dialog header="OPORTUNIDADES" [resizable]="false" [maximizable]="true" appendTo="body" [(visible)]="dialogVisible">
-            <p-header class="font-semibold text-blue-600"> <i class="pi pi-bars" style="margin-right: 10px;"></i>Oportunidades </p-header>
+        <p-dialog styleClass="testDialog" [resizable]="false" [maximizable]="true" appendTo="body" [(visible)]="dialogVisible">
+            <p-header> <i class="pi pi-bars mb-2" style="margin-right: 10px;"></i>Oportunidades </p-header>
 
             <p-table #dt1 [value]="cardList" [rows]="10" [rowHover]="true" responsiveLayout="stack" [tableStyle]="{'min-width': '50rem'}"
                 [paginator]="true" [showCurrentPageReport]="true" [resizableColumns]="true" [rowsPerPageOptions]="[10,25,50]" selectionMode="single"
@@ -68,6 +68,15 @@
                         </th>
                         <th class="surface-200" >
                             Q
+                        </th>
+                        <th class="surface-200" >
+                            MES CIERRE
+                        </th>
+                        <th class="surface-200" >
+                            %
+                        </th>
+                        <th class="surface-200" >
+                            PY A CERRAR
                         </th>
                         <th class="surface-200">
                             <div class="flex justify-content-between align-items-center">
@@ -120,8 +129,40 @@
                             </div>
                         </td>
                         <td>
-                            <div [ngStyle]="{'width':'40px'}">0
-                                <!-- {{data.monto }} -->
+                            <div [ngStyle]="{'width':'40px'}">
+                                {{data.Q }}
+                            </div>
+                        </td>
+                        <td [pEditableColumn]="data.mescierre" pEditableColumnField="mescierre">
+                            <p-cellEditor>
+                                <ng-template pTemplate="input">
+                                    <!-- <p-calendar [(ngModel)]="data.mescierre" view="month" dateFormat="mm/yy" [showIcon]="true" inputStyleClass="cursor-pointer"></p-calendar> -->
+    
+                                    <!-- <p-calendar name="fechavence" [appendTo]="sidebar" dataType="string" dateFormat="dd/mm/yy" [showTime]="false" [showIcon]="true" [required]="true" inputId="fechavence"
+                                inputStyleClass="w-full pl-7 cursor-pointer" styleClass="w-full" formControlName="fechavence"
+                                [maxDate]="maxDateValue" (onSelect)="setFechaMin($event)"></p-calendar> -->
+    
+                                    <input pInputText type="text" [(ngModel)]="data.mescierre" required
+                                    (blur)="editarRegistro(data)" (keydown.enter)="editarRegistro(data)"/>
+                                </ng-template>
+                                <ng-template pTemplate="output">
+                                    {{ data.mescierre  }}
+                                </ng-template>
+                            </p-cellEditor>
+                        </td>
+                        <td [pEditableColumn]="data.porcentaje" pEditableColumnField="porcentaje">
+                            <p-cellEditor>
+                                <ng-template pTemplate="input">
+                                    <input pInputText type="number" [(ngModel)]="data.porcentaje" required (blur)="editarRegistro(data)" (keydown.enter)="editarRegistro(data)"/>
+                                </ng-template>
+                                <ng-template pTemplate="output">
+                                    {{ data.porcentaje  }}
+                                </ng-template>
+                            </p-cellEditor>
+                        </td>
+                        <td>
+                            <div [ngStyle]="{'width':'40px'}">
+                                {{data.proyectoacerrar| number: '0.2'}}
                             </div>
                         </td>
 
@@ -193,6 +234,15 @@
                     <th class="surface-200" >
                         Q
                     </th>
+                    <th class="surface-200" >
+                        MES CIERRE
+                    </th>
+                    <th class="surface-200" [ngStyle]="{'width':'80px'}">
+                        %
+                    </th>
+                    <th class="surface-200" >
+                        PY A CERRAR
+                    </th>
                     <th class="surface-200">
                         <div class="flex justify-content-between align-items-center">
                             ACCIONES
@@ -244,8 +294,40 @@
                         </div>
                     </td>
                     <td>
-                        <div [ngStyle]="{'width':'40px'}">0
-                            <!-- {{data.monto }} -->
+                        <div [ngStyle]="{'width':'40px'}">
+                            {{data.Q }}
+                        </div>
+                    </td>
+                    <td [pEditableColumn]="data.mescierre" pEditableColumnField="mescierre" [ngStyle]="{'width':'80px'}">
+                        <p-cellEditor>
+                            <ng-template pTemplate="input">
+                                <!-- <p-calendar [(ngModel)]="data.mescierre" view="month" dateFormat="mm/yy" [showIcon]="true" inputStyleClass="cursor-pointer"></p-calendar> -->
+
+                                <!-- <p-calendar name="fechavence" [appendTo]="sidebar" dataType="string" dateFormat="dd/mm/yy" [showTime]="false" [showIcon]="true" [required]="true" inputId="fechavence"
+                            inputStyleClass="w-full pl-7 cursor-pointer" styleClass="w-full" formControlName="fechavence"
+                            [maxDate]="maxDateValue" (onSelect)="setFechaMin($event)"></p-calendar> -->
+
+                                <input pInputText type="text" [(ngModel)]="data.mescierre" required
+                                (blur)="editarRegistro(data)" (keydown.enter)="editarRegistro(data)"/>
+                            </ng-template>
+                            <ng-template pTemplate="output">
+                                {{ data.mescierre  }}
+                            </ng-template>
+                        </p-cellEditor>
+                    </td>
+                    <td [pEditableColumn]="data.porcentaje" pEditableColumnField="porcentaje" [ngStyle]="{'width':'80px'}">
+                        <p-cellEditor>
+                            <ng-template pTemplate="input">
+                                <input [ngStyle]="{'width':'80px'}" pInputText type="number" [(ngModel)]="data.porcentaje" required (blur)="editarRegistro(data)" (keydown.enter)="editarRegistro(data)"/>
+                            </ng-template>
+                            <ng-template pTemplate="output">
+                                {{ data.porcentaje  }}
+                            </ng-template>
+                        </p-cellEditor>
+                    </td>
+                    <td>
+                        <div [ngStyle]="{'width':'40px'}">
+                            {{data.proyectoacerrar | number: '0.2'}}
                         </div>
                     </td>
 

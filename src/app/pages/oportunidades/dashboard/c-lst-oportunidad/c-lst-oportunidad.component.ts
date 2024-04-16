@@ -10,6 +10,7 @@ import { CListadoFileComponent } from '../../listaoportunidades/c-listado-file/c
 import { Menu } from 'primeng/menu';
 import { Subscription } from 'rxjs';
 import { constantesLocalStorage, mensajesQuestion } from '@constantes';
+import { DashboardService } from '../dashboard.service';
 
 @Component({
   selector: 'app-c-lst-oportunidad',
@@ -41,6 +42,7 @@ constructor(
     public dialogService: DialogService,
     private listaKanbanService: ListaKanbanService,
     private messageService: MessageService,
+    private dashboardService: DashboardService
 ) { }
 
 setSpinner(valor: boolean) {
@@ -48,15 +50,15 @@ setSpinner(valor: boolean) {
     }
 
 ngOnChanges(changes: SimpleChanges): void {
-    if (changes['IA_data']) {
-        //console.log('this.IA_data...', this.IA_data);
+    if (changes['IA_data lista']) {
+        console.log('this.IA_data...', this.IA_data);
         this.cargarOportunidades(this.IA_data);
     }
   }
 
 ngOnInit(): void {
     this.getListakanban();
-    //this.cargarOportunidades(this.IA_data);
+    this.cargarOportunidades(this.IA_data);
  }
 
 ngOnDestroy() {
@@ -166,6 +168,7 @@ cargarOportunidades(datos:any){
         .subscribe({
             next: (rpta:any) => {
                 this.cardList = rpta;
+                console.log('cardList', rpta);
                 this.setSpinner(false);
             },
             error:(err)=>{
@@ -188,7 +191,7 @@ getListakanban(){
     const $getListakanban = this.listaKanbanService.ListaKanban()
         .subscribe({
             next: (rpta:any) => {
-                //console.log("rpta getListakanban : ", rpta);
+                console.log("rpta getListakanban : ", rpta);
                 this.events = rpta;
             },
             error:(err)=>{
@@ -209,5 +212,31 @@ getListakanban(){
 showDialog() {
     this.dialogVisible = true;
 }
+
+editarRegistro(data: any) {
+    this.setSpinner(true);
+    this.mensajeSpinner = "Actualizando...";
+
+    console.log('editarRegistro...', data);
+
+    let object ={
+        idoportunidad: data.id,
+        mescierre : data.mescierre,
+        porcentaje : data.porcentaje,
+    }
+    this.dashboardService.prcDashboard(object)
+    .subscribe({
+      next: (rpta: any) => {
+        this.setSpinner(false);
+        console.log('rpta...', rpta);
+        this.cargarOportunidades(this.IA_data);
+      },
+      error: (err) => {
+        this.setSpinner(false);
+        this.serviceSharedApp.messageToast();
+      },
+      complete: () => { }
+    });
+  }
 
 }

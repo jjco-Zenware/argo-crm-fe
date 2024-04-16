@@ -36,6 +36,7 @@ export class CDashboardComponent implements OnInit {
     Proveedor: any;
     event: any;
     dataCT: any;
+    //dataCTlst:any;
     idperfil: number = 0;
     verDashboard: boolean = true;
     visQuote: boolean = false;

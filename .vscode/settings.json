@@ -1,0 +1,14 @@
+{
+    "editor.linkedEditing": true,
+    "breadcrumbs.enabled": false,
+    "materialTheme.accent": "Cyan",
+    "editor.defaultFoldingRangeProvider": null,
+    "material-icon-theme.activeIconPack": "angular_ngrx",
+    "material-icon-theme.folders.theme": "specific",
+    "material-icon-theme.opacity": 0,
+    "workbench.colorTheme": "Default Dark Modern",
+    "workbench.preferredHighContrastLightColorTheme": "Visual Studio Dark",
+    "window.autoDetectColorScheme": true,
+    "workbench.iconTheme": "eq-material-theme-icons",
+    "workbench.preferredLightColorTheme": "Default Dark Modern"
+}
