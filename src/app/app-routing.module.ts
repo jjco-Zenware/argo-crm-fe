@@ -4,8 +4,8 @@ import { BrowserUtils } from '@azure/msal-browser';
 
 const routerOptions: ExtraOptions = {
     anchorScrolling: 'enabled',
-    useHash: true,
-    initialNavigation: !BrowserUtils.isInIframe() && !BrowserUtils.isInPopup() ? 'enabledNonBlocking' : 'disabled' // Set to enabledBlocking to use Angular Universal
+    //useHash: true,
+    //initialNavigation: !BrowserUtils.isInIframe() && !BrowserUtils.isInPopup() ? 'enabledNonBlocking' : 'disabled' // Set to enabledBlocking to use Angular Universal
 };
 
 const routes: Routes = [
