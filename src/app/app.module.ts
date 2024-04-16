@@ -8,7 +8,7 @@ import { IPublicClientApplication, PublicClientApplication, InteractionType, Bro
 import { MsalInterceptor, MsalBroadcastService, MsalInterceptorConfiguration, MsalModule, MsalService, MSAL_GUARD_CONFIG, MSAL_INSTANCE, MSAL_INTERCEPTOR_CONFIG, MsalGuardConfiguration, MsalRedirectComponent } from '@azure/msal-angular';
 import { environment } from 'src/environments/environment';
 import { HTTP_INTERCEPTORS, HttpClientModule } from '@angular/common/http';
-import { CommonModule, HashLocationStrategy, LocationStrategy } from '@angular/common';
+import { CommonModule, LocationStrategy, PathLocationStrategy } from '@angular/common';
 
 export function loggerCallback(logLevel: LogLevel, message: string) {
   //console.log(message);
@@ -91,7 +91,7 @@ export function MSALGuardConfigFactory(): MsalGuardConfiguration {
     MsalService,
     //MsalGuard,
     MsalBroadcastService,
-    { provide: LocationStrategy, useClass: HashLocationStrategy }
+    { provide: LocationStrategy, useClass: PathLocationStrategy }
   ],
   bootstrap: [AppComponent, MsalRedirectComponent]
 })
