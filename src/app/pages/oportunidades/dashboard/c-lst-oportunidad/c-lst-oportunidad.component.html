@@ -153,7 +153,8 @@
                         <td [pEditableColumn]="data.porcentaje" pEditableColumnField="porcentaje">
                             <p-cellEditor>
                                 <ng-template pTemplate="input">
-                                    <input pInputText type="number" [(ngModel)]="data.porcentaje" required (blur)="editarRegistro(data)" (keydown.enter)="editarRegistro(data)"/>
+
+                                    <input pInputText type="number" [ngStyle]="{'width':'60px'}" [(ngModel)]="data.porcentaje" [max]="100" (blur)="editarRegistro(data)" (keydown.enter)="editarRegistro(data)"/>
                                 </ng-template>
                                 <ng-template pTemplate="output">
                                     {{ data.porcentaje  }}
@@ -301,24 +302,31 @@
                     <td [pEditableColumn]="data.mescierre" pEditableColumnField="mescierre" [ngStyle]="{'width':'80px'}">
                         <p-cellEditor>
                             <ng-template pTemplate="input">
-                                <!-- <p-calendar [(ngModel)]="data.mescierre" view="month" dateFormat="mm/yy" [showIcon]="true" inputStyleClass="cursor-pointer"></p-calendar> -->
+                                
+                                <!-- <p-calendar [(ngModel)]="data.mescierre" appendTo="body" view="month" dateFormat="mm/yy" dataType="string"
+                                [showIcon]="true" inputStyleClass="w-full cursor-pointer" [readonlyInput]="true" styleClass="w-full"
+                                (onSelect)="editarRegistro(data)" [showTime]="false"></p-calendar> -->
 
-                                <!-- <p-calendar name="fechavence" [appendTo]="sidebar" dataType="string" dateFormat="dd/mm/yy" [showTime]="false" [showIcon]="true" [required]="true" inputId="fechavence"
+                                <!-- <p-calendar name="fechavence" [appendTo]="sidebar" dataType="string" dateFormat="dd/mm/yy" [showTime]="false" 
+                                [showIcon]="true" [required]="true" inputId="fechavence"
                             inputStyleClass="w-full pl-7 cursor-pointer" styleClass="w-full" formControlName="fechavence"
                             [maxDate]="maxDateValue" (onSelect)="setFechaMin($event)"></p-calendar> -->
 
-                                <input pInputText type="text" [(ngModel)]="data.mescierre" required
+                                <input pInputText type="text"  [(ngModel)]="data.mescierre" required
                                 (blur)="editarRegistro(data)" (keydown.enter)="editarRegistro(data)"/>
                             </ng-template>
                             <ng-template pTemplate="output">
-                                {{ data.mescierre  }}
+                                {{ data.mescierre }}
                             </ng-template>
                         </p-cellEditor>
                     </td>
                     <td [pEditableColumn]="data.porcentaje" pEditableColumnField="porcentaje" [ngStyle]="{'width':'80px'}">
                         <p-cellEditor>
                             <ng-template pTemplate="input">
-                                <input [ngStyle]="{'width':'80px'}" pInputText type="number" [(ngModel)]="data.porcentaje" required (blur)="editarRegistro(data)" (keydown.enter)="editarRegistro(data)"/>
+                                <input pInputText type="number" [ngStyle]="{'width':'60px'}"[(ngModel)]="data.porcentaje" (blur)="editarRegistro(data)" (keydown.enter)="editarRegistro(data)"/>
+                                <!-- <p-inputNumber [ngStyle]="{'width':'50px'}" [(ngModel)]="data.porcentaje" inputId="minmax"  [min]="0" [max]="100" 
+                                    (blur)="editarRegistro(data)" (keydown.enter)="editarRegistro(data)"> </p-inputNumber> -->
+
                             </ng-template>
                             <ng-template pTemplate="output">
                                 {{ data.porcentaje  }}
