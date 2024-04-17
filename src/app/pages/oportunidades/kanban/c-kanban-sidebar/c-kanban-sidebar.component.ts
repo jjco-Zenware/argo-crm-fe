@@ -70,6 +70,7 @@ export class CKanbanSidebarComponent implements OnDestroy {
     //_idcliente: number = 0;
     lstProveedores: Cliente[] = [];
     lstMarcas: Marca[] = [];
+    lstTipoRol:any;
 
     @ViewChild('inputTitle') inputTitle!: ElementRef;
     @ViewChild('inputTaskListTitle') inputTaskListTitle!: ElementRef;
@@ -184,6 +185,7 @@ export class CKanbanSidebarComponent implements OnDestroy {
         this.listaUsuarios();
         this.listaMonedas();
         this.listarMarcas();
+        this.listarItemsTabla();
 
         this.createFormContacto();
         this.createFormCliente();
@@ -197,6 +199,7 @@ export class CKanbanSidebarComponent implements OnDestroy {
         email: ['', [Validators.required, Validators.email]],
         telefono: ['', [Validators.required]],
         cargo: ['', [Validators.required]],
+        tiporol: ['', [Validators.required]],
         });
     }
 
@@ -253,6 +256,8 @@ export class CKanbanSidebarComponent implements OnDestroy {
         //Verdadero si todos los campos están llenos
         if(this.submitted)
         {
+            const _nomtiporol =this.lstTipoRol.filter((x: { iditem: any; })=>x.iditem === this.registerFormContacto.value.tiporol)[0].valoritem;
+            
             console.log('Id Contacto',this.IdContacto);
             if (this.IdContacto !== 0) {
                 for (let i = 0; i < this.listaContacInicial.length; i++) {
@@ -263,6 +268,9 @@ export class CKanbanSidebarComponent implements OnDestroy {
                     }
                 }
             }
+
+            
+
             //console.log('lista despues de eliminar', this.listaContacInicial);
             this.formValue?.contactos?.unshift(this.contacto ={
                 idcontacto: this.IdContacto,
@@ -271,6 +279,8 @@ export class CKanbanSidebarComponent implements OnDestroy {
                 email : this.registerFormContacto.value.email,
                 telefono: this.registerFormContacto.value.telefono,
                 cargo:this.registerFormContacto.value.cargo,
+                tiporol:this.registerFormContacto.value.tiporol,
+                nomtiporol: _nomtiporol,
                 image: "ivanmagalhaes.png",
             });
             this.contactos.emit(this.formValue.contactos);
@@ -630,6 +640,7 @@ export class CKanbanSidebarComponent implements OnDestroy {
             this.registerFormContacto.get('email').setValue(contac.email);
             this.registerFormContacto.get('telefono').setValue(contac.telefono);
             this.registerFormContacto.get('cargo').setValue(contac.cargo);
+            this.registerFormContacto.get('tiporol').setValue(contac.tiporol);
 
         }
         this.contactoVisible=true;
@@ -763,7 +774,10 @@ export class CKanbanSidebarComponent implements OnDestroy {
            if (!_error) {
 
             console.log('utilitariosService', this.utilitariosService.obtenerFechaFormateado(this.formValue.dueDate));
-            let fecha = this.utilitariosService.obtenerFechaFormateado(this.formValue.dueDate);
+            //let fecha = this.utilitariosService.obtenerFechaFormateado(this.formValue.dueDate);
+            let fecha = this.formValue.dueDate;
+
+            console.log('fecha', fecha);
 
             console.log('this.formValue.dueDate', this.formValue.dueDate);
             let mes = fecha.substring(3,5);
@@ -1257,6 +1271,22 @@ export class CKanbanSidebarComponent implements OnDestroy {
             }
         });
     }
+
+    listarItemsTabla() {
+        this.serviceOportunidad.obtenerItemsTabla(103).subscribe({
+            next: (rpta: any) => {
+                console.log('listarItemsTabla', rpta);
+            this.lstTipoRol = rpta;
+            },
+            error: (err) => {
+            console.info('error : ', err);
+            this.serviceSharedApp.messageToast()
+            },
+            complete: () => {
+            },
+        });
+
+        }
 
     // filterClientes(event: any) {
     //     let filtered: Cliente[] = [];

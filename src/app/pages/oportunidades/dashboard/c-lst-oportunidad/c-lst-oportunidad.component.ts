@@ -51,15 +51,15 @@ setSpinner(valor: boolean) {
 
 ngOnChanges(changes: SimpleChanges): void {
     if (changes['IA_data']) {
-        console.log('this.IA_data...', this.IA_data);
+        //console.log('this.IA_data...', this.IA_data);
         this.cargarOportunidades(this.IA_data);
     }
   }
 
 ngOnInit(): void {
-    console.log('this.IA_data...', this.IA_data);
+    //console.log('this.IA_data...', this.IA_data);
     this.getListakanban();
-    this.cargarOportunidades(this.IA_data);
+    //this.cargarOportunidades(this.IA_data);
  }
 
 ngOnDestroy() {

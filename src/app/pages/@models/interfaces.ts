@@ -213,6 +213,8 @@ export interface Contacto {
     telefono?: string;
     image?: string;
     idcotiza?: number;
+    tiporol?: number;
+    nomtiporol?: string;
 }
 
 export interface Cliente {

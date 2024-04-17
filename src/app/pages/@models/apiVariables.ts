@@ -79,5 +79,8 @@ export const constantesApiWeb = {
     kanbanListaUsuarioxPerfil: controllerCRM + '/listarusuariosperfil/',
 
     prcdashboard: controllerCRM + '/prcdashboard',
+    prcdashboard2: controllerCRM + '/prcdashboard2',
+    
+    lstItemsTabla: controllerMain + '/listaritems/',
 
 }

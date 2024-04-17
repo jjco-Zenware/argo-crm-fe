@@ -69,4 +69,9 @@ export class DashboardService {
         const url = `${constantesApiWeb.prcdashboard}`;
         return  this.http.post<any>(url, objeto)
     }
+
+    prcDashboard2(objeto:any) {
+        const url = `${constantesApiWeb.prcdashboard2}`;
+        return  this.http.post<any>(url, objeto)
+    }
 }

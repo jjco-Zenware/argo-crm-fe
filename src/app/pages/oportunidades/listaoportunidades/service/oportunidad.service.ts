@@ -194,4 +194,9 @@ export class OportunidadService {
         const url = `${constantesApiWeb.obtenerDataDasboard}`;
         return  this.http.post<any>(url, objeto)
     }
+
+    obtenerItemsTabla(id:number) {
+        const url = `${constantesApiWeb.lstItemsTabla}${id}`;
+        return this.http.get<any>(url);
+    }
 }

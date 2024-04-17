@@ -262,7 +262,7 @@
                                             <div >
                                                 <span class="text-900 font-semibold">{{contac.nombrecontacto}}</span>
                                                 <br>
-                                                <span>{{contac.cargo}}</span>
+                                                <span>{{contac.cargo}}</span>                                                
                                             </div>
                                         </div>
                                         <br>
@@ -274,6 +274,11 @@
                                         <div class="flex align-items-center text-900">
                                             <i class="pi pi-envelope font-semibold" style="left: 1.5rem; margin-left: 15px;"></i>
                                             <span style="margin-left: 10px;">{{contac.email}}</span>
+                                        </div>
+                                        <br>
+                                        <div class="flex align-items-center text-900">
+                                            <i class="pi pi-power-off font-semibold" style="left: 1.5rem; margin-left: 15px;"></i>
+                                            <span style="margin-left: 10px;">{{contac.nomtiporol}}</span>
                                         </div>
                                         <br><br>
                                         <div class="flex justify-content-end">
@@ -318,7 +323,7 @@
             </div>
             <div class="flex w-full justify-content-end border-top-0 surface-border p-5 gap-2 mt-2 align-content-end" >
                 <!-- <button pButton pRipple *ngIf="formValue.id !== '1' && formValue.idlista !== 1" pTooltip="Solicitar Orden de Compra" tooltipPosition="left" type="button" icon="pi pi-dollar" class="p-button-success  w-3rem h-3rem" (click)="solicitarOC(formValue)"></button> -->
-                <button pButton pRipple *ngIf="formValue.id !== '1' && formValue.idlista !== 1" icon="pi pi-percentage" pTooltip="Ir a Business Case"
+                <button pButton pRipple *ngIf="formValue.id !== '1' && formValue.idlista !== 1" icon="pi pi-chart-line" pTooltip="Ir a Business Case"
                 class="p-button-outlined p-button-secondary surface-border text-900 w-3rem h-3rem" (click)="businessCase(formValue)"></button>
 
                 <button pButton pRipple *ngIf="formValue.id !== '1' && formValue.idlista !== 1" pTooltip="Ir a Quote" type="button" icon="pi pi-money-bill"
@@ -360,6 +365,12 @@
                             <label htmlFor="age1" class="font-semibold">Cargo</label>
                             <input pInputText id="age1" type="text" formControlName="cargo" id="cargo"/>
                             <p class="text-red-600" *ngIf="submitted && formContacto.cargo.errors">* Debe ingresar Cargo</p>
+                        </div>
+                        <div class="mb-3 field">
+                            <label class="font-semibold">Rol</label>
+                            <p-dropdown appendto="body" [options]="lstTipoRol" optionLabel="valoritem" optionValue="iditem" formControlName="tiporol" placeholder="Seleccionar Rol"></p-dropdown>
+                            <!-- <input pInputText id="age1" type="text" formControlName="cargo" id="cargo"/> -->
+                            <p class="text-red-600" *ngIf="submitted && formContacto.tiporol.errors">* Debe Seleccionar el Rol</p>
                         </div>
                     </div>
                     <div class="flex justify-content-end">

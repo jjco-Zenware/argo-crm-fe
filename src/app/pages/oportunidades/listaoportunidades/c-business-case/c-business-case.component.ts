@@ -6,6 +6,7 @@ import { Subscription } from 'rxjs';
 import { SharedAppService } from '@sharedAppService';
 import { DialogService } from 'primeng/dynamicdialog';
 import { CDatoCotizacionViewComponent } from '../c-dato-cotizacion-view/c-dato-cotizacion-view.component';
+import { DashboardService } from '../../dashboard/dashboard.service';
 
 @Component({
   selector: 'app-c-business-case',
@@ -34,6 +35,10 @@ export class CBusinessCaseComponent implements OnInit, OnChanges, OnDestroy {
     titleTabla:string='';
     totalSecciones:number=0;
     titleBusinessCase: string = "";
+    _tipocambio!: number;
+    visTipoCam: boolean = true;
+    visMonto: boolean = true;
+    _montoopor!: number;
 
     blockedDocument: boolean = false;
     mensajeSpinner: string = "Cargando...";
@@ -67,6 +72,7 @@ export class CBusinessCaseComponent implements OnInit, OnChanges, OnDestroy {
     private serviceOportunidad: OportunidadService,
     private serviceSharedApp: SharedAppService,
     public dialogService: DialogService,
+    private dashboardService: DashboardService
   ) { }
 
   setSpinner(valor: boolean) {
@@ -499,4 +505,79 @@ export class CBusinessCaseComponent implements OnInit, OnChanges, OnDestroy {
             break;
         }
     }
+
+    prcTC(dato: any, tc:any){
+      switch (dato) {
+        case 1:
+          this.visTipoCam = false;
+          this._tipocambio = this.headTipoCambio;
+        break;
+        case 2:
+          console.log('_tipocambio', tc);
+          this.visTipoCam = true;
+
+          this.setSpinner(true);
+          this.mensajeSpinner = "Actualizando...";
+
+          let object ={
+              idoportunidad: this.IS_codigo,
+              tc: tc,
+              mtooportunidad: this.headImporte
+          }
+          this.dashboardService.prcDashboard2(object)
+          .subscribe({
+            next: (rpta: any) => {
+              this.setSpinner(false);
+              this.headTipoCambio = tc;
+              console.log('rpta...', rpta);
+              this.listarCasoNegocio();
+            },
+            error: (err) => {
+              this.setSpinner(false);
+              this.serviceSharedApp.messageToast();
+            },
+            complete: () => { }
+          });
+        break;
+    
+      }
+    }
+
+    prcMonto(dato: any, monto:any){
+      switch (dato) {
+        case 1:
+          this.visMonto = false;
+          this._montoopor = this.headImporte;
+        break;
+        case 2:
+          console.log('monto', monto);
+          this.visMonto = true;
+
+          this.setSpinner(true);
+          this.mensajeSpinner = "Actualizando...";
+
+          let object ={
+              idoportunidad: this.IS_codigo,
+              mtooportunidad: monto,
+              tc: this.headTipoCambio
+          }
+          this.dashboardService.prcDashboard2(object)
+          .subscribe({
+            next: (rpta: any) => {
+              this.setSpinner(false);
+              this.headImporte = monto;
+              this.listarCasoNegocio();
+              console.log('rpta...', rpta);
+            },
+            error: (err) => {
+              this.setSpinner(false);
+              this.serviceSharedApp.messageToast();
+            },
+            complete: () => { }
+          });
+        break;
+    
+      }
+    }
+    
 }

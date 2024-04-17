@@ -30,12 +30,26 @@
                             <span class="font-semibold text-900 text-lg ml-3">Autor : </span>
                             <label for="start" class="font-semibold text-600 ml-3 text-sm"> {{ headNomCreador | uppercase }} </label>
                         </div>
+                        <div class="py-0">
+                            <i class="pi pi-user text-primary text-1xl"></i>
+                            <span class="font-semibold text-900 text-lg ml-3">PreVenta : </span>
+                            <label for="start" class="font-semibold text-600 ml-3 text-sm"  > {{ headNomPreventa | uppercase }} </label>                            
+                        </div>
                     </div>
                     <div class="col-12 sm:col-12 lg:col-4 flex-wrap">
                         <div class="py-0">
-                            <i class="pi pi-user text-primary text-1xl"></i>
+                            <i class="pi pi-dollar text-green-600 text-1xl"></i>
                             <span class="font-semibold text-900 text-lg ml-3">Tipo de Cambio :</span>
-                            <label for="start" class="font-semibold text-600 ml-3"> {{this.headTipoCambio | number: '0.2'}} </label>
+                            <ng-container *ngIf="visTipoCam; else visSecciones">
+                                <label class="font-semibold text-primary ml-3 cursor-pointer" (click)="prcTC(1,0)" pTooltip="Click para Editar TC" tooltipPosition="right"> {{this.headTipoCambio | number: '0.2'}} </label>
+                            </ng-container>
+                            <ng-template #visSecciones>                                
+                                <span class="p-input-icon-right"> 
+                                    <i class="pi pi-save text-primary text-1xl cursor-pointer" (click)="prcTC(2,_tipocambio)" pTooltip="Grabar TC"></i>
+                                    <p-inputNumber [(ngModel)]="_tipocambio" locale="es-PE" mode="decimal" [minFractionDigits]="4" id="_tipocambio"
+                                    class="h-2rem w-full" (keydown.enter)="prcTC(2,_tipocambio)" [min]="0" [max]="9"></p-inputNumber>
+                                </span>
+                            </ng-template>
                         </div>
                         <div class="py-0">
                             <i class="pi pi-money-bill text-green-600 text-1xl"></i>
@@ -45,17 +59,26 @@
                             </label>
                         </div>
                         <div class="py-0">
-                            <i class="pi pi-user text-primary text-1xl"></i>
-                            <span class="font-semibold text-900 text-lg ml-3">PreVenta : </span>
-                            <label for="start" class="font-semibold text-600 ml-3 text-sm"> {{ headNomPreventa | uppercase }} </label>
+                            <i class="pi pi-money-bill text-green-600 text-1xl"></i>
+                            <span class="font-semibold text-900 text-lg ml-3">Monto Oportunidad :</span>
+                            <ng-container *ngIf="visMonto; else visMontoEdit">
+                                <label class="font-semibold text-primary ml-3 cursor-pointer" (click)="prcMonto(1,0)" pTooltip="Click para Editar Monto" tooltipPosition="right"> {{this.headImporte | number: '0.2'}} </label>
+                            </ng-container>
+                            <ng-template #visMontoEdit>                                
+                                <span class="p-input-icon-right"> 
+                                    <i class="pi pi-save text-primary text-1xl cursor-pointer" (click)="prcMonto(2,_montoopor)" pTooltip="Grabar Monto"></i>
+                                    <p-inputNumber [(ngModel)]="_montoopor" locale="es-PE" mode="decimal" [minFractionDigits]="2" id="_montoopor"
+                                    class="h-2rem w-full" (keydown.enter)="prcMonto(2,_montoopor)" [min]="0" [max]="900000000"></p-inputNumber>
+                                </span>
+                            </ng-template>
                         </div>
                     </div>
                     <div class="col-12 sm:col-12 lg:col-4 flex-wrap">
                         <div class="py-0">
                             <i class="pi pi-money-bill text-green-600 text-1xl"></i>
-                            <span class="font-semibold text-900 text-lg ml-3">Monto Oportunidad :</span>
-                            <label for="start" class="font-semibold text-600 ml-3 text-sm"> {{this.headImporte | number: '0.2'}} </label>
-                        </div>
+                            <span class="font-semibold text-900 text-lg ml-3">Monto Global:</span>
+                            <label for="start" class="font-semibold text-600 ml-3 text-sm"> {{this.headProfit | number: '0.2'}} </label>
+                        </div>                       
                         <div class="py-0">
                             <i class="pi pi-percentage text-green-600 text-1xl"></i>
                             <span class="font-semibold text-900 text-lg ml-3">Margen Global % :</span>
