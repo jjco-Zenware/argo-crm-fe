@@ -75,6 +75,23 @@
                                                                 [ngModelOptions]="{standalone: true}" optionValue="listId" ></p-dropdown>
                                                         </span>
                                                     </div>
+                                                    <div class="flex flex-column p-2 md:col-1 sm:col-4 -mt-1 h-6rem">
+                                                        <div class="flex ml-1">
+                                                            <label class="block font-semibold mb-3 text-blue-600">Año</label>
+                                                        </div>
+                                                        <span class="p-fluid">
+                                                            <p-calendar [(ngModel)]="anio" view="year" dateFormat="yy" inputId="yearpicker"></p-calendar>
+                                                        </span>
+                                                    </div>
+                                                    <div class="flex flex-column p-2 md:col-1 sm:col-4 -mt-1 h-6rem">
+                                                        <div class="flex ml-1">
+                                                            <label class="block font-semibold mb-3 text-blue-600">Q</label>
+                                                        </div>
+                                                        <span class="p-fluid">
+                                                            <p-dropdown [options]="lstQ" [(ngModel)]="idQ" id="idQ" optionLabel="desQ"
+                                                                [ngModelOptions]="{standalone: true}" optionValue="id" ></p-dropdown>
+                                                        </span>
+                                                    </div>
                                                     <div class="flex flex-column justify-content-center md:col-1 mt-4">
                                                         <button pButton type="button" pTooltip="Consultar" class="font-bold p-button-outlined h-3rem text-white-alpha-80" icon="pi pi-search"
                                                         style="background-color: #0288d1" (click)="consultarData()" ></button>

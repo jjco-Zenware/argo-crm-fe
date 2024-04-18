@@ -30,6 +30,7 @@ export class CDashboardComponent implements OnInit {
     idcliente: number = 0;
     events: any;
     idestado: number = 0;
+    idQ: number = 0;
     idpreventa: number = 0;
     idvendedor: number = 0;
     Cliente: any;
@@ -42,6 +43,8 @@ export class CDashboardComponent implements OnInit {
     visQuote: boolean = false;
     visBussines: boolean = false;
     codigoBC:string="";
+    anio!: Date[];
+    lstQ: any[]=[];
 
 
     constructor(private route: ActivatedRoute,
@@ -70,6 +73,14 @@ export class CDashboardComponent implements OnInit {
         this.listaPreventa();
         this.getListakanban();
         this.consultarData();
+
+        this.lstQ = [
+            { id: 0, desQ: 'TODOS' },
+            { id: 1, desQ: 'Q1' },
+            { id: 2, desQ: 'Q2' },
+            { id: 3, desQ: 'Q3' },
+            { id: 4, desQ: 'Q4' }
+        ];
       }
 
       listaVendedor() {

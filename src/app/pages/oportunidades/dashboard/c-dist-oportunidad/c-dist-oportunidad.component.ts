@@ -32,7 +32,7 @@ export class CDistOportunidadComponent implements OnInit, OnDestroy {
   verProducto: boolean = false;
   verSemiFull: boolean = false;
   tipoChart: string = "";
-  //chartOptionscolor: string[] = [];
+  chartOptionscolor: string[] = [];
 
   constructor(
     private serviceDashboard: DashboardService,
@@ -112,15 +112,16 @@ export class CDistOportunidadComponent implements OnInit, OnDestroy {
   }
 
   cargarDataChart(data: any) {
-    console.log('cargarDataChart', data);
+    //console.log('cargarDataChart', data);
     this.totalCloWon=0
     this.totalCloLos=0
     this.chartOptionsLabel = [];
     this.chartOptionsData = [];
+    this.chartOptionscolor = [];
     data.forEach((item: any) => {
-      this.chartOptionsLabel.push(item.name)
-      this.chartOptionsData.push(item.y)
-      //this.chartOptionscolor.push(item.name)
+      this.chartOptionsLabel.push(item.name);
+      this.chartOptionsData.push(item.y);
+      this.chartOptionscolor.push(item.name);
       if ( this.IS_codigo === 0) {
         if (item.name === 'WON') {
             this.totalCloWon = item.y;
@@ -130,9 +131,6 @@ export class CDistOportunidadComponent implements OnInit, OnDestroy {
             this.totalCloLos = item.y;
           }
       }
-      
-
-
     });
     this.doughnutChartInit();
   }
@@ -146,8 +144,8 @@ export class CDistOportunidadComponent implements OnInit, OnDestroy {
     const { lead, pipeline, upside, strong, commit, won, lost } = this.getColors();
     const borderColor = getComputedStyle(document.body).getPropertyValue('--surface-border') || 'rgba(160, 167, 181, .3)';
 
-    // console.log('this.this.chartOptionscolor', this.chartOptionscolor);
-    // this.chartOptionscolor = this.getColors();
+     //this.chartOptionscolor = this.getColors();
+     //console.log('this.this.chartOptionscolor', this.chartOptionscolor);
 
     return {
       labels: this.chartOptionsLabel, //['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
@@ -174,8 +172,8 @@ export class CDistOportunidadComponent implements OnInit, OnDestroy {
           }
         },
       },
-      circumference: 180,
-      rotation: -90,
+      circumference: 360,
+      rotation: -45,
       animation: {
         animateScale: true,
         animateRotate: true
@@ -223,10 +221,11 @@ export class CDistOportunidadComponent implements OnInit, OnDestroy {
 
 getDataFunnel(datos:any) {
     datos.tipo =2;
+    console.log('getDataFunnel', datos);
     const obtenerFunnel = this.serviceDashboard.obtenerFunnel(datos)
     .subscribe({
       next: (rpta: any) => {
-        console.log('getDataFunnel', rpta[0].data[0]);
+        //console.log('getDataFunnel', rpta[0].data[0]);
         this.cargarDataChart(rpta[0].data[0].dataPoints);
       },
       error: (err) => {
@@ -247,7 +246,7 @@ getDataFunnel(datos:any) {
     const obtenerFunnel = this.serviceDashboard.obtenerFunnel1(datos)
     .subscribe({
       next: (rpta: any) => {
-        console.log('getDataFunnel1', rpta[0].data[0]);
+        //console.log('getDataFunnel1', rpta[0].data[0]);
         this.cargarDataChart(rpta[0].data[0].dataPoints);
       },
       error: (err) => {
@@ -268,7 +267,7 @@ getDataFunnel(datos:any) {
     const obtenerFunnel = this.serviceDashboard.obtenerFunnel2(datos)
     .subscribe({
       next: (rpta: any) => {
-        console.log('getDataFunnel2', rpta[0]);
+        //console.log('getDataFunnel2', rpta[0]);
         this.cargarDataChart(rpta[0].data[0].dataPoints);
       },
       error: (err) => {
