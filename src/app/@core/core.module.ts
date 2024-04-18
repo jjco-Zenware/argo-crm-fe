@@ -14,6 +14,8 @@ import { AppRightMenuComponent } from './right-menu/app.rightmenu.component';
 import { AppSidebarComponent } from './sidebar/app.sidebar.component';
 import { AppTopbarComponent } from './topbar/app.topbar.component';
 import { SharedprimeNgModule } from '@primeNgModule';
+import {CloudinaryModule} from '@cloudinary/ng';
+
 
 @NgModule({
     declarations: [
@@ -33,6 +35,7 @@ import { SharedprimeNgModule } from '@primeNgModule';
         RouterModule,
         AppConfigModule,
         SharedprimeNgModule,
+        CloudinaryModule
     ],
     exports: [
         AppBreadcrumbComponent,

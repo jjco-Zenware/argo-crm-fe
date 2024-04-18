@@ -10,5 +10,7 @@ export const environment = {
     apiConfig: {
         scopes: ['user.read'],
         uri: 'https://graph.microsoft.com/v1.0/me'
-    }
+    },
+    CLOUD_NAME: "walla-pe",
+    UPLOAD_PRESET: "zenware",
 };
