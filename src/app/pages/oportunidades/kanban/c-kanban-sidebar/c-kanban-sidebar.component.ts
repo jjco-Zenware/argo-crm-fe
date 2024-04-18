@@ -579,7 +579,7 @@ export class CKanbanSidebarComponent implements OnDestroy {
         const inroorden = this.formValue.taskList.tasks.length + 1;
 
         if (this.taskContent.trim().length > 10) {
-            this.newTask = { idtarea:0, sidtarea:'', text: this.taskContent, completed: false, fechafin: '',fechaini: desdeStr, nroorden:inroorden,  asignados: [ { idasignado: constantesLocalStorage.idusuario, name: constantesLocalStorage.nombreUsuario, image:"asiyajavayant.png", idtarea:0 }] };
+            this.newTask = { idtarea:0, sidtarea:'', text: this.taskContent, completed: false, fechafin: '',fechaini: desdeStr, nroorden:inroorden,  asignados: [ { idasignado: constantesLocalStorage.idusuario, name: constantesLocalStorage.nombreUsuario, image:constantesLocalStorage.imagen, idtarea:0 }] };
             this.formValue.taskList?.tasks.unshift(this.newTask);
             this.taskContent = '';
             this.calculateProgress();
