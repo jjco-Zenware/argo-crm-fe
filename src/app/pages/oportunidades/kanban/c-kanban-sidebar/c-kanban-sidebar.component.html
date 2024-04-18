@@ -19,9 +19,12 @@
                     <span class="p-fluid">
                         <!-- <p-autoComplete [(ngModel)]="formValue.idcliente" [dropdown]="true" [suggestions]="Clientes" (completeMethod)="filterClientes($event)"
                         field="razonsocial" [ngModelOptions]="{standalone: true}" (onSelect)="getContactos($event.idcliente)" ></p-autoComplete> -->
+                        <p-dropdown [options]="Clientes" [(ngModel)]="formValue.idcliente" optionLabel="razonsocial" placeholder="Seleccionar Cliente"
+                                [ngModelOptions]="{standalone: true}" optionValue="idcliente" (onChange)="getContactos($event.value)" ></p-dropdown>
 
-                        <p-dropdown [options]="Clientes" [(ngModel)]="formValue.idcliente" placeholder="Seleccionar Cliente" optionLabel="razonsocial"
-                         [ngModelOptions]="{standalone: true}" optionValue="idcliente" onchange="getContactos($event.value)" [disabled]="disabledCli"></p-dropdown>
+                        <!-- <p-dropdown [options]="Clientes" [(ngModel)]="formValue.idcliente" placeholder="Seleccionar Cliente" optionLabel="razonsocial"
+                         [ngModelOptions]="{standalone: true}" optionValue="idcliente" (onchange)="getContactos($event)" 
+                         ></p-dropdown> -->
                     </span>
                 </div>
 

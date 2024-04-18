@@ -50,7 +50,7 @@ export class AppTopbarComponent implements OnInit, OnDestroy {
         private scriptService: ScriptService,
         private menuService: MenuService,
         private messageService: MessageService
-    ) {
+    ) {0
         this.nomUsuario = constantesLocalStorage.nombreUsuario;
         this.nomImagen = constantesLocalStorage.imagen;
         this.logoUsuario = constantesLocalStorage.imagen; //'assets/demo/images/avatar/' + this.nomImagen
