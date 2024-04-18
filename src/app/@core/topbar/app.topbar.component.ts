@@ -1,17 +1,23 @@
-import { Component, ElementRef, ViewChild } from '@angular/core';
+import { Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { ConfirmationService, MegaMenuItem } from 'primeng/api';
 import { LayoutService } from '../service/app.layout.service';
 import { constantesLocalStorage } from '@constantes';
 import { Router, RouterLinkWithHref } from '@angular/router';
 import { LocalStorageService } from '@localStorage';
 import { MsalService } from '@azure/msal-angular';
+import { CloudConfig, Cloudinary, CloudinaryImage, URLConfig } from '@cloudinary/url-gen'
+import { fill } from '@cloudinary/url-gen/actions/resize';
+import { environment } from 'src/environments/environment';
+import { ScriptService } from './script.service';
+import { MenuService } from '../app.menu.service';
+import { Subscription } from 'rxjs';
 
 @Component({
     selector: 'app-topbar',
     templateUrl: './app.topbar.component.html'
 })
-export class AppTopbarComponent {
-
+export class AppTopbarComponent implements OnInit, OnDestroy {
+    $listSubcription: Subscription[] = [];
     @ViewChild('menuButton') menuButton!: ElementRef;
     @ViewChild('mobileMenuButton') mobileMenuButton!: ElementRef;
     @ViewChild('searchInput') searchInput!: ElementRef;
@@ -20,77 +26,47 @@ export class AppTopbarComponent {
     nomUsuario: string = '';
     nomImagen: string = '';
     visible: boolean = false;
+    img!: CloudinaryImage;
+
+    uploadedImage = '';
+    isDisabled = false;
+    uploadedImages: string[] = [];
+    cloudName = environment.CLOUD_NAME;
+    uploadPreset = environment.UPLOAD_PRESET;
+    logoUsuario: String = ''
+    visUpload: boolean = false;
+    //window: any;
 
     constructor(public layoutService: LayoutService, public el: ElementRef,
         private confirmationService: ConfirmationService,
         private localStorageService: LocalStorageService,
         protected router: Router,
         private authService: MsalService,
+        private scriptService: ScriptService,
+        private menuService: MenuService
     ) {
         this.nomUsuario = constantesLocalStorage.nombreUsuario;
         this.nomImagen = constantesLocalStorage.imagen;
+        this.logoUsuario = 'assets/demo/images/avatar/' + this.nomImagen
+        this.scriptService.load('uw');
     }
 
+    ngOnInit(): void {
+        /*const cloudConfig = new CloudConfig({ cloudName: 'walla-pe' });
+        const urlConfig = new URLConfig({ secure: true });
 
+        // Instantiate and configure a CloudinaryImage object.
+        //this.img = new CloudinaryImage('docs/shoes', cloudConfig, urlConfig);
+        this.img = new CloudinaryImage('zenware/avatar', cloudConfig, urlConfig);
+        this.img.resize(fill().width(250).height(250));*/
+        //
+    }
 
-    model: MegaMenuItem[] = [
-        {
-            label: 'UI KIT',
-            items: [
-                [
-                    {
-                        label: 'UI KIT 1',
-                        items: [
-                            { label: 'Form Layout', icon: 'pi pi-fw pi-id-card', routerLink: ['/uikit/formlayout'] },
-                            { label: 'Input', icon: 'pi pi-fw pi-check-square', routerLink: ['/uikit/input'] },
-                            { label: 'Float Label', icon: 'pi pi-fw pi-bookmark', routerLink: ['/uikit/floatlabel'] },
-                            { label: 'Button', icon: 'pi pi-fw pi-mobile', routerLink: ['/uikit/button'] },
-                            { label: 'File', icon: 'pi pi-fw pi-file', routerLink: ['/uikit/file'] }
-                        ]
-                    }
-                ],
-                [
-                    {
-                        label: 'UI KIT 2',
-                        items: [
-                            { label: 'Table', icon: 'pi pi-fw pi-table', routerLink: ['/uikit/table'] },
-                            { label: 'List', icon: 'pi pi-fw pi-list', routerLink: ['/uikit/list'] },
-                            { label: 'Tree', icon: 'pi pi-fw pi-share-alt', routerLink: ['/uikit/tree'] },
-                            { label: 'Panel', icon: 'pi pi-fw pi-tablet', routerLink: ['/uikit/panel'] },
-                            { label: 'Chart', icon: 'pi pi-fw pi-chart-bar', routerLink: ['/uikit/charts'] }
-                        ]
-                    }
-                ],
-                [
-                    {
-                        label: 'UI KIT 3',
-                        items: [
-                            { label: 'Overlay', icon: 'pi pi-fw pi-clone', routerLink: ['/uikit/overlay'] },
-                            { label: 'Media', icon: 'pi pi-fw pi-image', routerLink: ['/uikit/media'] },
-                            { label: 'Menu', icon: 'pi pi-fw pi-bars', routerLink: ['/uikit/menu'] },
-                            { label: 'Message', icon: 'pi pi-fw pi-comment', routerLink: ['/uikit/message'] },
-                            { label: 'Misc', icon: 'pi pi-fw pi-circle-off', routerLink: ['/uikit/misc'] }
-                        ]
-                    }
-                ]
-            ]
-        },
-        {
-            label: 'UTILITIES',
-            items: [
-                [
-                    {
-                        label: 'UTILITIES 1',
-                        items: [
-                            { label: 'Icons', icon: 'pi pi-fw pi-prime', routerLink: ['utilities/icons'] },
-                            { label: 'PrimeFlex', icon: 'pi pi-fw pi-desktop', url: 'https://www.primefaces.org/primeflex/', target: '_blank' }
-                        ]
-                    }
-                ],
-
-            ]
+    ngOnDestroy() {
+        if (this.$listSubcription != undefined) {
+          this.$listSubcription.forEach((sub) => sub.unsubscribe());
         }
-    ];
+    }
 
     get mobileTopbarActive(): boolean {
         return this.layoutService.state.topbarMenuActive;
@@ -129,5 +105,68 @@ export class AppTopbarComponent {
 
         this.visible = true
 
+    }
+
+    uploadWidget = (): void => {
+        this.visUpload = true;
+        this.isDisabled = true;
+        console.log("processResults cloudName : ", this.cloudName);
+        console.log("processResults uploadPreset : ", this.uploadPreset);
+
+        window.cloudinary.openUploadWidget(
+            {
+                cloudName: this.cloudName,
+                uploadPreset: this.uploadPreset,
+                sources: ['local', 'url'],
+                tags: ['zenware-avatar'],
+                clientAllowedFormats: ['image'],
+                resourceType: 'image',
+                multiple: false,
+            },
+            this.processResults
+        );
+    };
+
+    processResults = (error: any, result: any): void => {
+        console.log("processResults error : ", error);
+        console.log("processResults result : ", result);
+
+        if (result.event === 'close') {
+            this.isDisabled = false;
+        }
+        if (result && result.event === 'success') {
+            const secureUrl = result.info.secure_url;
+            console.log("secureUrl : ", secureUrl);
+            const previewUrl = secureUrl.replace('/upload/', '/upload/w_400/');
+            this.uploadedImages.push(previewUrl);
+            this.isDisabled = false;
+            this.logoUsuario = secureUrl;
+            console.log("logoUsuario : ", this.logoUsuario);
+            this.guardarFoto()
+        }
+        if (error) {
+            this.isDisabled = false;
+        }
+        this.visUpload = false;
+    };
+
+    guardarFoto(){
+        const objeto = {
+            idUsuario: constantesLocalStorage.idusuario,
+            urlFoto: this.logoUsuario
+        }
+        const guardarFotoCloudinary = this.menuService.guardarFotoCloudinary(objeto)
+            .subscribe({
+                next: (rpta:any) => {
+                    console.log("guardarFotoCloudinary : ", rpta);
+                    
+                },
+                error:(err)=>{
+                    console.error('error : ',err)
+                    
+                },
+                complete:() => { }
+            });
+        this.$listSubcription.push(guardarFotoCloudinary)
     }
 }

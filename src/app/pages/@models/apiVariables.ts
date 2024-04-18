@@ -83,4 +83,6 @@ export const constantesApiWeb = {
     
     lstItemsTabla: controllerMain + '/listaritems/',
 
+    fotocloudinary: controllerSeguridad + '/fotocloudinary/',
+
 }
