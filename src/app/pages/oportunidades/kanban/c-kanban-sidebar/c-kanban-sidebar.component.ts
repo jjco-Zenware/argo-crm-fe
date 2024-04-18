@@ -774,8 +774,8 @@ export class CKanbanSidebarComponent implements OnDestroy {
            if (!_error) {
 
             console.log('utilitariosService', this.utilitariosService.obtenerFechaFormateado(this.formValue.dueDate));
-            //let fecha = this.utilitariosService.obtenerFechaFormateado(this.formValue.dueDate);
-            let fecha = this.formValue.dueDate;
+            let fecha = this.utilitariosService.obtenerFechaFormateado(this.formValue.dueDate);
+            //let fecha = this.formValue.dueDate;
 
             console.log('fecha', fecha);
 

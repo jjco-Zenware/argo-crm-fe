@@ -177,7 +177,7 @@
                             <div class="flex gap-3 justify-content-between">
                                 <div ></div>
                                 <p-avatarGroup>
-                                    <p-avatar *ngFor="let assignee of formValue.taskList.tasks[i].asignados | slice:0:3" image="assets/demo/images/avatar/{{assignee.image}}" shape="circle" styleClass="border-2 surface-border"></p-avatar>
+                                    <p-avatar *ngFor="let assignee of formValue.taskList.tasks[i].asignados | slice:0:3" image="{{assignee.image}}" shape="circle" styleClass="border-2 surface-border"></p-avatar>
                                     <p-avatar *ngIf="formValue.taskList.tasks[i].asignados && formValue.taskList.tasks[i].asignados.length > 3" label="+ {{formValue.taskList.tasks[i].asignados.length - 1}}" shape="circle" styleClass="border-2 surface-border mb-1 surface-ground"></p-avatar>
                                 </p-avatarGroup>
                                 <div class="justify-content-end flex gap-5">
@@ -212,11 +212,11 @@
                     <p-autoComplete [appendTo]="sidebar" name="assignees" [(ngModel)]="formValue.assignees" [suggestions]="filteredAssignees" (completeMethod)="filterAssignees($event)" field="name" [multiple]="true" [showEmptyMessage]="true" emptyMessage="No se han encontrado resultados" placeholder="Elegir Asignados" [inputStyle]="{'height': '2.5rem'}">
                         <ng-template let-assignee pTemplate="selectedItem">
                             <div class="flex align-items-center gap-3 border-round">
-                                <img src="assets/demo/images/avatar/{{assignee.image}}" [alt]="assignee.name" (click)="op1.toggle($event)" class="h-2rem w-2rem border-2 border-circle surface-border mr-2 cursor-pointer">
+                                <img src="{{assignee.image}}" [alt]="assignee.name" (click)="op1.toggle($event)" class="h-2rem w-2rem border-2 border-circle surface-border mr-2 cursor-pointer">
                                 <span class="text-900">{{assignee.name}}</span>
                                 <p-overlayPanel #op1 >
                                         <div class="flex">
-                                            <img src="assets/demo/images/avatar/{{assignee.image}}" [alt]="assignee.name" class="h-3rem w-3rem border-2 border-circle surface-border mr-2">
+                                            <img src="{{assignee.image}}" [alt]="assignee.name" class="h-3rem w-3rem border-2 border-circle surface-border mr-2">
                                             <div style="margin-left: 10px;">
                                                 <span class="text-900 font-semibold">{{assignee.name}}</span>
                                                 <br>
@@ -240,7 +240,7 @@
                         </ng-template>
                         <ng-template let-assignee pTemplate="item">
                             <div class="flex align-items-center border-round">
-                                <img src="assets/demo/images/avatar/{{assignee.image}}" [alt]="assignee.name" class="h-2rem w-2rem border-2 border-circle surface-border mr-2">
+                                <img src="{{assignee.image}}" [alt]="assignee.name" class="h-2rem w-2rem border-2 border-circle surface-border mr-2">
                                 <span class="text-900">{{assignee.name}}</span>
                             </div>
                         </ng-template>
@@ -256,12 +256,12 @@
                         [multiple]="true" [showEmptyMessage]="true" emptyMessage="No se han encontrado resultados" placeholder="Elegir Contactos" [inputStyle]="{'height': '2.5rem'}">
                         <ng-template let-contac pTemplate="selectedItem">
                             <div class="flex align-items-center gap-3 border-round">
-                                <img src="assets/demo/images/avatar/{{contac.image}}" [alt]="contac.nombrecontacto" (click)="op2.toggle($event)" class="h-2rem w-2rem border-2 border-circle surface-border mr-2 cursor-pointer">
+                                <img src="{{contac.image}}" [alt]="contac.nombrecontacto" (click)="op2.toggle($event)" class="h-2rem w-2rem border-2 border-circle surface-border mr-2 cursor-pointer">
                                 <span class="text-900">{{contac.nombrecontacto}}</span>
                                 <p-overlayPanel #op2 >
                                     <div>
                                         <div class="flex">
-                                            <img src="assets/demo/images/avatar/{{contac.image}}" [alt]="contac.nombrecontacto" class="h-3rem w-3rem border-2 border-circle surface-border mr-2">
+                                            <img src="{{contac.image}}" [alt]="contac.nombrecontacto" class="h-3rem w-3rem border-2 border-circle surface-border mr-2">
                                             <div >
                                                 <span class="text-900 font-semibold">{{contac.nombrecontacto}}</span>
                                                 <br>
@@ -293,7 +293,7 @@
                         </ng-template>
                         <ng-template let-contac pTemplate="item">
                             <div class="flex align-items-center border-round">
-                                <img src="assets/demo/images/avatar/{{contac.image}}" [alt]="contac.nombrecontacto" class="h-2rem w-2rem border-2 border-circle surface-border mr-2">
+                                <img src="{{contac.image}}" [alt]="contac.nombrecontacto" class="h-2rem w-2rem border-2 border-circle surface-border mr-2">
                                 <span class="text-900">{{contac.nombrecontacto}}</span>
                             </div>
                         </ng-template>
@@ -306,7 +306,7 @@
                         <textarea type="text" pInputTextarea name="comment" [(ngModel)]="comment" style="resize: none" class="w-full" placeholder="Escribir un comentario..." (keydown.enter)="onComment($event)"></textarea>
                     </div>
                     <div *ngFor="let comment of formValue.comments" class="flex align-items-center border-round">
-                        <p-avatar *ngIf="comment.image" image="assets/demo/images/avatar/{{comment.image}}" class="mb-4" shape="circle" size="large"></p-avatar>
+                        <p-avatar *ngIf="comment.image" image="{{comment.image}}" class="mb-4" shape="circle" size="large"></p-avatar>
                         <p-avatar *ngIf="!comment.image" icon="pi pi-user" class="mb-4" shape="circle" size="large"></p-avatar>
 
                         <div class="ml-3 w-full">
@@ -495,11 +495,11 @@
                 <p-autoComplete [appendTo]="sidebar" name="assignees" [(ngModel)]="asignadosTareas" [suggestions]="filteredAsignadosTareas" (completeMethod)="filterAsignadoTarea($event)" field="name" [multiple]="true" [showEmptyMessage]="true" emptyMessage="No se han encontrado resultados" placeholder="Elegir Asignados" [inputStyle]="{'height': '2.5rem'}">
                     <ng-template let-assignee pTemplate="selectedItem">
                         <div class="flex align-items-center gap-3 border-round">
-                            <img src="assets/demo/images/avatar/{{assignee.image}}" [alt]="assignee.name" (click)="op1.toggle($event)" class="h-2rem w-2rem border-2 border-circle surface-border mr-2 cursor-pointer">
+                            <img src="{{assignee.image}}" [alt]="assignee.name" (click)="op1.toggle($event)" class="h-2rem w-2rem border-2 border-circle surface-border mr-2 cursor-pointer">
                             <span class="text-900">{{assignee.name}}</span>
                             <p-overlayPanel #op1 >
                                     <div class="flex">
-                                        <img src="assets/demo/images/avatar/{{assignee.image}}" [alt]="assignee.name" class="h-3rem w-3rem border-2 border-circle surface-border mr-2">
+                                        <img src="{{assignee.image}}" [alt]="assignee.name" class="h-3rem w-3rem border-2 border-circle surface-border mr-2">
                                         <div style="margin-left: 10px;">
                                             <span class="text-900 font-semibold">{{assignee.name}}</span>
                                             <br>
@@ -523,7 +523,7 @@
                     </ng-template>
                     <ng-template let-assignee pTemplate="item">
                         <div class="flex align-items-center border-round">
-                            <img src="assets/demo/images/avatar/{{assignee.image}}" [alt]="assignee.name" class="h-2rem w-2rem border-2 border-circle surface-border mr-2">
+                            <img src="{{assignee.image}}" [alt]="assignee.name" class="h-2rem w-2rem border-2 border-circle surface-border mr-2">
                             <span class="text-900">{{assignee.name}}</span>
                         </div>
                     </ng-template>
