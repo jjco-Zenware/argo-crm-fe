@@ -8,6 +8,7 @@ const controllerCRM: string = webApi+'Crm';
 const controllerMain: string = webApi+'Main';
 const controllerComercial: string = webApi+'Comercial';
 const controllerArchivo: string = webApi+'Archivo';
+const controllerUsuario: string = webApi+'Usuario';
 
 export const constantesApiWeb = {
     validausuario: controllerLogin + '/validausuario',
@@ -84,5 +85,7 @@ export const constantesApiWeb = {
     lstItemsTabla: controllerMain + '/listaritems/',
 
     fotocloudinary: controllerSeguridad + '/fotocloudinary/',
+    TraerUnoUsuario: controllerUsuario + '/traerUnoUsuario/',
+    GuardarUsuarioPerfil: controllerUsuario + '/actualizarUsuarioPerfilPersonal/',
 
 }

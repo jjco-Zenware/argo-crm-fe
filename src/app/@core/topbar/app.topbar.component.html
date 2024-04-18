@@ -73,30 +73,22 @@
                 </div>
                 <div class="field mb-4 col-12">
                     <label for="nickname" class="font-medium text-900">Nombre</label>
-                    <input id="nickname" type="text" pInputText>
+                    <input id="nickname" [(ngModel)]="nomusuario" id="nomusuario" type="text" pInputText>
                 </div>
-                <div class="field mb-4 col-12 md:col-6">
+                <div class="field mb-4 col-12 md:col-12">
                     <label for="email" class="font-medium text-900">Email</label>
-                    <input id="email" type="text" pInputText>
-                </div>
-                <div class="field mb-4 col-12 md:col-6">
-                    <label for="city" class="font-medium text-900">City</label>
-                    <input id="city" type="text" pInputText>
-                </div>
-                <div class="field mb-4 col-12 md:col-6">
-                    <label for="state" class="font-medium text-900">State</label>
-                    <input id="state" type="text" pInputText>
-                </div>
+                    <input id="email" type="text" [(ngModel)]="email" id="email" disabled="true" pInputText>
+                </div>                
                 <div class="field mb-4 col-12">
                     <label for="website" class="font-medium text-900">Website</label>
                     <div class="p-inputgroup">
                         <span class="p-inputgroup-addon">www</span>
-                        <input id="website" type="text" pInputText>
+                        <input id="website" type="text"  [(ngModel)]="url1" id="url1" pInputText>
                     </div>
                 </div>
             </div>
             <div class="flex w-full justify-content-end align-content-end" >
-                <button pButton pRipple label="Guardar" icon="pi pi-save" class="w-auto mt-3"></button>
+                <button pButton pRipple label="Guardar" icon="pi pi-save" class="w-auto mt-3" (click)="guardarUsuarioPerfil()"></button>
             </div>
         </div>
     </div>
@@ -106,4 +98,8 @@
 <ng-container *ngIf="visUpload">
     <img id="uploadedimage" />
 </ng-container>
+
+<p-toast></p-toast>
+
+
 

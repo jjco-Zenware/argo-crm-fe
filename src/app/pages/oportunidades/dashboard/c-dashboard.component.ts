@@ -6,6 +6,7 @@ import { MessageService } from 'primeng/api';
 import { ListaKanbanService } from '../../configuracion/kanbanestados/service/listakanban.service';
 import { Subscription } from 'rxjs';
 import { Users } from '@interfaces';
+import { UtilitariosService } from 'src/app/services/utilitarios.service';
 
 @Component({
     selector: 'app-c-dashboard',
@@ -43,14 +44,15 @@ export class CDashboardComponent implements OnInit {
     visQuote: boolean = false;
     visBussines: boolean = false;
     codigoBC:string="";
-    anio!: Date[];
+    annio!: Date;
     lstQ: any[]=[];
 
 
     constructor(private route: ActivatedRoute,
         private messageService: MessageService,
         private listaKanbanService: ListaKanbanService,
-        private kanbanService: KanbanService
+        private kanbanService: KanbanService,
+        private utilitariosService: UtilitariosService
         ) {
 
         console.log('constantesLocalStorage', constantesLocalStorage);
@@ -67,6 +69,8 @@ export class CDashboardComponent implements OnInit {
 
 
     ngOnInit(): void {
+        this.annio = this.utilitariosService.obtenerFechaActual();
+
         this.listaClientes();
         this.listaProveedor();
         this.listaVendedor();
@@ -74,6 +78,7 @@ export class CDashboardComponent implements OnInit {
         this.getListakanban();
         this.consultarData();
 
+        
         this.lstQ = [
             { id: 0, desQ: 'TODOS' },
             { id: 1, desQ: 'Q1' },
@@ -212,18 +217,32 @@ export class CDashboardComponent implements OnInit {
         }
 
         consultarData(): void{
+            console.log('annio xxx', this.annio);
+            if (this.annio === null)
+                {
+                    this.messageService.add({severity: 'info', summary: 'Validación', detail: 'Seleccionar Año' });
+                    return;
+                }
+
+            // console.log('annio xxx', this.annio);
+             console.log('annio', this.annio.getFullYear());
+
             const objeto = {
                 idusuario: constantesLocalStorage.idusuario,
                 idvendedor: this.idvendedor,
                 idpreventa: this.idpreventa,
-                idtipoprod: this.idproveedor,
+                idtipoprod: 0,
                 idcliente: this.idcliente,
-                idlista: this.idestado
+                idlista: this.idestado,
+                annio: this.annio.getFullYear(),
+                q: this.idQ,
+                idproveedor: this.idproveedor
+
             }
             console.log('consultarData', objeto);
 
-            const {idusuario, idvendedor, idpreventa, idtipoprod, idcliente, idlista} = objeto;
-            this.dataCT = {idusuario, idvendedor, idpreventa, idtipoprod, idcliente, idlista};
+            const {idusuario, idvendedor, idpreventa, idtipoprod, idcliente, idlista, annio, q, idproveedor} = objeto;
+            this.dataCT = {idusuario, idvendedor, idpreventa, idtipoprod, idcliente, idlista, annio, q, idproveedor};
         }
 
         verQuote(dato: any){

@@ -262,6 +262,9 @@ export interface Users {
     indvig?: boolean;
     fechaini?: string;
     fechafin?: string;
+    nomusuario?: string ;
+    url1?: string ;
+    email?: string ;
 }
 
 export interface Integrante{

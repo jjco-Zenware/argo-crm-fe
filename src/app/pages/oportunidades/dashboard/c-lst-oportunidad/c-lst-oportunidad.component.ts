@@ -51,7 +51,7 @@ setSpinner(valor: boolean) {
 
 ngOnChanges(changes: SimpleChanges): void {
     if (changes['IA_data']) {
-        //console.log('this.IA_data...', this.IA_data);
+        console.log('this.IA_data...', this.IA_data);
         this.cargarOportunidades(this.IA_data);
     }
   }

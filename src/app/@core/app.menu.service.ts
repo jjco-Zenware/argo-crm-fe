@@ -30,6 +30,15 @@ export class MenuService {
     guardarFotoCloudinary(objeto: any) {
         const url = `${constantesApiWeb.fotocloudinary}`;
         return this.http.post<any>(url, objeto);
+    }
 
+    TraerUnoUsuario(codigo:number) {
+        const url = `${constantesApiWeb.TraerUnoUsuario}${codigo}`;
+        return  this.http.get<any>(url)
+    }
+
+    GuardarUsuarioPerfil(objeto: any) {
+        const url = `${constantesApiWeb.GuardarUsuarioPerfil}`;
+        return this.http.post<any>(url, objeto);
     }
 }

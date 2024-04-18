@@ -1,5 +1,5 @@
 import { Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { ConfirmationService, MegaMenuItem } from 'primeng/api';
+import { ConfirmationService, MegaMenuItem, MessageService } from 'primeng/api';
 import { LayoutService } from '../service/app.layout.service';
 import { constantesLocalStorage } from '@constantes';
 import { Router, RouterLinkWithHref } from '@angular/router';
@@ -35,6 +35,11 @@ export class AppTopbarComponent implements OnInit, OnDestroy {
     uploadPreset = environment.UPLOAD_PRESET;
     logoUsuario: String = ''
     visUpload: boolean = false;
+
+    nomusuario: string = '';
+    url1: string = "";
+    email: string = "";
+
     //window: any;
 
     constructor(public layoutService: LayoutService, public el: ElementRef,
@@ -43,11 +48,12 @@ export class AppTopbarComponent implements OnInit, OnDestroy {
         protected router: Router,
         private authService: MsalService,
         private scriptService: ScriptService,
-        private menuService: MenuService
+        private menuService: MenuService,
+        private messageService: MessageService
     ) {
         this.nomUsuario = constantesLocalStorage.nombreUsuario;
         this.nomImagen = constantesLocalStorage.imagen;
-        this.logoUsuario = 'assets/demo/images/avatar/' + this.nomImagen
+        this.logoUsuario = constantesLocalStorage.imagen; //'assets/demo/images/avatar/' + this.nomImagen
         this.scriptService.load('uw');
     }
 
@@ -102,9 +108,57 @@ export class AppTopbarComponent implements OnInit, OnDestroy {
     }
 
     verPerfil() {
+        
+        const verPerfil = this.menuService.TraerUnoUsuario(constantesLocalStorage.idusuario)
+            .subscribe({
+                next: (rpta:any) => {
+                    console.log("verPerfil : ", rpta);
+                    //this._usuario = rpta.nomusuario;;
+                    this.nomusuario = rpta.nomusuario;
+                    this.email = rpta.email;
+                    
+                    this.visible = true
+                },
+                error:(err)=>{
+                    console.error('error : ',err)
+                    
+                },
+                complete:() => { }
+            });
+        this.$listSubcription.push(verPerfil)
+       
 
-        this.visible = true
+    }
 
+    guardarUsuarioPerfil(){
+
+        const objeto = {
+            idUsuario: constantesLocalStorage.idusuario,
+            nomusuario: this.nomusuario,
+            url1: this.url1,
+            imagen: this.logoUsuario
+        }
+
+        const guardarUsuarioPerfil = this.menuService.GuardarUsuarioPerfil(objeto)
+            .subscribe({
+                next: (rpta:any) => {
+                    console.log("guardarUsuarioPerfil : ", rpta);
+
+                    if (rpta.procesoSwitch == 0){
+                        this.messageService.add({severity: 'success', detail: rpta.mensaje });
+                        this.visible = false;
+                        }else{
+                            this.messageService.add({severity: 'error', detail: rpta.mensaje });
+                        }
+                                     
+                    
+                },
+                error:(err)=>{
+                    console.error('error : ',err)                    
+                },
+                complete:() => { }
+            });
+        this.$listSubcription.push(guardarUsuarioPerfil)
     }
 
     uploadWidget = (): void => {
@@ -142,7 +196,7 @@ export class AppTopbarComponent implements OnInit, OnDestroy {
             this.isDisabled = false;
             this.logoUsuario = secureUrl;
             console.log("logoUsuario : ", this.logoUsuario);
-            this.guardarFoto()
+            //this.guardarFoto()
         }
         if (error) {
             this.isDisabled = false;
