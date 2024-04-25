@@ -285,11 +285,21 @@ export class AppTopbarComponent implements OnInit, OnDestroy {
     }
     
     grabarContrasena(){ 
-        if (this.formRegistro.passActual.value !== this.formRegistro.passNueva.value)
-            {
-                this.messageService.add({severity: 'info', summary: 'Validación', detail: "Las Nuevas Contraseñas no coinciden" });
-                return;
-            }
+        console.log('grabarContrasena', this.formRegistro.invalid);
+        if (this.formRegistro.passActual.value === null) {
+            this.messageService.add({severity: 'info', summary: 'Validación', detail: "Ingresar Contraseña Actual...!" });
+            return;
+        }
+        if (this.formRegistro.passNueva.value === null || this.formRegistro.passConfir.value === null) {
+            this.messageService.add({severity: 'info', summary: 'Validación', detail: "Ingresar Contraseña Nueva ó Confirmar...!" });
+            return;
+        }
+
+        if (this.formRegistro.passConfir.value !== this.formRegistro.passNueva.value)
+        {
+            this.messageService.add({severity: 'info', summary: 'Validación', detail: "Las Nuevas Contraseñas no coinciden" });
+            return;
+        }
 
         const objeto = {
             idUsuario: constantesLocalStorage.idusuario,
@@ -297,6 +307,7 @@ export class AppTopbarComponent implements OnInit, OnDestroy {
             clavenueva: this.formRegistro.passNueva.value,
         }
         
+
         console.log('grabarContraseña', objeto);
 
         const grabarContrasena = this.menuService.Cambioclaveuserapp(objeto)
