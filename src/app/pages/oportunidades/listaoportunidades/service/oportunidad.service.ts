@@ -111,9 +111,9 @@ export class OportunidadService {
         return this.http.get<any>(url);
     }
 
-    listarCasoNegocio(idOportunidad:string) {
-        const url = `${constantesApiWeb.listarCasoNegocio}${idOportunidad}`;
-        return this.http.get<any>(url);
+    listarCasoNegocio(objeto: any) {
+        const url = `${constantesApiWeb.listarCasoNegocio}`;
+        return this.http.post<any>(url, objeto);
     }
 
     listarArchivos(idOportunidad:string) {

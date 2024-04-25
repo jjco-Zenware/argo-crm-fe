@@ -56,6 +56,7 @@ export class CDatoCotizacionComponent implements OnInit, OnDestroy {
     listaContacInicial: any = undefined;
     contacto: Contacto = {idcontacto: 0, idcliente:0, nombrecontacto: '', cargo: '',image:'', telefono:'', idcotiza:0 };
     montoTotal: number = 0;
+    lstTipoRol:any;
 
     dropdownItemsTipPer = [
         { name: 'Jurídica', code: 'J' },
@@ -98,13 +99,15 @@ export class CDatoCotizacionComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.param = this.config.data;
-    console.log('ngOnInit', this.param);
+    console.log('ngOnInit', this.param);    
+
     this.createFrm();
     this.createFormContacto();
     this.getRegistro();
     this.listaMonedas();
     this.listaProveedores();
     this.createFormProveedor();
+    this.listarItemsTabla();
   }
 
   ngOnDestroy() {
@@ -149,6 +152,7 @@ export class CDatoCotizacionComponent implements OnInit, OnDestroy {
     email: ['', [Validators.required, Validators.email]],
     telefono: ['', [Validators.required]],
     cargo: ['', [Validators.required]],
+    tiporol: ['', [Validators.required]],
     });
 }
 
@@ -189,6 +193,7 @@ export class CDatoCotizacionComponent implements OnInit, OnDestroy {
   getRegistro() {
     console.log("params dato: ", this.param);
     this.frmDatosCot.patchValue(this.param.data);
+    this.asignadosContacto = [];
 
     console.log("this.param.data.contactos: ", this.param.data.contactos);
     console.log("idindicador: ", this.param.idindicador);
@@ -202,7 +207,12 @@ export class CDatoCotizacionComponent implements OnInit, OnDestroy {
         this.listaContacInicial= this.param.data.contactos;
     }
 
-    //this.getContactos(this.param.data.idcotiza);
+
+    console.log("getContactos: ", this.param.data.idproveedor);
+    if (this.param.data.idproveedor !== undefined) {
+      this.getContactos(this.param.data.idproveedor);
+    }
+    
     if (this.idCotiza > 0) {
         this.visibleDocument = false;
     }else{
@@ -561,7 +571,7 @@ getContactos(codigo: any) {
     this.kanbanService.obtenerContactos(codigo).subscribe({
         next: (rpta: any) => {
             console.log('getContactos',rpta);
-        this.asignadosContacto = rpta;
+        this.lstTotalcontacs = rpta;
         },
 
         error: (err) => {
@@ -576,6 +586,28 @@ getContactos(codigo: any) {
         complete: () => {
         },
     });
+}
+
+getContactos2(codigo: any) {
+  //this.IdCliente= idcliente;
+    this.asignadosContacto = [];
+  this.kanbanService.obtenerContactos(codigo).subscribe({
+      next: (rpta: any) => {
+      this.lstTotalcontacs = rpta;
+      },
+
+      error: (err) => {
+      console.info('error : ', err);
+      this.messageService.clear();
+      this.messageService.add({
+          severity: 'error',
+          summary: 'Error',
+          detail: mensajesQuestion.msgErrorGenerico,
+          });
+      },
+      complete: () => {
+      },
+  });
 }
 
 filterContac(event: any) {
@@ -627,6 +659,9 @@ guardarContacto() {
     //Verdadero si todos los campos están llenos
     if(this.submitted)
     {
+      const _nomtiporol =this.lstTipoRol.filter((x: { iditem: any; })=>x.iditem === this.registerFormContacto.value.tiporol)[0].valoritem;
+
+
         console.log('Id Contacto',this.IdContacto);
         console.log('this.registerFormContacto',this.registerFormContacto.value);
         console.log('this.param.data.',this.param.data.idcotiza);
@@ -649,6 +684,8 @@ guardarContacto() {
             email : this.registerFormContacto.value.email,
             telefono: this.registerFormContacto.value.telefono,
             cargo:this.registerFormContacto.value.cargo,
+            tiporol:this.registerFormContacto.value.tiporol,
+            nomtiporol: _nomtiporol,
             image: "ivanmagalhaes.png",
             idcotiza: this.frmDatosCot.get('idcotiza')?.getRawValue(),
         });
@@ -658,6 +695,22 @@ guardarContacto() {
         this.contactoVisible=false;
     }
 }
+
+listarItemsTabla() {
+  this.serviceOportunidad.obtenerItemsTabla(103).subscribe({
+      next: (rpta: any) => {
+          console.log('listarItemsTabla', rpta);
+      this.lstTipoRol = rpta;
+      },
+      error: (err) => {
+      console.info('error : ', err);
+      this.serviceSharedApp.messageToast()
+      },
+      complete: () => {
+      },
+  });
+
+  }
 
 
 calcularTotales() {

@@ -10,7 +10,6 @@
                                 <i [ngClass]="event.bgicon"></i>
                             </span>
                         </div>
-
                     </ng-template>
                     <ng-template pTemplate="opposite" let-event>
                         {{event.title}}
@@ -20,22 +19,20 @@
             <div class="mb-2 py-3 h-3rem flex border-round p-2 w-full text-base">
                 <span class="font-semibold text-blue-600">OPORTUNIDADES</span>
                 <i class="pi pi-external-link font-semibold text-blue-600 cursor-pointer" style="margin-left: 10px;" (click)="showDialog()" pTooltip="Maximizar Tabla"></i>
-
             </div>
         </div>
         <p-dialog styleClass="testDialog" [resizable]="false" [maximizable]="true" appendTo="body" [(visible)]="dialogVisible">
             <p-header> <i class="pi pi-bars mb-2" style="margin-right: 10px;"></i>Oportunidades </p-header>
-
             <p-table #dt1 [value]="cardList" [rows]="10" [rowHover]="true" responsiveLayout="stack" [tableStyle]="{'min-width': '50rem'}"
                 [paginator]="true" [showCurrentPageReport]="true" [resizableColumns]="true" [rowsPerPageOptions]="[10,25,50]" selectionMode="single"
                 currentPageReportTemplate="Mostrando {first} al {last} de {totalRecords} Registros" dataKey="id" stateStorage="session" styleClass="p-datatable-sm">
                 <ng-template pTemplate="header">
-                    <tr> 
-                        <th class="surface-200" >
-                            <div class="justify-content-between align-items-center">
-                                
+                    <tr>    
+                        <th class="surface-200">
+                            <div class="flex justify-content-between align-items-center">
+                                N°
                             </div>
-                        </th>                       
+                        </th>                   
                         <th class="surface-200" >
                             <div class="justify-content-between align-items-center">
                                 VENDEDOR
@@ -96,13 +93,10 @@
                     </tr>
                 </ng-template>
                 <ng-template pTemplate="body" let-data let-rowIndex="rowIndex">
-                    <!-- [pSelectableRow]="data"  -->
-                    <tr > 
+                    <tr >    
                         <td>
-                            <div [ngStyle]="{'width':'30px'}">
-                                <button pButton pRipple type="button" icon="pi pi-chart-line" tooltipPosition="left" pTooltip="Business Case" class=" p-button-text z-3 ml-auto sm:ml-0" (click)="businessCase(data)"></button>
-                            </div>
-                        </td>                       
+                            {{rowIndex + 1}}
+                        </td>                   
                         <td>
                             <div [ngStyle]="{'width':'100px'}">
                                 {{data.nomcreador | uppercase}}
@@ -154,12 +148,6 @@
                         <td [pEditableColumn]="data.mescierre" pEditableColumnField="mescierre">
                             <p-cellEditor>
                                 <ng-template pTemplate="input">
-                                    <!-- <p-calendar [(ngModel)]="data.mescierre" view="month" dateFormat="mm/yy" [showIcon]="true" inputStyleClass="cursor-pointer"></p-calendar> -->
-    
-                                    <!-- <p-calendar name="fechavence" [appendTo]="sidebar" dataType="string" dateFormat="dd/mm/yy" [showTime]="false" [showIcon]="true" [required]="true" inputId="fechavence"
-                                inputStyleClass="w-full pl-7 cursor-pointer" styleClass="w-full" formControlName="fechavence"
-                                [maxDate]="maxDateValue" (onSelect)="setFechaMin($event)"></p-calendar> -->
-    
                                     <input pInputText type="text" [(ngModel)]="data.mescierre" required
                                     (blur)="editarRegistro(data)" (keydown.enter)="editarRegistro(data)"/>
                                 </ng-template>
@@ -188,11 +176,8 @@
                         <td>
                             <div class="flex align-items-center m:justify-content-end gap-0" [ngStyle]="{'width':'60px'}">
                                 <button pButton pRipple type="button" icon="pi pi-eye" tooltipPosition="left" pTooltip="ver Detalle" class="p-button-rounded p-button-text z-3 ml-auto sm:ml-0 " (click)="onVer(data)"></button>
+                                <button pButton pRipple type="button" icon="pi pi-chart-line" tooltipPosition="left" pTooltip="Business Case" class=" p-button-text z-3 ml-auto sm:ml-0" (click)="businessCase(data)"></button>
                                 <button pButton pRipple type="button" icon="pi pi-money-bill" tooltipPosition="left" pTooltip="Ir a Quote" class="p-button-rounded p-button-text z-3 ml-auto sm:ml-0" (click)="quote(data)"></button>
-                                <!-- <button pButton pRipple type="button" icon="pi pi-paperclip" tooltipPosition="left" pTooltip="Anexos" class="p-button-rounded p-button-text z-3 ml-auto sm:ml-0" (click)="anexos(data, 'B')"></button> -->
-
-                                <!-- <button *ngIf="data.acciones" pButton pRipple type="button" icon="pi pi-ellipsis-v" class="p-button-rounded p-button-text z-3 ml-auto sm:ml-0" (click)="toggleMenu($event, data)"></button>
-                                <p-tieredMenu #menu [model]="menuItems" appendTo="body" [popup]="true"></p-tieredMenu> -->
                             </div>
                         </td>
                     </tr>
@@ -214,9 +199,9 @@
             currentPageReportTemplate="Mostrando {first} al {last} de {totalRecords} Registros" dataKey="id" stateStorage="session" styleClass="p-datatable-sm">
             <ng-template pTemplate="header">
                 <tr>
-                    <th class="surface-200" >
-                        <div class="justify-content-between align-items-center">
-                            
+                    <th class="surface-200">
+                        <div class="flex justify-content-between align-items-center">
+                            N°
                         </div>
                     </th>
                     <th class="surface-200" >
@@ -279,12 +264,9 @@
                 </tr>
             </ng-template>
             <ng-template pTemplate="body" let-data let-rowIndex="rowIndex">
-                <!-- [pSelectableRow]="data"  -->
                 <tr >
                     <td>
-                        <div [ngStyle]="{'width':'30px'}">
-                            <button pButton pRipple type="button" icon="pi pi-chart-line" tooltipPosition="left" pTooltip="Ir a Business Case" class="font-bold p-button-text z-3 ml-auto sm:ml-0" (click)="businessCase(data)"></button>
-                        </div>
+                        {{rowIndex + 1}}
                     </td>
                     <td>
                         <div [ngStyle]="{'width':'100px'}">
@@ -337,15 +319,6 @@
                     <td [pEditableColumn]="data.mescierre" pEditableColumnField="mescierre" [ngStyle]="{'width':'80px'}">
                         <p-cellEditor>
                             <ng-template pTemplate="input">
-                                
-                                <!-- <p-calendar [(ngModel)]="data.mescierre" appendTo="body" view="month" dateFormat="mm/yy" dataType="string"
-                                [showIcon]="true" inputStyleClass="w-full cursor-pointer" [readonlyInput]="true" styleClass="w-full"
-                                (onSelect)="editarRegistro(data)" [showTime]="false"></p-calendar> -->
-
-                                <!-- <p-calendar name="fechavence" [appendTo]="sidebar" dataType="string" dateFormat="dd/mm/yy" [showTime]="false" 
-                                [showIcon]="true" [required]="true" inputId="fechavence"
-                            inputStyleClass="w-full pl-7 cursor-pointer" styleClass="w-full" formControlName="fechavence"
-                            [maxDate]="maxDateValue" (onSelect)="setFechaMin($event)"></p-calendar> -->
 
                                 <input pInputText type="text"  [(ngModel)]="data.mescierre" required
                                 (blur)="editarRegistro(data)" (keydown.enter)="editarRegistro(data)"/>
@@ -359,9 +332,6 @@
                         <p-cellEditor>
                             <ng-template pTemplate="input">
                                 <input pInputText type="number" [ngStyle]="{'width':'60px'}"[(ngModel)]="data.porcentaje" (blur)="editarRegistro(data)" (keydown.enter)="editarRegistro(data)"/>
-                                <!-- <p-inputNumber [ngStyle]="{'width':'50px'}" [(ngModel)]="data.porcentaje" inputId="minmax"  [min]="0" [max]="100" 
-                                    (blur)="editarRegistro(data)" (keydown.enter)="editarRegistro(data)"> </p-inputNumber> -->
-
                             </ng-template>
                             <ng-template pTemplate="output">
                                 {{ data.porcentaje  }}
@@ -377,11 +347,8 @@
                     <td>
                         <div class="flex align-items-center m:justify-content-end gap-0" [ngStyle]="{'width':'60px'}">
                             <button pButton pRipple type="button" icon="pi pi-eye" tooltipPosition="left" pTooltip="ver Detalle" class="p-button-rounded p-button-text z-3 ml-auto sm:ml-0 " (click)="onVer(data)"></button>
+                            <button pButton pRipple type="button" icon="pi pi-chart-line" tooltipPosition="left" pTooltip="Business Case" class=" p-button-text z-3 ml-auto sm:ml-0" (click)="businessCase(data)"></button>
                             <button pButton pRipple type="button" icon="pi pi-money-bill" tooltipPosition="left" pTooltip="Ir a Quote" class="p-button-rounded p-button-text z-3 ml-auto sm:ml-0" (click)="quote(data)"></button>
-                            <!-- <button pButton pRipple type="button" icon="pi pi-paperclip" tooltipPosition="left" pTooltip="Anexos" class="p-button-rounded p-button-text z-3 ml-auto sm:ml-0" (click)="anexos(data, 'B')"></button> -->
-
-                            <!-- <button *ngIf="data.acciones" pButton pRipple type="button" icon="pi pi-ellipsis-v" class="p-button-rounded p-button-text z-3 ml-auto sm:ml-0" (click)="toggleMenu($event, data)"></button>
-                            <p-tieredMenu #menu [model]="menuItems" appendTo="body" [popup]="true"></p-tieredMenu> -->
                         </div>
                     </td>
                 </tr>

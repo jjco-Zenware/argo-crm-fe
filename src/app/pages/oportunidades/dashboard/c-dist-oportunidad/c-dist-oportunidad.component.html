@@ -3,15 +3,21 @@
         <div class="h-full w-full flex flex-column justify-content-between">
             <div class="col-12">
                     <div class="flex flex-column gap-3 h-full">
-                        <div *ngIf="verSemiFull" class="border-1 surface-border border-round-md text-sm mb-2 flex align-items-end">
+                        <!-- <div *ngIf="verSemiFull" class="border-1 surface-border border-round-md text-sm mb-2 flex align-items-end">                           
                             <button pRipple pButton type="button" label="Semi/Full"
                                 class="p-button-text ml-auto justify-content-end"
                                 (click)="changeDoughnutDataView()"></button>
+                        </div> -->
+
+                        <div *ngIf="verSemiFull" class="flex flex-column justify-content-center p-2 col-6 -mt-1">
+                            <div class="flex ml-1">
+                                <label class="block font-semibold mb-3 text-blue-600 text-lg">Gráfico</label>
+                            </div>
                         </div>
 
                         <div *ngIf="verVendedor" class="flex flex-column justify-content-center p-2 col-6 -mt-1">
                             <div class="flex ml-1 p-2">
-                                <label class="block font-semibold mb-3 text-blue-600">Tipo Cliente</label>
+                                <label class="block font-semibold mb-3 text-blue-600 text-lg">Tipo Cliente</label>
                                 <!-- <i class="pi pi-user text-blue-600" style="margin-left: 10px;"></i> -->
                             </div>
                             <!-- <span class="p-fluid">
@@ -22,7 +28,7 @@
 
                         <div *ngIf="verCliente" class="flex flex-column justify-content-center p-2 col-6 -mt-1">
                             <div class="flex ml-1">
-                                <label class="block font-semibold mb-3 text-blue-600">Clientes</label>
+                                <label class="block font-semibold mb-3 text-blue-600 text-lg">Clientes</label>
                                 <!-- <i class="pi pi-user text-blue-600" style="margin-left: 10px;"></i> -->
                             </div>
                             <!-- <span class="p-fluid">

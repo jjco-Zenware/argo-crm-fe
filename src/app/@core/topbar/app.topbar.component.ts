@@ -11,10 +11,15 @@ import { environment } from 'src/environments/environment';
 import { ScriptService } from './script.service';
 import { MenuService } from '../app.menu.service';
 import { Subscription } from 'rxjs';
+import { Notificacion } from '@interfaces';
+import { AbstractControl, FormBuilder, FormGroup, ValidatorFn, Validators } from '@angular/forms';
+import { color } from '@cloudinary/url-gen/qualifiers/background';
+import { red } from '@cloudinary/url-gen/actions/adjust';
 
 @Component({
     selector: 'app-topbar',
-    templateUrl: './app.topbar.component.html'
+    templateUrl: './app.topbar.component.html',
+    styleUrls: ['./app.topbar.component.scss'],
 })
 export class AppTopbarComponent implements OnInit, OnDestroy {
     $listSubcription: Subscription[] = [];
@@ -36,9 +41,15 @@ export class AppTopbarComponent implements OnInit, OnDestroy {
     logoUsuario: String = ''
     visUpload: boolean = false;
 
+    lstNotificacion: Notificacion[] = [];
+
     nomusuario: string = '';
     url1: string = "";
     email: string = "";
+    contraVisible: boolean = false;
+    frmDatos!: FormGroup;
+    registerFormRegistro: any = FormGroup;
+    verBtnKey: boolean = false;
 
     //window: any;
 
@@ -49,15 +60,26 @@ export class AppTopbarComponent implements OnInit, OnDestroy {
         private authService: MsalService,
         private scriptService: ScriptService,
         private menuService: MenuService,
-        private messageService: MessageService
-    ) {0
+        private messageService: MessageService,
+        private fb: FormBuilder,
+    ) {
         this.nomUsuario = constantesLocalStorage.nombreUsuario;
         this.nomImagen = constantesLocalStorage.imagen;
         this.logoUsuario = constantesLocalStorage.imagen; //'assets/demo/images/avatar/' + this.nomImagen
         this.scriptService.load('uw');
+        
     }
 
+    get formRegistro() { return this.registerFormRegistro.controls; }
+
     ngOnInit(): void {
+        this.listarNotificaciones();
+        this.createFrm();
+
+        this.registerFormRegistro.addValidators(
+            matchValidator(this.registerFormRegistro.get('passNueva'), this.registerFormRegistro.get('passConfir'))
+          );
+        
         /*const cloudConfig = new CloudConfig({ cloudName: 'walla-pe' });
         const urlConfig = new URLConfig({ secure: true });
 
@@ -67,6 +89,16 @@ export class AppTopbarComponent implements OnInit, OnDestroy {
         this.img.resize(fill().width(250).height(250));*/
         //
     }
+
+    createFrm() {
+        this.registerFormRegistro = this.fb.group({
+            passActual: [{value:null, disabled:false}, [Validators.required]],
+            passNueva: [{value:null, disabled:false}, [Validators.required]],
+            passConfir: [{value:null, disabled:false}, [Validators.required]],
+        });
+      }
+      
+     
 
     ngOnDestroy() {
         if (this.$listSubcription != undefined) {
@@ -97,18 +129,22 @@ export class AppTopbarComponent implements OnInit, OnDestroy {
     }
 
     logOff() {
-
-        this.localStorageService.limpiar();
-        this.router.navigate(['/']);
-
-        this.authService.logoutPopup({
-            mainWindowRedirectUri: "/"
+        this.confirmationService.confirm({
+            key: 'confirm1',
+            header: 'Confirmación',
+            message: '¿Estás seguro de Cerrar sesión?',
+            acceptLabel: 'Si',
+            rejectLabel: 'No',
+            rejectButtonStyleClass:'modalBtnRed',
+            acceptButtonStyleClass:'modalBtnGreen',
+            accept: () => {
+                this.localStorageService.limpiar();
+                this.router.navigate(['/']);
+            }
         });
-
     }
 
-    verPerfil() {
-        
+    verPerfil() {        
         const verPerfil = this.menuService.TraerUnoUsuario(constantesLocalStorage.idusuario)
             .subscribe({
                 next: (rpta:any) => {
@@ -116,6 +152,12 @@ export class AppTopbarComponent implements OnInit, OnDestroy {
                     //this._usuario = rpta.nomusuario;;
                     this.nomusuario = rpta.nomusuario;
                     this.email = rpta.email;
+
+                    if (rpta.tipoacceso !== "M") {
+                        this.verBtnKey = false;
+                    }else {
+                        this.verBtnKey = true;
+                    }                   
                     
                     this.visible = true
                 },
@@ -126,12 +168,9 @@ export class AppTopbarComponent implements OnInit, OnDestroy {
                 complete:() => { }
             });
         this.$listSubcription.push(verPerfil)
-       
-
     }
 
     guardarUsuarioPerfil(){
-
         const objeto = {
             idUsuario: constantesLocalStorage.idusuario,
             nomusuario: this.nomusuario,
@@ -146,6 +185,7 @@ export class AppTopbarComponent implements OnInit, OnDestroy {
 
                     if (rpta.procesoSwitch == 0){
                         this.messageService.add({severity: 'success', detail: rpta.mensaje });
+                        this.nomUsuario = this.nomusuario;
                         this.visible = false;
                         }else{
                             this.messageService.add({severity: 'error', detail: rpta.mensaje });
@@ -223,4 +263,76 @@ export class AppTopbarComponent implements OnInit, OnDestroy {
             });
         this.$listSubcription.push(guardarFotoCloudinary)
     }
+
+    listarNotificaciones(){        
+        const listarNotificaciones = this.menuService.ListarNotificacion(constantesLocalStorage.idusuario)
+            .subscribe({
+                next: (rpta:any) => {
+                    console.log("listarNotificaciones : ", rpta);
+                    this.lstNotificacion = rpta;
+                },
+                error:(err)=>{
+                    console.error('error : ',err)                    
+                },
+                complete:() => { }
+            });
+        this.$listSubcription.push(listarNotificaciones)
+    }
+
+    cambiarContrasena(){
+        this.contraVisible = true;
+        console.log('cambiarContrasena');
+    }
+    
+    grabarContrasena(){ 
+        if (this.formRegistro.passActual.value !== this.formRegistro.passNueva.value)
+            {
+                this.messageService.add({severity: 'info', summary: 'Validación', detail: "Las Nuevas Contraseñas no coinciden" });
+                return;
+            }
+
+        const objeto = {
+            idUsuario: constantesLocalStorage.idusuario,
+            claveoriginal: this.formRegistro.passActual.value,
+            clavenueva: this.formRegistro.passNueva.value,
+        }
+        
+        console.log('grabarContraseña', objeto);
+
+        const grabarContrasena = this.menuService.Cambioclaveuserapp(objeto)
+            .subscribe({
+                next: (rpta:any) => {
+                    console.log("grabarContrasena : ", rpta);
+
+                    if (rpta.procesoSwitch == 0){
+                        this.messageService.add({severity: 'success', detail: rpta.mensaje });
+                        this.nomUsuario = this.nomusuario;
+                        this.contraVisible = false;
+                        }else{
+                            this.messageService.add({severity: 'error', detail: rpta.mensaje });
+                        }
+                                     
+                    
+                },
+                error:(err)=>{
+                    console.error('error : ',err)                    
+                },
+                complete:() => { }
+            });
+        this.$listSubcription.push(grabarContrasena)
+    }
 }
+
+function matchValidator(
+    control: AbstractControl,
+    controlTwo: AbstractControl
+  ): ValidatorFn {
+    return () => {
+      if (control.value !== controlTwo.value)
+        return { match_error: 'Contraseñas no coinciden...!'};
+    else{
+        return {  match_error: 'Ingresar Nueva Contraseña...!' };
+    }
+      //return null;
+    };
+  }

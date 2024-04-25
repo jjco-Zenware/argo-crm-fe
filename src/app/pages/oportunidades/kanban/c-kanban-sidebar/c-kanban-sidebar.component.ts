@@ -39,7 +39,7 @@ export class CKanbanSidebarComponent implements OnDestroy {
     clientes: any[] = [];
     //lstclientes: any[] = [];
     filteredClientes: any[] = [];
-    newComment: Comments = { idcomentario:0, name: constantesLocalStorage.nombreUsuario, text: '', image:'ivanmagalhaes.png', fechareg:'' };
+    newComment: Comments = { idcomentario:0, name: constantesLocalStorage.nombreUsuario, text: '', image: constantesLocalStorage.imagen, fechareg:'' };
     newTask: Tasks = { idtarea:0,sidtarea:'', text: '', completed: false, fechafin: '',fechaini: '', nroorden:0,  asignados: []};
     comment: string = '';
     taskContent: string = '';
@@ -355,6 +355,8 @@ export class CKanbanSidebarComponent implements OnDestroy {
         this.confirmationService.confirm({
             key: 'confirm1',
             header: 'Confirmación',
+            acceptLabel: 'Si',
+            rejectLabel: 'No',
             //target: event.target || new EventTarget,
             message: '¿Estás seguro Salir de la Oportunidad?',
             //icon: 'pi pi-exclamation-triangle text-6xl',
@@ -550,6 +552,8 @@ export class CKanbanSidebarComponent implements OnDestroy {
             header: 'Confirmación',
             target: event.target || new EventTarget,
             message: '¿Estás seguro de Eliminar la Oportunidad '+ '<b>'+this.card.title +'</b>'+ '?',
+            acceptLabel: 'Si',
+            rejectLabel: 'No',
             //icon: 'pi pi-exclamation-triangle text-6xl',
             accept: () => {
                 this.onDelete();
@@ -677,6 +681,8 @@ export class CKanbanSidebarComponent implements OnDestroy {
             header: 'Confirmación',
             message: '¿Estás seguro de Eliminar el Registro?',
             icon: 'pi pi-exclamation-triangle text-3xl',
+            acceptLabel: 'Si',
+            rejectLabel: 'No',
             accept: () => {
                 this.formValue?.regoportunidadesext?.splice(index, 1);
             }
@@ -1265,6 +1271,8 @@ export class CKanbanSidebarComponent implements OnDestroy {
             header: 'Confirmación',
             //target: event.target || new EventTarget,
             message: '¿Estás seguro Salir de la Oportunidad?',
+            acceptLabel: 'Si',
+            rejectLabel: 'No',
             //icon: 'pi pi-exclamation-triangle text-6xl',
             accept: () => {
                 this.parent.sidebarVisible = false;

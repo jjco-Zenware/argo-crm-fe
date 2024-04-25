@@ -77,7 +77,7 @@
                         <div class="py-0">
                             <i class="pi pi-money-bill text-green-600 text-1xl"></i>
                             <span class="font-semibold text-900 text-lg ml-3">Monto Global:</span>
-                            <label for="start" class="font-semibold text-600 ml-3 text-sm"> {{this.headProfit | number: '0.2'}} </label>
+                            <label for="start" class="font-semibold text-600 ml-3 text-sm"> {{this.headImporte | number: '0.2'}} </label>
                         </div>                       
                         <div class="py-0">
                             <i class="pi pi-percentage text-green-600 text-1xl"></i>
@@ -122,21 +122,20 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col-12 md:col-9 border-1 surface-border border-round mt-3" style="height: 450px; overflow: auto">
+                    <div class="col-12 md:col-9 border-1 surface-border border-round mt-3" style="height: 450px; overflow: auto">                        
                         <div class="flex align-items-center h-3rem fonthead border-primary-100 border-1 border-round px-3 justify-content-between">
                             <div class="justify-content-start flex">
-                                <div style="width:9px;height:9px;" class="border-round border-bottom-1 mt-1"
-                                    [class]="selectedProdColor">
+                                <div style="width:9px;height:9px;" class="border-round border-bottom-1 mt-1" [class]="selectedProdColor">
                                 </div>
                                 <span class="font-semibold  ml-2 text-sm">{{ titleTabla | uppercase}}</span>
                                 <i class="pi pi-external-link font-semibold  cursor-pointer" style="margin-left: 10px;" (click)="showDialog()" pTooltip="Maximizar Tabla"></i>
 
                             </div>
                             <div class="justify-content-end">
-                                <button pButton
-                                    class="w-full sm:w-auto flex-order-0 sm:flex-order-0 fonthead"
-                                    icon="pi pi-save" label="Grabar Items" pTooltip="Grabar Items" tooltipPosition="left"
+                                <button pButton class="w-full sm:w-auto flex-order-0 sm:flex-order-0 fonthead" icon="pi pi-save" label="Grabar Items" pTooltip="Grabar Items" tooltipPosition="left"
                                     (click)="procesarQuoteItem()"></button>
+                                <button pButton pRipple type="button" icon="pi pi-ellipsis-v" class="z-3 ml-auto sm:ml-0 fonthead" (click)="toggleMenu($event, lstAcciones)"></button>
+                                    <p-tieredMenu #menu [model]="menuItems" appendTo="body" [popup]="true"></p-tieredMenu>
                             </div>
                         </div>
                         <ng-container *ngIf="mostrarPorProducto">
@@ -1186,6 +1185,74 @@
             </p-table>
        </div>    
     </p-dialog>
+
+    <p-dialog [(visible)]="modalvisible" styleClass="testDialog" [modal]="true" [closeOnEscape]="false" [style]="{width: '40vw'}"
+    selectionMode="single" [breakpoints]="{'900px': '90vw'}" >
+    <p-header> {{ headerTitleAccion}} </p-header>
+    <ng-template pTemplate="content">
+        <div class="p-fluid py-3 mb-3">
+            <div class="flex -mt-2">
+                <div class="col-12">
+                    <i class="pi pi-bars text-primary text-1xl"></i>
+                    <label for="start" class="font-semibold text-600 ml-3" pTooltip="Oportunidad">{{headTitulo | uppercase}}</label>
+                </div>
+            </div>
+            <div class="flex -mt-2">
+                <div class="col-6">
+                    <i class="pi pi-user text-primary text-1xl"></i>
+                    <label for="start" class="font-semibold text-600 ml-3" pTooltip="Cliente">{{headCliente | uppercase}}</label>
+                </div>
+                <!-- <div class="col-6">
+                    <i class="pi pi-calendar text-primary text-1xl"></i>
+                    <label for="start" class="font-semibold text-600 ml-3" pTooltip="Cliente">{{oportunidad.startDate | uppercase}}</label>
+                </div> -->
+            </div>
+            <div class="col-5" *ngIf="btnIdAccion === 104">
+                <label for="start" class="font-semibold">Firma de Contrato</label>
+                <p-calendar name="fecFirma" dateFormat="dd/mm/yy" [showTime]="false" [showIcon]="true" [required]="true" inputId="due"
+                        inputStyleClass="w-full cursor-pointer" styleClass="w-full" appendTo="body" [(ngModel)]="fecFirma"></p-calendar>
+            </div>
+            <p-fieldset legend="Fechas de Entrega" [toggleable]="false" class="-mt-1" *ngIf="btnIdAccion === 104">
+                <div class="grid col-12 p-0">
+                    <div class="col-6" *ngIf="harvisible">
+                        <label for="start" class="font-semibold">Hardware</label>
+                        <p-calendar name="fecHard" dateFormat="dd/mm/yy" [showTime]="false" [showIcon]="true" [required]="true" inputId="due"
+                                inputStyleClass="w-full cursor-pointer" styleClass="w-full" appendTo="body" [(ngModel)]="fecHardware"></p-calendar>
+                    </div>
+                    <div class="col-6" *ngIf="sofvisible">
+                        <label for="start" class="font-semibold">Software</label>
+                        <p-calendar name="fecSoft" dateFormat="dd/mm/yy" [showTime]="false" [showIcon]="true" [required]="true" inputId="due"
+                                inputStyleClass="w-full cursor-pointer" styleClass="w-full" appendTo="body" [(ngModel)]="fecSoftware"></p-calendar>
+                    </div>
+                    <div class="col-6" *ngIf="servisible">
+                        <label for="start" class="font-semibold">Servicios</label>
+                        <p-calendar name="fecServ" dateFormat="dd/mm/yy" [showTime]="false" [showIcon]="true" [required]="true" inputId="due"
+                                inputStyleClass="w-full cursor-pointer" styleClass="w-full" appendTo="body" [(ngModel)]="fecServicios"></p-calendar>
+                    </div>
+                    <div class="col-6" *ngIf="capvisible">
+                        <label for="start" class="font-semibold">Capacitación</label>
+                        <p-calendar name="fecCapa" dateFormat="dd/mm/yy" [showTime]="false" [showIcon]="true" [required]="true" inputId="due"
+                                inputStyleClass="w-full cursor-pointer" appendTo="body" styleClass="w-full" [(ngModel)]="fecCapacitacion"></p-calendar>
+                    </div>
+                    <div class="col-6" *ngIf="otrvisible">
+                        <label for="start" class="font-semibold">Otros</label>
+                        <p-calendar name="fecOtro" dateFormat="dd/mm/yy" [showTime]="false" [showIcon]="true" [required]="true" inputId="due"
+                                inputStyleClass="w-full cursor-pointer" styleClass="w-full" appendTo="body" [(ngModel)]="fecOtros"></p-calendar>
+                    </div>
+                </div>
+            </p-fieldset>
+
+            <div class="mt-2">
+                <label for="start" class="font-semibold">Descripción</label>
+                <textarea id="description" name="description" type="text" [(ngModel)]="descripcion" pInputTextarea [rows]="3" style="resize: none" class="w-full mt-1"></textarea>
+            </div>
+        </div>
+    </ng-template>
+
+    <ng-template pTemplate="footer">
+        <button pButton [icon]="btnIconAccion" [label]="btnTitleAccion" (click)="procesarTRX(btnIdAccion)" [className]="btnColor" type="submit" ></button>
+    </ng-template>
+</p-dialog>
 </p-card>
 
 <app-c-progress-spinner *ngIf="blockedDocument" [IS_mensaje]="mensajeSpinner"></app-c-progress-spinner>

@@ -87,5 +87,10 @@ export const constantesApiWeb = {
     fotocloudinary: controllerSeguridad + '/fotocloudinary/',
     TraerUnoUsuario: controllerUsuario + '/traerUnoUsuario/',
     GuardarUsuarioPerfil: controllerUsuario + '/actualizarUsuarioPerfilPersonal/',
+    ListarNotificacion: controllerMain + '/notificacionlistar/',
+    NotificacionPrc: controllerMain + '/notificacionprc/',
+
+    
+    Cambioclaveuserapp: controllerSeguridad + '/cambioclaveuserapp/',
 
 }

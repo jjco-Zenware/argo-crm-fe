@@ -29,7 +29,8 @@
                         tooltipPosition="right" (click)="NuevoProveedor();"></i>
                 </div>
                 <div class="-mt-1">
-                    <p-dropdown [options]="lstProveedores" placeholder="Seleccionar Proveedor"  formControlName="idproveedor" optionLabel="razonsocial" optionValue="idcliente"></p-dropdown>
+                    <p-dropdown [options]="lstProveedores" placeholder="Seleccionar Proveedor"  formControlName="idproveedor" optionLabel="razonsocial" optionValue="idcliente"
+                    (onChange)="getContactos2($event.value)" ></p-dropdown>
 
                 </div>
             </div>
@@ -81,6 +82,11 @@
                                 <div class="flex align-items-center text-900">
                                     <i class="pi pi-envelope font-semibold" style="left: 1.5rem; margin-left: 15px;"></i>
                                     <span style="margin-left: 10px;">{{contac.email}}</span>
+                                </div>
+                                <br>
+                                <div class="flex align-items-center text-900">
+                                    <i class="pi pi-power-off font-semibold" style="left: 1.5rem; margin-left: 15px;"></i>
+                                    <span style="margin-left: 10px;">{{contac.nomtiporol}}</span>
                                 </div>
                                 <br><br>
                                 <div class="flex justify-content-end">
@@ -293,6 +299,11 @@
                     <label htmlFor="age1" class="font-semibold">Cargo</label>
                     <input pInputText id="age1" type="text" formControlName="cargo" id="cargo"/>
                     <p class="text-red-600" *ngIf="submitted && formContacto.cargo.errors">* Debe ingresar Cargo</p>
+                </div>
+                <div class="mb-3 field">
+                    <label class="font-semibold">Rol</label>
+                    <p-dropdown appendto="body" [options]="lstTipoRol" optionLabel="valoritem" optionValue="iditem" formControlName="tiporol" placeholder="Seleccionar Rol"></p-dropdown>
+                    <p class="text-red-600" *ngIf="submitted && formContacto.tiporol.errors">* Debe Seleccionar el Rol</p>
                 </div>
             </div>
             <div class="flex justify-content-end">

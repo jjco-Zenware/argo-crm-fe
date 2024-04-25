@@ -41,4 +41,19 @@ export class MenuService {
         const url = `${constantesApiWeb.GuardarUsuarioPerfil}`;
         return this.http.post<any>(url, objeto);
     }
+
+    ListarNotificacion(codigo:number) {
+        const url = `${constantesApiWeb.ListarNotificacion}${codigo}`;
+        return  this.http.get<any>(url)
+    }
+
+    notificacionPrc(objeto: any) {
+        const url = `${constantesApiWeb.NotificacionPrc}`;
+        return this.http.post<any>(url, objeto);
+    }
+
+    Cambioclaveuserapp(objeto: any) {
+        const url = `${constantesApiWeb.Cambioclaveuserapp}`;
+        return this.http.post<any>(url, objeto);
+    }
 }

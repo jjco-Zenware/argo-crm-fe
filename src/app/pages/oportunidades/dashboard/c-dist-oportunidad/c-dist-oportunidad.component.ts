@@ -57,7 +57,7 @@ export class CDistOportunidadComponent implements OnInit, OnDestroy {
             this.verVendedor = true;
             this.verCliente = false;
             this.verProducto = false;
-            this.tipoChart = "doughnut";
+            this.tipoChart = "pie";
             this.verSemiFull = false;
         break;
         case 2:
@@ -136,7 +136,7 @@ export class CDistOportunidadComponent implements OnInit, OnDestroy {
   }
 
   doughnutChartInit() {
-    this.doughnutData = this.getDoughnutData();
+    this.doughnutData = this.getDoughnutData();0
     this.doughnutOptions = this.getDoughnutOptions();
   }
 
@@ -148,10 +148,10 @@ export class CDistOportunidadComponent implements OnInit, OnDestroy {
      //console.log('this.this.chartOptionscolor', this.chartOptionscolor);
 
     return {
-      labels: this.chartOptionsLabel, //['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+      labels: this.chartOptionsLabel, 
       datasets: [
         {
-          data: this.chartOptionsData, //[11, 29, 71, 33, 28, 95, 6],
+          data: this.chartOptionsData,
           backgroundColor: [lead, pipeline, upside, strong, commit, won, lost],
           borderColor
         }
@@ -182,7 +182,6 @@ export class CDistOportunidadComponent implements OnInit, OnDestroy {
   }
 
   getColors() {
-    //const isLight = true;
     return {
         lead:  '#B39DDB', 
       pipeline: '#673AB7',
@@ -219,7 +218,7 @@ export class CDistOportunidadComponent implements OnInit, OnDestroy {
     });
 }
 
-getDataFunnel(datos:any) {
+  getDataFunnel(datos:any) {
     datos.tipo =2;
     console.log('getDataFunnel', datos);
     const obtenerFunnel = this.serviceDashboard.obtenerFunnel(datos)

@@ -18,9 +18,18 @@
                     </ng-template>
                 </p-timeline>
             </div>
-            <div class="mb-2 py-3 h-3rem flex border-round p-2 fonthead w-full text-base">
-                <span class="font-semibold">OPORTUNIDADES</span>
+            <div class="mb-5 py-3 h-3rem flex border-round p-2 w-full text-base">
+                <div class="mb-2 border-1 surface-border -pr-4 h-3rem flex border-round -mt-1 p-3 fonthead w-full">
+                    <span class="text-lg font-semibold">OPORTUNIDADES</span>
+                </div>
+                <div style="display: flex; justify-content: end;" class="-mt-1 pl-2 h-3rem">
+                    <button pButton class="font-semibold p-button-outlined justify-content-center" icon="pi pi-sync"
+                     (click)="actualizarLista()" pTooltip="Actualizar Lista" tooltipPosition="left"></button>                    
+                </div>
             </div>
+            <!-- <div class="mb-2 py-3 h-3rem flex border-round p-2 fonthead w-full text-base">
+                <span class="font-semibold">OPORTUNIDADES</span>
+            </div> -->
         </div>
 
         <p-table #dt1 [value]="cardList" [rows]="10" styleClass="p-datatable-striped" [rowHover]="true" responsiveLayout="stack" [tableStyle]="{'min-width': '50rem'}"
@@ -152,7 +161,7 @@
                             <button pButton pRipple type="button" icon="pi pi-paperclip" tooltipPosition="left" pTooltip="Anexos" class="p-button-rounded p-button-text z-3 ml-auto sm:ml-0" (click)="anexos(data, 'B')"></button>
 
                             <button *ngIf="data.acciones" pButton pRipple type="button" icon="pi pi-ellipsis-v" class="p-button-rounded p-button-text z-3 ml-auto sm:ml-0" (click)="toggleMenu($event, data)"></button>
-                            <p-tieredMenu #menu [model]="menuItems" appendTo="body" [popup]="true"></p-tieredMenu>
+                            <p-tieredMenu #menu [model]="menuItems" [popup]="true"></p-tieredMenu>
                         </div>
                     </td>
                 </tr>
@@ -174,7 +183,6 @@
     <app-c-business-case  *ngIf="visBussines" [IS_codigo]="codigoBC" (OB_back)="getOportunidad($event)"/>
     <app-c-cotizacion *ngIf="visQuote" [IA_data]="dataCT" (OB_back)="getOportunidad($event)"/>
 </ng-template>
-
 
 <p-dialog [(visible)]="modalvisible" styleClass="testDialog" [modal]="true" [closeOnEscape]="false" [style]="{width: '40vw'}"
     selectionMode="single" [breakpoints]="{'900px': '90vw'}" >
@@ -244,7 +252,6 @@
     </ng-template>
 </p-dialog>
 
-
-
+<app-c-progress-spinner *ngIf="blockedDocument" [IS_mensaje]="mensajeSpinner"></app-c-progress-spinner>
 <p-confirmDialog [style]="{width: '30vw'}" [position]="'top'" [baseZIndex]="10000"></p-confirmDialog>
 

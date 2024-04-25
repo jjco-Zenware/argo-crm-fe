@@ -219,7 +219,7 @@
         <ul class="list-none p-0 m-0">
             <li *ngFor="let task of members" class="flex flex-column gap-3 md:flex-row md:align-items-center border-bottom-1 surface-border">
                 <div class="flex align-items-center flex-1 h-4rem">
-                    <img src="assets/demo/images/avatar/{{task.image}}" [alt]="task.name" class="h-3rem w-3rem ml-2">
+                    <img src="{{task.image}}" [alt]="task.name" class="h-3rem w-3rem ml-2">
                     <label for="task.id" style="word-break: break-word;" class="ml-2">{{task.name}}</label>
                 </div>
             </li>

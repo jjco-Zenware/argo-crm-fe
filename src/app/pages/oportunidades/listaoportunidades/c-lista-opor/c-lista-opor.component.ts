@@ -2,7 +2,7 @@ import { Component, OnInit, Input, ChangeDetectionStrategy, ViewChild, OnDestroy
 import { MenuItem, MessageService } from 'primeng/api';
 import { KanbanCard } from '@interfaces';
 import { Menu } from 'primeng/menu';
-import { constantesLocalStorage, mensajesQuestion } from '@constantes';
+import { constantesLocalStorage, mensajesQuestion, mensajesSpinner } from '@constantes';
 import { OportunidadService } from '../service/oportunidad.service';
 import { CDetalleOportunidadComponent } from '../modal-oportunidad/m-detalle-opor.component';
 import { DialogService } from 'primeng/dynamicdialog';
@@ -63,6 +63,7 @@ export class ClistaOporComponent implements OnInit, OnDestroy {
     otrvisible: boolean = false;
     codigoBC: string = '';
     cols: any[] = [];
+    mensajeSpinner: string = "";
 
     constructor(
         private serviceSharedApp: SharedAppService,
@@ -74,7 +75,6 @@ export class ClistaOporComponent implements OnInit, OnDestroy {
 
     ngOnInit(): void {
         this.getListakanban();
-
         this.cols = [
             { field: 'title', header: 'OPORTUNIDAD' },
             { field: 'nomcreador', header: 'VENDEDOR' },
@@ -85,13 +85,6 @@ export class ClistaOporComponent implements OnInit, OnDestroy {
             { field: 'nomlista', header: 'ESTADO' },
             { field: 'startDate', header: 'FECHA' },
         ];
-        // this.cols = [
-        //     { field: "title", header: "OPORTUNIDAD" },
-        //     { field: "nomcreador", header: "VENDEDOR" },
-        //     { field: "nompreventa", header: "PREVENTA" },
-        //     { field: "nomcomercial", header: "CLIENTE" },
-        //     { field: "nomproveedor", header: "PROVEEDOR" },
-        //   ];
      }
 
     ngOnDestroy() {
@@ -207,9 +200,8 @@ export class ClistaOporComponent implements OnInit, OnDestroy {
     toggleMenu(event: Event, data: KanbanCard) {
         console.log('toggleMenu', data);
 
-        if (data.acciones && data.acciones.length > 0) {
+        if (data.acciones) {
             this.cargarMenu(data.acciones);
-            //console.log('toggleMenu', data);
             this.oportunidad = data;
             this.tipoproducto = data.tipoproducto;
             this.menu.toggle(event);
@@ -275,6 +267,7 @@ export class ClistaOporComponent implements OnInit, OnDestroy {
     }
 
     getListakanban(){
+
         const $getListakanban = this.listaKanbanService.ListaKanban()
             .subscribe({
                 next: (rpta:any) => {
@@ -294,5 +287,31 @@ export class ClistaOporComponent implements OnInit, OnDestroy {
             });
             this.$listSubcription.push($getListakanban);
 
+    }
+
+    actualizarLista(){
+        this.setSpinner(true);
+        this.mensajeSpinner = mensajesSpinner.msjRecuperaLista;
+
+        const $getListakanban = this.listaKanbanService.ListaKanban()
+            .subscribe({
+                next: (rpta:any) => {
+                    this.setSpinner(false);
+                    console.log("rpta getListakanban : ", rpta);
+                    this.events = rpta;
+                },
+                error:(err)=>{
+                    this.setSpinner(false);
+                    console.error('error : ',err);
+                    this.messageService.clear();
+                    this.messageService.add({
+                        severity: 'error',
+                        summary: 'Error',
+                        detail: mensajesQuestion.msgErrorGenerico
+                    })
+                },
+                complete:() => { }
+            });
+            this.$listSubcription.push($getListakanban);
     }
 }

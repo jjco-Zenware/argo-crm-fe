@@ -50,7 +50,8 @@ export class CAuthClaveComponent implements OnInit, OnDestroy {
             })
             return;
           };         
-          rpta.nombreUsuario = this.IS_nombreUser
+          //rpta.nombreUsuario = this.IS_nombreUser
+          console.log('validaLogin');
           this.localStorage.setearLocalStorage(rpta);
           this.isLoading = false;
           this.router.navigate(['/pages/oportunidades/dashboard'])

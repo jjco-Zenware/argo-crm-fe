@@ -1,12 +1,14 @@
-import { ChangeDetectorRef, Component, EventEmitter, Input, OnChanges, OnDestroy, OnInit, Output, SimpleChanges } from '@angular/core';
+import { ChangeDetectorRef, Component, EventEmitter, Input, OnChanges, OnDestroy, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core';
 import { OportunidadService } from '../service/oportunidad.service';
 import { constantesLocalStorage, globalVariable, mensajesQuestion, mensajesSpinner, respuestaProceso } from '@constantes';
-import { CotizacionItem, CasoNegocio, Secciones } from '@interfaces';
+import { CotizacionItem, CasoNegocio, Secciones, Acciones, KanbanCard } from '@interfaces';
 import { Subscription } from 'rxjs';
 import { SharedAppService } from '@sharedAppService';
 import { DialogService } from 'primeng/dynamicdialog';
 import { CDatoCotizacionViewComponent } from '../c-dato-cotizacion-view/c-dato-cotizacion-view.component';
 import { DashboardService } from '../../dashboard/dashboard.service';
+import { MenuItem } from 'primeng/api';
+import { Menu } from 'primeng/menu';
 
 @Component({
   selector: 'app-c-business-case',
@@ -16,6 +18,7 @@ import { DashboardService } from '../../dashboard/dashboard.service';
 export class CBusinessCaseComponent implements OnInit, OnChanges, OnDestroy {
     @Input() IS_codigo: string = '';
     @Output() OB_back = new EventEmitter<boolean>();
+    @ViewChild('menu') menu!: Menu;
     $listSubcription: Subscription[] = [];
     filteredProd!: CotizacionItem[];
     filteredProdAll: CotizacionItem[] = [];
@@ -66,6 +69,31 @@ export class CBusinessCaseComponent implements OnInit, OnChanges, OnDestroy {
     dialogVisibleProducto: boolean = false;
     dialogVisibleProveedor: boolean = false;
     dialogVisibleResumen: boolean = false;
+    menuItems: MenuItem[] = [];
+    lstAcciones: Acciones[] = [];
+
+    harvisible: boolean = false;
+    sofvisible: boolean = false;
+    servisible: boolean = false;
+    capvisible: boolean = false;
+    otrvisible: boolean = false;
+    modalvisible: boolean = false;
+    headerTitleAccion!: string;
+    btnTitleAccion!: string;
+    btnIdAccion!: number;
+    descripcion: string = "";
+    btnIconAccion!: string;
+    btnColor!: string;
+    tipoproducto: any;
+    oportunidad!: KanbanCard;
+    fecFirma: string = "";
+    fecHardware: string = "";
+    fecSoftware: string = "";
+    fecServicios: string = "";
+    fecCapacitacion: string = "";
+    fecOtros: string = "";
+    errorMensaje!: string;
+    headTitulo!: string;
 
   constructor(
     private cdr: ChangeDetectorRef,
@@ -95,14 +123,16 @@ export class CBusinessCaseComponent implements OnInit, OnChanges, OnDestroy {
 
   listarCasoNegocio() {
     this.setSpinner(true);
-    //this.mensajeSpinner = mensajesSpinner.msjRecuperaLista;
-
     this.lstCasoNegocio = [];
     this.lstSecciones = [];
     this.lstCotizacionItem = [];
     this.filteredProd = [];
-    this.filteredProdAll = [];
-    const $listarCasoNegocio = this.serviceOportunidad.listarCasoNegocio(this.IS_codigo)
+    this.filteredProdAll = [];    
+    const objeto ={
+      idoportunidad: this.IS_codigo,
+      idusuario: constantesLocalStorage.idusuario,
+    }
+    const $listarCasoNegocio = this.serviceOportunidad.listarCasoNegocio(objeto)
       .subscribe({
         next: (rpta: any) => {
             this.setSpinner(false);
@@ -123,25 +153,39 @@ export class CBusinessCaseComponent implements OnInit, OnChanges, OnDestroy {
   cargarFilterItems() {
 
     for (let i = 0; i < this.lstCasoNegocio.length; i++) {
-      this.lstCasoNegocio[i].secciones.forEach((item) => {
+      this.lstCasoNegocio[i].secciones.forEach((item: any) => {
         this.lstSecciones.push({ ...item })
       });
+
+      this.lstCasoNegocio[i].secciones.forEach((item: any) => {
+        this.lstSecciones.push({ ...item })
+      });
+
+      if (this.lstCasoNegocio[i].acciones !== null) {
+      this.lstCasoNegocio[i].acciones.forEach((item: any) => {
+        this.lstAcciones.push({ ...item })
+      });
+    }
     }
 
     if (this.lstSecciones.length > 0) {
       this.selectedProd = this.lstSecciones[0].idtipoprod;
       this.selectedProdColor = this.lstSecciones[0].badgeColor;
-      this.cargarItems(this.lstSecciones);
+      this.cargarItems();
       this.cargarCabecera();
     }
   }
 
-  cargarItems(lista: Secciones[]) {
-    for (let x = 0; x < lista.length; x++) {
-      lista[x].itemsQuote.forEach((item) => {
-        this.lstCotizacionItem.push({...item})
-      });
-    }
+  cargarItems() {
+    // for (let x = 0; x < lista.length; x++) {
+    //   this.lstSecciones.forEach((item: any) => {
+    //     this.lstCotizacionItem.push({...item})
+    //   });
+    // }
+
+    this.lstSecciones.forEach((item: any) => {
+      this.lstCotizacionItem.push({...item})
+    });
 
     if (this.lstCotizacionItem.length > 0) {
         console.log('this.lstCotizacionItem', this.lstCotizacionItem);
@@ -166,16 +210,75 @@ export class CBusinessCaseComponent implements OnInit, OnChanges, OnDestroy {
     this.headSimbMoneda  = this.lstCasoNegocio[0].simbmoneda + ' ';
 
     this.headTipoCambio = this.lstCasoNegocio[0].tipocambio;
-    this.headImporte = this.lstCasoNegocio[0].monto;
+    this.headImporte = this.lstCasoNegocio[0].ventatotal;
     this.headMargen = this.lstCasoNegocio[0].margen;
     this.headProfit = this.lstCasoNegocio[0].profit;
     this.headNomCreador = this.lstCasoNegocio[0].nomusuariocomercial;
     this.headNomPreventa = this.lstCasoNegocio[0].nomusuariopreventa;
     this.titleBusinessCase = 'Business Case de Oportunidad N° - ' + this.lstCasoNegocio[0].idoportunidad ;
+    this.headTitulo = this.lstCasoNegocio[0].titulo;
 
     this.titleTabla = this.lstSecciones[0].nomtipoproducto.concat(' (',this.filteredProd.length.toString(),') ')
     this.cdr.detectChanges();
   }
+
+  cargarMenu(data: any) {
+    this.menuItems = [];
+    data.forEach((item: any) => {
+        this.menuItems.push({
+            label: item.nomtrx,
+            icon: 'pi pi-cog',
+            command: () => this.onAccion(item)
+        })
+    });
+}
+
+onAccion(item: any) {
+    console.log(item);
+    this.descripcion = "";
+    this.modalvisible = true;
+
+    this.headerTitleAccion = item.nomtrx;
+    this.btnTitleAccion = item.nomtrxbtn;
+    this.btnIdAccion = item.idtrx;
+    this.btnIconAccion = item.icono;
+    this.btnColor = item.clasebtn;
+
+    if (item.idtrx == 104) {
+        this.tipoproducto.forEach((item: any) => {
+            console.log('tipoproducto...', item);
+            switch (item.nomtipoproducto) {
+                case "HARDWARE":
+                    this.harvisible = true;
+                break;
+                case "SOFTWARE":
+                    this.sofvisible = true;
+                break;
+                case "SERVICIOS":
+                    this.servisible = true;
+                break;
+                case "CAPACITACION":
+                    this.capvisible = true;
+                break;
+                case "OTROS":
+                    this.otrvisible = true;
+                break;
+            }
+        });
+    }
+}
+
+  toggleMenu(event: Event, data: any) {
+    console.log('toggleMenu', data);
+    this.cargarMenu(data);
+    this.menu.toggle(event);
+    // if (data.acciones && data.acciones.length > 0) {
+    //     this.cargarMenu(data.acciones);
+    //     this.oportunidad = data;
+    //     this.tipoproducto = data.tipoproducto;
+    //     this.menu.toggle(event);
+    // }
+}
 
   itemsFilter(team: any) {
     console.log('team...', team);
@@ -579,5 +682,53 @@ export class CBusinessCaseComponent implements OnInit, OnChanges, OnDestroy {
     
       }
     }
+
+    procesarTRX(codigo: number) {
+      if (this.validarDatos()) {
+          console.log("errorMensaje : ", this.errorMensaje);
+          this.serviceSharedApp.messageToast({ severity: 'info', summary: 'Validación...', detail: this.errorMensaje });
+          return;
+      }
+
+      const objeto = {
+          idtrx: codigo,
+          idusuario: constantesLocalStorage.idusuario,
+          descripcion: this.descripcion,
+          idoportunidad: this.oportunidad.id
+      }
+
+      const $procesarTrx = this.serviceOportunidad.procesarTrx(objeto).subscribe({
+          next: (rpta: any) => {
+              console.log('prcReunion', rpta);
+              if (rpta.procesoSwitch === 0) {
+                  console.log('entro procesoSwitch....');
+                  //this.cargarOportunidades();
+                  this.modalvisible = false;
+              }
+
+              this.serviceSharedApp.messageToast({
+                  severity: rpta.procesoSwitch === "0" ? 'success' : 'info',
+                  summary: rpta.procesoSwitch === "0" ? 'Exito' : 'Validación...!',
+                  detail: rpta.mensaje
+              });
+          },
+          error: (err) => {
+              console.error('error : ', err);
+              this.serviceSharedApp.messageToast();
+          },
+          complete: () => {},
+      });
+      this.$listSubcription.push($procesarTrx)
+  }
+
+  validarDatos(): boolean {
+    let _error = false;
+    this.errorMensaje = "";
+    if (this.descripcion === " " || this.descripcion === "") {
+        this.errorMensaje = "Debe Ingresar Descripción...!";
+        _error = true;
+    }
+    return _error;
+}
     
 }

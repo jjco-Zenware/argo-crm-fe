@@ -52,6 +52,12 @@ export const mensajesQuestion = {
 export const globalVariable = {
     codigoId: 0,
     oportunidadId: 0,
-    idPerfil:0,
-    nomPerfil:""
+  }
+
+  export const accionesVariable = {
+    clasebtn: "",
+    icono: "",
+    idtrx:0,
+    nomtrx:"",
+    nomtrxbtn:""
   }

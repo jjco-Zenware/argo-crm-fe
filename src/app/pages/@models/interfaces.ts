@@ -407,6 +407,7 @@ export interface CasoNegocio{
     monto: number;
     razonsocial: string;
     secciones: Secciones[];
+    acciones: Acciones[];
     simbmoneda: string;
     titulo: string;
     tipocambio: number;
@@ -415,6 +416,7 @@ export interface CasoNegocio{
     nomcreador: string;
     nomusuariocomercial:string;
     nomusuariopreventa:string;
+    ventatotal: number;
 }
 
 export interface Secciones{
@@ -472,3 +474,19 @@ export interface TipoDocumento{
     iditem: number;
     valoritem: string;
 }
+
+export interface Notificacion{
+    codproceso: number;
+    codtiponotif: string;
+    detallenotifica: string;
+    estado: string;
+    fechanotifica: string;
+    fecreg: string;
+    idnotifica: string;
+    idnroproceso: string;
+    idtrx: string;
+    iduserreg: string;
+    idusuario: string;
+    msgnotifica: string;
+}
+

@@ -2,7 +2,7 @@ import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 import { HttpClientModule } from '@angular/common/http';
-import { FormsModule } from '@angular/forms';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import { AppMenuitemComponent } from './menu-item/app.menuitem.component';
 import { AppConfigModule } from './config/app.config.module';
@@ -35,7 +35,8 @@ import {CloudinaryModule} from '@cloudinary/ng';
         RouterModule,
         AppConfigModule,
         SharedprimeNgModule,
-        CloudinaryModule
+        CloudinaryModule,
+        ReactiveFormsModule
     ],
     exports: [
         AppBreadcrumbComponent,
