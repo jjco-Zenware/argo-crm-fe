@@ -153,43 +153,48 @@ export class CBusinessCaseComponent implements OnInit, OnChanges, OnDestroy {
   cargarFilterItems() {
 
     for (let i = 0; i < this.lstCasoNegocio.length; i++) {
-      this.lstCasoNegocio[i].secciones.forEach((item: any) => {
+      this.lstCasoNegocio[i].secciones.forEach((item) => {
         this.lstSecciones.push({ ...item })
       });
 
-      this.lstCasoNegocio[i].secciones.forEach((item: any) => {
-        this.lstSecciones.push({ ...item })
-      });
+      
+    console.log('cargarItems', this.lstSecciones);
 
-      if (this.lstCasoNegocio[i].acciones !== null) {
-      this.lstCasoNegocio[i].acciones.forEach((item: any) => {
-        this.lstAcciones.push({ ...item })
-      });
-    }
+    //   if (this.lstCasoNegocio[i].acciones !== null) {
+    //   this.lstCasoNegocio[i].acciones.forEach((item) => {
+    //     this.lstAcciones.push({ ...item })
+    //   });
+    // }
     }
 
     if (this.lstSecciones.length > 0) {
       this.selectedProd = this.lstSecciones[0].idtipoprod;
       this.selectedProdColor = this.lstSecciones[0].badgeColor;
-      this.cargarItems();
+      this.cargarItems(this.lstSecciones);
       this.cargarCabecera();
     }
   }
 
-  cargarItems() {
-    // for (let x = 0; x < lista.length; x++) {
-    //   this.lstSecciones.forEach((item: any) => {
-    //     this.lstCotizacionItem.push({...item})
-    //   });
-    // }
+  cargarItems(lista: Secciones[]) {
+    console.log('cargarItems', lista);
+    for (let x = 0; x < lista.length; x++) {
+      lista[x].itemsQuote.forEach((item) => {
+        this.lstCotizacionItem.push({...item})
+      });
+    }
+    
+  
 
-    this.lstSecciones.forEach((item: any) => {
-      this.lstCotizacionItem.push({...item})
-    });
+    // this.lstSecciones.forEach((item: any) => {
+    //   this.lstCotizacionItem.push({...item})
+    // });
+
+    console.log('length', this.lstCotizacionItem.length);
 
     if (this.lstCotizacionItem.length > 0) {
         console.log('this.lstCotizacionItem', this.lstCotizacionItem);
         this.mostrarPorProducto = false;
+        this.mostrarPorProveedor = false;
         this.mostrarResumen = true;
         //this.filteredProd = this.lstCotizacionItem.filter(item => item.idtipoprod === this.selectedProd);
         this.filteredProd = this.lstCotizacionItem;
@@ -307,6 +312,9 @@ onAccion(item: any) {
             this.filteredProd = this.lstCotizacionItem.filter(item => item.idtipoprod === this.selectedProd);
         break;
     }
+
+    
+    console.log('itemsFilter...', this.filteredProd);
 
     // if (team.idtipoprod == 0) {
     //     console.log('this.lstCotizacionItem...', this.lstCotizacionItem);

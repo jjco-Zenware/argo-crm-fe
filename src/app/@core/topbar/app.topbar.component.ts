@@ -5,16 +5,13 @@ import { constantesLocalStorage } from '@constantes';
 import { Router, RouterLinkWithHref } from '@angular/router';
 import { LocalStorageService } from '@localStorage';
 import { MsalService } from '@azure/msal-angular';
-import { CloudConfig, Cloudinary, CloudinaryImage, URLConfig } from '@cloudinary/url-gen'
-import { fill } from '@cloudinary/url-gen/actions/resize';
+import { CloudinaryImage } from '@cloudinary/url-gen'
 import { environment } from 'src/environments/environment';
 import { ScriptService } from './script.service';
 import { MenuService } from '../app.menu.service';
 import { Subscription } from 'rxjs';
 import { Notificacion } from '@interfaces';
-import { AbstractControl, FormBuilder, FormGroup, ValidatorFn, Validators } from '@angular/forms';
-import { color } from '@cloudinary/url-gen/qualifiers/background';
-import { red } from '@cloudinary/url-gen/actions/adjust';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 
 @Component({
     selector: 'app-topbar',
@@ -50,6 +47,7 @@ export class AppTopbarComponent implements OnInit, OnDestroy {
     frmDatos!: FormGroup;
     registerFormRegistro: any = FormGroup;
     verBtnKey: boolean = false;
+    totNoti: number = 0;
 
     //window: any;
 
@@ -65,7 +63,7 @@ export class AppTopbarComponent implements OnInit, OnDestroy {
     ) {
         this.nomUsuario = constantesLocalStorage.nombreUsuario;
         this.nomImagen = constantesLocalStorage.imagen;
-        this.logoUsuario = constantesLocalStorage.imagen; //'assets/demo/images/avatar/' + this.nomImagen
+        this.logoUsuario = constantesLocalStorage.imagen; 
         this.scriptService.load('uw');
         
     }
@@ -75,19 +73,6 @@ export class AppTopbarComponent implements OnInit, OnDestroy {
     ngOnInit(): void {
         this.listarNotificaciones();
         this.createFrm();
-
-        this.registerFormRegistro.addValidators(
-            matchValidator(this.registerFormRegistro.get('passNueva'), this.registerFormRegistro.get('passConfir'))
-          );
-        
-        /*const cloudConfig = new CloudConfig({ cloudName: 'walla-pe' });
-        const urlConfig = new URLConfig({ secure: true });
-
-        // Instantiate and configure a CloudinaryImage object.
-        //this.img = new CloudinaryImage('docs/shoes', cloudConfig, urlConfig);
-        this.img = new CloudinaryImage('zenware/avatar', cloudConfig, urlConfig);
-        this.img.resize(fill().width(250).height(250));*/
-        //
     }
 
     createFrm() {
@@ -96,10 +81,8 @@ export class AppTopbarComponent implements OnInit, OnDestroy {
             passNueva: [{value:null, disabled:false}, [Validators.required]],
             passConfir: [{value:null, disabled:false}, [Validators.required]],
         });
-      }
-      
+      }     
      
-
     ngOnDestroy() {
         if (this.$listSubcription != undefined) {
           this.$listSubcription.forEach((sub) => sub.unsubscribe());
@@ -270,6 +253,7 @@ export class AppTopbarComponent implements OnInit, OnDestroy {
                 next: (rpta:any) => {
                     console.log("listarNotificaciones : ", rpta);
                     this.lstNotificacion = rpta;
+                    this.totNoti = rpta.length;
                 },
                 error:(err)=>{
                     console.error('error : ',err)                    
@@ -332,18 +316,30 @@ export class AppTopbarComponent implements OnInit, OnDestroy {
             });
         this.$listSubcription.push(grabarContrasena)
     }
+
+    prcNotificacion(data: any){  
+        console.log('prcNotificacion...',data);      
+        const objeto = {
+            idusuario: constantesLocalStorage.idusuario,
+            idnotificacion: data.idnotifica,
+        }
+        const prcNotificacion = this.menuService.notificacionPrc(objeto)
+            .subscribe({
+                next: (rpta:any) => {
+                    console.log("prcNotificacion : ", rpta);
+                    if (rpta.procesoSwitch === 0){                        
+                        this.messageService.add({ severity: 'success', summary: 'OK...', detail: rpta.mensaje });  
+                        this.listarNotificaciones();                   
+                    }else{
+                        this.messageService.add({ severity: 'error', summary: 'Error...', detail: rpta.mensaje });
+                    }
+                },
+                error:(err)=>{
+                    console.error('error : ',err)                    
+                },
+                complete:() => { }
+            });
+        this.$listSubcription.push(prcNotificacion)
+    }
 }
 
-function matchValidator(
-    control: AbstractControl,
-    controlTwo: AbstractControl
-  ): ValidatorFn {
-    return () => {
-      if (control.value !== controlTwo.value)
-        return { match_error: 'Contraseñas no coinciden...!'};
-    else{
-        return {  match_error: 'Ingresar Nueva Contraseña...!' };
-    }
-      //return null;
-    };
-  }

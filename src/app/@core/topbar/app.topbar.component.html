@@ -21,30 +21,32 @@
             <ul class="layout-topbar-items">
                 <li>
                     <a pStyleClass="@next" enterClass="ng-hidden" enterActiveClass="px-scalein" leaveToClass="ng-hidden" leaveActiveClass="px-fadeout" [hideOnOutsideClick]="true" >
-                        <i class="pi pi-bell text-2xl" pBadge style="font-size: 2rem" severity="warning" ></i>
-                        <!-- value="4" -->
+                        <i class="pi pi-bell text-2xl" pBadge style="font-size: 2rem" severity="warning"></i>
                     </a>
                     <div class="ng-hidden" >   
-                        <!-- <span class="px-4"> Tienes <b>2</b> notificaciones</span>
-                        <div class="list-none px-3 mt-3" *ngFor="let noti of lstNotificacion; let i=index">
+                        <span class="px-4"> Tienes <b>{{totNoti}}</b> notificaciones</span>
+                        <div class="list-none px-3 mt-2" *ngFor="let noti of lstNotificacion; let i=index">                            
+                            <p-divider></p-divider>
                             <div class="flex align-items-center">
-                                <img src="assets/demo/images/avatar/avatar-2.png"/>
+                                <!-- <img src="assets/demo/images/avatar/avatar-2.png"/> -->
                                 <div class="flex flex-column ml-3 flex-1">
-                                    <div class="flex align-items-center justify-content-between mb-1">
+                                    <div class="flex align-items-center justify-content-between mb-1 cursor-pointer">
                                         <span class="fs-small font-bold">{{noti.msgnotifica}}</span>
-                                        <i class="pi pi-times-circle text-red-600"></i>
+                                        <i class="pi pi-times-circle text-red-600" pTooltip="Descartar Notificación" (click)="prcNotificacion(noti)" ></i>
                                     </div>
-                                    <span class="text-sm line-height-3">{{noti.fechanotifica}}.</span>
+                                    <div >
+                                        <i class="pi pi-calendar text-brown-600"></i>
+                                        <span class="text-sm line-height-3 ml-2">{{noti.fechanotifica}}.</span>
+                                    </div>
                                 </div>
-                                
                             </div>
-                        </div> -->
+                        </div>
 
-                        <ul class="list-none p-0 m-0">
+                        <!-- <ul class="list-none p-0 m-0">
                             <li class="px-3 py-1">
-                                <span> Tienes <b>0</b> notificaciones</span>
+                                <span> Tienes <b>4</b> notificaciones</span>
                             </li>
-                            <!-- <li class="p-3">
+                            <li class="p-3">
                                 <div class="flex align-items-center">
                                     <img src="assets/demo/images/avatar/avatar-2.png"/>
                                     <div class="flex flex-column ml-3 flex-1">
@@ -79,8 +81,8 @@
                                         <span class="text-sm line-height-3">Starting your traveling blog with Vasco.</span>
                                     </div>
                                 </div>
-                            </li> -->
-                        </ul>
+                            </li>
+                        </ul> -->
                     </div>
                 </li>
                 <li>

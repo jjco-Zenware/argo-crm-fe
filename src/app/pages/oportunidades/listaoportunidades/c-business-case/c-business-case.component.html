@@ -134,8 +134,9 @@
                             <div class="justify-content-end">
                                 <button pButton class="w-full sm:w-auto flex-order-0 sm:flex-order-0 fonthead" icon="pi pi-save" label="Grabar Items" pTooltip="Grabar Items" tooltipPosition="left"
                                     (click)="procesarQuoteItem()"></button>
-                                <button pButton pRipple type="button" icon="pi pi-ellipsis-v" class="z-3 ml-auto sm:ml-0 fonthead" (click)="toggleMenu($event, lstAcciones)"></button>
-                                    <p-tieredMenu #menu [model]="menuItems" appendTo="body" [popup]="true"></p-tieredMenu>
+                                <!-- <button pButton pRipple type="button" icon="pi pi-ellipsis-v" class="z-3 ml-auto sm:ml-0 fonthead" pTooltip="Transacciones Disponibles" tooltipPosition="left"
+                                (click)="toggleMenu($event, lstAcciones)"></button>
+                                    <p-tieredMenu #menu [model]="menuItems" appendTo="body" [popup]="true"></p-tieredMenu> -->
                             </div>
                         </div>
                         <ng-container *ngIf="mostrarPorProducto">
