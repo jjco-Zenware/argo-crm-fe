@@ -50,6 +50,7 @@ export class CBusinessCaseComponent implements OnInit, OnChanges, OnDestroy {
 
     headTipoCambio: number = 0;
     headImporte!: number;
+    headMonto!: number;
     headMargen: number = 0;
     headProfit!: number;
     headNomCreador!: string;
@@ -216,6 +217,7 @@ export class CBusinessCaseComponent implements OnInit, OnChanges, OnDestroy {
 
     this.headTipoCambio = this.lstCasoNegocio[0].tipocambio;
     this.headImporte = this.lstCasoNegocio[0].ventatotal;
+    this.headMonto = this.lstCasoNegocio[0].monto;
     this.headMargen = this.lstCasoNegocio[0].margen;
     this.headProfit = this.lstCasoNegocio[0].profit;
     this.headNomCreador = this.lstCasoNegocio[0].nomusuariocomercial;
@@ -658,7 +660,7 @@ onAccion(item: any) {
       switch (dato) {
         case 1:
           this.visMonto = false;
-          this._montoopor = this.headImporte;
+          this._montoopor = this.headMonto;
         break;
         case 2:
           console.log('monto', monto);
@@ -676,7 +678,7 @@ onAccion(item: any) {
           .subscribe({
             next: (rpta: any) => {
               this.setSpinner(false);
-              this.headImporte = monto;
+              this.headMonto = rpta.monto;
               this.listarCasoNegocio();
               console.log('rpta...', rpta);
             },

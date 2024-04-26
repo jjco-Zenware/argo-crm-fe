@@ -4,6 +4,7 @@ import { DynamicDialogRef, DynamicDialogConfig } from 'primeng/dynamicdialog';
 import { OportunidadService } from '../service/oportunidad.service';
 import { Subscription } from 'rxjs';
 import { SharedAppService } from '@sharedAppService';
+import { constantesLocalStorage } from '@constantes';
 
 @Component({
   selector: 'app-c-detalle-opor',
@@ -90,7 +91,13 @@ export class CDetalleOportunidadComponent implements OnInit,OnDestroy {
         this.setSpinner(true);
         this.lstCasoNegocio =[];
         this.filteredProd = [];
-        const $listarCasoNegocio = this.serviceOportunidad.listarCasoNegocio(this.config.data.id)
+
+        const objeto ={
+          idoportunidad: this.config.data.id,
+          idusuario: constantesLocalStorage.idusuario,
+        }
+
+        const $listarCasoNegocio = this.serviceOportunidad.listarCasoNegocio(objeto)
           .subscribe({
             next: (rpta: any) => {
                 this.setSpinner(false);

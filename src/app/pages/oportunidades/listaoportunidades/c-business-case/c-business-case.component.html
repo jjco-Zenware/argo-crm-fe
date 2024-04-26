@@ -62,7 +62,7 @@
                             <i class="pi pi-money-bill text-green-600 text-1xl"></i>
                             <span class="font-semibold text-900 text-lg ml-3">Monto Oportunidad :</span>
                             <ng-container *ngIf="visMonto; else visMontoEdit">
-                                <label class="font-semibold text-primary ml-3 cursor-pointer" (click)="prcMonto(1,0)" pTooltip="Click para Editar Monto" tooltipPosition="right"> {{this.headImporte | number: '0.2'}} </label>
+                                <label class="font-semibold text-primary ml-3 cursor-pointer" (click)="prcMonto(1,0)" pTooltip="Click para Editar Monto" tooltipPosition="right"> {{this.headMonto | number: '0.2'}} </label>
                             </ng-container>
                             <ng-template #visMontoEdit>                                
                                 <span class="p-input-icon-right"> 
