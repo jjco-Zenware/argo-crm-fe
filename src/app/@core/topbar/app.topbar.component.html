@@ -29,15 +29,22 @@
                             <p-divider></p-divider>
                             <div class="flex align-items-center">
                                 <!-- <img src="assets/demo/images/avatar/avatar-2.png"/> -->
-                                <div class="flex flex-column ml-3 flex-1">
-                                    <div class="flex align-items-center justify-content-between mb-1 cursor-pointer">
+                                <div class="flex flex-column ml-3 flex-1 ">
+                                    <div class="flex align-items-center justify-content-between mb-1 ">
                                         <span class="fs-small font-bold">{{noti.msgnotifica}}</span>
-                                        <i class="pi pi-times-circle text-red-600" pTooltip="Descartar Notificación" (click)="prcNotificacion(noti)" ></i>
+                                        <i class="pi pi-times-circle text-red-900 cursor-pointer" pTooltip="Descartar Notificación" (click)="deleteNotificacion(noti)" ></i>
                                     </div>
-                                    <div >
-                                        <i class="pi pi-calendar text-brown-600"></i>
-                                        <span class="text-sm line-height-3 ml-2">{{noti.fechanotifica}}.</span>
+                                    <div class="flex justify-content-between">
+                                        <div >
+                                            <i class="pi pi-calendar text-cyan-600 font-semibold"></i>
+                                            <span class="text-sm line-height-3 ml-2">{{noti.fechanotifica}}.</span>
+                                        </div>
+                                        <div *ngIf="noti.codtiponotif != '1'">
+                                            <i class="pi pi-ellipsis-v text-teal-700 cursor-pointer font-semibold" pTooltip="Transacciones Disponibles"  (click)="toggleMenu($event, noti)" ></i>
+                                            <p-tieredMenu #menu [model]="menuItems" appendTo="body" [popup]="true"></p-tieredMenu>
+                                        </div>
                                     </div>
+                                    
                                 </div>
                             </div>
                         </div>

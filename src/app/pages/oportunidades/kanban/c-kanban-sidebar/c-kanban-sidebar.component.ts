@@ -72,6 +72,9 @@ export class CKanbanSidebarComponent implements OnDestroy {
     lstMarcas: Marca[] = [];
     lstTipoRol:any;
 
+    filteredPreventas: Assignees[] = [];
+    preventas: Assignees[] = [];
+
     @ViewChild('inputTitle') inputTitle!: ElementRef;
     @ViewChild('inputTaskListTitle') inputTaskListTitle!: ElementRef;
     @ViewChild('inputTaskList') inputTaskList!: ElementRef;
@@ -181,6 +184,7 @@ export class CKanbanSidebarComponent implements OnDestroy {
         this.asignadosTareas = [];
         this.listaProveedores();
         this.listaAsignados();
+        this.listaPreVentas();
         this.listaClientes();
         this.listaUsuarios();
         this.listaMonedas();
@@ -368,6 +372,24 @@ export class CKanbanSidebarComponent implements OnDestroy {
 
     }
 
+    filterPreventas(event: any) {
+        let filtered: Assignees[] = [];
+        let query = event.query;
+
+        for (let i = 0; i < this.preventas.length; i++) {
+            let preventa = this.preventas[i];
+            if (
+                preventa.name &&
+                preventa.name.toLowerCase().indexOf(query.toLowerCase()) == 0
+            ) {
+                filtered.push(preventa);
+            }
+        }
+
+        this.filteredPreventas = filtered;
+        console.log('this.filteredPreventas...', this.filteredPreventas);
+    }
+
     filterAssignees(event: any) {
         let filtered: Assignees[] = [];
         let query = event.query;
@@ -383,6 +405,7 @@ export class CKanbanSidebarComponent implements OnDestroy {
         }
 
         this.filteredAssignees = filtered;
+        console.log('this.filteredAssignees...', this.filteredAssignees);
     }
 
     filterContac(event: any) {
@@ -453,6 +476,8 @@ export class CKanbanSidebarComponent implements OnDestroy {
         this.card = { ...this.formValue };
         this.card.priority = objectPriority;
         this.card.idlista = parseInt(this.listId);
+
+        console.log("card : ", this.card);
 
         const $updateCard = this.kanbanService.prcCard(this.card, this.listId)
             .subscribe({
@@ -960,6 +985,26 @@ export class CKanbanSidebarComponent implements OnDestroy {
             next: (rpta: any) => {
                 this.assignees = rpta;
                 this.assigneesTarea = rpta;
+            },
+            error: (err) => {
+            console.info('error : ', err);
+            this.messageService.clear();
+            this.messageService.add({
+                severity: 'error',
+                summary: 'Error',
+                detail: mensajesQuestion.msgErrorGenerico,
+            });
+            },
+            complete: () => {
+            },
+        });
+    }
+
+    listaPreVentas() {
+        this.kanbanService.listaPreVentas().subscribe({
+            next: (rpta: any) => {
+                console.log('listaPreVentas',rpta);
+                this.preventas = rpta;
             },
             error: (err) => {
             console.info('error : ', err);

@@ -95,6 +95,7 @@
                     <th></th>
                     <th *ngFor="let col of cols">
                         <input pInputText type="text" (input)="dt1.filter($any($event.target).value, col.field, col.filterMatchMode)" class="w-full h-2rem"/>
+                        
                     </th>
                 </tr>
 
@@ -184,74 +185,6 @@
     <app-c-business-case  *ngIf="visBussines" [IS_codigo]="codigoBC" (OB_back)="getOportunidad($event)"/>
     <app-c-cotizacion *ngIf="visQuote" [IA_data]="dataCT" (OB_back)="getOportunidad($event)"/>
 </ng-template>
-
-<p-dialog [(visible)]="modalvisible" styleClass="testDialog" [modal]="true" [closeOnEscape]="false" [style]="{width: '40vw'}"
-    selectionMode="single" [breakpoints]="{'900px': '90vw'}" >
-    <p-header> {{ headerTitleAccion}} </p-header>
-    <ng-template pTemplate="content">
-        <div class="p-fluid py-3 mb-3">
-            <div class="flex -mt-2">
-                <div class="col-12">
-                    <i class="pi pi-bars text-primary text-1xl"></i>
-                    <label for="start" class="font-semibold text-600 ml-3" pTooltip="Oportunidad">{{oportunidad.title | uppercase}}</label>
-                </div>
-            </div>
-            <div class="flex -mt-2">
-                <div class="col-6">
-                    <i class="pi pi-user text-primary text-1xl"></i>
-                    <label for="start" class="font-semibold text-600 ml-3" pTooltip="Cliente">{{oportunidad.razonsocial | uppercase}}</label>
-                </div>
-                <!-- <div class="col-6">
-                    <i class="pi pi-calendar text-primary text-1xl"></i>
-                    <label for="start" class="font-semibold text-600 ml-3" pTooltip="Cliente">{{oportunidad.startDate | uppercase}}</label>
-                </div> -->
-            </div>
-            <div class="col-5" *ngIf="btnIdAccion === 104">
-                <label for="start" class="font-semibold">Firma de Contrato</label>
-                <p-calendar name="fecFirma" dateFormat="dd/mm/yy" [showTime]="false" [showIcon]="true" [required]="true" inputId="due"
-                        inputStyleClass="w-full cursor-pointer" styleClass="w-full" appendTo="body" [(ngModel)]="fecFirma"></p-calendar>
-            </div>
-            <p-fieldset legend="Fechas de Entrega" [toggleable]="false" class="-mt-1" *ngIf="btnIdAccion === 104">
-                <div class="grid col-12 p-0">
-                    <div class="col-6" *ngIf="harvisible">
-                        <label for="start" class="font-semibold">Hardware</label>
-                        <p-calendar name="fecHard" dateFormat="dd/mm/yy" [showTime]="false" [showIcon]="true" [required]="true" inputId="due"
-                                inputStyleClass="w-full cursor-pointer" styleClass="w-full" appendTo="body" [(ngModel)]="fecHardware"></p-calendar>
-                    </div>
-                    <div class="col-6" *ngIf="sofvisible">
-                        <label for="start" class="font-semibold">Software</label>
-                        <p-calendar name="fecSoft" dateFormat="dd/mm/yy" [showTime]="false" [showIcon]="true" [required]="true" inputId="due"
-                                inputStyleClass="w-full cursor-pointer" styleClass="w-full" appendTo="body" [(ngModel)]="fecSoftware"></p-calendar>
-                    </div>
-                    <div class="col-6" *ngIf="servisible">
-                        <label for="start" class="font-semibold">Servicios</label>
-                        <p-calendar name="fecServ" dateFormat="dd/mm/yy" [showTime]="false" [showIcon]="true" [required]="true" inputId="due"
-                                inputStyleClass="w-full cursor-pointer" styleClass="w-full" appendTo="body" [(ngModel)]="fecServicios"></p-calendar>
-                    </div>
-                    <div class="col-6" *ngIf="capvisible">
-                        <label for="start" class="font-semibold">Capacitación</label>
-                        <p-calendar name="fecCapa" dateFormat="dd/mm/yy" [showTime]="false" [showIcon]="true" [required]="true" inputId="due"
-                                inputStyleClass="w-full cursor-pointer" appendTo="body" styleClass="w-full" [(ngModel)]="fecCapacitacion"></p-calendar>
-                    </div>
-                    <div class="col-6" *ngIf="otrvisible">
-                        <label for="start" class="font-semibold">Otros</label>
-                        <p-calendar name="fecOtro" dateFormat="dd/mm/yy" [showTime]="false" [showIcon]="true" [required]="true" inputId="due"
-                                inputStyleClass="w-full cursor-pointer" styleClass="w-full" appendTo="body" [(ngModel)]="fecOtros"></p-calendar>
-                    </div>
-                </div>
-            </p-fieldset>
-
-            <div class="mt-2">
-                <label for="start" class="font-semibold">Descripción</label>
-                <textarea id="description" name="description" type="text" [(ngModel)]="descripcion" pInputTextarea [rows]="3" style="resize: none" class="w-full mt-1"></textarea>
-            </div>
-        </div>
-    </ng-template>
-
-    <ng-template pTemplate="footer">
-        <button pButton [icon]="btnIconAccion" [label]="btnTitleAccion" (click)="procesarTRX(btnIdAccion)" [className]="btnColor" type="submit" ></button>
-    </ng-template>
-</p-dialog>
 
 <app-c-progress-spinner *ngIf="blockedDocument" [IS_mensaje]="mensajeSpinner"></app-c-progress-spinner>
 <p-confirmDialog [style]="{width: '30vw'}" [position]="'top'" [baseZIndex]="10000"></p-confirmDialog>

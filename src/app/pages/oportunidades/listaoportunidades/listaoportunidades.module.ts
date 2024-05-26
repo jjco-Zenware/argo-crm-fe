@@ -25,6 +25,7 @@ import { KanbanService } from '../kanban/service/kanban.service';
 import { DropdownModule } from 'primeng/dropdown';
 import { TableModule } from 'primeng/table';
 import { CDatoCotizacionViewComponent } from './c-dato-cotizacion-view/c-dato-cotizacion-view.component';
+import { CModalExcTransacComponent } from './modal-exc-transac/modal-exc-transac.component';
 
 
 @NgModule({
@@ -50,7 +51,8 @@ import { CDatoCotizacionViewComponent } from './c-dato-cotizacion-view/c-dato-co
     CCotizacionComponent,
     CDatoCotizacionComponent,
     CItemCotizacionComponent,
-    CDatoCotizacionViewComponent
+    CDatoCotizacionViewComponent,
+    CModalExcTransacComponent
   ],
   exports:[
     CCotizacionComponent,

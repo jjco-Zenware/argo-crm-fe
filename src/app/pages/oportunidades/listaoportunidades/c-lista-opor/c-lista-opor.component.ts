@@ -10,6 +10,7 @@ import { SharedAppService } from '@sharedAppService';
 import { Subscription } from 'rxjs';
 import { CListadoFileComponent } from '../c-listado-file/c-listado-file.component';
 import { ListaKanbanService } from 'src/app/pages/configuracion/kanbanestados/service/listakanban.service';
+import { CModalExcTransacComponent } from '../modal-exc-transac/modal-exc-transac.component';
 
 @Component({
     selector: 'app-lista-opor',
@@ -31,36 +32,15 @@ export class ClistaOporComponent implements OnInit, OnDestroy {
     acciones: any;
 
     modalvisible: boolean = false;
-    headerTitleAccion!: string;
-    btnTitleAccion!: string;
-    btnIdAccion!: number;
     errorMensaje: string = "";
-    descripcion: string = "";
-    btnIconAccion!: string;
-    btnColor!: string;
     visOportunidad: boolean = true;
     visBussines: boolean = false;
     visQuote: boolean = false;
-    //codigoBC:string = '';
     dataCT:any;
     dataBC:any;
     events: any;
     selectedProdColor: string = "#27ECCB";
 
-    fecFirma: string = "";
-    fecHardware: string = "";
-    fecSoftware: string = "";
-    fecServicios: string = "";
-    fecCapacitacion: string = "";
-    fecOtros: string = "";
-
-    tipoproducto: any;
-
-    harvisible: boolean = false;
-    sofvisible: boolean = false;
-    servisible: boolean = false;
-    capvisible: boolean = false;
-    otrvisible: boolean = false;
     codigoBC: string = '';
     cols: any[] = [];
     mensajeSpinner: string = "";
@@ -109,77 +89,22 @@ export class ClistaOporComponent implements OnInit, OnDestroy {
     }
 
     onAccion(item: any) {
-        console.log(item);
-        this.descripcion = "";
-        this.modalvisible = true;
+        this.oportunidad.idtrx = item.idtrx;
 
-        this.headerTitleAccion = item.nomtrx;
-        this.btnTitleAccion = item.nomtrxbtn;
-        this.btnIdAccion = item.idtrx;
-        this.btnIconAccion = item.icono;
-        this.btnColor = item.clasebtn;
-
-        if (item.idtrx == 104) {
-            this.tipoproducto.forEach((item: any) => {
-                console.log('tipoproducto...', item);
-                switch (item.nomtipoproducto) {
-                    case "HARDWARE":
-                        this.harvisible = true;
-                    break;
-                    case "SOFTWARE":
-                        this.sofvisible = true;
-                    break;
-                    case "SERVICIOS":
-                        this.servisible = true;
-                    break;
-                    case "CAPACITACION":
-                        this.capvisible = true;
-                    break;
-                    case "OTROS":
-                        this.otrvisible = true;
-                    break;
-                }
-            });
-        }
-    }
-
-    procesarTRX(codigo: number) {
-        if (this.validarDatos()) {
-            console.log("errorMensaje : ", this.errorMensaje);
-            this.serviceSharedApp.messageToast({ severity: 'info', summary: 'Validación...', detail: this.errorMensaje });
-            return;
-        }
-
-        const objeto = {
-            idtrx: codigo,
-            idusuario: constantesLocalStorage.idusuario,
-            descripcion: this.descripcion,
-            idoportunidad: this.oportunidad.id
-        }
-
-        const $procesarTrx = this.oportunidadService.procesarTrx(objeto).subscribe({
-            next: (rpta: any) => {
-                console.log('prcReunion', rpta);
-                if (rpta.procesoSwitch === 0) {
-                    console.log('entro procesoSwitch....');
-                    this.cargarOportunidades();
-                    this.modalvisible = false;
-                }
-
-                this.serviceSharedApp.messageToast({
-                    severity: rpta.procesoSwitch === "0" ? 'success' : 'info',
-                    summary: rpta.procesoSwitch === "0" ? 'Exito' : 'Validación...!',
-                    detail: rpta.mensaje
-                });
-            },
-            error: (err) => {
-                console.error('error : ', err);
-                this.serviceSharedApp.messageToast();
-            },
-            complete: () => {},
+        const ref = this.dialogService.open(CModalExcTransacComponent, {
+            data: this.oportunidad,
+            header: item.nomtrx +' - '+  this.oportunidad.id,
+            closeOnEscape: false,
+            styleClass: 'testDialog',
+            width: '50%'
         });
-        this.$listSubcription.push($procesarTrx)
-    }
+
+        ref.onClose.subscribe(() => {
+            this.actualizarLista();
+          });
+      }
+
+  
 
     cargarOportunidades() {
         const $OportunidadesLista = this.oportunidadService.OportunidadesLista({ idusuario: constantesLocalStorage.idusuario })
@@ -203,20 +128,11 @@ export class ClistaOporComponent implements OnInit, OnDestroy {
         if (data.acciones) {
             this.cargarMenu(data.acciones);
             this.oportunidad = data;
-            this.tipoproducto = data.tipoproducto;
             this.menu.toggle(event);
         }
     }
 
-    validarDatos(): boolean {
-        let _error = false;
-        this.errorMensaje = "";
-        if (this.descripcion === " " || this.descripcion === "") {
-            this.errorMensaje = "Debe Ingresar Descripción...!";
-            _error = true;
-        }
-        return _error;
-    }
+  
 
     onVer(data: KanbanCard) {
         //console.log('dataxxxxxxx...', data);
@@ -257,7 +173,7 @@ export class ClistaOporComponent implements OnInit, OnDestroy {
             closable: true,
         });
         ref.onClose.subscribe(() => {
-            this.getListakanban();
+            this.actualizarLista();
           });
     }
 
@@ -293,25 +209,18 @@ export class ClistaOporComponent implements OnInit, OnDestroy {
         this.setSpinner(true);
         this.mensajeSpinner = mensajesSpinner.msjRecuperaLista;
 
-        const $getListakanban = this.listaKanbanService.ListaKanban()
-            .subscribe({
-                next: (rpta:any) => {
-                    this.setSpinner(false);
-                    console.log("rpta getListakanban : ", rpta);
-                    this.events = rpta;
-                },
-                error:(err)=>{
-                    this.setSpinner(false);
-                    console.error('error : ',err);
-                    this.messageService.clear();
-                    this.messageService.add({
-                        severity: 'error',
-                        summary: 'Error',
-                        detail: mensajesQuestion.msgErrorGenerico
-                    })
-                },
-                complete:() => { }
-            });
-            this.$listSubcription.push($getListakanban);
+        const $OportunidadesLista = this.oportunidadService.OportunidadesLista({ idusuario: constantesLocalStorage.idusuario })
+        .subscribe({
+            next: (rpta: any) => {
+                this.cardList = rpta;
+                this.setSpinner(false);
+            },
+            error: (err) => {
+                this.setSpinner(false);
+                this.serviceSharedApp.messageToast();
+            },
+            complete: () => { }
+        });
+    this.$listSubcription.push($OportunidadesLista)
     }
 }

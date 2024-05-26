@@ -1,7 +1,7 @@
 import { Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { ConfirmationService, MegaMenuItem, MessageService } from 'primeng/api';
+import { ConfirmationService, MegaMenuItem, MenuItem, MessageService } from 'primeng/api';
 import { LayoutService } from '../service/app.layout.service';
-import { constantesLocalStorage } from '@constantes';
+import { constantesLocalStorage, mensajesQuestion } from '@constantes';
 import { Router, RouterLinkWithHref } from '@angular/router';
 import { LocalStorageService } from '@localStorage';
 import { MsalService } from '@azure/msal-angular';
@@ -10,8 +10,12 @@ import { environment } from 'src/environments/environment';
 import { ScriptService } from './script.service';
 import { MenuService } from '../app.menu.service';
 import { Subscription } from 'rxjs';
-import { Notificacion } from '@interfaces';
+import { KanbanCard, Notificacion } from '@interfaces';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { Menu } from 'primeng/menu';
+import { CModalExcTransacComponent } from 'src/app/pages/oportunidades/listaoportunidades/modal-exc-transac/modal-exc-transac.component';
+import { DialogService } from 'primeng/dynamicdialog';
+import { KanbanService } from 'src/app/pages/oportunidades/kanban/service/kanban.service';
 
 @Component({
     selector: 'app-topbar',
@@ -23,6 +27,7 @@ export class AppTopbarComponent implements OnInit, OnDestroy {
     @ViewChild('menuButton') menuButton!: ElementRef;
     @ViewChild('mobileMenuButton') mobileMenuButton!: ElementRef;
     @ViewChild('searchInput') searchInput!: ElementRef;
+    @ViewChild('menu') menu!: Menu;
 
     activeItem!: number;
     nomUsuario: string = '';
@@ -49,6 +54,10 @@ export class AppTopbarComponent implements OnInit, OnDestroy {
     verBtnKey: boolean = false;
     totNoti: number = 0;
 
+    menuItems: MenuItem[] = [];
+    menuItem!: MenuItem;
+    oportunidad!: KanbanCard;
+
     //window: any;
 
     constructor(public layoutService: LayoutService, public el: ElementRef,
@@ -56,10 +65,12 @@ export class AppTopbarComponent implements OnInit, OnDestroy {
         private localStorageService: LocalStorageService,
         protected router: Router,
         private authService: MsalService,
+        public dialogService: DialogService,
         private scriptService: ScriptService,
         private menuService: MenuService,
         private messageService: MessageService,
         private fb: FormBuilder,
+        private kanbanService: KanbanService,
     ) {
         this.nomUsuario = constantesLocalStorage.nombreUsuario;
         this.nomImagen = constantesLocalStorage.imagen;
@@ -317,6 +328,21 @@ export class AppTopbarComponent implements OnInit, OnDestroy {
         this.$listSubcription.push(grabarContrasena)
     }
 
+    deleteNotificacion(data: any){
+        this.confirmationService.confirm({
+            key: 'confirm1',
+            header: 'Confirmación',
+            message: '¿Desea Descartar la Notificación '+ '<b>'+ data.msgnotifica +'</b>'+ '?',
+            acceptLabel: 'Si',
+            rejectLabel: 'No',
+            rejectButtonStyleClass:'modalBtnRed',
+            acceptButtonStyleClass:'modalBtnGreen',
+            accept: () => {
+                this.prcNotificacion(data);
+            }
+        });
+    }
+
     prcNotificacion(data: any){  
         console.log('prcNotificacion...',data);      
         const objeto = {
@@ -341,5 +367,45 @@ export class AppTopbarComponent implements OnInit, OnDestroy {
             });
         this.$listSubcription.push(prcNotificacion)
     }
+
+    toggleMenu(event: Event, data: any) {
+        
+        console.log('toggleMenu', data);
+
+        if (data.acciones.length > 0) {
+            this.cargarMenu(data.acciones);
+            this.oportunidad = data;
+            // this.oportunidad.id = data.idnroproceso;
+            // this.oportunidad.acciones = data.acciones;
+            this.menu.toggle(event);
+        }
+    }
+
+    cargarMenu(data: any) {
+        this.menuItems = [];
+        data.forEach((item: any) => {
+            this.menuItems.push({
+                label: item.nomtrx,
+                icon: 'pi pi-cog',
+                command: () => this.onAccion(item)
+            })
+        });
+    }
+
+    onAccion(item: any) {
+        this.oportunidad.idtrx = item.idtrx;
+
+        const ref = this.dialogService.open(CModalExcTransacComponent, {
+            data: this.oportunidad,
+            header: item.nomtrx +' - '+  this.oportunidad.id,
+            closeOnEscape: false,
+            styleClass: 'testDialog',
+            width: '50%'
+        });
+
+        ref.onClose.subscribe(() => {
+            this.listarNotificaciones();
+          });
+      }
 }
 

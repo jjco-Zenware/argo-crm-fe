@@ -73,27 +73,27 @@ export class CBusinessCaseComponent implements OnInit, OnChanges, OnDestroy {
     menuItems: MenuItem[] = [];
     lstAcciones: Acciones[] = [];
 
-    harvisible: boolean = false;
-    sofvisible: boolean = false;
-    servisible: boolean = false;
-    capvisible: boolean = false;
-    otrvisible: boolean = false;
-    modalvisible: boolean = false;
-    headerTitleAccion!: string;
-    btnTitleAccion!: string;
-    btnIdAccion!: number;
-    descripcion: string = "";
-    btnIconAccion!: string;
-    btnColor!: string;
-    tipoproducto: any;
-    oportunidad!: KanbanCard;
-    fecFirma: string = "";
-    fecHardware: string = "";
-    fecSoftware: string = "";
-    fecServicios: string = "";
-    fecCapacitacion: string = "";
-    fecOtros: string = "";
-    errorMensaje!: string;
+    // harvisible: boolean = false;
+    // sofvisible: boolean = false;
+    // servisible: boolean = false;
+    // capvisible: boolean = false;
+    // otrvisible: boolean = false;
+    // modalvisible: boolean = false;
+    // headerTitleAccion!: string;
+    // btnTitleAccion!: string;
+    // btnIdAccion!: number;
+    // descripcion: string = "";
+    // btnIconAccion!: string;
+    // btnColor!: string;
+    // tipoproducto: any;
+    // oportunidad!: KanbanCard;
+    // fecFirma: string = "";
+    // fecHardware: string = "";
+    // fecSoftware: string = "";
+    // fecServicios: string = "";
+    // fecCapacitacion: string = "";
+    // fecOtros: string = "";
+    // errorMensaje!: string;
     headTitulo!: string;
 
   constructor(
@@ -201,10 +201,6 @@ export class CBusinessCaseComponent implements OnInit, OnChanges, OnDestroy {
         this.filteredProd = this.lstCotizacionItem;
         this.calcularTotales();
       }
-
-    //const _totalSecciones =this.lstCotizacionItem.length > 0 ? this.lstCotizacionItem.filter(item => item.idtipoprod === this.selectedProd):[];
-    //this.titleTabla = this.lstSecciones[0].nomtipoproducto.concat('( ',this.filteredProd.length.toString(),')',' ', this.headSimbMoneda)
-
   }
 
   cargarCabecera() {
@@ -228,64 +224,6 @@ export class CBusinessCaseComponent implements OnInit, OnChanges, OnDestroy {
     this.titleTabla = this.lstSecciones[0].nomtipoproducto.concat(' (',this.filteredProd.length.toString(),') ')
     this.cdr.detectChanges();
   }
-
-  cargarMenu(data: any) {
-    this.menuItems = [];
-    data.forEach((item: any) => {
-        this.menuItems.push({
-            label: item.nomtrx,
-            icon: 'pi pi-cog',
-            command: () => this.onAccion(item)
-        })
-    });
-}
-
-onAccion(item: any) {
-    console.log(item);
-    this.descripcion = "";
-    this.modalvisible = true;
-
-    this.headerTitleAccion = item.nomtrx;
-    this.btnTitleAccion = item.nomtrxbtn;
-    this.btnIdAccion = item.idtrx;
-    this.btnIconAccion = item.icono;
-    this.btnColor = item.clasebtn;
-
-    if (item.idtrx == 104) {
-        this.tipoproducto.forEach((item: any) => {
-            console.log('tipoproducto...', item);
-            switch (item.nomtipoproducto) {
-                case "HARDWARE":
-                    this.harvisible = true;
-                break;
-                case "SOFTWARE":
-                    this.sofvisible = true;
-                break;
-                case "SERVICIOS":
-                    this.servisible = true;
-                break;
-                case "CAPACITACION":
-                    this.capvisible = true;
-                break;
-                case "OTROS":
-                    this.otrvisible = true;
-                break;
-            }
-        });
-    }
-}
-
-  toggleMenu(event: Event, data: any) {
-    console.log('toggleMenu', data);
-    this.cargarMenu(data);
-    this.menu.toggle(event);
-    // if (data.acciones && data.acciones.length > 0) {
-    //     this.cargarMenu(data.acciones);
-    //     this.oportunidad = data;
-    //     this.tipoproducto = data.tipoproducto;
-    //     this.menu.toggle(event);
-    // }
-}
 
   itemsFilter(team: any) {
     console.log('team...', team);
@@ -314,22 +252,6 @@ onAccion(item: any) {
             this.filteredProd = this.lstCotizacionItem.filter(item => item.idtipoprod === this.selectedProd);
         break;
     }
-
-    
-    console.log('itemsFilter...', this.filteredProd);
-
-    // if (team.idtipoprod == 0) {
-    //     console.log('this.lstCotizacionItem...', this.lstCotizacionItem);
-    //     this.mostrarPorProducto = false;
-    //     this.mostrarResumen = true;
-    //     this.filteredProd = this.lstCotizacionItem;
-    // }
-    // else{
-    //     this.mostrarPorProducto = true;
-    //     this.mostrarResumen = false;
-    //     this.filteredProd = this.lstCotizacionItem.filter(item => item.idtipoprod === this.selectedProd);
-    // }
-
     this.titleTabla = team.nomtipoproducto.concat(' (',this.filteredProd.length.toString(),') ')
     this.calcularTotales();
 
@@ -693,52 +615,52 @@ onAccion(item: any) {
       }
     }
 
-    procesarTRX(codigo: number) {
-      if (this.validarDatos()) {
-          console.log("errorMensaje : ", this.errorMensaje);
-          this.serviceSharedApp.messageToast({ severity: 'info', summary: 'Validación...', detail: this.errorMensaje });
-          return;
-      }
+  //   procesarTRX(codigo: number) {
+  //     if (this.validarDatos()) {
+  //         console.log("errorMensaje : ", this.errorMensaje);
+  //         this.serviceSharedApp.messageToast({ severity: 'info', summary: 'Validación...', detail: this.errorMensaje });
+  //         return;
+  //     }
 
-      const objeto = {
-          idtrx: codigo,
-          idusuario: constantesLocalStorage.idusuario,
-          descripcion: this.descripcion,
-          idoportunidad: this.oportunidad.id
-      }
+  //     const objeto = {
+  //         idtrx: codigo,
+  //         idusuario: constantesLocalStorage.idusuario,
+  //         descripcion: this.descripcion,
+  //         idoportunidad: this.oportunidad.id
+  //     }
 
-      const $procesarTrx = this.serviceOportunidad.procesarTrx(objeto).subscribe({
-          next: (rpta: any) => {
-              console.log('prcReunion', rpta);
-              if (rpta.procesoSwitch === 0) {
-                  console.log('entro procesoSwitch....');
-                  //this.cargarOportunidades();
-                  this.modalvisible = false;
-              }
+  //     const $procesarTrx = this.serviceOportunidad.procesarTrx(objeto).subscribe({
+  //         next: (rpta: any) => {
+  //             console.log('prcReunion', rpta);
+  //             if (rpta.procesoSwitch === 0) {
+  //                 console.log('entro procesoSwitch....');
+  //                 //this.cargarOportunidades();
+  //                 this.modalvisible = false;
+  //             }
 
-              this.serviceSharedApp.messageToast({
-                  severity: rpta.procesoSwitch === "0" ? 'success' : 'info',
-                  summary: rpta.procesoSwitch === "0" ? 'Exito' : 'Validación...!',
-                  detail: rpta.mensaje
-              });
-          },
-          error: (err) => {
-              console.error('error : ', err);
-              this.serviceSharedApp.messageToast();
-          },
-          complete: () => {},
-      });
-      this.$listSubcription.push($procesarTrx)
-  }
+  //             this.serviceSharedApp.messageToast({
+  //                 severity: rpta.procesoSwitch === "0" ? 'success' : 'info',
+  //                 summary: rpta.procesoSwitch === "0" ? 'Exito' : 'Validación...!',
+  //                 detail: rpta.mensaje
+  //             });
+  //         },
+  //         error: (err) => {
+  //             console.error('error : ', err);
+  //             this.serviceSharedApp.messageToast();
+  //         },
+  //         complete: () => {},
+  //     });
+  //     this.$listSubcription.push($procesarTrx)
+  // }
 
-  validarDatos(): boolean {
-    let _error = false;
-    this.errorMensaje = "";
-    if (this.descripcion === " " || this.descripcion === "") {
-        this.errorMensaje = "Debe Ingresar Descripción...!";
-        _error = true;
-    }
-    return _error;
-}
+//   validarDatos(): boolean {
+//     let _error = false;
+//     this.errorMensaje = "";
+//     if (this.descripcion === " " || this.descripcion === "") {
+//         this.errorMensaje = "Debe Ingresar Descripción...!";
+//         _error = true;
+//     }
+//     return _error;
+// }
     
 }

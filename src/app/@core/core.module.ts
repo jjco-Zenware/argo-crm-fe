@@ -15,6 +15,7 @@ import { AppSidebarComponent } from './sidebar/app.sidebar.component';
 import { AppTopbarComponent } from './topbar/app.topbar.component';
 import { SharedprimeNgModule } from '@primeNgModule';
 import {CloudinaryModule} from '@cloudinary/ng';
+import { ListaoportunidadesModule } from '../pages/oportunidades/listaoportunidades/listaoportunidades.module';
 
 
 @NgModule({
@@ -36,7 +37,8 @@ import {CloudinaryModule} from '@cloudinary/ng';
         AppConfigModule,
         SharedprimeNgModule,
         CloudinaryModule,
-        ReactiveFormsModule
+        ReactiveFormsModule,
+        ListaoportunidadesModule
     ],
     exports: [
         AppBreadcrumbComponent,

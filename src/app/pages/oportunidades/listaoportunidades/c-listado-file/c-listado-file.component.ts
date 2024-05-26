@@ -66,6 +66,7 @@ export class CListadoFileComponent implements OnInit, OnDestroy {
         this.data.codtipoproc = 2;
         this.data.idoportunidad = this.data.data.idoportunidad;
         this.data.idnroproceso = this.data.data.idcotiza;
+        this.data.parametro = "B";
     }
 
     if (this.data.idindicador === 3) {
@@ -171,6 +172,7 @@ export class CListadoFileComponent implements OnInit, OnDestroy {
   }
 
   async deleteArchivo(idmovasset: number) {
+    console.log("deleteArchivo : ", this.data.parametro);
     if (this.data.parametro =='B') {
         const rpta = await this.serviceSharedApp.confirmDialog({message: '¿Desea Eliminar Adjunto?'});
         if (!rpta) return;

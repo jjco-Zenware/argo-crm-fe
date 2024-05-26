@@ -136,7 +136,7 @@ export class CDistOportunidadComponent implements OnInit, OnDestroy {
   }
 
   doughnutChartInit() {
-    this.doughnutData = this.getDoughnutData();0
+    this.doughnutData = this.getDoughnutData();
     this.doughnutOptions = this.getDoughnutOptions();
   }
 

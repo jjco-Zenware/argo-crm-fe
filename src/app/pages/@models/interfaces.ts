@@ -117,6 +117,9 @@ export interface KanbanCard {
     idproveedor?:number;
     idmarca?:number;
     regoportunidadesext?: RegOportunidadExt[];
+    idtrx?: number;
+    preventas?: Assignees[];
+    idnotifica?: number;
 }
 
 export interface RegOportunidadExt{
