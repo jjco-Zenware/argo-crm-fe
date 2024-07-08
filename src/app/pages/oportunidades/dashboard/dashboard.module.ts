@@ -28,6 +28,7 @@ import { ListaKanbanService } from '../../configuracion/kanbanestados/service/li
 import { TimelineModule } from 'primeng/timeline';
 import { CCabOportunidadComponent } from './c-cab-oportunidad/c-cab-oportunidad.component';
 import { ListaoportunidadesModule } from '../listaoportunidades/listaoportunidades.module';
+import { FileUploadModule } from 'primeng/fileupload';
 
 
 @NgModule({
@@ -54,7 +55,8 @@ import { ListaoportunidadesModule } from '../listaoportunidades/listaoportunidad
     MsalModule,
     SharedAppModule,
     TimelineModule,
-    ListaoportunidadesModule
+    ListaoportunidadesModule,
+    FileUploadModule
   ],
   providers: [
     DashboardService,

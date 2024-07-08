@@ -18,7 +18,8 @@
             </div>
             <div class="mb-2 py-3 h-3rem flex border-round p-2 w-full text-base">
                 <span class="font-semibold text-blue-600">OPORTUNIDADES</span>
-                <i class="pi pi-external-link font-semibold text-blue-600 cursor-pointer" style="margin-left: 10px;" (click)="showDialog()" pTooltip="Maximizar Tabla"></i>
+                <i class="pi pi-external-link font-semibold text-blue-600 cursor-pointer" style="margin-left: 10px; font-size: 1.2rem" (click)="showDialog()" pTooltip="Maximizar Tabla" tooltipPosition="bottom"></i>
+                <i class="pi pi-file-excel font-semibold text-green-600 cursor-pointer" style="margin-left: 10px; font-size: 1.2rem" (click)="exportExcel()" pTooltip="Exportar Excel" tooltipPosition="bottom"></i>
             </div>
         </div>
         <p-dialog styleClass="testDialog" [resizable]="false" [maximizable]="true" appendTo="body" [(visible)]="dialogVisible">
@@ -175,9 +176,9 @@
 
                         <td>
                             <div class="flex align-items-center m:justify-content-end gap-0" [ngStyle]="{'width':'60px'}">
-                                <button pButton pRipple type="button" icon="pi pi-eye" tooltipPosition="left" pTooltip="ver Detalle" class="p-button-rounded p-button-text z-3 ml-auto sm:ml-0 " (click)="onVer(data)"></button>
-                                <button pButton pRipple type="button" icon="pi pi-chart-line" tooltipPosition="left" pTooltip="Business Case" class=" p-button-text z-3 ml-auto sm:ml-0" (click)="businessCase(data)"></button>
-                                <button pButton pRipple type="button" icon="pi pi-money-bill" tooltipPosition="left" pTooltip="Ir a Quote" class="p-button-rounded p-button-text z-3 ml-auto sm:ml-0" (click)="quote(data)"></button>
+                                <button pButton pRipple type="button" icon="pi pi-eye" tooltipPosition="bottom" pTooltip="ver Detalle" class="p-button-rounded p-button-text z-3 ml-auto sm:ml-0 " (click)="onVer(data)"></button>
+                                <button pButton pRipple type="button" icon="pi pi-chart-line" tooltipPosition="bottom" pTooltip="Business Case" class=" p-button-text z-3 ml-auto sm:ml-0" (click)="businessCase(data)"></button>
+                                <button pButton pRipple type="button" icon="pi pi-money-bill" tooltipPosition="bottom" pTooltip="Ir a Quote" class="p-button-rounded p-button-text z-3 ml-auto sm:ml-0" (click)="quote(data)"></button>
                             </div>
                         </td>
                     </tr>
@@ -346,9 +347,9 @@
 
                     <td>
                         <div class="flex align-items-center m:justify-content-end gap-0" [ngStyle]="{'width':'60px'}">
-                            <button pButton pRipple type="button" icon="pi pi-eye" tooltipPosition="left" pTooltip="ver Detalle" class="p-button-rounded p-button-text z-3 ml-auto sm:ml-0 " (click)="onVer(data)"></button>
-                            <button pButton pRipple type="button" icon="pi pi-chart-line" tooltipPosition="left" pTooltip="Business Case" class=" p-button-text z-3 ml-auto sm:ml-0" (click)="businessCase(data)"></button>
-                            <button pButton pRipple type="button" icon="pi pi-money-bill" tooltipPosition="left" pTooltip="Ir a Quote" class="p-button-rounded p-button-text z-3 ml-auto sm:ml-0" (click)="quote(data)"></button>
+                            <button pButton pRipple type="button" icon="pi pi-eye" tooltipPosition="bottom" pTooltip="ver Detalle" class="p-button-rounded p-button-text z-3 ml-auto sm:ml-0 " (click)="onVer(data)"></button>
+                            <button pButton pRipple type="button" icon="pi pi-chart-line" tooltipPosition="bottom" pTooltip="Business Case" class=" p-button-text z-3 ml-auto sm:ml-0" (click)="businessCase(data)"></button>
+                            <button pButton pRipple type="button" icon="pi pi-money-bill" tooltipPosition="bottom" pTooltip="Ir a Quote" class="p-button-rounded p-button-text z-3 ml-auto sm:ml-0" (click)="quote(data)"></button>
                         </div>
                     </td>
                 </tr>

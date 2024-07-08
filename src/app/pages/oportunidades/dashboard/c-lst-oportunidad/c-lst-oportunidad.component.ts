@@ -9,8 +9,9 @@ import { ListaKanbanService } from 'src/app/pages/configuracion/kanbanestados/se
 import { CListadoFileComponent } from '../../listaoportunidades/c-listado-file/c-listado-file.component';
 import { Menu } from 'primeng/menu';
 import { Subscription } from 'rxjs';
-import { constantesLocalStorage, mensajesQuestion } from '@constantes';
+import { mensajesQuestion } from '@constantes';
 import { DashboardService } from '../dashboard.service';
+import * as FileSaver from 'file-saver';
 
 @Component({
   selector: 'app-c-lst-oportunidad',
@@ -35,6 +36,7 @@ export class CLstOportunidadComponent implements OnInit, OnDestroy{
     blockedDocumentk: boolean = false;
   mensajeSpinner: string = "Cargando...!";
   dialogVisible: boolean = false;
+  lstExportar: any[] = [];
 
 constructor(
     private serviceSharedApp: SharedAppService,
@@ -239,5 +241,41 @@ editarRegistro(data: any) {
       complete: () => { }
     });
   }
+
+  exportExcel() {
+
+    this.lstExportar = [];
+    for (let i = 0; i < this.cardList.length; i++) {       
+        const objeto = {
+            'N°': i + 1,
+            'VENDEDOR': this.cardList[i].nomcreador,
+            'N° OPORTUNIDAD': this.cardList[i].id,
+            'TÍTULO': this.cardList[i].title,
+            'CLIENTE': this.cardList[i].nomcomercial,
+            'PROVEEDOR': this.cardList[i].nomproveedor,
+            'ESTADO': this.cardList[i].nomlista,
+            'MONEDA': this.cardList[i].nommoneda,
+            'MONTO': this.cardList[i].simbmoneda + ' ' + this.cardList[i].monto,
+            
+        }
+        this.lstExportar.push(objeto);
+    }
+
+    import('xlsx').then((xlsx) => {
+        const worksheet = xlsx.utils.json_to_sheet(this.lstExportar);
+        const workbook = { Sheets: { data: worksheet }, SheetNames: ['data'] };
+        const excelBuffer: any = xlsx.write(workbook, { bookType: 'xlsx', type: 'array' });
+        this.saveAsExcelFile(excelBuffer, 'Oportunidades');
+        });
+    }
+
+    saveAsExcelFile(buffer: any, fileName: string): void {
+        let EXCEL_TYPE = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=UTF-8';
+        let EXCEL_EXTENSION = '.xlsx';
+        const data: Blob = new Blob([buffer], {
+            type: EXCEL_TYPE
+        });
+        FileSaver.saveAs(data, fileName + '_export_'+ EXCEL_EXTENSION);
+    }
 
 }
