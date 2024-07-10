@@ -255,7 +255,7 @@ editarRegistro(data: any) {
             'PROVEEDOR': this.cardList[i].nomproveedor,
             'ESTADO': this.cardList[i].nomlista,
             'MONEDA': this.cardList[i].nommoneda,
-            'MONTO': this.cardList[i].simbmoneda + ' ' + this.cardList[i].monto,
+            'MONTO': this.cardList[i].monto,
             'PY A CERRAR' : this.cardList[i].mescierre
             
         }
