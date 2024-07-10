@@ -256,6 +256,7 @@ editarRegistro(data: any) {
             'ESTADO': this.cardList[i].nomlista,
             'MONEDA': this.cardList[i].nommoneda,
             'MONTO': this.cardList[i].simbmoneda + ' ' + this.cardList[i].monto,
+            'PY A CERRAR' : this.cardList[i].mescierre
             
         }
         this.lstExportar.push(objeto);
