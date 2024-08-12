@@ -46,6 +46,8 @@ export class CDashboardComponent implements OnInit {
     codigoBC:string="";
     annio!: Date;
     lstQ: any[]=[];
+    lstEnti: any[]=[];
+    tipoentidad:string="T";
 
 
     constructor(private route: ActivatedRoute,
@@ -85,6 +87,12 @@ export class CDashboardComponent implements OnInit {
             { id: 2, desQ: 'Q2' },
             { id: 3, desQ: 'Q3' },
             { id: 4, desQ: 'Q4' }
+        ];
+
+        this.lstEnti = [
+            { id: 'T', name: 'TODOS' },
+            { id:'P', name: 'PRIVADO' },
+            { id: 'E', name: 'ESTADO' },
         ];
       }
 
@@ -236,13 +244,14 @@ export class CDashboardComponent implements OnInit {
                 idlista: this.idestado,
                 annio: this.annio.getFullYear(),
                 q: this.idQ,
-                idproveedor: this.idproveedor
+                idproveedor: this.idproveedor,
+                tipoentidad: this.tipoentidad
 
             }
             console.log('consultarData', objeto);
 
-            const {idusuario, idvendedor, idpreventa, idtipoprod, idcliente, idlista, annio, q, idproveedor} = objeto;
-            this.dataCT = {idusuario, idvendedor, idpreventa, idtipoprod, idcliente, idlista, annio, q, idproveedor};
+            const {idusuario, idvendedor, idpreventa, idtipoprod, idcliente, idlista, annio, q, idproveedor, tipoentidad} = objeto;
+            this.dataCT = {idusuario, idvendedor, idpreventa, idtipoprod, idcliente, idlista, annio, q, idproveedor, tipoentidad};
         }
 
         verQuote(dato: any){

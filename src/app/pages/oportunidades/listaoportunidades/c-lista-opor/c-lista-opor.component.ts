@@ -213,6 +213,7 @@ export class ClistaOporComponent implements OnInit, OnDestroy {
         .subscribe({
             next: (rpta: any) => {
                 this.cardList = rpta;
+                console.log("rpta actualizarLista : ", rpta);
                 this.setSpinner(false);
             },
             error: (err) => {

@@ -132,8 +132,8 @@
                         </div>
                     </td>
                     <td>
-                        <div [ngStyle]="{'width':'80px'}">
-                            {{data.simbmoneda +' '+ data.monto }}
+                        <div [ngStyle]="{'width':'100px'}">
+                            {{data.simbmoneda + ' '}} {{ data.monto | number: '3.2'}}
                         </div>
                     </td>
                     <td>

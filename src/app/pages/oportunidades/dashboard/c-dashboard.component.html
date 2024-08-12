@@ -28,7 +28,7 @@
                                             </div>
                                             <span class="p-fluid">
                                                 <p-dropdown [options]="Vendedor" [(ngModel)]="idvendedor" id="idvendedor" placeholder="Seleccionar Vendedor" optionLabel="name"
-                                                    [ngModelOptions]="{standalone: true}" optionValue="idusuario" ></p-dropdown>
+                                                    [ngModelOptions]="{standalone: true}" optionValue="idusuario" class="p-inputtext-sm"></p-dropdown>
                                             </span>
                                         </div>
                                         <div *ngIf="idperfil !== 3" class="flex flex-column md:col-2 p-2 -mt-1 h-6rem">
@@ -38,7 +38,7 @@
                                             </div>
                                             <span class="p-fluid">
                                                 <p-dropdown [options]="Preventa" [(ngModel)]="idpreventa" id="idpreventa" placeholder="Seleccionar PreVenta" optionLabel="name"
-                                                    [ngModelOptions]="{standalone: true}" optionValue="idusuario" ></p-dropdown>
+                                                    [ngModelOptions]="{standalone: true}" optionValue="idusuario" class="p-inputtext-sm"></p-dropdown>
                                             </span>
                                         </div>
                                         <div class="flex flex-column p-2 md:col-2 -mt-1 h-6rem">
@@ -47,7 +47,7 @@
                                             </div>
                                             <span class="p-fluid">
                                                 <p-dropdown [options]="Proveedores" [(ngModel)]="idproveedor" id="idproveedor" placeholder="Seleccionar Proveedor" optionLabel="razonsocial"
-                                                    [ngModelOptions]="{standalone: true}" optionValue="idcliente" ></p-dropdown>
+                                                    [ngModelOptions]="{standalone: true}" optionValue="idcliente" class="p-inputtext-sm"></p-dropdown>
                                             </span>
                                         </div>
                                         <div class="flex flex-column p-2 md:col-2 -mt-1 h-6rem">
@@ -57,7 +57,16 @@
                                             </div>
                                             <span class="p-fluid">
                                                 <p-dropdown [options]="Clientes" [(ngModel)]="idcliente" id="idcliente" placeholder="Seleccionar Cliente" optionLabel="nomcomercial"
-                                                    [ngModelOptions]="{standalone: true}" optionValue="idcliente" ></p-dropdown>
+                                                    [ngModelOptions]="{standalone: true}" optionValue="idcliente" class="p-inputtext-sm"></p-dropdown>
+                                            </span>
+                                        </div>
+                                        <div class="flex flex-column p-2 md:col-1 sm:col-4 -mt-1 h-6rem">
+                                            <div class="flex ml-1">
+                                                <label class="block font-semibold mb-3 text-blue-600">Tipo</label>
+                                            </div>
+                                            <span class="p-fluid">
+                                                <p-dropdown [options]="lstEnti" [(ngModel)]="tipoentidad" id="tipoentidad" optionLabel="name"
+                                                    [ngModelOptions]="{standalone: true}" optionValue="id" class="p-inputtext-sm"></p-dropdown>
                                             </span>
                                         </div>
                                         <div class="flex flex-column p-2 md:col-1 sm:col-4 -mt-1 h-6rem">
@@ -66,7 +75,7 @@
                                             </div>
                                             <span class="p-fluid">
                                                 <p-dropdown [options]="events" [(ngModel)]="idestado" id="idestado" placeholder="Seleccionar Estado" optionLabel="title"
-                                                    [ngModelOptions]="{standalone: true}" optionValue="listId" ></p-dropdown>
+                                                    [ngModelOptions]="{standalone: true}" optionValue="listId" class="p-inputtext-sm"></p-dropdown>
                                             </span>
                                         </div>
                                         <div class="flex flex-column p-2 md:col-1 sm:col-4 -mt-1 h-6rem">
@@ -74,7 +83,7 @@
                                                 <label class="block font-semibold mb-3 text-blue-600">Año</label>
                                             </div>
                                             <span class="p-fluid">
-                                                <p-calendar [(ngModel)]="annio" view="year" dateFormat="yy" inputId="yearpicker" [showIcon]="true"></p-calendar>
+                                                <p-calendar [(ngModel)]="annio" view="year" dateFormat="yy" inputId="yearpicker" [showIcon]="true" class="p-inputtext-sm"></p-calendar>
                                             </span>
                                         </div>
                                         <div class="flex flex-column p-2 md:col-1 sm:col-4 -mt-1 h-6rem">
@@ -83,9 +92,10 @@
                                             </div>
                                             <span class="p-fluid">
                                                 <p-dropdown [options]="lstQ" [(ngModel)]="idQ" id="idQ" optionLabel="desQ"
-                                                    [ngModelOptions]="{standalone: true}" optionValue="id" ></p-dropdown>
+                                                    [ngModelOptions]="{standalone: true}" optionValue="id" class="p-inputtext-sm"></p-dropdown>
                                             </span>
                                         </div>
+
                                         <div class="flex flex-column justify-content-center md:col-1 mt-4">
                                             <button pButton type="button" pTooltip="Consultar" class="font-bold p-button-outlined h-3rem text-white-alpha-80" icon="pi pi-search"
                                             style="background-color: #0288d1" (click)="consultarData()" ></button>
