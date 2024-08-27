@@ -199,4 +199,9 @@ export class OportunidadService {
         const url = `${constantesApiWeb.lstItemsTabla}${id}`;
         return this.http.get<any>(url);
     }
+
+    newProyecto(objeto:any) {
+        const url = `${constantesApiWeb.newProyecto}`;
+        return  this.http.post<any>(url, objeto)
+    }
 }

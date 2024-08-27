@@ -20,11 +20,21 @@
                         <!-- <p-autoComplete [(ngModel)]="formValue.idcliente" [dropdown]="true" [suggestions]="Clientes" (completeMethod)="filterClientes($event)"
                         field="razonsocial" [ngModelOptions]="{standalone: true}" (onSelect)="getContactos($event.idcliente)" ></p-autoComplete> -->
                         <p-dropdown [options]="Clientes" [(ngModel)]="formValue.idcliente" optionLabel="razonsocial" placeholder="Seleccionar Cliente"
-                                [ngModelOptions]="{standalone: true}" optionValue="idcliente" (onChange)="getContactos($event.value)" ></p-dropdown>
+                                [ngModelOptions]="{standalone: true}" optionValue="idcliente" (onChange)="getContactos($event.value)" appendTo="body"></p-dropdown>
 
                         <!-- <p-dropdown [options]="Clientes" [(ngModel)]="formValue.idcliente" placeholder="Seleccionar Cliente" optionLabel="razonsocial"
                          [ngModelOptions]="{standalone: true}" optionValue="idcliente" (onchange)="getContactos($event)" 
                          ></p-dropdown> -->
+                    </span>
+                </div>
+
+                <div *ngIf="formValue.codigoproyecto !== null " class="col-12 field px-5 -mb-3">
+                    <div class="flex">
+                        <label class="block text-900 font-semibold mb-3">Código Proyecto</label>
+                    </div>
+                    <span class="p-fluid">
+                        <input [disabled]="true" pInputText type="text" class="w-full" [(ngModel)]="formValue.codigoproyecto"
+                        [ngModelOptions]="{standalone: true}"/>
                     </span>
                 </div>
 
@@ -375,16 +385,23 @@
             </div>
             <div class="flex w-full justify-content-end border-top-0 surface-border p-5 gap-2 mt-2 align-content-end" >
                 <!-- <button pButton pRipple *ngIf="formValue.id !== '1' && formValue.idlista !== 1" pTooltip="Solicitar Orden de Compra" tooltipPosition="left" type="button" icon="pi pi-dollar" class="p-button-success  w-3rem h-3rem" (click)="solicitarOC(formValue)"></button> -->
-                <button pButton pRipple *ngIf="formValue.id !== '1' && formValue.idlista !== 1" icon="pi pi-chart-line" pTooltip="Ir a Business Case"
-                class="p-button-outlined p-button-secondary surface-border text-900 w-3rem h-3rem" (click)="businessCase(formValue)"></button>
+                <button pButton pRipple type="button" *ngIf="formValue.id !== '1' && formValue.idlista !== 1 && formValue.codigoproyecto === null " icon="pi pi-cog" tooltipPosition="bottom" pTooltip="Generar Código Proyecto" 
+                class="p-button-outlined p-button-secondary surface-border text-900 h-3rem" (click)="crearProyecto(formValue)" label="Generar Proyecto"></button>
 
-                <button pButton pRipple *ngIf="formValue.id !== '1' && formValue.idlista !== 1" pTooltip="Ir a Quote" type="button" icon="pi pi-money-bill"
-                class="p-button-outlined p-button-secondary surface-border text-900 w-3rem h-3rem" (click)="Quote(formValue)"></button>
+                <!-- <button pButton  *ngIf="formValue.id !== '1' && formValue.idlista !== 1 " icon="pi pi-cog" pTooltip="Crear Proyecto"
+                    tooltipPosition="bottom" class="p-button-outlined p-button-secondary surface-border text-900 w-3rem h-3rem" (click)="crearProyecto(formValue)"></button> -->
 
-                <button pButton pRipple *ngIf="formValue.id !== '0'" pTooltip="Adjuntar Archivos" type="button" icon="pi pi-paperclip" class="p-button-outlined p-button-secondary surface-border text-900 w-3rem h-3rem" (click)="anexosK(formValue, 'K')"></button>
+                <button pButton pRiple *ngIf="formValue.id !== '1' && formValue.idlista !== 1" icon="pi pi-chart-line" pTooltip="Ir a Business Case"
+                    tooltipPosition="bottom" class="p-button-outlined p-button-secondary surface-border text-900 w-3rem h-3rem" (click)="businessCase(formValue)"></button>
+
+                <button pButton  *ngIf="formValue.id !== '1' && formValue.idlista !== 1" pTooltip="Ir a Quote" type="button" icon="pi pi-money-bill"
+                    tooltipPosition="bottom" class="p-button-outlined p-button-secondary surface-border text-900 w-3rem h-3rem" (click)="Quote(formValue)"></button>
+
+                <button pButton  *ngIf="formValue.id !== '0'" pTooltip="Adjuntar Archivos" tooltipPosition="bottom" type="button" icon="pi pi-paperclip" 
+                    class="p-button-outlined p-button-secondary surface-border text-900 w-3rem h-3rem" (click)="anexosK(formValue, 'K')"></button>
                 <!-- <button pButton pRipple *ngIf="formValue.id === '0'" type="button" pTooltip="Eliminar Oportunidad" icon="pi pi-trash" class="p-button-danger w-3rem h-3rem" (click)="eliminarCard($event)"></button> -->
-                <button pButton pRipple type="submit" [loading]="isLoading" icon="pi pi-save" label="Grabar" class="p-button-primary h-3rem"></button>
-                <button pButton pRipple  icon="pi pi-fast-backward" label="Salir" class="p-button-danger h-3rem" (click)="salirCard($event)"></button>
+                <button pButton  type="submit" [loading]="isLoading" icon="pi pi-save" label="Grabar" class="p-button-primary h-3rem"></button>
+                <button pButton   icon="pi pi-fast-backward" label="Salir" class="p-button-danger h-3rem" (click)="salirCard($event)"></button>
             </div>
         </form>
 

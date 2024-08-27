@@ -120,6 +120,7 @@ export interface KanbanCard {
     idtrx?: number;
     preventas?: Assignees[];
     idnotifica?: number;
+    codigoproyecto?: string;
 }
 
 export interface RegOportunidadExt{

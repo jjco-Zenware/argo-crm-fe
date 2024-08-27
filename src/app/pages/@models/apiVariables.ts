@@ -92,5 +92,7 @@ export const constantesApiWeb = {
 
     
     Cambioclaveuserapp: controllerSeguridad + '/cambioclaveuserapp/',
+    newProyecto: controllerComercial + '/proyectonew',
+
 
 }

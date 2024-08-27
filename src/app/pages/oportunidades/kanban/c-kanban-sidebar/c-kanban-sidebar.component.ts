@@ -1286,6 +1286,51 @@ export class CKanbanSidebarComponent implements OnDestroy {
         this.verBussines.emit(data);
     }
 
+    crearProyecto(data: any) {
+        console.log('crearProyecto...', data);
+        this.confirmationService.confirm({
+            key: 'confirm1',
+            header: 'Confirmación',
+            acceptLabel: 'Si',
+            rejectLabel: 'No',
+            //target: event.target || new EventTarget,
+            message: '¿Desea Generar Código de Proyecto.?',
+            icon: 'pi pi-exclamation-triangle text-6xl',
+            accept: () => {
+                this.generarCodigo(data);
+            }
+        });
+    }
+
+    generarCodigo(data: any){
+        const objeto = {
+            idtipoproyecto: 1,
+            idoportunidad: data.id,
+            idrequerimiento: 0,
+            nomproyecto: data.title,
+            descripcion: data.description,
+            idusuario: constantesLocalStorage.idusuario
+        }
+        console.log('objeto...', objeto);
+        this.serviceOportunidad.newProyecto(objeto).subscribe({
+            next: (rpta: any) => {
+                console.log('generarCodigo...', rpta);
+                if (rpta.procesoSwitch === 0){
+                    this.messageService.add({ severity: 'success', summary: 'OK...', detail: rpta.mensaje }); 
+                    this.oportunidadTraerUno();
+                  }else{
+                  this.messageService.add({ severity: 'error', summary: 'Error...', detail: rpta.mensaje });
+                  }
+            },
+            error: (err) => {
+            console.info('error : ', err);
+            this.serviceSharedApp.messageToast()
+            },
+            complete: () => {
+            },
+        });
+    }
+
     solicitarOC(data: any) {
         // this.parent.sidebarVisible = false;
         // this.verCotizacion.emit(data);
