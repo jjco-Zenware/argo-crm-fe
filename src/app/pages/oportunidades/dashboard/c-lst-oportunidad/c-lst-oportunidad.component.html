@@ -36,7 +36,7 @@
                         </th>                   
                         <th class="surface-200" >
                             <div class="justify-content-between align-items-center">
-                                VENDEDOR
+                                VENDEDOR 
                             </div>
                         </th>
                         <th  class="surface-200" >
@@ -108,11 +108,11 @@
                                 {{ data.id }}
                             </div>
                         </td>
-                        <td >
-                            <div >
-                                {{ data.title | uppercase}}
-                            </div>
-                        </td> 
+                        <td>
+                            <div pTooltip="{{data.title | uppercase}}">
+                                {{(data.title.length > 40) ? ((data.title).slice(0, 40) + '...' | uppercase) : data.title | uppercase}}
+                            </div>                            
+                        </td>
                         <td>
                             <div [ngStyle]="{'width':'100px'}">
                                 {{data.nomcomercial | uppercase}}
@@ -279,10 +279,10 @@
                             {{ data.id }}
                         </div>
                     </td>
-                    <td >
-                        <div >
-                            {{ data.title | uppercase}}
-                        </div>
+                    <td>
+                        <div pTooltip="{{data.title | uppercase}}">
+                            {{(data.title.length > 40) ? ((data.title).slice(0, 40) + '...' | uppercase) : data.title | uppercase}}
+                        </div>                            
                     </td>
                     <td>
                         <div [ngStyle]="{'width':'100px'}">

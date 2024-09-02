@@ -107,8 +107,12 @@
                         {{rowIndex + 1}}
                     </td>
                     <td >
+                        <!-- {{(data.title.length > 40) ? ((data.title).slice(0, 40) + '...' | uppercase) : data.title | uppercase}}
                         <div [ngStyle]="{'width':'300px'}">
-                            {{data.id +' - '+  data.title | uppercase}}
+                            {{data.id +' - '+  (data.title.length > 40) ? ((data.title).slice(0, 40) + '...' | uppercase) : data.title | uppercase}}
+                        </div> -->
+                        <div pTooltip="{{data.id +' - '+ data.title | uppercase}}">
+                            {{(data.title.length > 40) ? (( data.id +' - '+ data.title).slice(0, 40) + '...' | uppercase) :  data.id +' - '+ data.title | uppercase}}
                         </div>
                     </td>
                     <td>
