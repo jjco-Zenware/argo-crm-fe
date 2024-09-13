@@ -469,17 +469,23 @@
                             </div>
                         </div>
                         <div class="flex h-7rem">
-                            <div class="col-6 field">
+                            <div class="col-4 field">
                                 <label class="font-semibold">Tipo Documento</label>
                                 <p-dropdown [options]="dropdownItemsTipNro" formControlName="idtipodoc" optionLabel="name" placeholder="Seleccionar Documento"
                                     optionValue="code" (onChange)="cambioTipoDoc($event.value)"></p-dropdown>
                                 <p class="p-error" *ngIf="submitted && formCliente.idtipodoc.errors" >Tipo Documento es requerido.</p>
                             </div>
-                            <div class="col-6 field">
+                            <div class="col-4 field">
                                 <label class="font-semibold">N° Documento</label>
                                 <input pInputText type="text" formControlName="nrodocumento" maxlength="11"
                                     oninput="this.value=this.value.replace(/[^0-9]/g,'');"/>
                                     <p class="p-error" *ngIf="submitted && formCliente.nrodocumento.errors">N° Documento es requerido.</p>
+                            </div>
+                            <div class="col-4 field">
+                                <label class="font-semibold">Tipo Entidad</label>
+                                <p-dropdown [options]="lstEnti" formControlName="tipoentidad" optionLabel="name" placeholder="Seleccionar Entidad"
+                                    optionValue="id" ></p-dropdown>
+                                <p class="p-error" *ngIf="submitted && formCliente.tipoentidad.errors" >Tipo Entidad es requerido.</p>
                             </div>
                         </div>
                         <ng-container *ngIf="personaNatural ; else mostrarjuridico">

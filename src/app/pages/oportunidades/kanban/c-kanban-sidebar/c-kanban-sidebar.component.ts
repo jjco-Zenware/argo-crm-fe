@@ -128,6 +128,11 @@ export class CKanbanSidebarComponent implements OnDestroy {
         { name: 'DNI', code: 'DNI' }
     ];
 
+    lstEnti = [
+        { id:'P', name: 'PRIVADO' },
+        { id: 'E', name: 'ESTADO' },
+    ];
+
     constructor(
         public parent: CKanbanAppComponent,
         private memberService: MemberService,
@@ -238,6 +243,7 @@ export class CKanbanSidebarComponent implements OnDestroy {
         iduseract: [{ value: 1, disabled: false }],
         idpersona: [{ value: 0, disabled: false }],
         tipocambio: [{ value: 0, disabled: false }],
+        tipoentidad: [{ value: null, disabled: false }, [Validators.required]],
         });
     }
 

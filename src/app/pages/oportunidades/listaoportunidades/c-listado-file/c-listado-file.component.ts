@@ -62,7 +62,7 @@ export class CListadoFileComponent implements OnInit, OnDestroy {
     this.nomTarea = "Titulo: " + this.data.texto;
     console.log('this.data...',this.data.data);
 
-    if (this.I_Quote == 2) {
+    if (this.I_Quote === 2) {
         this.data.codtipoproc = 2;
         this.data.idoportunidad = this.data.data.idoportunidad;
         this.data.idnroproceso = this.data.data.idcotiza;
@@ -173,7 +173,8 @@ export class CListadoFileComponent implements OnInit, OnDestroy {
 
   async deleteArchivo(idmovasset: number) {
     console.log("deleteArchivo : ", this.data.parametro);
-    if (this.data.parametro =='B') {
+    if (this.data.parametro === 'B') {      
+        console.log("desde bandeja : entro...", this.data.parametro);
         const rpta = await this.serviceSharedApp.confirmDialog({message: '¿Desea Eliminar Adjunto?'});
         if (!rpta) return;
 
@@ -229,14 +230,14 @@ export class CListadoFileComponent implements OnInit, OnDestroy {
 
   }
 
-  async download(data: any) {
-    if (this.data.parametro =='B'){
+  async download(dato: any) {
+    if (this.data.parametro === 'B'){
         const rpta = await this.serviceSharedApp.confirmDialog({message: '¿Desea Descargar Adjunto?'});
         if (!rpta) return;
 
         const objeto = {
-        idoportunidad: data.idoportunidad,
-        urlasset: data.urlasset
+        idoportunidad: dato.idoportunidad,
+        urlasset: dato.urlasset
         }
         const $downloadArchivo = this.serviceOportunidad.downloadArchivo(objeto)
         .subscribe({
@@ -245,7 +246,7 @@ export class CListadoFileComponent implements OnInit, OnDestroy {
 
             const mediaType = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
             const blob = new Blob([rpta.body], { type: mediaType });
-            const filename = data.nomasset;
+            const filename = dato.nomasset;
 
             const url = window.URL.createObjectURL(blob);
             const a = document.createElement('a');
@@ -274,8 +275,8 @@ export class CListadoFileComponent implements OnInit, OnDestroy {
             message: '¿Estás seguro de Descargar el Adjunto?...',
             accept: () => {
                 const objeto = {
-                    idoportunidad: data.idoportunidad,
-                    urlasset: data.urlasset
+                    idoportunidad: dato.idoportunidad,
+                    urlasset: dato.urlasset
                     }
                 const $downloadArchivo = this.serviceOportunidad.downloadArchivo(objeto)
                 .subscribe({
@@ -284,7 +285,7 @@ export class CListadoFileComponent implements OnInit, OnDestroy {
 
                     const mediaType = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
                     const blob = new Blob([rpta.body], { type: mediaType });
-                    const filename = data.nomasset;
+                    const filename = dato.nomasset;
 
                     const url = window.URL.createObjectURL(blob);
                     const a = document.createElement('a');
