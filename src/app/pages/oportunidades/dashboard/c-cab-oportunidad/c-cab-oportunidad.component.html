@@ -1,8 +1,6 @@
-<div class="flex justify-content-between align-items-center">
-    <div class="h-full w-full flex flex-column justify-content-between">
-        <div class="col-12">
-            <div class="flex h-full grid">
-                <div class="flex flex-column justify-content-center p-2 col-2 -mt-1 h-6rem">
+<div class="flex justify-content-between align-items-center p-fluid p-formgrid grid">
+            
+                <div class="justify-content-center p-2 col-12 lg:col-3 md:col-6 sm:col-12 -mt-1 h-6rem">
                     <div class="flex ml-1">
                         <label class="block font-semibold mb-3 text-blue-600">Vendedor</label>
                         <i class="pi pi-user text-blue-600" style="margin-left: 10px;"></i>
@@ -12,7 +10,7 @@
                             [ngModelOptions]="{standalone: true}" optionValue="idusuario" ></p-dropdown>
                     </span>
                 </div>
-                <div class="flex flex-column justify-content-center p-2 col-2 -mt-1 h-6rem">
+                <div class="justify-content-center p-2 col-12 lg:col-3 md:col-6 sm:col-12 -mt-1 h-6rem">
                     <div class="flex ml-1">
                         <label class="block font-semibold mb-3 text-blue-600">PreVenta</label>
                         <i class="pi pi-user text-blue-600" style="margin-left: 10px;"></i>
@@ -22,7 +20,7 @@
                             [ngModelOptions]="{standalone: true}" optionValue="idusuario" ></p-dropdown>
                     </span>
                 </div>
-                <div class="flex flex-column justify-content-center p-2 col-2 -mt-1 h-6rem">
+                <div class="justify-content-center p-2 col-12 lg:col-3 md:col-6 sm:col-12 -mt-1 h-6rem">
                     <div class="flex ml-1">
                         <label class="block font-semibold mb-3 text-blue-600">Proveedor</label>
                     </div>
@@ -31,7 +29,7 @@
                             [ngModelOptions]="{standalone: true}" optionValue="idcliente" ></p-dropdown>
                     </span>
                 </div>
-                <div class="flex flex-column justify-content-center p-2 col-3 -mt-1 h-6rem">
+                <div class="justify-content-center p-2 col-12 lg:col-3 md:col-6 sm:col-12 -mt-1 h-6rem">
                     <div class="flex ml-1">
                         <label class="block font-semibold mb-3 text-blue-600">Cliente</label>
                         <i class="pi pi-user text-blue-600" style="margin-left: 10px;"></i>
@@ -55,7 +53,5 @@
                     style="background-color: #0288d1" (click)="consultarData()" ></button>
                 </div>
 
-            </div>
-        </div>
-    </div>
+            
 </div>

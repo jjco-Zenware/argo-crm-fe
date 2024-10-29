@@ -60,7 +60,7 @@ export class ClistaOporComponent implements OnInit, OnDestroy {
             { field: 'nomcreador', header: 'VENDEDOR' },
             { field: 'nompreventa', header: 'PREVENTA' },
             { field: 'nomcomercial', header: 'CLIENTE' },
-            { field: 'nomproveedor', header: 'PROVEEDOR' },
+            //{ field: 'nomproveedor', header: 'PROVEEDOR' },
             { field: 'monto', header: 'MONTO' },
             { field: 'nomlista', header: 'ESTADO' },
             { field: 'startDate', header: 'FECHA' },

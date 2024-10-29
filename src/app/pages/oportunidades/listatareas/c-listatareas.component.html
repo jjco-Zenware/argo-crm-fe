@@ -1,34 +1,37 @@
 
 <app-c-progress-spinner *ngIf="blockedDocument" [IS_mensaje]="mensajeSpinner"></app-c-progress-spinner>
 
-<div class="card">
+<div class="card m-2">
+    <div class="grid mt-2">
+        <div class="flex justify-content-between col-12 -mt-3 gap-2">                    
+            <div class="mb-1 surface-border py-3 h-2rem flex border-round mt-2 p-2 fonthead w-full align-items-center">
+                <span class="text-base font-semibold">TAREAS</span>
+            </div>           
+        </div>
+    </div>
     <form [formGroup]="frmDatos">
-        <div class="p-fluid p-formgrid grid col-12 -mb-3 -mt-3">
-            <div class="field col-12 md:col-2 sm:col-4">
-                <label htmlFor="fechaInicio" class="font-semibold">Desde</label>
+        <div class="p-fluid p-formgrid grid col-12">
+            <div class="field col-5 lg:col-2 md:col-2 sm:col-4">
+                <label htmlFor="fechaInicio" class="font-semibold text-blue-600 text-base">Desde</label>
                 <p-calendar dateFormat="dd/mm/yy" [showIcon]="true" inputId="fechaInicio" formControlName="fechaini"
-                    [readonlyInput]="true" appendTo="body">
+                    [readonlyInput]="true" appendTo="body" class="p-inputtext-sm">
                 </p-calendar>
             </div>
-            <div class="field col-12 md:col-2 sm:col-4">
-                <label htmlFor="fechaFin" class="font-semibold">Hasta</label>
+            <div class="field col-5 lg:col-2 md:col-2 sm:col-4">
+                <label htmlFor="fechaFin" class="font-semibold text-blue-600 text-base">Hasta</label>
                 <p-calendar dateFormat="dd/mm/yy" [showIcon]="true" inputId="fechaFin" formControlName="fechafin"
                     [readonlyInput]="true" appendTo="body"></p-calendar>
             </div>
-            <div class="field col-12 md:col-2 sm:col-4">
+            <div class="field col-2 lg:col-2 md:col-2 sm:col-4">
                 <button pButton type="button" (click)="getBuscar()" [loading]="btnBuscar" pTooltip="Buscar Tareas"
-                    class="font-semibold p-button-outlined mt-4 justify-content-center h-3rem" icon="pi pi-search"></button>
+                    class="font-semibold  mt-4 justify-content-center h-3rem" icon="pi pi-search"></button>
             </div>
         </div>
     </form>
 
-    <div class="mb-2 py-3 h-3rem flex border-round p-2 fonthead w-full text-base">
-        <span class="text-lg font-semibold">TAREAS</span>
-    </div>
-
     <p-table #dt1 [value]="listaTareas" [rows]="10" [rowHover]="true" [paginator]="true"
         [showCurrentPageReport]="true" [rowsPerPageOptions]="[10,25,50]" responsiveLayout="scroll" selectionMode="single"
-        currentPageReportTemplate="Mostrando {first} al {last} de {totalRecords} Registros">
+        currentPageReportTemplate="Mostrando {first} al {last} de {totalRecords} Registros" styleClass="p-datatable-sm card border-1 border-round surface-border">
         <ng-template pTemplate="header">
             <tr>
                 <th style="width: 40px;" class="surface-200">
@@ -55,7 +58,7 @@
             <tr>
                 <th></th>
                 <th *ngFor="let col of cols">
-                    <input pInputText type="text" (input)="dt1.filter($any($event.target).value, col.field, col.filterMatchMode)" class="w-full h-3rem"/>
+                    <input pInputText type="text" (input)="dt1.filter($any($event.target).value, col.field, col.filterMatchMode)" class="w-full h-2rem"/>
                 </th>
             </tr>
         </ng-template>

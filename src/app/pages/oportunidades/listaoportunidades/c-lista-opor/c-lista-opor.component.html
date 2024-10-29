@@ -3,7 +3,7 @@
     <div class="card">
 
         <div class="grid px-3">
-            <div class="col-9 sm:col-12 lg:col-12 md:col-12 flex-wrap -mb-4">
+            <div class="col-12 sm:col-12 lg:col-12 md:col-12 flex-wrap -mb-4">
                 <p-timeline [value]="events" layout="horizontal" align="top">
                     <ng-template pTemplate="marker" let-event>
                         <div class="justify-content-start align-items-center flex">
@@ -18,14 +18,15 @@
                     </ng-template>
                 </p-timeline>
             </div>
-            <div class="mb-5 py-3 h-3rem flex border-round p-2 w-full text-base">
-                <div class="mb-2 border-1 surface-border -pr-4 h-3rem flex border-round -mt-1 p-3 fonthead w-full">
-                    <span class="text-lg font-semibold">OPORTUNIDADES</span>
-                </div>
-                <div style="display: flex; justify-content: end;" class="-mt-1 pl-2 h-3rem">
-                    <button pButton class="font-semibold p-button-outlined justify-content-center" icon="pi pi-sync"
-                     (click)="actualizarLista()" pTooltip="Actualizar Lista" tooltipPosition="left"></button>                    
-                </div>
+
+            <div class="flex justify-content-between col-12 -mt-3 gap-2">   
+                <div style="display: flex; justify-content: end;" class="mt-2 pl-1 h-2rem">
+                    <button pButton class="font-semibold p-button-outlined justify-content-center" icon="pi pi-sync" 
+                        pTooltip="Actualizar Lista" tooltipPosition="left" (click)="actualizarLista()"></button>
+                </div>                 
+                <div class="mb-1 surface-border py-3 h-2rem flex border-round mt-2 p-2 fonthead w-full align-items-center">
+                    <span class="text-base font-semibold">OPORTUNIDADES</span>
+                </div>           
             </div>
             <!-- <div class="mb-2 py-3 h-3rem flex border-round p-2 fonthead w-full text-base">
                 <span class="font-semibold">OPORTUNIDADES</span>
@@ -34,7 +35,7 @@
 
         <p-table #dt1 [value]="cardList" [rows]="10" styleClass="p-datatable-striped" [rowHover]="true" responsiveLayout="stack" [tableStyle]="{'min-width': '50rem'}"
             [paginator]="true" [showCurrentPageReport]="true" [resizableColumns]="true" [rowsPerPageOptions]="[10,25,50]" selectionMode="single"
-            currentPageReportTemplate="Mostrando {first} al {last} de {totalRecords} Registros" dataKey="id" stateStorage="session" styleClass="p-datatable-sm">
+            currentPageReportTemplate="Mostrando {first} al {last} de {totalRecords} Registros" dataKey="id" stateStorage="session" styleClass="p-datatable-sm m-2 card">
             <ng-template pTemplate="header">
                 <tr>
                     <th class="surface-200">
@@ -62,11 +63,11 @@
                             CLIENTE
                         </div>
                     </th>
-                    <th style="width: 250px;" class="surface-200" >
+                    <!-- <th style="width: 250px;" class="surface-200" >
                         <div class="justify-content-between align-items-center">
                             PROVEEDOR
                         </div>
-                    </th>
+                    </th> -->
                     <th style="width: 250px;" class="surface-200" >
                         <div class="justify-content-between align-items-center">
                             MONTO
@@ -130,11 +131,11 @@
                             {{data.nomcomercial | uppercase}}
                         </div>
                     </td>
-                    <td>
+                    <!-- <td>
                         <div [ngStyle]="{'width':'100px'}">
                             {{data.nomproveedor | uppercase}}
                         </div>
-                    </td>
+                    </td> -->
                     <td>
                         <div [ngStyle]="{'width':'100px'}">
                             {{data.simbmoneda + ' '}} {{ data.monto | number: '3.2'}}
