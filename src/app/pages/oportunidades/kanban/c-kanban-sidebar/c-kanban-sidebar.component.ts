@@ -530,6 +530,7 @@ export class CKanbanSidebarComponent implements OnDestroy {
                 this.setSpinner(false);
                 console.log('oportunidadTraerUno', rpta);
                 this.formValue = { ...rpta };
+                this.cambioDolaresK(rpta.idmoneda);
             },
                 error: (err) => {
                     this.setSpinner(false);
