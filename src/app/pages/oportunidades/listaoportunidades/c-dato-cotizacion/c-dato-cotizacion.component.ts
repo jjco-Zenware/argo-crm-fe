@@ -341,7 +341,7 @@ export class CDatoCotizacionComponent implements OnInit, OnDestroy {
 
   getRegistro2() {
     this.confirmationService.confirm({
-        key: 'confirm2',
+        key: 'confirm3',
         header: 'Confirmación',
         message: '¿Desea Adjuntar Documentos?',
         accept: () => {

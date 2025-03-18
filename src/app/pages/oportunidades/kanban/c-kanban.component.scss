@@ -102,3 +102,21 @@
     margin-left: 5px;
   }
 
+  ::ng-deep .testDialog {
+    .p-dialog-header{
+        background:#0288d1;
+        height: 3.5rem;
+        color: white;
+  
+      .p-dialog-header-icons{
+        .p-dialog-header-icon{
+            color: white;
+        }
+      }
+    }
+  }
+  
+  .fonthead {
+      background:#0288d1;
+      color: #ffffff;
+    }

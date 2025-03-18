@@ -5,6 +5,8 @@ import { KanbanService } from './service/kanban.service';
 import { KanbanList } from '@interfaces';
 import { MessageService } from 'primeng/api';
 import { mensajesQuestion, constantesLocalStorage, mensajesSpinner } from '@constantes';
+import { FormBuilder, FormGroup } from '@angular/forms';
+import { UtilitariosService } from 'src/app/services/utilitarios.service';
 
 @Component({
     selector: 'app-c-kanban',
@@ -26,13 +28,24 @@ export class CKanbanAppComponent implements OnInit {
     dataCT:any;
     codigoBC:string="";
     datoKanban:any;
+    frmDatos!: FormGroup;
 
     blockedDocument: boolean = false;
     mensajeSpinner: string = "";
+    lstProveedores: any[] = [];
+    lstQ = [
+        { id: 0, desQ: 'TODOS' },
+        { id: 1, desQ: 'Q1' },
+        { id: 2, desQ: 'Q2' },
+        { id: 3, desQ: 'Q3' },
+        { id: 4, desQ: 'Q4' }
+    ];
 
     constructor(
+        private fb: FormBuilder,
         private messageService: MessageService,
-        private kanbanService: KanbanService
+        private kanbanService: KanbanService,
+        private utilitariosService: UtilitariosService
     ) {
         //this.getKanbanList();
         // const $lists = this.kanbanService.lists$.subscribe(data => {
@@ -107,10 +120,21 @@ export class CKanbanAppComponent implements OnInit {
     }
 
     ngOnInit() {
+        this.createFrm();
+        this.listaProveedor();
         this.getKanbanList();
         // this.removeLayoutResponsive();
         // this.isMobileDevice = this.kanbanService.isMobileDevice();
     }
+    
+    createFrm(){
+        this.frmDatos = this.fb.group({
+          annio: [{value: this.utilitariosService.obtenerFechaInicioMes(),disabled: false}],
+          q: [{value: 0 ,disabled: false}],
+          idusuario: [{value: constantesLocalStorage.idusuario,disabled: false}],
+          idproveedor: [{value: 0,disabled: false}],
+        })
+      }
 
     toggleSidebar() {
         this.sidebarVisible = true;
@@ -142,10 +166,10 @@ export class CKanbanAppComponent implements OnInit {
         this.setSpinner(true);
         this.mensajeSpinner = mensajesSpinner.msjRecuperaLista
         const objeto = {
-            nombreUsuario: "",
-            clave: "",
-            idusuario: constantesLocalStorage.idusuario
+            ...this.frmDatos.value,
+            annio: this.frmDatos.value.annio.getFullYear()
           }
+        console.log(" getKanbanList : ", objeto);
         const $kanbanList = this.kanbanService.kanbanList(objeto)
             .subscribe({
                 next: (rpta:any) => {
@@ -167,6 +191,31 @@ export class CKanbanAppComponent implements OnInit {
                 complete:() => { }
             });
         this.$listSubcription.push($kanbanList)
+    }
+
+    listaProveedor() {
+        let tiporol ="CLI";
+        this.kanbanService.obtenerClientes(tiporol).subscribe({
+            next: (rpta: any) => {
+            this.lstProveedores = rpta;
+            const objeto = {
+                idcliente: 0,
+                nomcomercial:"TODOS"
+            }
+            this.lstProveedores.unshift(objeto)
+            },
+            error: (err) => {
+            console.info('error : ', err);
+            this.messageService.clear();
+            this.messageService.add({
+                severity: 'error',
+                summary: 'Error',
+                detail: mensajesQuestion.msgErrorGenerico,
+            });
+            },
+            complete: () => {
+            },
+        });
     }
 
 }
