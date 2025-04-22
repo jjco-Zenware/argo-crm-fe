@@ -1,0 +1,261 @@
+
+    <div class="p-fluid p-formgrid grid card lg:col-12 md:col-12 sm:col-12 ">        
+        <div class="col-12">
+            <div class="mb-1 py-3 h-3rem flex border-round p-2 fonthead w-full align-items-center">
+                <span class="text-base font-semibold ml-2">INFORMACIÓN GENERAL DE REPORTES</span>
+            </div>   
+        </div>
+             
+               
+        <div class="col-12 -mt-4">
+            <div class="card">
+                <div class="flex gap-3 flex-column justify-content-between w-full md:flex-row md:align-items-center mt-3 sm:col-6 md:col-12">
+                    <div class="flex gap-3 align-items-center">
+                        <div class="text-5xl">👋</div>
+                        <div class="flex flex-column gap-1 text-600">
+                            <span class="text-2xl font-semibold">Hola,<span class="text-color"> {{nomUsuario}}!</span></span>
+                            <span class="font-bold text-primary">{{nomPerfil}}</span>
+                        </div>
+                    </div>
+                </div> 
+                <div class="grid align-items-center m-2 lg:col-10 -mt-6 sm:col-12 md:col-12">
+                    <div class="sm:col-6 lg:col-2 md:col-12 h-3rem field">
+                        <label class="text-blue-600 font-semibold mb-1">Vendedor</label>  
+                        <span class="p-fluid">
+                            <p-dropdown [options]="Vendedor" [(ngModel)]="idvendedor" id="idvendedor" placeholder="Seleccionar Vendedor" optionLabel="name"
+                                [ngModelOptions]="{standalone: true}" optionValue="idusuario" class="p-inputtext-sm" appendTo="body"></p-dropdown>
+                        </span>                                      
+                    </div> 
+                    <div class="sm:col-6 lg:col-3 md:col-12 h-3rem field">
+                        <label class="text-blue-600 font-semibold mb-1">Cliente</label>  
+                        <span class="p-fluid">
+                            <p-dropdown [options]="Clientes" [(ngModel)]="idcliente" id="idcliente" placeholder="Seleccionar Cliente" optionLabel="nomcomercial"
+                                [ngModelOptions]="{standalone: true}" optionValue="idcliente" class="p-inputtext-sm" appendTo="body"></p-dropdown>
+                        </span>
+                    </div>
+                    <div class="sm:col-6 lg:col-2 md:col-12 h-3rem field">
+                        <label class="block font-semibold mb-1 text-blue-600">Estado</label>
+                        <span class="p-fluid">
+                            <p-dropdown [options]="events" [(ngModel)]="idestado" id="idestado" placeholder="Seleccionar Estado" optionLabel="title"
+                                [ngModelOptions]="{standalone: true}" optionValue="listId" class="p-inputtext-sm" appendTo="body"></p-dropdown>
+                        </span>
+                    </div>
+                    <div class="sm:col-6 lg:col-2 md:col-12 h-3rem field">
+                        <label class="block font-semibold mb-1 text-blue-600">Año</label>
+                        <!-- <span class="p-fluid">
+                            <p-calendar [(ngModel)]="annio" view="year" dateFormat="yy" inputId="yearpicker" [showIcon]="true" class="p-inputtext-sm" appendTo="body"></p-calendar>
+                        </span> -->
+                        <span class="w-auto p-fluid " style="height: 2rem;" >
+                            <p-calendar [(ngModel)]="annio" view="year" dateFormat="yy" inputId="yearpicker" [showIcon]="true" class="p-inputtext-sm" appendTo="body"></p-calendar>
+                        </span>
+                    </div>
+                    <div class="sm:col-6 lg:col-2 md:col-12 h-3rem field">
+                        <label class="block font-semibold mb-1 text-blue-600">Q</label>
+                        <span class="p-fluid">
+                            <p-dropdown [options]="lstQ" [(ngModel)]="idQ" id="idQ" optionLabel="desQ"
+                                [ngModelOptions]="{standalone: true}" optionValue="id" class="p-inputtext-sm" appendTo="body"></p-dropdown>
+                        </span>
+                    </div>
+        
+                    <div class="lg:col-1 mt-6">
+                        <button pButton type="button" pTooltip="Consultar" icon="pi pi-search" class="p-inputtext-sm" (click)="consultarData()" ></button>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+        
+
+        <div class="lg:col-4 md:col-8 col-12">
+            <div class="card" style="height: 100%">
+                <div class="flex justify-content-between mb-3">
+                    <div class="justify-content-between flex gap-2">
+                        <span class="text-xl font-medium">Closed Businesses</span>
+                        
+                    </div>                        
+                    <div>
+                        <i class="pi pi-info-circle text-xl font-medium text-green-500" pTooltip="Negocios Cerrados"
+                        tooltipPosition="bottom"></i>
+
+                    </div>
+                </div>
+               
+                <div class="flex flex-column gap-2 h-21rem overflow-auto border-top-1 surface-border">
+                    <div *ngFor="let task of dailyTasks"
+                        class="flex justify-content-between p-3 surface-50 cursor-pointer text-color-secondary border-round-md mx-4 hover:surface-card hover:shadow-2">
+                        <div class="flex gap-3">
+                            <!-- <div>
+                                <p-checkbox (onChange)="changeChecked()" [(ngModel)]="task.checked"
+                                    [binary]="true"></p-checkbox>
+                            </div> -->
+                            <div class="flex flex-column gap-2">
+                                <span class="font-medium text-sm">{{task.label}}</span>
+                                <!-- <div class="flex gap-2 align-items-center">
+                                    <i class="pi pi-align-left text-color-secondary "></i>
+                                    <i class="pi pi-file text-color-secondary"></i>
+                                    <i class="pi pi-image text-color-secondary"></i>
+                                </div> -->
+                            </div>
+                        </div>
+                        <div class="flex gap-3">
+                            <div class="flex align-items-end">
+                                <p-avatarGroup>
+                                    <p-avatar [image]="task.avatar" shape="circle"></p-avatar>
+                                    <p-avatar label="+2" shape="circle"
+                                        styleClass="surface-200 text-color-secondary"></p-avatar>
+                                </p-avatarGroup>
+                            </div>
+                            <!-- <div class="flex align-items-center">
+                                <i class="pi pi-ellipsis-h text-color-secondary"></i>
+                            </div> -->
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="border-top-1 surface-border flex justify-content-between mt-3">
+                    <div class="w-6 text-center p-2 flex flex-column border-right-1 surface-border">
+                        <span class="font-medium text-green-500">Cerrados</span>
+                        <span class="text-color-secondary mb-2 text-1xl">S/ 15,000.00</span>
+                        <span class="text-color-secondary mb-2 text-1xl">U$ 16,000.00</span>
+                    </div>
+                    <div class="w-6 text-center p-2 flex flex-column">
+                        <span class="font-medium text-red-500">Por Cerrar</span>
+                        <span class="text-color-secondary mb-2 text-1xl">S/ 5,000.00</span>
+                        <span class="text-color-secondary mb-2 text-1xl">U$ 10,000.00</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="lg:col-8 md:col-8 col-12">
+            <div class="card" style="height: 100%">
+                <div class="flex justify-content-between mb-3">
+                    <div class="justify-content-between flex gap-2">
+                        <i class="pi pi-chart-bar text-primary text-xl"></i>
+                        <span class="text-xl font-medium ml-2">Percentage Committed</span>                        
+                    </div>                        
+                    <div>
+                        <i class="pi pi-info-circle text-xl font-medium text-green-400" pTooltip="Porcentaje Comprometido"
+                        tooltipPosition="bottom"></i>
+                    </div>
+                </div>
+                <!-- <div class=" justify-content-between mb-3">
+                    <div class="justify-content-between flex gap-2">
+                        <div>
+                            <i class="pi pi-chart-bar text-primary text-xl"></i>
+                        </div>
+                        <span class="text-xl font-medium ml-2">Percentage Committed</span>
+                        <i class="pi pi-info-circle text-xl font-medium text-green-500" pTooltip="Porcentaje Comprometido"
+                            tooltipPosition="bottom"></i>
+                    </div>      
+                </div> -->
+                <div class="flex flex-column gap-2 border-top-1 surface-border overflow-auto relative">
+                    <!-- <p-chart height="200" type="bar" [data]="basicData" [options]="basicOptions"></p-chart> -->
+                    <p-chart #bar type="bar" [data]="chartMonthlyData" [options]="chartMonthlyOptions" [responsive]="true"
+                height="200px"></p-chart>
+                </div>
+
+                <div class="border-top-1 surface-border flex justify-content-between mt-3">
+                    <div class="w-6 text-center p-2 flex flex-column border-right-1 surface-border">
+                        <span class="font-medium text-blue-500">Actual</span>
+                        <span class="text-color-secondary mb-2 text-1xl">S/ 14,000.00</span>
+                        <span class="text-color-secondary mb-2 text-1xl">U$ 16,000.00</span>
+                    </div>
+                    <div class="w-6 text-center p-2 flex flex-column">
+                        <span class="font-medium text-red-500">Vencido</span>
+                        <span class="text-color-secondary mb-2 text-1xl">S/ 4,000.00</span>
+                        <span class="text-color-secondary mb-2 text-1xl">U$ 6,000.00</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="lg:col-4 md:col-8 col-12">
+            <div class="card" style="height: 100%">
+                <div class="flex justify-content-between mb-3">
+                    <div class="justify-content-between flex gap-2">
+                        <span class="text-xl font-medium">Quota and Percentage of Progress</span>
+                        
+                    </div>                        
+                    <div>
+                        <i class="pi pi-info-circle text-xl font-medium text-green-500" pTooltip="Cuota de venta y porcentaje de avance"
+                            tooltipPosition="bottom"></i>
+
+                    </div>
+                </div>
+                <div class="border-top-1 surface-border">
+                    <p-chart #doughnut type="doughnut" [data]="doughnutData" [options]="doughnutOptions" [responsive]="true"
+                    height="200px"></p-chart>
+                </div>
+              
+
+                <div class="border-top-1 surface-border flex justify-content-between mt-3">                        
+                    <div class="w-6 text-center p-2 flex flex-column border-right-1 surface-border">
+                        <span class="font-medium text-blue-500">Cuota de Venta</span>
+                        <span class="text-color-secondary mb-2 text-1xl">S/ 4,000.00</span>
+                        <span class="text-color-secondary mb-2 text-1xl">U$ 6,000.80</span>
+                    </div>
+                    <div class="w-6 text-center p-2 flex flex-column">
+                        <span class="font-medium text-blue-500">Porcentaje de Venta</span>
+                        <span class="text-color-secondary mb-2 text-1xl">S/ 4,000.00</span>
+                        <span class="text-color-secondary mb-2 text-1xl">U$ 6,000.80</span>
+                    </div>
+                </div>
+            </div>
+        </div>  
+        
+        <div class="lg:col-8 md:col-12 sm:col-12">
+            <div class="card">
+                <div class="flex justify-content-between mb-3">
+                    <div class="justify-content-between flex gap-2">
+                        <i class="pi pi-chart-bar text-primary text-xl"></i>
+                        <span class="text-xl font-medium ml-2">Projected</span>                        
+                    </div>                        
+                    <div>
+                        <i class="pi pi-info-circle text-xl font-medium text-green-400" pTooltip="Proyectado del Vendedor"
+                        tooltipPosition="bottom"></i>
+                    </div>
+                </div>
+
+                <div class="flex align-items-center justify-content-between">
+                    <div class="border-top-1 surface-border col-12">
+                        <div class="flex  justify-content-between mb-3">
+                            <h5 class="m-0 text-color-secondary">Comparación Anual</h5>
+                        </div>
+                        
+                        <p-chart #bar type="line" [data]="chartMonthlyData2" [options]="chartMonthlyOptions2" [responsive]="true"
+                            height="200px"></p-chart>
+                    </div>
+
+                    
+                </div>
+
+                <div class="border-top-1 surface-border flex justify-content-between mt-3 col-12 h-full align-content-end">
+                    <div class="w-4 text-center p-1 flex flex-column surface-border">
+                        <span class="font-medium text-green-500  text-1xl">Entrante (+)</span>
+                        <span class="text-color-secondary text-1xl">10.000</span>
+                    </div>
+                    <div class="w-4 text-center p-1 flex flex-column border-left-1 surface-border">
+                        <span class="font-medium text-red-500 text-1xl">Saliente (-)</span>
+                        <span class="text-color-secondary text-1xl">50.702</span>
+                    </div>
+                    <div class="w-4 text-center p-1 flex flex-column border-left-1 surface-border">
+                        <span class="font-medium text-blue-500 text-1xl">Efectivo al (fecha) (=) </span>
+                        <span class="text-color-secondary text-1xl">50.702</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        
+    </div>
+
+
+
+    <app-c-progress-spinner *ngIf="blockedDocument" [IS_mensaje]="mensajeSpinner"></app-c-progress-spinner>
+
+<p-confirmDialog [style]="{width: '30vw'}" [position]="'top'" [baseZIndex]="10000"></p-confirmDialog>
+<p-toast></p-toast>
+
+
+

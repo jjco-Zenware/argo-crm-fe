@@ -1,43 +1,50 @@
 <ng-container *ngIf="visOportunidad; else visSecciones">
-    <div class="mb-1 surface-border py-3 h-2rem flex border-round mt-2 p-2 fonthead w-full align-items-center">
-        <span class="text-base font-semibold">OPORTUNIDADES </span>
-    </div> 
-    <form [formGroup]="frmDatos" class="p-fluid p-formgrid grid lg:col-7 text-sm">
-        <div class="sm:col-12 lg:col-3 md:col-6 col-12">           
-            <label class=" font-semibold text-blue-600 text-base">Año</label> 
-            <span class="p-fluid">
-                <p-calendar formControlName="annio" view="year" dateFormat="yy" inputId="yearpicker" [showIcon]="true" class="p-inputtext-sm"></p-calendar>
-            </span>
-        </div>
-        <div class="sm:col-12 lg:col-3 md:col-6 col-12">            
-            <label class=" font-semibold text-blue-600 text-base">Q</label> 
-            <span class="p-fluid">
-                <p-dropdown [options]="lstQ" formControlName="q" id="idQ" optionLabel="desQ"  optionValue="id" class="p-inputtext-sm"></p-dropdown>
-            </span>
-        </div>
-        <div class="sm:col-12 lg:col-4 md:col-6 col-12">                            
-            <label class=" font-semibold text-blue-600 text-base">Cliente</label>                            
-            <span>
-                <p-dropdown [options]="lstProveedores" placeholder="Seleccionar Cliente..."  formControlName="idproveedor" class="p-inputtext-sm"
-                optionLabel="nomcomercial" optionValue="idcliente" appendTo="body"></p-dropdown>            
-            </span>
+    <div class="card">
+        <div class="mb-2 surface-border py-3 h-2rem flex border-round mt-2 p-2 fonthead w-full align-items-center">
+            <span class="text-base font-semibold">OPORTUNIDADES </span>
         </div> 
-        <!-- <i class="pi pi-search cursor-pointer text-blue-600 mt-6 font-bold text-2xl" style="margin-left: 10px;" pTooltip="Buscar Registros"
-                            tooltipPosition="bottom" (click)="getKanbanList();"></i> -->
+        
+            <form [formGroup]="frmDatos" class="p-fluid p-formgrid grid lg:col-8 text-sm -mt-2">
+                <div class="sm:col-12 lg:col-3 md:col-6 col-12">           
+                    <label class=" font-semibold text-blue-600 text-base">Año</label> 
+                    <span class="p-fluid">
+                        <p-calendar formControlName="annio" view="year" dateFormat="yy" inputId="yearpicker" [showIcon]="true" class="p-inputtext-sm"></p-calendar>
+                    </span>
+                </div>
+                <div class="sm:col-12 lg:col-2 md:col-6 col-12">            
+                    <label class=" font-semibold text-blue-600 text-base">Q</label> 
+                    <span class="p-fluid">
+                        <p-dropdown [options]="lstQ" formControlName="q" id="idQ" optionLabel="desQ"  optionValue="id" class="p-inputtext-sm"></p-dropdown>
+                    </span>
+                </div>
+                <div class="sm:col-12 lg:col-5 md:col-5 col-12">                            
+                    <label class=" font-semibold text-blue-600 text-base">Cliente</label>                            
+                    <span>
+                        <p-dropdown [options]="lstProveedores" placeholder="Seleccionar Cliente..."  formControlName="idproveedor" class="p-inputtext-sm"
+                        optionLabel="nomcomercial" optionValue="idcliente" appendTo="body"></p-dropdown>            
+                    </span>
+                </div> 
+                <!-- <i class="pi pi-search cursor-pointer text-blue-600 mt-6 font-bold text-2xl" style="margin-left: 10px;" pTooltip="Buscar Registros"
+                                    tooltipPosition="bottom" (click)="getKanbanList();"></i> -->
+                <div class="col-1">
+                    <button pButton type="button" (click)="getKanbanList()" pTooltip="Buscar Registros" tooltipPosition="bottom" 
+                    class="font-semibold mt-3 justify-content-center h-3rem w-3rem mt-3" icon="pi pi-search"></button>
+                </div>
+            
+            </form> 
+        
+        
+            <div id="kanban-wrapper" cdkDropList cdkDropListOrientation="horizontal" (cdkDropListDropped)="dropList($event)"
+            [cdkDropListData]="lists"
+            class="grid grid-nogutter w-full flex-column md:flex-row flex-nowrap gap-5 lg:overflow-y-hidden overflow-x-auto">
 
-        <button pButton type="button" (click)="getKanbanList()" pTooltip="Buscar Registros" tooltipPosition="bottom" 
-                class="font-semibold mt-3 justify-content-center h-3rem w-3rem mt-5" icon="pi pi-search"></button>
-    </form> 
-    <div id="kanban-wrapper" cdkDropList cdkDropListOrientation="horizontal" (cdkDropListDropped)="dropList($event)"
-    [cdkDropListData]="lists"
-    class="grid grid-nogutter w-full flex-column md:flex-row flex-nowrap gap-5 lg:overflow-y-hidden overflow-x-auto">
+            
 
-    
+            <c-kanban-list (actualizarKanban)="actualizarKanban()" *ngFor="let list of lists; let i = index;" [list]="list" [listIds]="listIds" class="p-kanban-list" ></c-kanban-list>
+            <c-kanban-sidebar (actualizarKanban)="actualizarKanban()" (verCotizacion)="verQuote($event)" (verBussines)="verBussines($event)"></c-kanban-sidebar>
 
-    <c-kanban-list (actualizarKanban)="actualizarKanban()" *ngFor="let list of lists; let i = index;" [list]="list" [listIds]="listIds" class="p-kanban-list" ></c-kanban-list>
-    <c-kanban-sidebar (actualizarKanban)="actualizarKanban()" (verCotizacion)="verQuote($event)" (verBussines)="verBussines($event)"></c-kanban-sidebar>
-
-</div>
+        </div>
+    </div>
 </ng-container>
 <ng-template #visSecciones>
     <app-c-cotizacion *ngIf="visQuote" [IA_data]="dataCT" (OB_back)="getOportunidadKanban($event)"/>

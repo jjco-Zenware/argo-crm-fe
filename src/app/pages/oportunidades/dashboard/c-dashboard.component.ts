@@ -91,8 +91,8 @@ export class CDashboardComponent implements OnInit {
 
         this.lstEnti = [
             { id: 'T', name: 'TODOS' },
-            { id:'P', name: 'PRIVADO' },
-            { id: 'E', name: 'ESTADO' },
+            { id:'P', name: 'SECTOR PRIVADO' },
+            { id: 'E', name: 'SECTOR PÚBLICO' },
         ];
       }
 

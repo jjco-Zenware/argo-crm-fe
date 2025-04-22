@@ -42,7 +42,7 @@ export class LayoutService {
         //menuMode: 'static',
         colorScheme: 'light',
         componentTheme: 'indigo',
-        scale: 11,
+        scale: 10,
         menuTheme: 'light',
         topbarTheme: 'indigo',
         menuProfilePosition: 'end'
@@ -57,8 +57,8 @@ export class LayoutService {
         rightMenuActive: false,
         topbarMenuActive: false,
         menuProfileActive: false,
-        sidebarActive: false,
-        anchored: false
+        sidebarActive: true,
+        anchored: true
     };
 
     private configUpdate = new Subject<AppConfig>();

@@ -10,7 +10,7 @@ const routes: Routes = [
       {
         path: 'oportunidades',
         loadChildren: () => import('./oportunidades/oportunidades.module').then(m => m.OportunidadesModule),
-        data: { breadcrumb: 'Dashboard' }
+        data: { breadcrumb: 'Oportunidades' }
       },
       {
         path: 'configuracion',
