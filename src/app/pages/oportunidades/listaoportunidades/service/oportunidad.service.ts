@@ -204,4 +204,31 @@ export class OportunidadService {
         const url = `${constantesApiWeb.newProyecto}`;
         return  this.http.post<any>(url, objeto)
     }
+
+    descargarExcel(archivo: any, nombreArchivo: string) {
+        const mediaType =
+          'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+        const blob = new Blob([archivo], {
+          type: mediaType,
+        });
+        const fileName = nombreArchivo;
+    
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = fileName;
+        document.body.appendChild(a);
+        a.target = '_blank';
+        a.click();
+    
+        setTimeout(() => {
+          document.body.removeChild(a);
+          window.URL.revokeObjectURL(url);
+        }, 100);
+      }
+
+      exportarexcelOportunidades(objeto:any) {
+        const url = `${constantesApiWeb.exportarexcelOportunidades}`;
+        return  this.http.post<any>(url, objeto)
+    }
 }

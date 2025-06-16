@@ -50,19 +50,52 @@
                         <p-chart class="p-2" #doughnut [type]="tipoChart" [data]="doughnutData" [options]="doughnutOptions"
                             [responsive]="true" height="300px"></p-chart>
 
-                        <div *ngIf="verSemiFull" class="flex flex-column justify-content-center">
+                        <div *ngIf="verSemiFull" class="flex flex-column justify-content-center gap-0">
                             <div class="flex flex-row align-items-center mt-4 px-3">
-                                <i class="pi pi-thumbs-up p-3 border-circle bg-green-500 text-white"></i>
+                                <i class="pi pi-car p-3 border-circle text-white" style="background:#9C27B0;"></i>
                                 <div class="flex flex-column ml-3">
-                                    <span>Oportunidades Ganadas</span>
+                                    <small>LEAD</small>
+                                </div>
+                                <span class="text-indigo-500 ml-auto">{{totalCloLed | number: '3.2'}}</span>
+                            </div>
+                            <div class="flex flex-row align-items-center mt-4 px-3">
+                                <i class="pi pi-cog p-3 border-circle text-white" style="background:#673AB7;"></i>
+                                <div class="flex flex-column ml-3">
+                                    <small>PIPELINE</small>
+                                </div>
+                                <span class="text-indigo-500 ml-auto">{{totalCloPip | number: '3.2'}}</span>
+                            </div>
+                            <div class="flex flex-row align-items-center mt-4 px-3">
+                                <i class="pi pi-megaphone p-3 border-circle text-white" style="background:#27ECCB;"></i>
+                                <div class="flex flex-column ml-3">
+                                    <small>UPSIDE</small>
+                                </div>
+                                <span class="text-indigo-500 ml-auto">{{totalCloUps | number: '3.2'}}</span>
+                            </div>
+                            <div class="flex flex-row align-items-center mt-4 px-3">
+                                <i class="pi pi-briefcase p-3 border-circle text-white" style="background:#607D8B;"></i>
+                                <div class="flex flex-column ml-3">
+                                    <small>STRONG</small>
+                                </div>
+                                <span class="text-indigo-500 ml-auto">{{totalCloStr | number: '3.2'}}</span>
+                            </div>
+                            <div class="flex flex-row align-items-center mt-4 px-3">
+                                <i class="pi pi-check p-3 border-circle text-white" style="background:#FF9800;"></i>
+                                <div class="flex flex-column ml-3">
+                                    <small>COMMIT</small>
+                                </div>
+                                <span class="text-indigo-500 ml-auto">{{totalCloCom | number: '3.2'}}</span>
+                            </div>
+                            <div class="flex flex-row align-items-center mt-4 px-3">
+                                <i class="pi pi-check-circle p-3 border-circle text-white" style="background:#1BA436;"></i>
+                                <div class="flex flex-column ml-3">
                                     <small>WON</small>
                                 </div>
                                 <span class="text-indigo-500 ml-auto">{{totalCloWon | number: '3.2'}}</span>
                             </div>
                             <div class="flex flex-row align-items-center my-4 px-3">
-                                <i class="pi pi-thumbs-down border-circle p-3 bg-red-500 text-white"></i>
+                                <i class="pi pi-times-circle border-circle p-3 text-white" style="background:#F32905;"></i>
                                 <div class="flex flex-column ml-3">
-                                    <span>Oportunidades Perdidas</span>
                                     <small>LOST</small>
                                 </div>
                                 <span class="text-indigo-500 ml-auto">{{totalCloLos | number: '3.2'}}</span>
