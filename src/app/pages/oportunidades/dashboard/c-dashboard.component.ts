@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { constantesLocalStorage, globalVariable, mensajesQuestion } from '@constantes';
+import { constantesLocalStorage, globalVariable, mensajesQuestion, mensajesSpinner } from '@constantes';
 import { ActivatedRoute } from '@angular/router';
 import { KanbanService } from '../kanban/service/kanban.service';
 import { MessageService } from 'primeng/api';
@@ -7,6 +7,7 @@ import { ListaKanbanService } from '../../configuracion/kanbanestados/service/li
 import { Subscription } from 'rxjs';
 import { Users } from '@interfaces';
 import { UtilitariosService } from 'src/app/services/utilitarios.service';
+import { OportunidadService } from '../listaoportunidades/service/oportunidad.service';
 
 @Component({
     selector: 'app-c-dashboard',
@@ -48,13 +49,16 @@ export class CDashboardComponent implements OnInit {
     lstQ: any[]=[];
     lstEnti: any[]=[];
     tipoentidad:string="T";
+    blockedDocumentk: boolean = false;
+    mensajeSpinner: string = "Cargando...!";
 
 
     constructor(private route: ActivatedRoute,
         private messageService: MessageService,
         private listaKanbanService: ListaKanbanService,
         private kanbanService: KanbanService,
-        private utilitariosService: UtilitariosService
+        private utilitariosService: UtilitariosService,
+        private oportunidadService: OportunidadService,
         ) {
 
         console.log('constantesLocalStorage', constantesLocalStorage);
@@ -68,6 +72,10 @@ export class CDashboardComponent implements OnInit {
         //     console.log('dataTareaDias', this.tareasDias);
         // });
     }
+
+    setSpinner(valor: boolean) {
+        this.blockedDocumentk = valor;
+        }
 
 
     ngOnInit(): void {
@@ -283,5 +291,4 @@ export class CDashboardComponent implements OnInit {
             this.getListakanban();
             this.consultarData();
         }
-
 }

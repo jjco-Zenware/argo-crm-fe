@@ -21,6 +21,11 @@ export class CDistOportunidadComponent implements OnInit, OnDestroy {
   doughnutOptions: any;
   totalCloWon!: number;
   totalCloLos!: number;
+  totalCloLed!: number;
+  totalCloPip!: number;
+  totalCloUps!: number;
+  totalCloStr!: number;
+  totalCloCom!: number;
   chartOptionsData: number[] = [];
   chartOptionsLabel: string[] = [];
   customers!: Customer[];
@@ -115,6 +120,11 @@ export class CDistOportunidadComponent implements OnInit, OnDestroy {
     //console.log('cargarDataChart', data);
     this.totalCloWon=0
     this.totalCloLos=0
+    this.totalCloLed=0
+    this.totalCloPip=0
+    this.totalCloUps=0
+    this.totalCloStr=0
+    this.totalCloCom=0
     this.chartOptionsLabel = [];
     this.chartOptionsData = [];
     this.chartOptionscolor = [];
@@ -123,12 +133,27 @@ export class CDistOportunidadComponent implements OnInit, OnDestroy {
       this.chartOptionsData.push(item.y);
       this.chartOptionscolor.push(item.name);
       if ( this.IS_codigo === 0) {
-        if (item.name === 'WON') {
-            this.totalCloWon = item.y;
-
+        
+          if (item.name === 'LEAD ') {
+            this.totalCloLed = item.y;
+          }
+          if (item.name === 'PIPELINE') {
+            this.totalCloPip = item.y;
+          }
+          if (item.name === 'UPSIDE') {
+            this.totalCloUps = item.y;
+          }
+          if (item.name === 'STRONG') {
+            this.totalCloStr = item.y;
+          }
+          if (item.name === 'COMMIT') {
+            this.totalCloCom = item.y;
           }
           if (item.name === 'LOST') {
             this.totalCloLos = item.y;
+          }
+          if (item.name === 'WON') {
+            this.totalCloWon = item.y;
           }
       }
     });
@@ -224,7 +249,7 @@ export class CDistOportunidadComponent implements OnInit, OnDestroy {
     const obtenerFunnel = this.serviceDashboard.obtenerFunnel(datos)
     .subscribe({
       next: (rpta: any) => {
-        //console.log('getDataFunnel', rpta[0].data[0]);
+        console.log('getDataFunnel', rpta[0].data[0]);
         this.cargarDataChart(rpta[0].data[0].dataPoints);
       },
       error: (err) => {

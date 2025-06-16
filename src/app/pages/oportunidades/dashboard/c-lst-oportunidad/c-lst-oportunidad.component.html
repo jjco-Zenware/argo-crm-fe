@@ -19,7 +19,7 @@
             <div class="mb-2 py-3 h-3rem flex border-round p-2 w-full text-base">
                 <span class="font-semibold text-blue-600">OPORTUNIDADES</span>
                 <i class="pi pi-external-link font-semibold text-blue-600 cursor-pointer" style="margin-left: 10px; font-size: 1.2rem" (click)="showDialog()" pTooltip="Maximizar Tabla" tooltipPosition="bottom"></i>
-                <i class="pi pi-file-excel font-semibold text-green-600 cursor-pointer" style="margin-left: 10px; font-size: 1.2rem" (click)="exportExcel()" pTooltip="Exportar Excel" tooltipPosition="bottom"></i>
+                <i class="pi pi-file-excel font-semibold text-green-600 cursor-pointer" style="margin-left: 10px; font-size: 1.2rem" (click)="getExportarExcel(dt1)" pTooltip="Exportar Excel" tooltipPosition="bottom"></i>
             </div>
         </div>
         <p-dialog styleClass="testDialog" [resizable]="false" [maximizable]="true" appendTo="body" [(visible)]="dialogVisible">
@@ -195,8 +195,8 @@
                 </ng-template>
             </p-table>
         </p-dialog>
-        <p-table #dt1 [value]="cardList" [rows]="10" [rowHover]="true" responsiveLayout="stack" [tableStyle]="{'min-width': '50rem'}"
-            [paginator]="true" [showCurrentPageReport]="true" [resizableColumns]="true" [rowsPerPageOptions]="[10,25,50]" selectionMode="single"
+        <p-table #dt1 [value]="cardList" [rows]="15" [rowHover]="true" responsiveLayout="stack" [tableStyle]="{'min-width': '50rem'}"
+            [paginator]="true" [showCurrentPageReport]="true" [resizableColumns]="true" [rowsPerPageOptions]="[15,30,50]" selectionMode="single"
             currentPageReportTemplate="Mostrando {first} al {last} de {totalRecords} Registros" dataKey="id" stateStorage="session" styleClass="p-datatable-sm">
             <ng-template pTemplate="header">
                 <tr>

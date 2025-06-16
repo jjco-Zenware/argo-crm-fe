@@ -9,7 +9,7 @@ import { ListaKanbanService } from 'src/app/pages/configuracion/kanbanestados/se
 import { CListadoFileComponent } from '../../listaoportunidades/c-listado-file/c-listado-file.component';
 import { Menu } from 'primeng/menu';
 import { Subscription } from 'rxjs';
-import { mensajesQuestion } from '@constantes';
+import { constantesLocalStorage, mensajesQuestion } from '@constantes';
 import { DashboardService } from '../dashboard.service';
 import * as FileSaver from 'file-saver';
 
@@ -164,6 +164,7 @@ anexos(dato: any, param: string) {
 }
 
 cargarOportunidades(datos:any){
+    this.lstExportar = [];
     this.setSpinner(true);
     //console.log('cargarOportunidades', datos);
 
@@ -171,6 +172,7 @@ cargarOportunidades(datos:any){
         .subscribe({
             next: (rpta:any) => {
                 this.cardList = rpta;
+                this.lstExportar = rpta;
                 console.log('cardList', rpta);
                 this.setSpinner(false);
             },
@@ -196,6 +198,7 @@ getListakanban(){
             next: (rpta:any) => {
                 console.log("rpta getListakanban : ", rpta);
                 this.events = rpta;
+                //this.lstExportar = rpta;
             },
             error:(err)=>{
                 console.error('error : ',err);
@@ -278,5 +281,32 @@ editarRegistro(data: any) {
         });
         FileSaver.saveAs(data, fileName + '_export_'+ EXCEL_EXTENSION);
     }
+
+    getExportarExcel(data:any) {
+        console.log("rpta getExportarExcel : ", data._value);
+        this.setSpinner(true);
+        //this.mensajeSpinner = mensajesSpinner.msjRecuperaLista
+    
+        const objeto = {
+          lista: this.lstExportar,
+          idusuario: constantesLocalStorage.idusuario
+        }
+    
+        const $getListar = this.oportunidadService.exportarexcelOportunidades(objeto)
+        .subscribe({
+          next: (rpta:any) => {
+              this.setSpinner(false);
+              this.oportunidadService.descargarExcel(rpta, 'Oportunidades');
+          },
+          error:(err)=>{
+              this.setSpinner(false);
+              this.serviceSharedApp.messageToast()
+          },
+          complete:() => {
+            this.setSpinner(false);
+          }
+        });
+      this.$listSubcription.push($getListar)
+      }
 
 }

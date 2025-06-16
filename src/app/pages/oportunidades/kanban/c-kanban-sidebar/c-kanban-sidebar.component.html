@@ -213,7 +213,7 @@
                                 <div class="w-full flex-column" >
                                     <p-inplace [disabled]="task.completed" #inplace3 [closable]="true" closeIcon="pi pi-check" styleClass="h-3rem" (onActivate)="focus(3)" styleClass="white-space-nowrap">
                                         <ng-template pTemplate="display">
-                                            <span style="white-space: pre-line" pTooltip="Click para Editar" [ngClass]="{'text-600 line-through': task.completed, 'text-900': !task.completed}">
+                                            <span style="white-space: pre-line" pTooltip="Click para Editar" [ngClass]="{'text-600': task.completed, 'text-900': !task.completed}">
                                                 {{task.text}}
                                             </span>
                                         </ng-template>
