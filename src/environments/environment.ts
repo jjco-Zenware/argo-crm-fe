@@ -1,6 +1,7 @@
 export const environment = {
     production: true,
-    webAPI: 'https://localhost:7050/api/',
+    //webAPI: 'https://localhost:7050/api/',
+    webAPI: 'https://sigzenware.com/bac/api/',
     msalConfig: {
         auth: {
             clientId: '4ef23981-3c3f-49a5-8e58-419ed530d5bb',
