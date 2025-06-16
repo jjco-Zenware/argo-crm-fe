@@ -1,6 +1,6 @@
 export const environment = {
     production: false,
-    webAPI: 'https://localhost:7050/api/',
+    webAPI: 'https://argozenware.com/dev/backend/api/',
     msalConfig: {
         auth: {
             clientId: '4ef23981-3c3f-49a5-8e58-419ed530d5bb',
