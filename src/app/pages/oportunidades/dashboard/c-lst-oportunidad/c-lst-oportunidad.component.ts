@@ -12,6 +12,7 @@ import { Subscription } from 'rxjs';
 import { constantesLocalStorage, mensajesQuestion } from '@constantes';
 import { DashboardService } from '../dashboard.service';
 import * as FileSaver from 'file-saver';
+import { KanbanService } from '../../kanban/service/kanban.service';
 
 @Component({
   selector: 'app-c-lst-oportunidad',
@@ -24,6 +25,7 @@ export class CLstOportunidadComponent implements OnInit, OnDestroy{
     @ViewChild('menu') menu!: Menu;
     @Output() verCotizacion = new EventEmitter<any>();
     @Output() verBussines = new EventEmitter<any>();
+    @Output() OB_back = new EventEmitter<any>();
     codigoBC: string = '';
     cardList: any[] = [];
     dataCT: any;
@@ -34,9 +36,12 @@ export class CLstOportunidadComponent implements OnInit, OnDestroy{
     tipoproducto: any;
     events: any;
     blockedDocumentk: boolean = false;
+    blockedDocument: boolean = false;
   mensajeSpinner: string = "Cargando...!";
   dialogVisible: boolean = false;
   lstExportar: any[] = [];
+  dataOpo:any
+  sidebarVisible: boolean = false;
 
 constructor(
     private serviceSharedApp: SharedAppService,
@@ -44,11 +49,16 @@ constructor(
     public dialogService: DialogService,
     private listaKanbanService: ListaKanbanService,
     private messageService: MessageService,
-    private dashboardService: DashboardService
+    private dashboardService: DashboardService,
+    private kanbanService: KanbanService,
 ) { }
 
 setSpinner(valor: boolean) {
     this.blockedDocumentk = valor;
+    }
+
+    setSpinner2(valor: boolean) {
+    this.blockedDocument = valor;
     }
 
 ngOnChanges(changes: SimpleChanges): void {
@@ -309,4 +319,50 @@ editarRegistro(data: any) {
       this.$listSubcription.push($getListar)
       }
 
+      
+
+      onRowSelect(event: any) {
+        console.log('onRowSelect', event.data);
+        this.dataOpo = event.data;
+        this.sidebarVisible = true;
+        this.setSpinner2(true);
+
+        this.kanbanService.onCardSeleccionar(event.data.id, event.data.idlista).subscribe({
+                        next: (rpta: any) => {
+                                this.setSpinner2(false);
+                            
+                        },
+                            error: (err) => {
+                                this.setSpinner2(false);
+                            console.info('error : ', err);
+                            this.messageService.clear();
+                            this.messageService.add({
+                                severity: 'error',
+                                summary: 'Error',
+                                detail: mensajesQuestion.msgErrorGenerico,
+                            });
+                        },
+                            complete: () => {
+                        },
+                    });
+      }
+
+      actualizarKanban(data:any) {
+            console.log("actualizarKanban : ", data);
+        if (data === 'G') {
+            this.OB_back.emit(data);
+        }
+        this.sidebarVisible = false;
+      }
+
+      businessCase2(data: KanbanCard) {
+            console.log("businessCase2 : ", data);
+            this.verBussines.emit(data);
+        }
+
+        quote2(data: KanbanCard) {
+            console.log("quote2 : ", data);
+            this.verCotizacion.emit(data);
+
+        }
 }

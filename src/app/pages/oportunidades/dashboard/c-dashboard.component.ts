@@ -291,4 +291,9 @@ export class CDashboardComponent implements OnInit {
             this.getListakanban();
             this.consultarData();
         }
+
+        actualizarKanban(){
+        console.log("actualizar getKanbanList :  ");
+        //this.getKanbanList()
+    }
 }

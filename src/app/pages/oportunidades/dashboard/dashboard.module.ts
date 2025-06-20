@@ -20,7 +20,6 @@ import { CReunionComponent } from './c-reunion/c-reunion.component';
 import { CDistOportunidadComponent } from './c-dist-oportunidad/c-dist-oportunidad.component';
 import { SharedAppService } from '@sharedAppService';
 import { CDatoReunionComponent } from './c-dato-reunion/c-dato-reunion.component';
-import { DialogService } from 'primeng/dynamicdialog';
 import { KanbanService } from '../kanban/service/kanban.service';
 import { CLstOportunidadComponent } from './c-lst-oportunidad/c-lst-oportunidad.component';
 import { OportunidadService } from '../listaoportunidades/service/oportunidad.service';
@@ -29,6 +28,7 @@ import { TimelineModule } from 'primeng/timeline';
 import { CCabOportunidadComponent } from './c-cab-oportunidad/c-cab-oportunidad.component';
 import { ListaoportunidadesModule } from '../listaoportunidades/listaoportunidades.module';
 import { FileUploadModule } from 'primeng/fileupload';
+import { CKanbanSidebarOportunidadComponent } from './c-kanban-sidebar/c-kanban-sidebar.component';
 
 
 @NgModule({
@@ -42,7 +42,8 @@ import { FileUploadModule } from 'primeng/fileupload';
     CDistOportunidadComponent,
     CDatoReunionComponent,
     CLstOportunidadComponent,
-    CCabOportunidadComponent
+    CCabOportunidadComponent,
+    CKanbanSidebarOportunidadComponent
   ],
   imports: [
     CommonModule,

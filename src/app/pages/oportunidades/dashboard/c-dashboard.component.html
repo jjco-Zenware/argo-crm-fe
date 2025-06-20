@@ -106,7 +106,7 @@
                                     <app-c-dist-oportunidad [IS_codigo] = 0 [IA_data]="dataCT"/>
                                 </div>
                                 <div class="col-12 md:col-8">
-                                    <app-c-lst-oportunidad [IA_data]="dataCT" (verCotizacion)="verQuote($event)" (verBussines)="verBussines($event)"/>
+                                    <app-c-lst-oportunidad (OB_back)="getOportunidadKanban($event)" [IA_data]="dataCT" (verCotizacion)="verQuote($event)" (verBussines)="verBussines($event)"/>
                                 </div>
                                 <div class="col-12 md:col-4" >
                                     <app-c-dist-oportunidad [IS_codigo]=1 [IA_data]="dataCT"/>
@@ -142,8 +142,10 @@
                     </div>
                 </div> -->
             </p-card>
-        </div>
+        </div>     
     </div>
+    
+
 
 </ng-container>
 <ng-template #visSecciones>
