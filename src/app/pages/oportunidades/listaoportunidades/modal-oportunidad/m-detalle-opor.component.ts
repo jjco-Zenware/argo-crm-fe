@@ -236,4 +236,17 @@ export class CDetalleOportunidadComponent implements OnInit,OnDestroy {
 
         return total;
     }
+
+    getSeverity(status: any) {
+        switch (status) {
+            case 'COMPLETADO':
+                return 'success';
+            case 'PENDIENTE':
+                return 'info';
+            case 'VENCIDO':
+                return 'danger';
+            default:
+                return 'info';
+        }
+    }
 }

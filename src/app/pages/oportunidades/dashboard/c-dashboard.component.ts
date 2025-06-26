@@ -1,5 +1,10 @@
 import { Component, OnInit } from '@angular/core';
-import { constantesLocalStorage, globalVariable, mensajesQuestion, mensajesSpinner } from '@constantes';
+import {
+    constantesLocalStorage,
+    globalVariable,
+    mensajesQuestion,
+    mensajesSpinner,
+} from '@constantes';
 import { ActivatedRoute } from '@angular/router';
 import { KanbanService } from '../kanban/service/kanban.service';
 import { MessageService } from 'primeng/api';
@@ -14,23 +19,20 @@ import { OportunidadService } from '../listaoportunidades/service/oportunidad.se
     templateUrl: './c-dashboard.component.html',
     styleUrls: ['./c-dashboard.component.scss'],
 })
-
 export class CDashboardComponent implements OnInit {
-
-
     //tareasDias:any;
     nomUsuario!: string;
     nomPerfil!: string;
 
     $listSubcription: Subscription[] = [];
-    Vendedor: Users []=[];
-    Preventa: Users []=[];
+    Vendedor: Users[] = [];
+    Preventa: Users[] = [];
     Usuario!: Users;
     Clientes: any;
     Proveedores: any;
     idproveedor: number = 0;
     idcliente: number = 0;
-    events: any;
+    //events: any[] = [];
     idestado: number = 0;
     idQ: number = 0;
     idpreventa: number = 0;
@@ -44,23 +46,41 @@ export class CDashboardComponent implements OnInit {
     verDashboard: boolean = true;
     visQuote: boolean = false;
     visBussines: boolean = false;
-    codigoBC:string="";
+    codigoBC: string = '';
     annio!: Date;
-    lstQ: any[]=[];
-    lstEnti: any[]=[];
-    tipoentidad:string="T";
+    //lstQ: any[]=[];
+    lstEnti: any[] = [];
+    tipoentidad: string = 'T';
     blockedDocumentk: boolean = false;
-    mensajeSpinner: string = "Cargando...!";
+    mensajeSpinner: string = 'Cargando...!';
+    selectedQ: any[] = [];
+    selectedEstados: any[] = [];
+    // selectedQ: any[] = [{ id: 0, desQ: 'TODOS' }];
+    lstQ = [
+        { id: 1, desQ: 'Q1' },
+        { id: 2, desQ: 'Q2' },
+        { id: 3, desQ: 'Q3' },
+        { id: 4, desQ: 'Q4' },
+    ];
 
+    events = [
+        { id: 1, title: 'LEAD' },
+        { id: 2, title: 'PIPELINE' },
+        { id: 3, title: 'UPSIDE' },
+        { id: 4, title: 'STRONG' },
+        { id: 5, title: 'COMMIT' },
+        { id: 6, title: 'WON' },
+        { id: 7, title: 'LOST' },
+    ];
 
-    constructor(private route: ActivatedRoute,
+    constructor(
+        private route: ActivatedRoute,
         private messageService: MessageService,
         private listaKanbanService: ListaKanbanService,
         private kanbanService: KanbanService,
         private utilitariosService: UtilitariosService,
-        private oportunidadService: OportunidadService,
-        ) {
-
+        private oportunidadService: OportunidadService
+    ) {
         console.log('constantesLocalStorage', constantesLocalStorage);
 
         this.nomUsuario = constantesLocalStorage.nombreUsuario;
@@ -75,96 +95,85 @@ export class CDashboardComponent implements OnInit {
 
     setSpinner(valor: boolean) {
         this.blockedDocumentk = valor;
-        }
-
+    }
 
     ngOnInit(): void {
         this.annio = this.utilitariosService.obtenerFechaActual();
+        this.selectedQ = this.lstQ;
+        //this.selectedEstados = this.events;
+
+        this.getListakanban();
 
         this.listaClientes();
         this.listaProveedor();
         this.listaVendedor();
         this.listaPreventa();
-        this.getListakanban();
-        this.consultarData();
-
-        
-        this.lstQ = [
-            { id: 0, desQ: 'TODOS' },
-            { id: 1, desQ: 'Q1' },
-            { id: 2, desQ: 'Q2' },
-            { id: 3, desQ: 'Q3' },
-            { id: 4, desQ: 'Q4' }
-        ];
 
         this.lstEnti = [
             { id: 'T', name: 'TODOS' },
-            { id:'P', name: 'SECTOR PRIVADO' },
+            { id: 'P', name: 'SECTOR PRIVADO' },
             { id: 'E', name: 'SECTOR PÚBLICO' },
         ];
-      }
+        this.consultarData();
+    }
 
-      listaVendedor() {
+    listaVendedor() {
         this.kanbanService.listarUsuariosxPerfil(2).subscribe({
             next: (rpta: any) => {
-            //console.info('next : ', rpta);
-            this.Vendedor = rpta;
-            this.Vendedor.unshift(this.Usuario ={
-                idusuario: 0,
-                name:"TODOS"
-            })
-
+                //console.info('next : ', rpta);
+                this.Vendedor = rpta;
+                this.Vendedor.unshift(
+                    (this.Usuario = {
+                        idusuario: 0,
+                        name: 'TODOS',
+                    })
+                );
             },
             error: (err) => {
-            console.info('error : ', err);
-            this.messageService.clear();
-            this.messageService.add({
-                severity: 'error',
-                summary: 'Error',
-                detail: mensajesQuestion.msgErrorGenerico,
-            });
+                console.info('error : ', err);
+                this.messageService.clear();
+                this.messageService.add({
+                    severity: 'error',
+                    summary: 'Error',
+                    detail: mensajesQuestion.msgErrorGenerico,
+                });
             },
-            complete: () => {
-            },
+            complete: () => { },
         });
-      }
+    }
 
-      listaPreventa() {
+    listaPreventa() {
         this.kanbanService.listarUsuariosxPerfil(3).subscribe({
             next: (rpta: any) => {
-            //console.info('next : ', rpta);
-            this.Preventa = rpta;
-            this.Preventa.unshift(this.Usuario ={
-                idusuario: 0,
-                name:"TODOS"
-            })
-
+                //console.info('next : ', rpta);
+                this.Preventa = rpta;
+                this.Preventa.unshift(
+                    (this.Usuario = {
+                        idusuario: 0,
+                        name: 'TODOS',
+                    })
+                );
             },
             error: (err) => {
-            console.info('error : ', err);
-            this.messageService.clear();
-            this.messageService.add({
-                severity: 'error',
-                summary: 'Error',
-                detail: mensajesQuestion.msgErrorGenerico,
-            });
+                console.info('error : ', err);
+                this.messageService.clear();
+                this.messageService.add({
+                    severity: 'error',
+                    summary: 'Error',
+                    detail: mensajesQuestion.msgErrorGenerico,
+                });
             },
-            complete: () => {
-            },
+            complete: () => { },
         });
-      }
+    }
 
-        listaClientes() {
-            let tiporol ="CLI";
-            this.kanbanService.obtenerClientes(tiporol).subscribe({
-                next: (rpta: any) => {
+    listaClientes() {
+        let tiporol = 'CLI';
+        this.kanbanService.obtenerClientes(tiporol).subscribe({
+            next: (rpta: any) => {
                 this.Clientes = rpta;
-                this.Clientes.unshift(this.Cliente ={
-                    idcliente: 0,
-                    nomcomercial:"TODOS"
-                })
-                },
-                error: (err) => {
+            },
+            error: (err) => {
                 console.info('error : ', err);
                 this.messageService.clear();
                 this.messageService.add({
@@ -172,23 +181,24 @@ export class CDashboardComponent implements OnInit {
                     summary: 'Error',
                     detail: mensajesQuestion.msgErrorGenerico,
                 });
-                },
-                complete: () => {
-                },
-            });
-        }
+            },
+            complete: () => { },
+        });
+    }
 
-        listaProveedor() {
-            let tiporol ="PRO";
-            this.kanbanService.obtenerClientes(tiporol).subscribe({
-                next: (rpta: any) => {
+    listaProveedor() {
+        let tiporol = 'PRO';
+        this.kanbanService.obtenerClientes(tiporol).subscribe({
+            next: (rpta: any) => {
                 this.Proveedores = rpta;
-                this.Proveedores.unshift(this.Proveedor ={
-                    idcliente: 0,
-                    razonsocial:"TODOS"
-                })
-                },
-                error: (err) => {
+                this.Proveedores.unshift(
+                    (this.Proveedor = {
+                        idcliente: 0,
+                        razonsocial: 'TODOS',
+                    })
+                );
+            },
+            error: (err) => {
                 console.info('error : ', err);
                 this.messageService.clear();
                 this.messageService.add({
@@ -196,104 +206,255 @@ export class CDashboardComponent implements OnInit {
                     summary: 'Error',
                     detail: mensajesQuestion.msgErrorGenerico,
                 });
-                },
-                complete: () => {
-                },
-            });
-        }
+            },
+            complete: () => { },
+        });
+    }
 
-      ngOnDestroy() {
+    ngOnDestroy() {
         if (this.$listSubcription != undefined) {
-          this.$listSubcription.forEach((sub) => sub.unsubscribe());
+            this.$listSubcription.forEach((sub) => sub.unsubscribe());
         }
-      }
+    }
 
-      getListakanban(){
-        const $getListakanban = this.listaKanbanService.ListaKanban()
+    getListakanban() {
+        const $getListakanban = this.listaKanbanService
+            .ListaKanban()
             .subscribe({
-                next: (rpta:any) => {
+                next: (rpta: any) => {
                     this.events = rpta;
-                    this.events.unshift(this.event ={
-                        listId: 0,
-                        title:"TODOS"
-                    })
+                     this.selectedEstados = this.events;
+        // console.log('events', this.events);
+        // console.log('selectedEstados', this.selectedEstados);
                 },
-                error:(err)=>{
-                    console.error('error : ',err);
+                error: (err) => {
+                    console.error('error : ', err);
                     this.messageService.clear();
                     this.messageService.add({
                         severity: 'error',
                         summary: 'Error',
-                        detail: mensajesQuestion.msgErrorGenerico
-                    })
+                        detail: mensajesQuestion.msgErrorGenerico,
+                    });
                 },
-                complete:() => { }
+                complete: () => {
+        this.consultarData(); },
             });
-            this.$listSubcription.push($getListakanban);
+        this.$listSubcription.push($getListakanban);
+    }
+
+    consultarData(): void {
+        console.log('annio xxx', this.annio);
+        if (this.annio === null) {
+            this.messageService.add({
+                severity: 'info',
+                summary: 'Validación',
+                detail: 'Seleccionar Año',
+            });
+            return;
         }
 
-        consultarData(): void{
-            console.log('annio xxx', this.annio);
-            if (this.annio === null)
-                {
-                    this.messageService.add({severity: 'info', summary: 'Validación', detail: 'Seleccionar Año' });
-                    return;
-                }
+        // console.log('annio xxx', this.annio);
+        console.log('annio', this.annio.getFullYear());
 
-            // console.log('annio xxx', this.annio);
-             console.log('annio', this.annio.getFullYear());
+        console.log('this.selectedEstados', this.selectedEstados);
+        let lstEstado: number[] = [];
+        this.selectedEstados.forEach((item) => {
+            lstEstado.push(parseInt(item.listId));
+        });
 
-            const objeto = {
-                idusuario: constantesLocalStorage.idusuario,
-                idvendedor: this.idvendedor,
-                idpreventa: this.idpreventa,
-                idtipoprod: 0,
-                idcliente: this.idcliente,
-                idlista: this.idestado,
-                annio: this.annio.getFullYear(),
-                q: this.idQ,
-                idproveedor: this.idproveedor,
-                tipoentidad: this.tipoentidad
+        console.log('lstEstado', lstEstado.toString());
 
+        let lstQ: string[] = [];
+        this.selectedQ.forEach((item) => {
+            lstQ.push(item.id);
+        });
+        console.log('lstQ', lstQ.toString());
+        //     if (this.selectedEstados.length === 0) {
+        //         this.messageService.add({severity: 'info', summary: 'Validación', detail: 'Seleccionar Estado' });
+        //         return;
+        //     }
+        //   if (lstQ.length === 0) {
+        //     this.messageService.add({severity: 'info', summary: 'Validación', detail: 'Seleccionar Trimestre' });
+        //     return;
+        // }
+
+        const objeto = {
+            idusuario: constantesLocalStorage.idusuario,
+            idvendedor: this.idvendedor,
+            idpreventa: this.idpreventa,
+            idtipoprod: 0,
+            idcliente: this.idcliente,
+            idlista: this.idestado,
+            annio: this.annio.getFullYear(),
+            q: this.idQ,
+            idproveedor: this.idproveedor,
+            tipoentidad: this.tipoentidad,
+            estadoString: lstEstado.toString(),
+            qString: lstQ.toString(),
+        };
+        console.log('consultarData', objeto);
+
+        const {
+            idusuario,
+            idvendedor,
+            idpreventa,
+            idtipoprod,
+            idcliente,
+            idlista,
+            annio,
+            q,
+            idproveedor,
+            tipoentidad,
+            estadoString,
+            qString,
+        } = objeto;
+        this.dataCT = {
+            idusuario,
+            idvendedor,
+            idpreventa,
+            idtipoprod,
+            idcliente,
+            idlista,
+            annio,
+            q,
+            idproveedor,
+            tipoentidad,
+            estadoString,
+            qString,
+        };
+    }
+
+    consultarData2(): void {
+        console.log('annio xxx', this.annio);
+        if (this.annio === null) {
+            this.messageService.add({
+                severity: 'info',
+                summary: 'Validación',
+                detail: 'Seleccionar Año',
+            });
+            return;
+        }
+
+        // console.log('annio xxx', this.annio);
+        console.log('annio', this.annio.getFullYear());
+
+        console.log('this.selectedEstados', this.selectedEstados);
+        let lstEstado: number[] = [];
+        this.selectedEstados.forEach((item) => {
+            lstEstado.push(parseInt(item.listId));
+        });
+
+        console.log('lstEstado', lstEstado.toString());
+
+        let lstQ: string[] = [];
+        this.selectedQ.forEach((item) => {
+            lstQ.push(item.id);
+        });
+        console.log('lstQ', lstQ.toString());
+            if (this.selectedEstados.length === 0) {
+                this.messageService.add({severity: 'info', summary: 'Validación', detail: 'Seleccionar Estado' });
+                return;
             }
-            console.log('consultarData', objeto);
-
-            const {idusuario, idvendedor, idpreventa, idtipoprod, idcliente, idlista, annio, q, idproveedor, tipoentidad} = objeto;
-            this.dataCT = {idusuario, idvendedor, idpreventa, idtipoprod, idcliente, idlista, annio, q, idproveedor, tipoentidad};
+          if (lstQ.length === 0) {
+            this.messageService.add({severity: 'info', summary: 'Validación', detail: 'Seleccionar Trimestre' });
+            return;
         }
 
-        verQuote(dato: any){
-            console.log(" verQuote :  ", dato);
-            this.verDashboard = false;
-            this.visQuote = true;
-            this.visBussines = false;
+        const objeto = {
+            idusuario: constantesLocalStorage.idusuario,
+            idvendedor: this.idvendedor,
+            idpreventa: this.idpreventa,
+            idtipoprod: 0,
+            idcliente: this.idcliente,
+            idlista: this.idestado,
+            annio: this.annio.getFullYear(),
+            q: this.idQ,
+            idproveedor: this.idproveedor,
+            tipoentidad: this.tipoentidad,
+            estadoString: lstEstado.toString(),
+            qString: lstQ.toString(),
+        };
+        console.log('consultarData', objeto);
 
-            const {id, razonsocial, description, nommoneda, startDate, nomcreador, tipocambio, idlista} = dato;
-            this.dataCT = {id, razonsocial, description, nommoneda, startDate, nomcreador, tipocambio, idlista};
-        }
+        const {
+            idusuario,
+            idvendedor,
+            idpreventa,
+            idtipoprod,
+            idcliente,
+            idlista,
+            annio,
+            q,
+            idproveedor,
+            tipoentidad,
+            estadoString,
+            qString,
+        } = objeto;
+        this.dataCT = {
+            idusuario,
+            idvendedor,
+            idpreventa,
+            idtipoprod,
+            idcliente,
+            idlista,
+            annio,
+            q,
+            idproveedor,
+            tipoentidad,
+            estadoString,
+            qString,
+        };
+    }
 
-        verBussines(dato: any){
-            console.log(" verBussines :  ", dato);
+    verQuote(dato: any) {
+        console.log(' verQuote :  ', dato);
+        this.verDashboard = false;
+        this.visQuote = true;
+        this.visBussines = false;
 
-            this.verDashboard = false;
-            this.visBussines = true;
-            this.visQuote = false;
+        const {
+            id,
+            razonsocial,
+            description,
+            nommoneda,
+            startDate,
+            nomcreador,
+            tipocambio,
+            idlista,
+        } = dato;
+        this.dataCT = {
+            id,
+            razonsocial,
+            description,
+            nommoneda,
+            startDate,
+            nomcreador,
+            tipocambio,
+            idlista,
+        };
+    }
 
-            this.codigoBC = dato.id;
+    verBussines(dato: any) {
+        console.log(' verBussines :  ', dato);
 
-        }
+        this.verDashboard = false;
+        this.visBussines = true;
+        this.visQuote = false;
 
-        getOportunidadKanban(dato: any){
-            console.log('getOportunidadKanban retornando del quote... ', dato);
-            this.verDashboard = true;
-            this.visQuote = false;
-            this.visBussines = false;
-            this.getListakanban();
-            this.consultarData();
-        }
+        this.codigoBC = dato.id;
+    }
 
-        actualizarKanban(){
-        console.log("actualizar getKanbanList :  ");
+    getOportunidadKanban(dato: any) {
+        console.log('getOportunidadKanban retornando del quote... ', dato);
+        this.verDashboard = true;
+        this.visQuote = false;
+        this.visBussines = false;
+        this.getListakanban();
+        this.consultarData();
+    }
+
+    actualizarKanban() {
+        console.log('actualizar getKanbanList :  ');
         //this.getKanbanList()
     }
 }

@@ -24,6 +24,7 @@ import { ListaKanbanService } from '../../configuracion/kanbanestados/service/li
 import { KanbanService } from '../kanban/service/kanban.service';
 import { DropdownModule } from 'primeng/dropdown';
 import { TableModule } from 'primeng/table';
+import { TagModule } from 'primeng/tag';
 import { CDatoCotizacionViewComponent } from './c-dato-cotizacion-view/c-dato-cotizacion-view.component';
 import { CModalExcTransacComponent } from './modal-exc-transac/modal-exc-transac.component';
 
@@ -39,8 +40,8 @@ import { CModalExcTransacComponent } from './modal-exc-transac/modal-exc-transac
     PipesAppModule,
     TimelineModule,
     DropdownModule,
-    TableModule
-
+    TableModule,
+    TagModule
   ],
   declarations: [
     ListaoportunidadesComponent,

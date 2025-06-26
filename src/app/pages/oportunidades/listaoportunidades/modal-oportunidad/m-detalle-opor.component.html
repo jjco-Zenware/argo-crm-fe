@@ -192,15 +192,26 @@
     <div class="col-12 field" >
         <label for="members" class="text-900 font-semibold">TAREAS ({{tareastotal}})</label>
         <ul class="list-none p-0 m-0">
-            <li *ngFor="let task of tareas" class="flex flex-column gap-3 md:flex-row md:align-items-center border-bottom-1 surface-border h-3rem ml-4">
-                <div class="flex align-items-center flex-1">
+            <div class="flex flex-wrap border-bottom-1 surface-border font-semibold">
+                <div class="col-6">DESCRIPCIÓN</div>
+                <div class="col-2">INICIO</div>
+                <div class="col-2">FIN</div>
+                <div class="col-2">ESTADO</div>
+            </div>
+            <li *ngFor="let task of tareas" class="flex flex-column md:flex-row md:align-items-center border-bottom-1 surface-border h-3rem col-12">
+                <div class="flex align-items-center flex-1 col-6 gap-2">
                     <i class="pi" [ngClass]="{ 'pi-check-square': task.completed, 'pi-stop': !task.completed }"></i>
-                    <label class="ml-2">{{task.text}}</label>
+                    <label class="h-auto">{{task.text}}</label>
                 </div>
-                <div class="flex">
-                    <label class="ml-2">{{task.fechafin | date:'dd/MM/yyyy'}}</label>
+                <div class="flex col-2">
+                    <label>{{task.fechaini | date:'dd/MM/yyyy'}}</label>
                 </div>
-
+                <div class="flex col-2">
+                    <label>{{task.fechafin | date:'dd/MM/yyyy'}}</label>
+                </div>
+                <div class="flex col-2">
+                    <p-tag [value]="task.estado_s" [severity]="getSeverity(task.estado_s)" class="w-6rem"></p-tag>
+                </div>
             </li>
         </ul>
     </div>

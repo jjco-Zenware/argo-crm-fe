@@ -69,13 +69,20 @@
                                                     [ngModelOptions]="{standalone: true}" optionValue="id" class="p-inputtext-sm"></p-dropdown>
                                             </span>
                                         </div>
-                                        <div class="flex flex-column p-2 md:col-1 col-12 lg:col-2 md:col-6 sm:col-12 -mt-1 h-6rem">
+                                        <div class="flex flex-column p-2 md:col-1 col-12 lg:col-3 md:col-6 sm:col-12 -mt-1 h-6rem">
                                             <div class="flex ml-1">
                                                 <label class="block font-semibold mb-3 text-blue-600">Estado</label>
                                             </div>
                                             <span class="p-fluid">
-                                                <p-dropdown [options]="events" [(ngModel)]="idestado" id="idestado" placeholder="Seleccionar Estado" optionLabel="title"
-                                                    [ngModelOptions]="{standalone: true}" optionValue="listId" class="p-inputtext-sm"></p-dropdown>
+                                                <!-- <p-dropdown [options]="events" [(ngModel)]="idestado" id="idestado" placeholder="Seleccionar Estado" optionLabel="title"
+                                                    [ngModelOptions]="{standalone: true}" optionValue="listId" class="p-inputtext-sm"></p-dropdown> -->
+
+                                                    <p-multiSelect 
+                                                    [options]="events" 
+                                                    [(ngModel)]="selectedEstados" 
+                                                    optionLabel="title" 
+                                                     class="p-inputtext-sm" placeholder="Seleccionar..."
+                                                     [ngModelOptions]="{standalone: true}" />
                                             </span>
                                         </div>
                                         <div class="flex flex-column p-2 md:col-1 col-12 lg:col-1 md:col-6 sm:col-12 -mt-1 h-6rem">
@@ -86,18 +93,23 @@
                                                 <p-calendar [(ngModel)]="annio" view="year" dateFormat="yy" inputId="yearpicker" [showIcon]="true" class="p-inputtext-sm"></p-calendar>
                                             </span>
                                         </div>
-                                        <div class="flex flex-column p-2 md:col-1 col-12 lg:col-1 md:col-6 sm:col-12 -mt-1 h-6rem">
+                                        <div class="flex flex-column p-2 md:col-1 col-12 lg:col-2 md:col-6 sm:col-12 -mt-1 h-6rem">
                                             <div class="flex ml-1">
                                                 <label class="block font-semibold mb-3 text-blue-600">Q</label>
                                             </div>
                                             <span class="p-fluid">
-                                                <p-dropdown [options]="lstQ" [(ngModel)]="idQ" id="idQ" optionLabel="desQ"
-                                                    [ngModelOptions]="{standalone: true}" optionValue="id" class="p-inputtext-sm"></p-dropdown>
+                                                <!-- <p-dropdown [options]="lstQ" [(ngModel)]="idQ" id="idQ" optionLabel="desQ"
+                                                    [ngModelOptions]="{standalone: true}" optionValue="id" class="p-inputtext-sm"></p-dropdown> -->
+
+                                                    <p-multiSelect 
+                                                    [options]="lstQ" 
+                                                    [(ngModel)]="selectedQ" placeholder="Seleccionar..."
+                                                    optionLabel="desQ"  class="p-inputtext-sm" [ngModelOptions]="{standalone: true}" />
                                             </span>
                                         </div>
 
                                         <div class="flex lg:col-1 md:col-12 mt-4 gap-2">
-                                            <button pButton type="button" (click)="consultarData()" pTooltip="Exportar Excel" tooltipPosition="bottom" 
+                                            <button pButton type="button" (click)="consultarData2()" pTooltip="Exportar Excel" tooltipPosition="bottom" 
                                                 class="font-semibold mt-2 justify-content-center h-2.5rem w-3rem w-auto bg-blue-500 ml-2" icon="pi pi-search"></button>
                                         </div>
                                     </div>
