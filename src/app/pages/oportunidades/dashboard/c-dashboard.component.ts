@@ -172,6 +172,12 @@ export class CDashboardComponent implements OnInit {
         this.kanbanService.obtenerClientes(tiporol).subscribe({
             next: (rpta: any) => {
                 this.Clientes = rpta;
+                this.Clientes.unshift(
+                     {
+                        idcliente: 0,
+                        nomcomercial: 'TODOS',
+            }
+                );
             },
             error: (err) => {
                 console.info('error : ', err);

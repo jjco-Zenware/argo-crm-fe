@@ -264,6 +264,7 @@ editarRegistro(data: any) {
             'VENDEDOR': this.cardList[i].nomcreador,
             'N° OPORTUNIDAD': this.cardList[i].id,
             'TÍTULO': this.cardList[i].title,
+            'PREVENTA': this.cardList[i].nompreventa,
             'CLIENTE': this.cardList[i].nomcomercial,
             'PROVEEDOR': this.cardList[i].nomproveedor,
             'ESTADO': this.cardList[i].nomlista,

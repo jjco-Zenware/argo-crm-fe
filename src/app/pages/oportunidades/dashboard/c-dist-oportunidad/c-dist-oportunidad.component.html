@@ -1,7 +1,7 @@
 <div class="col-12">
-    <div class="flex justify-content-between align-items-center">
-        <div class="h-full w-full flex flex-column justify-content-between">
-            <div class="col-12">
+    <div class="flex justify-content-between align-items-center card">
+        <div class="h-full w-full flex flex-column justify-content-between ">
+            <div class="col-12 ">
                     <div class="flex flex-column gap-3 h-full">
                         <!-- <div *ngIf="verSemiFull" class="border-1 surface-border border-round-md text-sm mb-2 flex align-items-end">                           
                             <button pRipple pButton type="button" label="Semi/Full"
@@ -50,55 +50,69 @@
                         <p-chart class="p-2" #doughnut [type]="tipoChart" [data]="doughnutData" [options]="doughnutOptions"
                             [responsive]="true" height="300px"></p-chart>
 
-                        <div *ngIf="verSemiFull" class="flex flex-column gap-0 col-8">
-                            <div class="flex mt-1 border-bottom-1 surface-border">
-                                <!-- <i class="pi pi-car p-3 border-circle text-white" style="background:#9C27B0;"></i> -->
-                                <div class="flex flex-column border-8 border-round text-white p-1" style="background:#9C27B0;">
+                        <div *ngIf="verSemiFull" class="flex flex-column gap-0 col-7">
+                            <div class="flex mt-1 justify-content-between">
+                                <div class="flex flex-column border-8 border-round text-white p-1 col-4" style="background:#9C27B0;">
                                     LEAD
                                 </div>
-                                <span class="text-indigo-500 ml-auto">{{totalCloLed | number: '3.2'}}</span>
+                                <div class="text-indigo-500">
+                                    <span class="text-lg">$ </span>
+                                    <span class="ml-auto">{{totalCloLed | number: '3.2'}}</span>
+                                </div>
                             </div>
-                            <div class="flex mt-1 border-bottom-1 surface-border">
-                                <!-- <i class="pi pi-cog p-3 border-circle text-white" style="background:#673AB7;"></i> -->
-                                <div class="flex flex-column border-8 border-round text-white p-1" style="background:#673AB7;">
+                            <div class="flex mt-1 justify-content-between">
+                                <div class="flex flex-column border-8 border-round text-white p-1 col-4" style="background:#673AB7;">
                                     PIPELINE
                                 </div>
-                                <span class="text-indigo-500 ml-auto">{{totalCloPip | number: '3.2'}}</span>
+                                <div class="text-indigo-500">
+                                    <span class="text-lg">$ </span>
+                                    <span class="text-indigo-500 ml-auto">{{totalCloPip | number: '3.2'}}</span>
+                                </div>
                             </div>
-                            <div class="flex mt-1 border-bottom-1 surface-border">
-                                <!-- <i class="pi pi-megaphone p-3 border-circle text-white" style="background:#27ECCB;"></i> -->
-                                <div class="flex flex-column border-8 border-round text-white p-1" style="background:#27ECCB;">
+                            <div class="flex mt-1 justify-content-between">
+                                <div class="flex flex-column border-8 border-round text-white p-1 col-4" style="background:#27ECCB;">
                                     UPSIDE
                                 </div>
-                                <span class="text-indigo-500 ml-auto">{{totalCloUps | number: '3.2'}}</span>
+                                <div class="text-indigo-500">
+                                    <span class="text-lg">$ </span>
+                                    <span class="text-indigo-500 ml-auto">{{totalCloUps | number: '3.2'}}</span>
+                                </div>
                             </div>
-                            <div class="flex mt-1 border-bottom-1 surface-border">
-                                <!-- <i class="pi pi-briefcase p-3 border-circle text-white" style="background:#607D8B;"></i> -->
-                                <div class="flex flex-column border-8 border-round text-white p-1" style="background:#607D8B;">
+                            <div class="flex mt-1 justify-content-between">
+                                <div class="flex flex-column border-8 border-round text-white p-1 col-4" style="background:#607D8B;">
                                     STRONG
                                 </div>
-                                <span class="text-indigo-500 ml-auto">{{totalCloStr | number: '3.2'}}</span>
+                                <div class="text-indigo-500">
+                                    <span class="text-lg">$ </span>
+                                    <span class="text-indigo-500 ml-auto">{{totalCloStr | number: '3.2'}}</span>
+                                </div>
                             </div>
-                            <div class="flex mt-1 border-bottom-1 surface-border">
-                                <!-- <i class="pi pi-check p-3 border-circle text-white" style="background:#FF9800;"></i> -->
-                                <div class="flex flex-column border-8 border-round text-white p-1" style="background:#FF9800;">
+                            <div class="flex mt-1 justify-content-between">
+                                <div class="flex flex-column border-8 border-round text-white p-1 col-4" style="background:#FF9800;">
                                     COMMIT
                                 </div>
-                                <span class="text-indigo-500 ml-auto">{{totalCloCom | number: '3.2'}}</span>
+                                <div class="text-indigo-500">
+                                    <span class="text-lg">$ </span>
+                                    <span class="text-indigo-500 ml-auto">{{totalCloCom | number: '3.2'}}</span>
+                                </div>
                             </div>
-                            <div class="flex mt-1 border-bottom-1 surface-border">
-                                <!-- <i class="pi pi-check-circle p-3 border-circle text-white" style="background:#1BA436;"></i> -->
-                                <div class="flex flex-column border-8 border-round text-white p-1" style="background:#1BA436;">
+                            <div class="flex mt-1 justify-content-between">
+                                <div class="flex flex-column border-8 border-round text-white p-1 col-4" style="background:#1BA436;">
                                     WON
                                 </div>
-                                <span class="text-indigo-500 ml-auto">{{totalCloWon | number: '3.2'}}</span>
+                                <div class="text-indigo-500">
+                                    <span class="text-lg">$ </span>
+                                    <span class="text-indigo-500 ml-auto">{{totalCloWon | number: '3.2'}}</span>
+                                </div>
                             </div>
-                            <div class="flex mt-1 border-bottom-1 surface-border">
-                                <!-- <i class="pi pi-times-circle border-circle p-3 text-white" style="background:#F32905;"></i> -->
-                                <div class="flex flex-column border-8 border-round text-white p-1" style="background:#F32905;">
+                            <div class="flex mt-1 justify-content-between">
+                                <div class="flex flex-column border-8 border-round text-white p-1 col-4" style="background:#F32905;">
                                     LOST
                                 </div>
-                                <span class="text-indigo-500 ml-auto">{{totalCloLos | number: '3.2'}}</span>
+                                <div class="text-indigo-500">
+                                    <span class="text-lg">$ </span>
+                                    <span class="text-indigo-500 ml-auto">{{totalCloLos | number: '3.2'}}</span>
+                                </div>
                             </div>
                         </div>
                     </div>
