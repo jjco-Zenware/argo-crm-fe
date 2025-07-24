@@ -13,6 +13,7 @@ import { DialogService } from 'primeng/dynamicdialog';
 import { CKanbanSolicitudComponent } from '../c-kanban-solicitud/c-kanban-solicitud.component';
 import { OportunidadService } from '../../listaoportunidades/service/oportunidad.service';
 import { SharedAppService } from '@sharedAppService';
+import { Router } from '@angular/router';
 
 @Component({
     selector: 'c-kanban-sidebar',
@@ -24,6 +25,7 @@ export class CKanbanSidebarComponent implements OnDestroy {
     @Output() actualizarKanban = new EventEmitter<string>();
     @Output() verCotizacion = new EventEmitter<any>();
     @Output() verBussines = new EventEmitter<any>();
+    @Output() verTareas = new EventEmitter<any>();
     card: KanbanCard = {id:'0', idlista:1 , monto: 0, tipocambio:0, dueDate:'', taskList: {title: 'Lista de tareas sin título', tasks: []}};
     formValue!: KanbanCard;
     listId: string = '';
@@ -103,6 +105,7 @@ export class CKanbanSidebarComponent implements OnDestroy {
     lstRegistros!: any[];
     IdRegistro: any;
     paramRegistro: string = "";
+    usuario: number = constantesLocalStorage.idusuario;
 
 
     listaRegistroInicial: any = undefined;
@@ -144,6 +147,7 @@ export class CKanbanSidebarComponent implements OnDestroy {
         private utilitariosService: UtilitariosService,
         private serviceOportunidad: OportunidadService,
         private serviceSharedApp: SharedAppService,
+        protected router: Router,
     ) {
         this.cardSubscription = this.kanbanService.selectedCard$.subscribe(
             (data) => {
@@ -1409,5 +1413,10 @@ export class CKanbanSidebarComponent implements OnDestroy {
 
     //     this.Clientes = filtered;
     // }
+
+    gestionarTarea(data: Tasks)  {
+        console.log('task...' ,data);
+        this.verTareas.emit(data);
+    }
 }
 

@@ -1,93 +1,176 @@
 
 <app-c-progress-spinner *ngIf="blockedDocument" [IS_mensaje]="mensajeSpinner"></app-c-progress-spinner>
 
-<div class="card m-2">
+<ng-container *ngIf="vistaLista; else visSecciones">
+
+<div class="card ">
     <div class="grid mt-2">
         <div class="flex justify-content-between col-12 -mt-3 gap-2">                    
             <div class="mb-1 surface-border py-3 h-2rem flex border-round mt-2 p-2 fonthead w-full align-items-center">
-                <span class="text-base font-semibold">TAREAS</span>
+                <span class="text-lg font-semibold">Gestión de Tareas</span>
             </div>           
         </div>
     </div>
-    <form [formGroup]="frmDatos">
-        <div class="p-fluid p-formgrid grid col-12">
-            <div class="field col-5 lg:col-2 md:col-2 sm:col-4">
-                <label htmlFor="fechaInicio" class="font-semibold text-blue-600 text-base">Desde</label>
-                <p-calendar dateFormat="dd/mm/yy" [showIcon]="true" inputId="fechaInicio" formControlName="fechaini"
-                    [readonlyInput]="true" appendTo="body" class="p-inputtext-sm">
-                </p-calendar>
+    <form [formGroup]="frmDatos" class="p-fluid p-formgrid grid md:col-12 sm:col-12 lg:col-10 text-sm">
+                 
+            
+            <div class="sm:col-6 lg:col-2 md:col-6 col-12 -mt-3">                            
+                <label class=" font-semibold text-blue-600 text-base">Cliente</label>                            
+                <span>
+                    <p-dropdown [options]="lstProveedores"  formControlName="idcliente" class="p-inputtext-sm"
+                    optionLabel="nomcomercial" optionValue="idcliente" appendTo="body" [filter]="true" (onChange)="listarOportunidades()"></p-dropdown>            
+                </span>
+            </div> 
+            <div class="sm:col-6 lg:col-4 md:col-6 col-12 -mt-3">                            
+                <label class=" font-semibold text-blue-600 text-base">Oportunidad</label>                            
+                <span>
+                    <p-dropdown [options]="lstOportunidad"  formControlName="idoportunidad" class="p-inputtext-sm"
+                    optionLabel="titulo" optionValue="id" appendTo="body" [filter]="true" ></p-dropdown>            
+                </span>
             </div>
-            <div class="field col-5 lg:col-2 md:col-2 sm:col-4">
-                <label htmlFor="fechaFin" class="font-semibold text-blue-600 text-base">Hasta</label>
+            <div class="md:col-6 sm:col-3 lg:col-2 col-6 -mt-3">
+                <label class="font-semibold text-blue-600 text-base">Desde</label>
+                <p-calendar dateFormat="dd/mm/yy" [showIcon]="true" inputId="fechaini" formControlName="fechaini" [showOnFocus]="false"
+                    [readonlyInput]="true" appendTo="body" [inputStyle]="{'height':'2.5rem'}" class="p-inputtext-sm">
+                </p-calendar>                    
+            </div>
+            <div class="md:col-6 sm:col-3 lg:col-2 col-6 -mt-3">
+                <label class="font-semibold text-blue-600 text-base">Hasta</label>
                 <p-calendar dateFormat="dd/mm/yy" [showIcon]="true" inputId="fechaFin" formControlName="fechafin"
-                    [readonlyInput]="true" appendTo="body"></p-calendar>
+                    [readonlyInput]="true" appendTo="body" class="p-inputtext-sm" [inputStyle]="{'height':'2.5rem'}"></p-calendar>
             </div>
-            <div class="field col-2 lg:col-2 md:col-2 sm:col-4">
-                <button pButton type="button" (click)="getBuscar()" [loading]="btnBuscar" pTooltip="Buscar Tareas"
-                    class="font-semibold  mt-4 justify-content-center h-3rem" icon="pi pi-search"></button>
+            <div class="field sm:col-3 md:col-2 lg:col-2 -mt-3 gap-2 ">
+                <button pButton type="button" (click)="getBuscar()" pTooltip="Buscar Registros" tooltipPosition="bottom" 
+                    class="font-semibold mt-2 justify-content-center h-2.5rem w-3rem" icon="pi pi-search"></button>
+                    <button pButton type="button" (click)="getExportarExcel(dt1)" pTooltip="Exportar Excel" tooltipPosition="bottom" 
+                class="font-semibold mt-3 justify-content-center h-2.5rem w-3rem bg-green-500 ml-2" icon="pi pi-file-excel"></button>
             </div>
-        </div>
-    </form>
+    </form> 
 
-    <p-table #dt1 [value]="listaTareas" [rows]="10" [rowHover]="true" [paginator]="true"
-        [showCurrentPageReport]="true" [rowsPerPageOptions]="[10,25,50]" responsiveLayout="scroll" selectionMode="single"
-        currentPageReportTemplate="Mostrando {first} al {last} de {totalRecords} Registros" styleClass="p-datatable-sm card border-1 border-round surface-border">
+    <p-table #dt1 [value]="listaTareas" 
+        [showCurrentPageReport]="true"  responsiveLayout="scroll" selectionMode="single"
+        currentPageReportTemplate="Mostrando {first} al {last} de {totalRecords} Registros" styleClass="p-datatable-sm card border-1 border-round surface-border"
+        sortField="oportunidad" 
+        sortMode="single" 
+        dataKey="oportunidad" 
+        rowGroupMode="subheader" 
+        groupRowsBy="oportunidad" >
         <ng-template pTemplate="header">
             <tr>
-                <th style="width: 40px;" class="surface-200">
+                <th style="width: 40px;" class="bg-teal-50 border-1">
                     <div class="flex justify-content-between align-items-center">
                         N°
                     </div>
                 </th>
-                <th class="surface-200">
-                    TAREAS
-                </th>
-                <th style="width: 350px;" class="surface-200">
-                    OPORTUNIDAD
-                </th>
-                <th style="width: 250px;" class="surface-200">
+                <!-- <th style="width: 100px;" class="bg-teal-50 border-1">
                     CLIENTE
                 </th>
-                <th style="width: 100px;" class="surface-200">
-                    FECHA
+                <th style="width: 50px;" class="bg-teal-50 border-1">
+                    N° OPOR.
                 </th>
-                <th style="width: 100px; align-items: center;" class="surface-200">
-                    TERMINADO
+                <th style="width: 150px;" class="bg-teal-50 border-1">
+                    OPORTUNIDAD
+                </th> -->
+                <th class="bg-teal-50 border-1">
+                    DESCRIPCIÓN DE LA TAREA
+                </th>
+                <th style="width: 100px;" class="bg-teal-50 border-1">
+                    INICIO
+                </th>                
+                <th style="width: 100px;" class="bg-teal-50 border-1">
+                    FINAL
+                </th>               
+                <th style="width: 100px;" class="bg-teal-50 border-1">
+                    PROGRESO
+                </th>
+                <th style="width: 50px;" class="bg-teal-50 border-1">
+                    
+                </th>
+                <th style="width: 100px; align-items: center;" class="bg-teal-50 border-1">
+                    GESTIÓN
                 </th>
             </tr>
-            <tr>
+            <!-- <tr>
                 <th></th>
                 <th *ngFor="let col of cols">
                     <input pInputText type="text" (input)="dt1.filter($any($event.target).value, col.field, col.filterMatchMode)" class="w-full h-2rem"/>
                 </th>
+            </tr> -->
+        </ng-template>
+        <ng-template pTemplate="groupheader" let-data let-rowIndex="rowIndex" let-expanded="expanded">
+            <tr>
+                <td colspan="10">
+                    <div class="justify-content-start flex align-items-center">
+                        <button type="button" pButton pRipple [pRowToggler]="data" class="p-button-text p-button-rounded p-button-plain mr-2 " [icon]="expanded ? 'pi pi-chevron-down' : 'pi pi-chevron-right'"></button>
+                        
+                        <span class="font-bold ml-2 text-blue-600 text-lg">{{data.cliente | uppercase}}</span>
+                        <span class="font-bold ml-2 text-lg"> -</span>    
+                        <span class="font-bold ml-2 text-green-600 text-lg"> N°</span>    
+                        <span class="font-bold ml-2 text-green-600 text-lg">{{data.idoportunidad}}</span>     
+                        <span class="font-bold ml-2 text-green-600 text-lg">{{data.oportunidad | uppercase}}</span>
+                    </div>
+                </td>
             </tr>
         </ng-template>
-        <ng-template pTemplate="body" let-data let-rowIndex="rowIndex">
+        <ng-template pTemplate="rowexpansion" let-data let-rowIndex="rowIndex">
             <tr>
                 <td >{{rowIndex + 1}}</td>
-                <td >{{data.text | uppercase}}</td>
-                <td >{{data.oportunidad}}</td>
-                <td >{{data.cliente}}</td>
-                <td > {{data.fechafin | date:'dd/MM/yyyy'}}</td>
+                <!-- <td >{{data.cliente | uppercase}}</td>
+                <td >{{data.idoportunidad}}</td>
+                <td >{{data.oportunidad | uppercase}}</td> -->
+                <td >{{data.descripcion | uppercase}}</td> 
+                <td > {{data.fechaini}}</td>
+                <td > {{data.fechafin}}</td>
+                <td > 
+                    <p-progressBar [value]="data.progreso" [showValue]="false" />
+                </td>
+                <td > 
+                    <i class="pi" [ngClass]="{ 'text-green-500 pi-thumbs-up': data.completo, 'text-red-500 pi-thumbs-down': !data.completo }"></i>
+
+                </td>
                 <td >
-                    <i class="pi" [ngClass]="{ 'text-green-500 pi-thumbs-up': data.estado, 'text-red-500 pi-thumbs-down': !data.estado }"></i>
+                     <!-- <button pButton pRipple type="button" icon="pi pi-file-pdf" tooltipPosition="bottom" pTooltip="Vista Preliminar" class="p-button-rounded p-button-text text-red-500" (click)="onVerDetalle(data)"></button> -->
+                        <button pButton pRipple type="button" icon="pi pi-cog" tooltipPosition="bottom" pTooltip="Seguimiento de la Tarea" class="p-button-rounded p-button-text text-gray-700" (click)="onEditar(data)"></button>
                 </td>
             </tr>
         </ng-template>
         <ng-template pTemplate="emptymessage">
             <tr>
-                <td colspan="6">No se encontró resultados</td>
+                <td colspan="7">No se encontró resultados</td>
             </tr>
         </ng-template>
         <ng-template pTemplate="loadingbody">
             <tr>
-                <td colspan="6">Leyendo data. Por favor espere.</td>
+                <td colspan="7">Leyendo data. Por favor espere.</td>
             </tr>
         </ng-template>
     </p-table>
+
+  
 </div>
+</ng-container>
+
+<ng-template #visSecciones>
+
+    <div class="card" *ngIf="visDetalle" (OB_back)="getDetalle($event)">
+        <div class="grid ">
+            <div class="flex justify-content-between col-12 gap-2">
+                <div style="display: flex; justify-content: end;" class="mt-2 pl-2 h-2rem -ml-1">
+                    <button pButton class="font-semibold p-button-outlined justify-content-center" icon="pi pi-backward" label="Regresar"
+                        pTooltip="Regresar a Bandeja" tooltipPosition="left" (click)="getBack()" ></button>
+                </div>
+                <div class="mb-1 py-3 h-2rem flex border-round mt-2 p-2 fonthead w-full align-items-center">
+                    <span class="text-lg font-semibold">{{tituloDetalle}}</span>
+                </div>
+            </div>
+        </div>
+        <app-c-tareaconfig [IA_data]="dataPrc"></app-c-tareaconfig>
+    </div>
+</ng-template>
 
 
+<p-confirmDialog header="Confirmation" key="confirm1" [style]="{width: '450px'}"
+acceptButtonStyleClass="p-button p-button-info surface-border" rejectButtonStyleClass="p-button p-button-outlined surface-border text-900 "></p-confirmDialog> 
 
 
 

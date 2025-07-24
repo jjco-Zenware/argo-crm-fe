@@ -41,7 +41,7 @@
             
 
             <c-kanban-list (actualizarKanban)="actualizarKanban()" *ngFor="let list of lists; let i = index;" [list]="list" [listIds]="listIds" class="p-kanban-list" ></c-kanban-list>
-            <c-kanban-sidebar (actualizarKanban)="actualizarKanban()" (verCotizacion)="verQuote($event)" (verBussines)="verBussines($event)"></c-kanban-sidebar>
+            <c-kanban-sidebar (actualizarKanban)="actualizarKanban()" (verCotizacion)="verQuote($event)" (verBussines)="verBussines($event)" (verTareas)="verTareas($event)"></c-kanban-sidebar>
 
         </div>
     </div>
@@ -49,6 +49,8 @@
 <ng-template #visSecciones>
     <app-c-cotizacion *ngIf="visQuote" [IA_data]="dataCT" (OB_back)="getOportunidadKanban($event)"/>
     <app-c-business-case  *ngIf="visBussines" [IS_codigo]="codigoBC" (OB_back)="getOportunidadKanban($event)"/>
+    <app-listatareas  *ngIf="visTarea" [IA_data]="dataTarea" (OB_back)="getOportunidadKanban($event)"/>
+    
 </ng-template>
 
 

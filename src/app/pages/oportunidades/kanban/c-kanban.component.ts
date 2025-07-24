@@ -25,10 +25,12 @@ export class CKanbanAppComponent implements OnInit {
     visOportunidad: boolean = true;
     visQuote: boolean = false;
     visBussines: boolean = false;
+    visTarea: boolean = false;
     dataCT:any;
     codigoBC:string="";
     datoKanban:any;
     frmDatos!: FormGroup;
+    dataTarea:any;
 
     blockedDocument: boolean = false;
     mensajeSpinner: string = "";
@@ -62,6 +64,7 @@ export class CKanbanAppComponent implements OnInit {
         this.visOportunidad = true;
         this.visBussines = false;
         this.visQuote = false;
+        this.visTarea = false;
         this.setSpinner(true);
 
         this.kanbanService.onCardSeleccionar(this.datoKanban.id, this.datoKanban.idlista).subscribe({
@@ -90,6 +93,7 @@ export class CKanbanAppComponent implements OnInit {
         this.visOportunidad = false;
         this.visBussines = false;
         this.visQuote = true;
+        this.visTarea = false;
 
 
         this.datoKanban = dato;
@@ -105,8 +109,22 @@ export class CKanbanAppComponent implements OnInit {
         this.visOportunidad = false;
         this.visBussines = true;
         this.visQuote = false;
+        this.visTarea = false;
 
         this.codigoBC = dato.id;
+
+    }
+
+    verTareas(dato: any){
+        console.log(" verBussines :  ", dato);
+        //this.datoKanban = dato;
+
+        this.visOportunidad = false;
+        this.visBussines = false;
+        this.visQuote = false;
+        this.visTarea = true;
+
+        this.dataTarea = dato;
 
     }
 

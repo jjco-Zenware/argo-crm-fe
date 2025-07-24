@@ -43,7 +43,6 @@ export const constantesApiWeb = {
     //ListaContactos: controllerCRM + '/contactolist',
     PrcContactos: controllerCRM + '/contactoprc/',
     vigenciaContactos: controllerCRM + '/contactovigencia/',
-
     ListaClientes: controllerMain + '/personalistar',
     prcClientes: controllerMain + '/personaprc',
     procesarTrx: controllerMain + '/prctrx',
@@ -95,6 +94,16 @@ export const constantesApiWeb = {
     newProyecto: controllerComercial + '/proyectonew',
 
     exportarexcelOportunidades: controllerMain + '/exportarexcelOportunidades',
-
+    obtenerClientes: controllerCRM + '/personalist/',
+    listaGestionTareas: controllerCRM + '/tareaslist',
+    tareaPrc: controllerCRM + '/tareaprc',
+    listarSubTareas: controllerCRM + '/listarsubtareas/',
+    comentarioTareaPrc: controllerCRM + '/comentariotareaprc',
+    listarComentariosTareas: controllerCRM + '/listarcomentariotareas/',
+    comentarioTareaDel: controllerCRM + '/comentariotareadel',
+    
+    
+    ListaProveedores: controllerMain + '/personalistar',
+    listarOportxCliente: controllerCRM + '/oportunidadporcliente',
 
 }

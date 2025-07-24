@@ -170,7 +170,7 @@ export interface ListName {
 export interface TaskList {
     id?: string;
     title: string;
-    tasks: Tasks[];
+    tasks: Tasks[];    
 }
 
 export interface Tasks {
@@ -183,6 +183,7 @@ export interface Tasks {
     asignados_str?: string;
     nroorden: number;
     fechaini: string;
+    nomasignados?: string;
 }
 
 export interface Assignees {

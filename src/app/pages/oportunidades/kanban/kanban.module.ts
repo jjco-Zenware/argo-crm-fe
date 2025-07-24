@@ -19,6 +19,7 @@ import {DragDropModule} from 'primeng/dragdrop';
 import { InputNumberModule } from 'primeng/inputnumber';
 import { CKanbanSolicitudComponent } from './c-kanban-solicitud/c-kanban-solicitud.component';
 import { ListaoportunidadesModule } from '../listaoportunidades/listaoportunidades.module';
+import { ListatareasModule } from '../listatareas/listatareas.module';
 
 
 @NgModule({
@@ -31,7 +32,8 @@ import { ListaoportunidadesModule } from '../listaoportunidades/listaoportunidad
         SharedAppModule,
         DragDropModule,
         InputNumberModule,
-        ListaoportunidadesModule
+        ListaoportunidadesModule,
+        ListatareasModule
     ],
     declarations: [
         CKanbanAppComponent,

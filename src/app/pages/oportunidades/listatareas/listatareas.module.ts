@@ -7,6 +7,13 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { ListatareasRoutingModule } from './listatareas-routing.module';
 import { ListatareasService } from './service/listatareas.service';
 import { SharedAppModule } from 'src/app/shared/shared-App.module';
+import { CTareaConfigComponent } from './tareaconfig/c-tareaconfig.component';
+import { SharedAppService } from '@sharedAppService';
+import { CModalComentarioComponent } from './modalComentario/c-modalcoment.component';
+import { ListaoportunidadesModule } from '../listaoportunidades/listaoportunidades.module';
+import { CAdjuntosComponent } from './c-adjuntos/c-adjuntos.component';
+import { BadgeModule } from 'primeng/badge';
+import { TagModule } from 'primeng/tag';
 
 @NgModule({
     imports: [
@@ -15,14 +22,21 @@ import { SharedAppModule } from 'src/app/shared/shared-App.module';
         SharedprimeNgModule,
         ReactiveFormsModule,
         FormsModule,
-        SharedAppModule
+        SharedAppModule,
+        ListaoportunidadesModule,
+        BadgeModule ,
+        TagModule
       ],
     declarations: [
-        ListatareasComponent
+        ListatareasComponent,
+        CTareaConfigComponent,
+        CModalComentarioComponent,
+        CAdjuntosComponent
     ],
     exports: [
-        ListatareasComponent
+        ListatareasComponent,
+        CTareaConfigComponent
     ],
-    providers: [ListatareasService]
+    providers: [ListatareasService, SharedAppService]
   })
   export class ListatareasModule { }

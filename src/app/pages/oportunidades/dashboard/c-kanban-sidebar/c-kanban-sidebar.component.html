@@ -210,7 +210,7 @@
 
                             <div class="justify-content-between flex field gap-5">
                                  <!-- *ngIf="task.asignados.length > 0 && task.idtarea !== 0" -->
-                                <p-checkbox [name]="task.text + i" pTooltip="Completar Tarea" [(ngModel)]="task.completed" [binary]="true" [inputId]="task.text" (onChange)="calculateProgress()"></p-checkbox>
+                                <!-- <p-checkbox [name]="task.text + i" pTooltip="Completar Tarea" [(ngModel)]="task.completed" [binary]="true" [inputId]="task.text" (onChange)="calculateProgress()"></p-checkbox> -->
 
                                 <i *ngIf="!task.completed" class="pi pi-users cursor-pointer mt-2" pTooltip="Asignar Tarea" tooltipPosition="left" (click)="AsignarTarea(task);"></i>
 

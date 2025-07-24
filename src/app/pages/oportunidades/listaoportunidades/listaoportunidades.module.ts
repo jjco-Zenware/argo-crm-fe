@@ -59,7 +59,8 @@ import { CModalExcTransacComponent } from './modal-exc-transac/modal-exc-transac
     CCotizacionComponent,
     CDatoCotizacionComponent,
     CItemCotizacionComponent,
-    CBusinessCaseComponent
+    CBusinessCaseComponent,
+    CListadoFileComponent
   ],
   providers: [SharedAppService, OportunidadService, MantenimientoService, DynamicDialogRef,
     DynamicDialogConfig,ListaKanbanService, KanbanService]

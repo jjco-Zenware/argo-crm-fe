@@ -1,6 +1,7 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { constantesApiWeb } from '@apiVariables';
+import { I_RespuestaProceso } from '@interfaces';
 
 @Injectable()
 export class ListatareasService {
@@ -8,7 +9,85 @@ export class ListatareasService {
     constructor(private http: HttpClient) {  }
 
   listaTareas(objeto:any) {
-    const url = `${constantesApiWeb.listaTareas}`;
+    const url = `${constantesApiWeb.listaGestionTareas}`;
       return  this.http.post<any>(url, objeto)
   }
+
+  obtenerClientes(tipoRol:string) {
+        const url = `${constantesApiWeb.obtenerClientes}${tipoRol}`;
+        return this.http.get<any>(url);
+    }
+  
+  tareaPrc(objeto:any) {
+    const url = `${constantesApiWeb.tareaPrc}`;
+      return  this.http.post<any>(url, objeto)
+  }
+
+  listarSubTareas(tipoRol:any) {
+        const url = `${constantesApiWeb.listarSubTareas}${tipoRol}`;
+        return this.http.get<any>(url);
+    }
+
+  comentarioTareaPrc(objeto:any) {
+    const url = `${constantesApiWeb.comentarioTareaPrc}`;
+      return  this.http.post<any>(url, objeto)
+  }
+
+  listarComentariosTareas(tipoRol:any) {
+        const url = `${constantesApiWeb.listarComentariosTareas}${tipoRol}`;
+        return this.http.get<any>(url);
+    }
+  
+  comentarioTareaDel(objeto:any) {
+  const url = `${constantesApiWeb.comentarioTareaDel}`;
+    return  this.http.post<any>(url, objeto)
+  }
+
+  ListarAdjuntoProc(objeto: any) {
+        const url = `${constantesApiWeb.listarAdjuntoProc}`;
+        return this.http.post<any>(url, objeto);
+    }
+
+    listarArchivos(codigo:any) {
+        const url = `${constantesApiWeb.listaArchivos}${codigo}`;
+        return this.http.get<any>(url);
+    }
+
+    eliminarArchivo(objeto: any) {
+        const url = `${constantesApiWeb.eliminaradjunto}`;
+        return this.http.post<I_RespuestaProceso>(url, objeto);
+    }
+
+    downloadArchivo(objeto: any) {
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json; charset=utf-8',
+          });
+
+          const url = `${constantesApiWeb.descargaradjunto}`;
+          return this.http.post(url,objeto, {
+            headers: headers,
+            observe: 'response',
+            responseType: 'blob'
+          })
+    }
+
+    subirArchivo(objeto: any) {
+        const url = `${constantesApiWeb.uploadfile}`;
+        return this.http.post<any>(url, objeto);
+    }
+
+    editarArchivo(objeto: any) {
+        const url = `${constantesApiWeb.editarAdjunto}`;
+        return this.http.post<any>(url, objeto);
+    }
+
+     ListaProveedores(objeto: any) {
+        const url = `${constantesApiWeb.ListaProveedores}`;
+        return this.http.post<any>(url, objeto)
+    }
+
+    listarOportxCliente(objeto: any) {
+        const url = `${constantesApiWeb.listarOportxCliente}`;
+        return this.http.post<any>(url, objeto)
+    }
 }

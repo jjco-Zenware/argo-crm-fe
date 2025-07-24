@@ -38,55 +38,60 @@
             currentPageReportTemplate="Mostrando {first} al {last} de {totalRecords} Registros" dataKey="id" stateStorage="session" styleClass="p-datatable-sm m-2 card">
             <ng-template pTemplate="header">
                 <tr>
-                    <th class="surface-200">
+                    <th class="bg-teal-50 border-1">
                         <div class="flex justify-content-between align-items-center">
                             N°
                         </div>
                     </th>
-                    <th [ngStyle]="{'width':'50px'}"  class="surface-200" >
+                    <th [ngStyle]="{'width':'50px'}"  class="bg-teal-50 border-1" >
                         <div class="justify-content-between align-items-center">
-                            OPORTUNIDAD
+                            N°<br>  OPOR
                         </div>
                     </th>
-                    <th style="width: 250px;" class="surface-200" >
+                    <th [ngStyle]="{'width':'50px'}"  class="bg-teal-50 border-1" >
+                        <div class="justify-content-between align-items-center">
+                            TITULO<br>  OPORTUNIDAD
+                        </div>
+                    </th>
+                    <th style="width: 250px;" class="bg-teal-50 border-1" >
                         <div class="justify-content-between align-items-center">
                             VENDEDOR
                         </div>
                     </th>
-                    <th style="width: 250px;" class="surface-200" >
+                    <th style="width: 250px;" class="bg-teal-50 border-1" >
                         <div class="justify-content-between align-items-center">
                             PREVENTA
                         </div>
                     </th>
-                    <th style="width: 250px;" class="surface-200" >
+                    <th style="width: 250px;" class="bg-teal-50 border-1" >
                         <div class="justify-content-between align-items-center">
                             CLIENTE
                         </div>
                     </th>
-                    <!-- <th style="width: 250px;" class="surface-200" >
+                    <!-- <th style="width: 250px;" class="bg-teal-50 border-1" >
                         <div class="justify-content-between align-items-center">
                             PROVEEDOR
                         </div>
                     </th> -->
-                    <th style="width: 250px;" class="surface-200" >
+                    <th style="width: 250px;" class="bg-teal-50 border-1" >
                         <div class="justify-content-between align-items-center">
                             MONTO
                         </div>
                     </th>
-                    <th style="width: 100px;" class="surface-200">
+                    <th style="width: 100px;" class="bg-teal-50 border-1">
                         <div class="justify-content-between align-items-center">
                             ESTADO
                         </div>
                     </th>
-                    <th style="width: 100px;" class="surface-200" >
+                    <th style="width: 100px;" class="bg-teal-50 border-1" >
                         FECHA
                     </th>
-                    <th class="surface-200">
+                    <th class="bg-teal-50 border-1">
                         <div class="flex justify-content-between align-items-center">
                             DETALLE
                         </div>
                     </th>
-                    <th style="width: 80px;" class="surface-200">
+                    <th style="width: 80px;" class="bg-teal-50 border-1">
                         <div class="flex justify-content-between align-items-center">
                             ACCIONES
                         </div>
@@ -107,13 +112,12 @@
                     <td>
                         {{rowIndex + 1}}
                     </td>
+                    <td>
+                        {{data.id}}
+                    </td>                        
                     <td >
-                        <!-- {{(data.title.length > 40) ? ((data.title).slice(0, 40) + '...' | uppercase) : data.title | uppercase}}
-                        <div [ngStyle]="{'width':'300px'}">
-                            {{data.id +' - '+  (data.title.length > 40) ? ((data.title).slice(0, 40) + '...' | uppercase) : data.title | uppercase}}
-                        </div> -->
-                        <div pTooltip="{{data.id +' - '+ data.title | uppercase}}">
-                            {{(data.title.length > 40) ? (( data.id +' - '+ data.title).slice(0, 40) + '...' | uppercase) :  data.id +' - '+ data.title | uppercase}}
+                        <div pTooltip="{{data.title | uppercase}}">
+                            {{(data.title.length > 40) ? ((data.title).slice(0, 40) + '...' | uppercase) :   data.title | uppercase}}
                         </div>
                     </td>
                     <td>
