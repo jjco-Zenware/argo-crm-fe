@@ -22,4 +22,9 @@ export class ListaKanbanService {
         const url = `${constantesApiWeb.TraerUnokanban}${idlistakanban}`;
         return this.http.get<any>(url)
     }
+
+     ListarNotificacion(codigo:number) {
+        const url = `${constantesApiWeb.ListarNotificacion}${codigo}`;
+        return  this.http.get<any>(url)
+    }
 }

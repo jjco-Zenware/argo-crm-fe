@@ -239,9 +239,9 @@
                                     <!-- <button pButton pRipple type="button" icon="pi pi-trash" tooltipPosition="bottom" pTooltip="Eliminar" class="p-button-rounded p-button-text text-red-500" (click)="eliminarRegistro(data)"></button>
                                     <button pButton pRipple type="button" icon="pi pi-comment" tooltipPosition="bottom" pBadge pTooltip="Comentarios" class="p-button-rounded p-button-text" (click)="agregarComentario(data)"></button>
                                     <button pButton pRipple type="button" icon="pi pi-paperclip" tooltipPosition="bottom" pTooltip="Anexos" class="p-button-rounded p-button-text z-3 ml-auto sm:ml-0" (click)="anexos(data, 'B')"></button> -->
-                                    <i class="pi pi-trash text-red-600" tooltipPosition="bottom" pTooltip="Eliminar" style="margin-left: 8px;font-size: 1rem"  (click)="eliminarRegistro(data)"></i>
-                                    <i class="pi pi-comments text-green-600 ml-4" tooltipPosition="bottom" pTooltip="Comentarios"  pBadge style="margin-left: 8px;font-size: 1rem" severity="success" value="{{data.tot_comentarios}}" (click)="agregarComentario(data)"></i>
-                                    <i class="pi pi-paperclip text-blue-600 ml-4" tooltipPosition="bottom" pTooltip="Anexos" pBadge style="margin-left: 8px;font-size: 1rem"  value="{{data.tot_adjuntos}}" (click)="anexos(data, 'B')"></i>
+                                    <i class="pi pi-trash text-red-600 cursor-pointer" tooltipPosition="bottom" pTooltip="Eliminar" style="margin-left: 8px;font-size: 1rem"  (click)="eliminarRegistro(data)"></i>
+                                    <i class="pi pi-comments text-green-600 ml-4 cursor-pointer" tooltipPosition="bottom" pTooltip="Comentarios"  pBadge style="margin-left: 8px;font-size: 1rem" severity="success" value="{{data.tot_comentarios}}" (click)="agregarComentario(data)"></i>
+                                    <i class="pi pi-paperclip text-blue-600 ml-4 cursor-pointer" tooltipPosition="bottom" pTooltip="Anexos" pBadge style="margin-left: 8px;font-size: 1rem"  value="{{data.tot_adjuntos}}" (click)="anexos(data, 'B')"></i>
 
 
                                 </td>

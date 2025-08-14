@@ -482,9 +482,9 @@ export interface TipoDocumento{
 
 export interface Notificacion{
     codproceso: number;
-    codtiponotif: string;
+    codtiponotif: number;
     detallenotifica: string;
-    estado: string;
+    estado: number;
     fechanotifica: string;
     fecreg: string;
     idnotifica: string;
@@ -493,5 +493,6 @@ export interface Notificacion{
     iduserreg: string;
     idusuario: string;
     msgnotifica: string;
+    msjnoti: string;
 }
 

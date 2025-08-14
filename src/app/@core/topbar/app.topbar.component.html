@@ -21,7 +21,7 @@
             <ul class="layout-topbar-items">
                 <li>
                     <a pStyleClass="@next" enterClass="ng-hidden" enterActiveClass="px-scalein" leaveToClass="ng-hidden" leaveActiveClass="px-fadeout" [hideOnOutsideClick]="true" >
-                        <i class="pi pi-bell text-2xl" pBadge style="font-size: 2rem" severity="warning"></i>
+                        <i class="pi pi-bell text-3xl" pBadge style="font-size: 3rem" severity="warning" value="{{totNoti}}"></i>
                     </a>
                     <div class="ng-hidden" >   
                         <span class="px-4"> Tienes <b>{{totNoti}}</b> notificaciones</span>
@@ -31,7 +31,7 @@
                                 <!-- <img src="assets/demo/images/avatar/avatar-2.png"/> -->
                                 <div class="flex flex-column ml-3 flex-1 ">
                                     <div class="flex align-items-center justify-content-between mb-1 ">
-                                        <span class="fs-small font-bold">{{noti.msgnotifica}}</span>
+                                        <span class="fs-small font-bold">{{noti.msjnoti}}</span>
                                         <i class="pi pi-times-circle text-red-900 cursor-pointer" pTooltip="Descartar Notificación" (click)="deleteNotificacion(noti)" ></i>
                                     </div>
                                     <div class="flex justify-content-between">
@@ -39,10 +39,11 @@
                                             <i class="pi pi-calendar text-cyan-600 font-semibold"></i>
                                             <span class="text-sm line-height-3 ml-2">{{noti.fechanotifica}}.</span>
                                         </div>
-                                        <div *ngIf="noti.codtiponotif != '1'">
+                                        <!-- <div *ngIf="noti.codtiponotif !== 1"></div> -->
+                                        <!-- <div >
                                             <i class="pi pi-ellipsis-v text-teal-700 cursor-pointer font-semibold" pTooltip="Transacciones Disponibles"  (click)="toggleMenu($event, noti)" ></i>
                                             <p-tieredMenu #menu [model]="menuItems" appendTo="body" [popup]="true"></p-tieredMenu>
-                                        </div>
+                                        </div> -->
                                     </div>
                                     
                                 </div>

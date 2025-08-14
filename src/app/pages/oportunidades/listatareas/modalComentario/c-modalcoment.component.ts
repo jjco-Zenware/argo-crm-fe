@@ -62,6 +62,8 @@ export class CModalComentarioComponent implements OnInit, OnDestroy {
     }
 
   onComment(event: any) {
+    this.setSpinner(true);
+                      this.mensajeSpinner="Cargando...!";
         console.log('onComment...', event);
         const desdeStr = this.serviceUtilitario.obtenerFechaActualFormat();
         event.preventDefault();

@@ -500,6 +500,7 @@ export class CKanbanSidebarComponent implements OnDestroy {
                     this.messageService.add({ severity: 'success', summary: 'OK...', detail: rpta.mensaje });
                     if (this.formValue.id === '0') {
                         this.formValue.id = rpta.resultProceso;
+                        this.enviarCorreoAsignacion();
                     }
 
                     this.oportunidadTraerUno();
@@ -1417,6 +1418,28 @@ export class CKanbanSidebarComponent implements OnDestroy {
     gestionarTarea(data: Tasks)  {
         console.log('task...' ,data);
         this.verTareas.emit(data);
+    }
+
+    enviarCorreoAsignacion(){
+        this.setSpinner(true);
+        this.kanbanService.enviarCorreoAsignacion(this.formValue.id).subscribe({
+            next: (rpta: any) => {
+                this.setSpinner(false);
+                console.log('oportunidadTraerUno', rpta);
+            },
+                error: (err) => {
+                    this.setSpinner(false);
+                console.info('error : ', err);
+                this.messageService.clear();
+                this.messageService.add({
+                    severity: 'error',
+                    summary: 'Error',
+                    detail: mensajesQuestion.msgErrorGenerico,
+                });
+            },
+                complete: () => {
+            },
+        });
     }
 }
 

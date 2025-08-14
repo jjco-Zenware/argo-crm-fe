@@ -20,6 +20,7 @@ import { InputNumberModule } from 'primeng/inputnumber';
 import { CKanbanSolicitudComponent } from './c-kanban-solicitud/c-kanban-solicitud.component';
 import { ListaoportunidadesModule } from '../listaoportunidades/listaoportunidades.module';
 import { ListatareasModule } from '../listatareas/listatareas.module';
+import { WebSocketService } from './service/WebSocketService.service';
 
 
 @NgModule({
@@ -49,6 +50,6 @@ import { ListatareasModule } from '../listatareas/listatareas.module';
         CKanbanSidebarComponent
 
     ],
-    providers: [KanbanService, MemberService, MessageService, SharedAppService, OportunidadService]
+    providers: [KanbanService, MemberService, MessageService, SharedAppService, OportunidadService, WebSocketService]
 })
 export class KanbanAppModule { }

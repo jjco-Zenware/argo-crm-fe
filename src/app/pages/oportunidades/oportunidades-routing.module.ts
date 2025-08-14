@@ -10,7 +10,7 @@ const routes: Routes = [
   {
     path: 'kanban',
     loadChildren: () => import('./kanban/kanban.module').then(m => m.KanbanAppModule),
-    data: { breadcrumb: 'KanBan' }
+    data: { breadcrumb: 'Oportunidades' }
   },
   {
     path: 'listaoportunidades',

@@ -8,6 +8,8 @@ import { constantesLocalStorage, mensajesQuestion, mensajesSpinner } from '@cons
 import { OportunidadService } from '../../listaoportunidades/service/oportunidad.service';
 import { SharedAppService } from '@sharedAppService';
 import { Subscription } from 'rxjs';
+import { MenuService } from 'src/app/@core/app.menu.service';
+import { WebSocketService } from '../service/WebSocketService.service';
 
 @Component({
     selector: 'c-kanban-list',
@@ -44,10 +46,14 @@ export class CKanbanListComponent implements OnInit, OnDestroy{
         private confirmationService: ConfirmationService,
         private oportunidadService: OportunidadService,
         private serviceSharedApp: SharedAppService,
+        private menuService: MenuService,
+        private wsService: WebSocketService
         ) {
+           
         }
 
     ngOnInit(): void {
+        this.wsService.connect();
         this.isMobileDevice = this.kanbanService.isMobileDevice();
     }
 
@@ -102,7 +108,10 @@ export class CKanbanListComponent implements OnInit, OnDestroy{
         this.parent.sidebarVisible = true;
     }
 
-    dropCard(event: CdkDragDrop<KanbanCard[]>): void {
+    dropCard(event: CdkDragDrop<KanbanCard[]>): void {        
+
+        this.setSpinner(true);
+        this.mensajeSpinner = 'Procesando...';
 
         if (event.previousContainer === event.container) {
             moveItemInArray(event.container.data, event.previousIndex, event.currentIndex);
@@ -111,6 +120,8 @@ export class CKanbanListComponent implements OnInit, OnDestroy{
 
             let lstData = event.container.data;
             for (let i = 0; i < lstData.length; i++) {
+                this.setSpinner(true);
+        this.mensajeSpinner = 'Procesando...';
                 if (i === event.currentIndex) {
 
                     const objeto = {
@@ -122,10 +133,15 @@ export class CKanbanListComponent implements OnInit, OnDestroy{
                     const $procesarTrxKanban = this.oportunidadService.procesarTrxKanban(objeto).subscribe({
                         next: (rpta: any) => {
                             console.log('procesarTrxKanban', rpta);
-                            if (rpta.procesoSwitch == 1) {
-                                this.actualizarKanban.emit();
+                            if (rpta.procesoSwitch === 0) {
+                               if (event.container.id === '2') {                        
+                                    let msg = '100#' + lstData[i].idpreventa +'#' + lstData[i].id ;
+                                    this.wsService.sendMessage(msg);
+                                }
                             }
-
+                            this.actualizarKanban.emit();                            
+                            
+                            this.setSpinner(false);
                             this.serviceSharedApp.messageToast({
                                 severity: rpta.procesoSwitch == "0" ? 'success' : 'warn',
                                 summary: rpta.procesoSwitch == "0" ? 'Exito' : 'Warning',
@@ -136,10 +152,13 @@ export class CKanbanListComponent implements OnInit, OnDestroy{
                             console.error('error : ', err);
                             this.serviceSharedApp.messageToast();
                         },
-                        complete: () => { },
+                        complete: () => { 
+                            
+                        },
                     });
                     this.$listSubcription.push($procesarTrxKanban)
                 }
+                this.setSpinner(false);
             }
         }
     }
@@ -160,6 +179,6 @@ export class CKanbanListComponent implements OnInit, OnDestroy{
         if (this.$listSubcription != undefined) {
             this.$listSubcription.forEach((sub) => sub.unsubscribe());
         }
-    }
+    } 
 
 }

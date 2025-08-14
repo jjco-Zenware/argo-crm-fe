@@ -412,8 +412,7 @@ export class CTareaConfigComponent implements OnInit, OnDestroy {
             width: '35%',
         });
         refMensaje.onClose.subscribe((rpta: any) => {
-            if (rpta != undefined) {
-            }
+           this.obtenerSubTareas();
         });
     }
 
@@ -427,7 +426,7 @@ export class CTareaConfigComponent implements OnInit, OnDestroy {
                 closable: true,
             });
             ref.onClose.subscribe(() => {
-                //this.actualizarLista();
+                this.obtenerSubTareas();
               });
         }
 

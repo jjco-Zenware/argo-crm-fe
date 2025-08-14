@@ -105,5 +105,8 @@ export const constantesApiWeb = {
     
     ListaProveedores: controllerMain + '/personalistar',
     listarOportxCliente: controllerCRM + '/oportunidadporcliente',
+    enviarCorreoAsignacion: controllerCRM + '/enviarcorreoasignacion/',
 
 }
+
+

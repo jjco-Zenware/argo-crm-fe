@@ -250,4 +250,9 @@ export class KanbanService {
         const url = `${constantesApiWeb.kanbanListaPreVenta}`;
         return this.http.get<any>(url);
     }
+
+    enviarCorreoAsignacion(idportunidad:string) {
+        const url = `${constantesApiWeb.enviarCorreoAsignacion}${idportunidad}`;
+        return this.http.get<any>(url);
+    }
 }

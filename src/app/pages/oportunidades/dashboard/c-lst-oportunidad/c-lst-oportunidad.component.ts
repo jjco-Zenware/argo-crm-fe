@@ -265,11 +265,14 @@ editarRegistro(data: any) {
             'N° OPORTUNIDAD': this.cardList[i].id,
             'TÍTULO': this.cardList[i].title,
             'PREVENTA': this.cardList[i].nompreventa,
+            'TEAM PREVENTA': this.cardList[i].nomasignados,
             'CLIENTE': this.cardList[i].nomcomercial,
             'PROVEEDOR': this.cardList[i].nomproveedor,
             'ESTADO': this.cardList[i].nomlista,
             'MONEDA': this.cardList[i].nommoneda,
             'MONTO': this.cardList[i].monto,
+            'Q': this.cardList[i].Q,
+            'FEC REGISTRO': this.cardList[i].startDate,
             'MES CIERRE' : this.cardList[i].mescierre.substring(0,2) + '/' + this.cardList[i].mescierre.substring(2,6)
             
         }

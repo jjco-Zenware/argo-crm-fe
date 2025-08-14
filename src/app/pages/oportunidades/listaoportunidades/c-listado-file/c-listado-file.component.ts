@@ -59,8 +59,7 @@ export class CListadoFileComponent implements OnInit, OnDestroy {
 
     // console.log('this.config.data...',this.config.data);
     this.data = this.config.data;
-    this.nomTarea = "Titulo: " + this.data.texto.toUpperCase();
-    console.log('this.data...',this.data);
+   
     this._idnroproceso = this.data.idnroproceso
 
     if (this.I_Quote === 2) {
@@ -77,6 +76,8 @@ export class CListadoFileComponent implements OnInit, OnDestroy {
     this.Listar();
     this.getValueDescrip();
     this.listaTipoDocumento();
+     this.nomTarea = "Titulo: " + this.data.texto.toUpperCase();
+    console.log('this.data...',this.data);
   }
 
   Listar(){

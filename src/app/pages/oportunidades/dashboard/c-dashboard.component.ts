@@ -72,6 +72,7 @@ export class CDashboardComponent implements OnInit {
         { id: 6, title: 'WON' },
         { id: 7, title: 'LOST' },
     ];
+    lstNotificacion: any;
 
     constructor(
         private route: ActivatedRoute,
@@ -115,6 +116,7 @@ export class CDashboardComponent implements OnInit {
             { id: 'E', name: 'SECTOR PÚBLICO' },
         ];
         this.consultarData();
+        //this.listarNotificaciones();
     }
 
     listaVendedor() {
@@ -462,5 +464,23 @@ export class CDashboardComponent implements OnInit {
     actualizarKanban() {
         console.log('actualizar getKanbanList :  ');
         //this.getKanbanList()
+    }
+
+    listarNotificaciones(){        
+        const listarNotificaciones = this.listaKanbanService.ListarNotificacion(constantesLocalStorage.idusuario)
+            .subscribe({
+                next: (rpta:any) => {
+                    console.log("listarNotificaciones : ", rpta);
+                    this.lstNotificacion = rpta;
+                    for (let i = 0; i < this.lstNotificacion.length; i++) {
+                        this.messageService.add({severity: 'warn', detail: this.lstNotificacion[i].msjnoti });
+                    }
+                },
+                error:(err)=>{
+                    console.error('error : ',err)                    
+                },
+                complete:() => { }
+            });
+        this.$listSubcription.push(listarNotificaciones)
     }
 }

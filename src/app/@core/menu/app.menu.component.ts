@@ -8,7 +8,8 @@ import { AuthService } from 'src/app/auth/auth.service';
 
 @Component({
     selector: 'app-menu',
-    templateUrl: './app.menu.component.html'
+    templateUrl: './app.menu.component.html',
+    styleUrls: ['./app.menu.component.scss']
 })
 export class AppMenuComponent implements OnInit, OnDestroy {
     $listSubcription: Subscription[] = [];
@@ -16,9 +17,18 @@ export class AppMenuComponent implements OnInit, OnDestroy {
     constructor(private serviceAuth: AuthService){ }
 
     model: any[] = [];
-    items!: MenuItem[];
 
     ngOnInit() {
+        this.getMenuItems();
+    }
+
+    ngOnDestroy() {
+        if (this.$listSubcription != undefined) {
+          this.$listSubcription.forEach((sub) => sub.unsubscribe());
+        }
+    }
+
+    getMenuItems() {
         const $obtenerMenu = this.serviceAuth.obtenerMenu(moduloAPP, constantesLocalStorage.idusuario)
           .subscribe({
             next: (rpta:any) => {
@@ -31,9 +41,4 @@ export class AppMenuComponent implements OnInit, OnDestroy {
         this.$listSubcription.push($obtenerMenu);
     }
 
-    ngOnDestroy() {
-        if (this.$listSubcription != undefined) {
-          this.$listSubcription.forEach((sub) => sub.unsubscribe());
-        }
-    }
 }

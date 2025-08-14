@@ -10,6 +10,7 @@ import { DialogService } from 'primeng/dynamicdialog';
 import { TokenInterceptor } from '../services/token-interceptor';*/
 import { MessageService } from 'primeng/api';
 import { AuthService } from '../auth/auth.service';
+import { ToastModule } from 'primeng/toast';
 
 
 @NgModule({
@@ -20,7 +21,8 @@ import { AuthService } from '../auth/auth.service';
     CommonModule,
     PagesRoutingModule,
     CoreModule,
-    AppConfigModule
+    AppConfigModule,
+    ToastModule
   ],
   providers: [
     DialogService,

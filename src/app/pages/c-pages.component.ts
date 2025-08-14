@@ -13,6 +13,7 @@ import { AppSidebarComponent } from '../@core/sidebar/app.sidebar.component';
 import { AppTopbarComponent } from '../@core/topbar/app.topbar.component';
 import { constantesLocalStorage } from '@constantes';
 import { LocalStorageService } from '@localStorage';
+import { MessageService } from 'primeng/api';
 
 @Component({
     selector: 'app-c-pages',
@@ -29,7 +30,9 @@ export class CPagesComponent implements OnInit  {
     menuProfileOutsideClickListener: any;
     @ViewChild(AppSidebarComponent) appSidebar!: AppSidebarComponent;
     @ViewChild(AppTopbarComponent) appTopbar!: AppTopbarComponent;
+    lstNotificacion: any;
     //scales: number[] = [12,13,14,15,16];
+    $listSubcription: Subscription[] = [];
 
     constructor(
         private menuService: MenuService,
@@ -37,7 +40,8 @@ export class CPagesComponent implements OnInit  {
         public renderer: Renderer2,
         public router: Router,
         private cd: ChangeDetectorRef,
-        private localStorageService: LocalStorageService
+        private localStorageService: LocalStorageService,
+        private messageService: MessageService,
     ) {
         constantesLocalStorage.nombreUsuario = localStorageService.obtenerUsuario();
         constantesLocalStorage.login = localStorageService.obtenerDataGeneral().login;
@@ -273,6 +277,7 @@ export class CPagesComponent implements OnInit  {
         this.changeTheme('blue')
 
         this.applyScale();
+        this.listarNotificaciones();
         /*
         this.changeTheme(this.layoutService.config.componentTheme)
         this.changeTopbarTheme(this.layoutService.config.topbarTheme)
@@ -303,5 +308,23 @@ export class CPagesComponent implements OnInit  {
 
     applyScale() {
         document.documentElement.style.fontSize = this.scale + 'px';
+    }
+
+     listarNotificaciones(){        
+        const listarNotificaciones = this.menuService.ListarNotificacion(constantesLocalStorage.idusuario)
+            .subscribe({
+                next: (rpta:any) => {
+                    console.log("listarNotificaciones : ", rpta);
+                    this.lstNotificacion = rpta;
+                    for (let i = 0; i < this.lstNotificacion.length; i++) {
+                        this.messageService.add({severity: 'warn', detail: this.lstNotificacion[i].msjnoti, key: 'toast' });
+                    }
+                },
+                error:(err)=>{
+                    console.error('error : ',err)                    
+                },
+                complete:() => { }
+            });
+        this.$listSubcription.push(listarNotificaciones)
     }
 }

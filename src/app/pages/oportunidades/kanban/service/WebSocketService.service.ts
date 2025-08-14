@@ -1,0 +1,61 @@
+// por ejemplo en un servicio Angular
+import { Injectable } from '@angular/core';
+import { constantesLocalStorage } from '@constantes';
+import { MessageService } from 'primeng/api';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class WebSocketService {
+  private socket!: WebSocket;
+ 
+
+  constructor( private messageService: MessageService) {
+    
+  }
+
+  connect() {
+    // Cambia la URL a la de tu servidor WS (ws:// o wss:// para SSL) https://sigzenware.com/sok
+    this.socket = new WebSocket('https://sigzenware.com/sok');
+    //this.socket = new WebSocket('wss://localhost:7241/');
+
+    // Evento cuando se abre la conexión
+    this.socket.onopen = () => {
+      console.log('Conectado al servidor WebSocket');
+      //this.sendMessage('hola');
+    };
+
+    // Evento cuando llega un mensaje
+    this.socket.onmessage = (event) => {
+      console.log('Mensaje recibido:', event.data);
+      let data = event.data.split('-');
+      console.log('.idusuario:', constantesLocalStorage.idusuario);
+      if (constantesLocalStorage.idusuario === parseInt(data[0])) {
+        this.messageService.add({severity: 'info', detail: 'Hola ' + constantesLocalStorage.nombreUsuario + ', se te asignó la Oportunidad N° ' + (data[1]).toString()});
+      }
+    };
+
+    // Evento cuando hay error
+    this.socket.onerror = (error) => {
+      console.error('Error en WebSocket:', error);
+    };
+
+    // Evento cuando se cierra la conexión
+    this.socket.onclose = () => {
+      console.log('Conexión cerrada');
+    };
+  }
+
+  sendMessage(message: string) {
+    if (this.socket && this.socket.readyState === WebSocket.OPEN) {
+      this.socket.send(message);
+    }
+  }
+
+  close() {
+    if (this.socket) {
+      this.socket.close();
+    }
+  }
+  
+}
