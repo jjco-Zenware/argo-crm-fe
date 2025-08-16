@@ -33,6 +33,7 @@ export class CPagesComponent implements OnInit  {
     lstNotificacion: any;
     //scales: number[] = [12,13,14,15,16];
     $listSubcription: Subscription[] = [];
+    nombreUsuario: string = '';
 
     constructor(
         private menuService: MenuService,
@@ -49,6 +50,8 @@ export class CPagesComponent implements OnInit  {
         constantesLocalStorage.imagen = localStorageService.obtenerDataGeneral().imagen;
         constantesLocalStorage.idperfil = localStorageService.obtenerDataGeneral().idperfil;
         constantesLocalStorage.nomperfil = localStorageService.obtenerDataGeneral().nomperfil;
+
+        this.nombreUsuario = constantesLocalStorage.nombreUsuario;
 
         this.hideMenuProfile();
         this.overlayMenuOpenSubscription =
@@ -317,7 +320,7 @@ export class CPagesComponent implements OnInit  {
                     console.log("listarNotificaciones : ", rpta);
                     this.lstNotificacion = rpta;
                     for (let i = 0; i < this.lstNotificacion.length; i++) {
-                        this.messageService.add({severity: 'warn', detail: this.lstNotificacion[i].msjnoti, key: 'toast' });
+                        this.messageService.add({ sticky: true, severity: 'info', summary: this.lstNotificacion[i].msjnoti, key: 'toast', life: 0 });
                     }
                 },
                 error:(err)=>{

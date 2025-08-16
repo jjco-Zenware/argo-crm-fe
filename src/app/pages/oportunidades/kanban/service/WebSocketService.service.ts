@@ -16,8 +16,8 @@ export class WebSocketService {
 
   connect() {
     // Cambia la URL a la de tu servidor WS (ws:// o wss:// para SSL) https://sigzenware.com/sok
-    this.socket = new WebSocket('https://sigzenware.com/sok');
-    //this.socket = new WebSocket('wss://localhost:7241/');
+    //this.socket = new WebSocket('https://sigzenware.com/sok');
+    this.socket = new WebSocket('wss://localhost:7241/');
 
     // Evento cuando se abre la conexión
     this.socket.onopen = () => {
@@ -31,7 +31,7 @@ export class WebSocketService {
       let data = event.data.split('-');
       console.log('.idusuario:', constantesLocalStorage.idusuario);
       if (constantesLocalStorage.idusuario === parseInt(data[0])) {
-        this.messageService.add({severity: 'info', detail: 'Hola ' + constantesLocalStorage.nombreUsuario + ', se te asignó la Oportunidad N° ' + (data[1]).toString()});
+        this.messageService.add({severity: 'info',key: 'toast', detail: 'Hola ' + constantesLocalStorage.nombreUsuario + ', se te asignó la Oportunidad N° ' + (data[1]).toString()});
       }
     };
 

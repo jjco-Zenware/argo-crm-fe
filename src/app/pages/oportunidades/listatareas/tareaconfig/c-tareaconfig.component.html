@@ -55,7 +55,7 @@
                 <p-progressBar name="progress" [value]="registerFormRegistro.value.progreso" [showValue]="false"></p-progressBar>
             </div>                   
         </form>
-        <div *ngIf="verporPerfil" class="p-fluid grid lg:col-7 col-12 border-1 border-round surface-border m-2 p-2">
+        <!-- <div *ngIf="verporPerfil" class="p-fluid grid lg:col-7 col-12 border-1 border-round surface-border m-2 p-2">
             <p-fieldset [toggleable]="true" [collapsed]="true" class="lg:col-12">   
                 <ng-template pTemplate="header">
                     <span class="text-blue-600 text-lg" pBadge style="margin-left: 8px;font-size: 1rem" value="{{totalcomentarios}}">Comentarios</span>   
@@ -90,10 +90,10 @@
                 </ng-template> 
                 <app-c-adjuntos *ngIf="verAdjunto" [IA_data]="dataAdjunto" ></app-c-adjuntos>        
             </p-fieldset>
-        </div> 
+        </div>  -->
                 
         <p-tabView >
-            <p-tabPanel *ngIf="!verporPerfil">
+            <p-tabPanel >
                 <ng-template pTemplate="header">
                     <div class="flex align-items-center gap-2">
                         <i class="pi pi-comments"></i>
@@ -263,7 +263,7 @@
                 
                 
             </p-tabPanel>               
-            <p-tabPanel *ngIf="!verporPerfil">
+            <p-tabPanel >
                 <ng-template pTemplate="header">
                     <div class="flex align-items-center gap-2">
                         <i class="pi pi-paperclip"></i>

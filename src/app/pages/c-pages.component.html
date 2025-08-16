@@ -5,16 +5,28 @@
     <div class="layout-content-wrapper">
         <app-breadcrumb></app-breadcrumb>
         <div class="layout-content">
-            <router-outlet></router-outlet>            
+            <router-outlet></router-outlet>
         </div>
-        <p-toast key="toast" position="bottom-right" [showTransformOptions]="'translateY(100%)'" 
-    [showTransitionOptions]="'1000ms'" 
-    [hideTransitionOptions]="'1000ms'" 
-    [showTransformOptions]="'translateX(100%)'"></p-toast>
+
+        <p-toast position="bottom-right" key="toast" styleClass="custom-toast">
+            <ng-template let-message pTemplate="message" >
+                <div class="flex flex-column align-items-start" style="flex: 1">
+                    <div class="flex align-items-center gap-2">
+                        <div class="text-3xl">👋</div>
+                            <div class="flex flex-column gap-1 text-600">
+                                <span class="text-1xl font-semibold">Hola,<span class="text-color"> {{nombreUsuario}}!</span></span>
+                            </div>
+                    </div>
+                    <div class="font-medium my-3 text-900">
+                        {{ message.summary }}
+                    </div>
+                </div>
+            </ng-template>
+        </p-toast>
+        
         <app-footer></app-footer>
     </div>
-    
+
     <!-- <app-config></app-config> -->
     <div *ngIf="layoutService.state.staticMenuMobileActive" class="layout-mask"></div>
-    
 </div>

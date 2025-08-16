@@ -258,9 +258,17 @@ editarRegistro(data: any) {
   exportExcel() {
 
     this.lstExportar = [];
-    for (let i = 0; i < this.cardList.length; i++) {       
+    for (let i = 0; i < this.cardList.length; i++) {
+                
+        let oportuexter = this.cardList[i].regoporext;
+        if (oportuexter != null || oportuexter != undefined) {
+            oportuexter = this.cardList[i].regoporext;
+        }else{
+            oportuexter = [{numregoportunidad: '', fechavence: ''}];
+        }
+
         const objeto = {
-            'N°': i + 1,
+                        'N°': i + 1,
             'VENDEDOR': this.cardList[i].nomcreador,
             'N° OPORTUNIDAD': this.cardList[i].id,
             'TÍTULO': this.cardList[i].title,
@@ -273,8 +281,9 @@ editarRegistro(data: any) {
             'MONTO': this.cardList[i].monto,
             'Q': this.cardList[i].Q,
             'FEC REGISTRO': this.cardList[i].startDate,
-            'MES CIERRE' : this.cardList[i].mescierre.substring(0,2) + '/' + this.cardList[i].mescierre.substring(2,6)
-            
+            'MES CIERRE' : this.cardList[i].mescierre.substring(0,2) + '/' + this.cardList[i].mescierre.substring(2,6),
+            'N° OPO MARCA': (oportuexter === null || oportuexter === undefined) ?  '' : oportuexter[0].numregoportunidad,
+            'FEC VEN MARCA': (oportuexter === null || oportuexter === undefined) ? '' : oportuexter[0].fechavence
         }
         this.lstExportar.push(objeto);
     }

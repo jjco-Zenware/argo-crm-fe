@@ -6,3 +6,13 @@
 // :host ::ng-deep .p-dialog-header-close-icon {
 //     color: white;
 //   }
+:host ::ng-deep .custom-toast .p-toast-message {
+    background: #ffffff !important;
+    color: #000000 !important;
+    border: 1px solid #ddd;
+    box-shadow: 0px 4px 8px rgba(0,0,0,0.15);
+}
+
+:host ::ng-deep .custom-toast .p-toast-message .p-toast-message-content {
+    color: #000000 !important;
+}

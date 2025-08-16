@@ -12,7 +12,7 @@
             (click)="insertCard()" ></button>
         </div>
         <div [id]="list.listId" class="flex flex-column gap-2 overflow-y-auto mb-6 mt-2 scrollable kanban-list" cdkDropList (cdkDropListDropped)="dropCard($event)"
-            (cdkDropListEntered)="insertHeight($event)" (cdkDropListExited)="removeHeight($event)" [cdkDropListData]="list.cards" [cdkDropListConnectedTo]="listIds"
+             [cdkDropListData]="list.cards" [cdkDropListConnectedTo]="listIds"
                 #listEl style="min-height:2rem">
             <c-kanban-card *ngFor="let card of list.cards" [card]="card" [listId]="list.listId" (click)="onCardClick($event, card)" cdkDrag cdkDragHandle [cdkDragDisabled]="isMobileDevice"></c-kanban-card>
         </div>
