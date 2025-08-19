@@ -295,4 +295,20 @@ export class UtilitariosService {
   const year = new Date().getFullYear();
     return new Date(year, 0, 1);
 }
+
+obtenerFechaInicioMesPeriodo(fecha: Date): Date {
+    return new Date(
+      fecha.getFullYear(),
+      fecha.getMonth(),
+      1
+    );
+  }
+
+  obtenerFechaFinMesPeriodo(fecha: Date): Date {
+    return new Date(
+      fecha.getFullYear(),
+      fecha.getMonth() + 1,
+      0
+    );
+  }
 }

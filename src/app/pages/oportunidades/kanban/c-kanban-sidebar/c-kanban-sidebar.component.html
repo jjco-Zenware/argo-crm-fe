@@ -38,7 +38,7 @@
                     </span>
                 </div>
 
-                <div *ngIf="formValue.codigoproyecto !== null" class="col-12 field px-5 -mb-3">
+                <div *ngIf="formValue.codigoproyecto !== null" class="lg:col-6 field px-5 -mb-3">
                     <div class="flex">
                         <label class="block text-900 font-semibold mb-3">Código Proyecto</label>
                     </div>
@@ -48,7 +48,7 @@
                     </span>
                 </div>
 
-                <p-fieldset legend="Datos Generales" [toggleable]="true" [collapsed]="true" class="px-5 m-1">
+                <p-fieldset legend="Descripción Detallada" [toggleable]="true" [collapsed]="true" class="px-5 m-1">
                     <div class="col-12 field -px-2 -mb-3 gap-2 flex">
                         <div class="flex-1">
                             <label class="text-900 font-semibold">Moneda</label>
@@ -172,11 +172,12 @@
                                     dateFormat="dd/mm/yy" [showTime]="false" [showIcon]="true" [required]="true"
                                     inputId="start" inputStyleClass="w-full pl-7 cursor-pointer" styleClass="w-full"
                                     [inputStyle]="{ height: '3.5rem' }" [(ngModel)]="formValue.startDate"
-                                    [maxDate]="maxDateValue" (onSelect)="setFechaMin($event)"></p-calendar>
+                                    [disabled]="true" [maxDate]="maxDateValue"
+                                    (onSelect)="setFechaMin($event)"></p-calendar>
                             </span>
                         </div>
                         <div class="flex flex-column field w-full">
-                            <label for="due" class="block text-900 font-semibold">Fecha de Cierre</label>
+                            <label for="due" class="block text-900 font-semibold">Fec. de Cierre Oport.</label>
                             <span class="p-input-icon-left w-full" style="height: 3.5rem">
                                 <i class="pi pi-clock z-1" style="left: 1.5rem"></i>
                                 <p-calendar name="endDate" [appendTo]="sidebar" dateFormat="dd/mm/yy" [showTime]="false"
@@ -202,18 +203,20 @@
                         ">
                         <div class="justify-content-between flex field gap-2">
                             <div class="flex flex-column flex-wrap">
-                                <span class="font-semibold text-sm">{{
-                                    register.numregoportunidad
-                                    }}</span>
                                 <div class="flex-wrap text-sm">
+                                    <span class="font-semibold text-sm">Código: </span>
+                                    <span class="text-sm">{{ register.numregoportunidad }}</span>
+                                </div>
+                                <div class="flex-wrap text-sm">
+                                    <span class="font-semibold text-sm">Proveedor-Marca: </span>
                                     <span>{{ register.nomproveedor }}</span>
                                     <span> - </span>
                                     <span>{{ register.nommarca }}</span>
                                 </div>
                             </div>
-                            <div class="flex flex-column flex-wrap">
-                                <span class="font-semibold text-sm" pTooltip="Vencimiento">{{ register.fechavence
-                                    }}</span>
+                            <div class="flex flex-wrap">
+                                <span class="font-semibold text-sm">Vencimiento: </span>
+                                <span class="text-sm">{{ register.fechavence }}</span>
                             </div>
                             <div class="flex">
                                 <button pRipple pButton type="button" icon="pi pi-pencil text-700"
@@ -255,7 +258,7 @@
                             <div class="justify-content-between flex field gap-5">
                                 <!-- <i  class="pi pi-sign-out cursor-pointer mt-2 text-green-600"
                                     pTooltip="Gestionar Tarea" tooltipPosition="bottom" (click)="gestionarTarea(task)"></i> -->
-                              
+
 
                                 <i *ngIf="!task.completed" class="pi pi-users cursor-pointer mt-2"
                                     pTooltip="Asignar Tarea" tooltipPosition="left" (click)="AsignarTarea(task)"></i>
@@ -315,7 +318,8 @@
                                                 | slice : 0 : 3
                                         " image="{{ assignee.image }}" shape="circle"
                                         styleClass="border-2 surface-border" class="cursor-pointer"
-                                        pTooltip="{{formValue.taskList.tasks[i].nomasignados | uppercase}}" tooltipPosition="left"></p-avatar>
+                                        pTooltip="{{formValue.taskList.tasks[i].nomasignados | uppercase}}"
+                                        tooltipPosition="left"></p-avatar>
                                     <p-avatar *ngIf="
                                             formValue.taskList.tasks[i]
                                                 .asignados &&
@@ -865,14 +869,14 @@
             </p-header>
 
             <form [formGroup]="registerFormRegistro" (ngSubmit)="guardarRegistro()">
-                <div class="p-fluid border-1 surface-border mb-3 bg-blue-50 p-2 border-round m-2 grid">
+                <div class="p-fluid mb-3 border-round m-2 grid">
                     <span [hidden]="true"> {{ IdRegistro }} </span>
-                    <div class="col-6 field">
+                    <div class="col-6 field h-4rem">
                         <div class="flex">
                             <label class="block text-900 font-semibold mb-1">Proveedor</label>
                         </div>
                         <span class="p-fluid">
-                            <p-dropdown [options]="lstProveedores" formControlName="idproveedor"
+                            <p-dropdown [options]="lstProveedores" formControlName="idproveedor" [filter]="true"
                                 placeholder="Seleccionar Proveedor" optionLabel="razonsocial" optionValue="idcliente"
                                 appendTo="body"></p-dropdown>
                         </span>
@@ -880,19 +884,20 @@
                             * Debe Seleccionar Proveedor
                         </p>
                     </div>
-                    <div class="col-6 field">
+                    <div class="col-6 field h-4rem">
                         <div class="flex">
                             <label class="block text-900 font-semibold mb-1">Marca</label>
                         </div>
                         <span class="p-fluid">
                             <p-dropdown [options]="lstMarcas" formControlName="idmarca" placeholder="Seleccionar Marca"
-                                optionLabel="nommarca" optionValue="idmarca" appendTo="body"></p-dropdown>
+                                [filter]="true" optionLabel="nommarca" optionValue="idmarca"
+                                appendTo="body"></p-dropdown>
                         </span>
                         <p class="text-red-600" *ngIf="submitted && formRegistro.idmarca.errors">
                             * Debe Seleccionar Marca
                         </p>
                     </div>
-                    <div class="col-6 field">
+                    <div class="col-6 field h-4rem">
                         <div class="flex">
                             <label class="block text-900 font-semibold mb-1">N° Registro</label>
                         </div>
@@ -906,7 +911,7 @@
                             * Debe Ingresar N° Registro
                         </p>
                     </div>
-                    <div class="col-6 field">
+                    <div class="col-6 field h-4rem">
                         <div class="flex">
                             <label class="block text-900 font-semibold mb-1">Vencimiento</label>
                         </div>

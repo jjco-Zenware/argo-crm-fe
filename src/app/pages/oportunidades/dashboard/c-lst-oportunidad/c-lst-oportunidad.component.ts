@@ -282,8 +282,10 @@ editarRegistro(data: any) {
             'Q': this.cardList[i].Q,
             'FEC REGISTRO': this.cardList[i].startDate,
             'MES CIERRE' : this.cardList[i].mescierre.substring(0,2) + '/' + this.cardList[i].mescierre.substring(2,6),
-            'N° OPO MARCA': (oportuexter === null || oportuexter === undefined) ?  '' : oportuexter[0].numregoportunidad,
-            'FEC VEN MARCA': (oportuexter === null || oportuexter === undefined) ? '' : oportuexter[0].fechavence
+            'OPOR EN MARCA': this.cardList[i].lst_regoportuext,
+            // 'N° OPO MARCA': (oportuexter === null || oportuexter === undefined) ?  '' : oportuexter[0].numregoportunidad,
+            // 'FEC VEN MARCA': (oportuexter === null || oportuexter === undefined) ? '' : oportuexter[0].fechavence
+            
         }
         this.lstExportar.push(objeto);
     }

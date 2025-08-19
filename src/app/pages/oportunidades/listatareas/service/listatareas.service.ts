@@ -90,4 +90,9 @@ export class ListatareasService {
         const url = `${constantesApiWeb.listarOportxCliente}`;
         return this.http.post<any>(url, objeto)
     }
+
+    listaAgenda(objeto:any) {
+    const url = `${constantesApiWeb.listaGestionAgenda}`;
+      return  this.http.post<any>(url, objeto)
+  }
 }

@@ -255,4 +255,9 @@ export class KanbanService {
         const url = `${constantesApiWeb.enviarCorreoAsignacion}${idportunidad}`;
         return this.http.get<any>(url);
     }
+
+    gettipocambiodia(objeto:any) {
+        const url = `${constantesApiWeb.gettipocambiodia}`;
+            return  this.http.post<any>(url, objeto)
+    }
 }

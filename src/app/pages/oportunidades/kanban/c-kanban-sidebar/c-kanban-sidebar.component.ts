@@ -158,7 +158,7 @@ export class CKanbanSidebarComponent implements OnDestroy {
                     this.disabledCli = false;
                     data.startDate = this.utilitariosService.obtenerFechaActualFormat();
                     this.minDateValue = this.utilitariosService.obtenerFechaActual();
-
+                    this.gettipocambiodia();
                 }else{
                     this.disabledCli = true;
                     this.contacs = data.contactos!;
@@ -203,6 +203,7 @@ export class CKanbanSidebarComponent implements OnDestroy {
         this.createFormContacto();
         this.createFormCliente();
         this.createFormRegistro();
+        
     }
 
     createFormContacto() {
@@ -1183,7 +1184,7 @@ export class CKanbanSidebarComponent implements OnDestroy {
     cambioDolares(id: any) {
        console.log('cambioDolares', id);
        this.formValue.montodolar = 0;
-       this.formValue.tipocambio = 0;
+       //this.formValue.tipocambio = 0;
        this.formValue.monto = 0;
 
        if (id === 1) {
@@ -1225,7 +1226,7 @@ export class CKanbanSidebarComponent implements OnDestroy {
         //console.log('calcularDolaresT', event.value);
         if (event.value > 9) {
             this.messageService.add({severity: 'info', detail: "Tipo de Cambio no debe ser mayor a 9" });
-            this.formValue.tipocambio = 0
+            //this.formValue.tipocambio = 0
             return;
         }
 
@@ -1441,5 +1442,33 @@ export class CKanbanSidebarComponent implements OnDestroy {
             },
         });
     }
+
+    gettipocambiodia(){        
+
+      let fecha = new Date();
+        const objeto = {
+          anio: fecha.getFullYear(),
+          mes: fecha.getMonth()+1,
+          dia: fecha.getDate()
+        }
+    
+        this.kanbanService.gettipocambiodia(objeto)
+          .subscribe({
+            next: (rpta:any) => {
+                this.setSpinner(false);
+                console.log('rpta gettipocambiodia', rpta);
+                console.log('rpta valTipo', rpta.valTipo);
+                this.formValue.tipocambio = rpta.valTipo;
+            },
+            error:(err)=>{
+                this.setSpinner(false);
+                this.serviceSharedApp.messageToast()
+            },
+            complete:() => {
+              this.setSpinner(false);
+            }
+          });
+    
+      }
 }
 

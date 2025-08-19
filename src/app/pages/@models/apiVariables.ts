@@ -9,6 +9,7 @@ const controllerMain: string = webApi+'Main';
 const controllerComercial: string = webApi+'Comercial';
 const controllerArchivo: string = webApi+'Archivo';
 const controllerUsuario: string = webApi+'Usuario';
+const controllerContabilidad: string = webApi+'Contabilidad';
 
 export const constantesApiWeb = {
     validausuario: controllerLogin + '/validausuario',
@@ -106,6 +107,8 @@ export const constantesApiWeb = {
     ListaProveedores: controllerMain + '/personalistar',
     listarOportxCliente: controllerCRM + '/oportunidadporcliente',
     enviarCorreoAsignacion: controllerCRM + '/enviarcorreoasignacion/',
+    gettipocambiodia: controllerContabilidad + '/gettipocambiodia/',
+    listaGestionAgenda: controllerCRM + '/agendalist',
 
 }
 
