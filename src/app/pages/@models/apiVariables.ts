@@ -110,6 +110,9 @@ export const constantesApiWeb = {
     gettipocambiodia: controllerContabilidad + '/gettipocambiodia/',
     listaGestionAgenda: controllerCRM + '/agendalist',
 
+    oportunidadextList: controllerCRM + '/oportunidadextlist/',
+    lstCantTareas: controllerCRM + '/listcanttareas',
+
 }
 
 

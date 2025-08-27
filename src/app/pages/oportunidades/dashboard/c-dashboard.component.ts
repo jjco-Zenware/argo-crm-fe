@@ -5,7 +5,7 @@ import {
     mensajesQuestion,
     mensajesSpinner,
 } from '@constantes';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { KanbanService } from '../kanban/service/kanban.service';
 import { MessageService } from 'primeng/api';
 import { ListaKanbanService } from '../../configuracion/kanbanestados/service/listakanban.service';
@@ -73,6 +73,8 @@ export class CDashboardComponent implements OnInit {
         { id: 7, title: 'LOST' },
     ];
     lstNotificacion: any;
+completos: number = 0;
+pendientes: number = 0;
 
     constructor(
         private route: ActivatedRoute,
@@ -80,7 +82,8 @@ export class CDashboardComponent implements OnInit {
         private listaKanbanService: ListaKanbanService,
         private kanbanService: KanbanService,
         private utilitariosService: UtilitariosService,
-        private oportunidadService: OportunidadService
+        private oportunidadService: OportunidadService,
+        protected router: Router,
     ) {
         console.log('constantesLocalStorage', constantesLocalStorage);
 
@@ -115,8 +118,8 @@ export class CDashboardComponent implements OnInit {
             { id: 'P', name: 'SECTOR PRIVADO' },
             { id: 'E', name: 'SECTOR PÚBLICO' },
         ];
-        this.consultarData();
-        //this.listarNotificaciones();
+        this.consultarData(); 
+        this.lstCantTareas();
     }
 
     listaVendedor() {
@@ -330,6 +333,9 @@ export class CDashboardComponent implements OnInit {
             estadoString,
             qString,
         };
+
+        
+        
     }
 
     consultarData2(): void {
@@ -367,6 +373,8 @@ export class CDashboardComponent implements OnInit {
             this.messageService.add({severity: 'info', summary: 'Validación', detail: 'Seleccionar Trimestre' });
             return;
         }
+
+         this.lstCantTareas();
 
         const objeto = {
             idusuario: constantesLocalStorage.idusuario,
@@ -483,4 +491,50 @@ export class CDashboardComponent implements OnInit {
             });
         this.$listSubcription.push(listarNotificaciones)
     }
+
+    direcTareas() {
+        this.setSpinner(true);
+        this.mensajeSpinner = 'Cargando Tareas...';
+        this.router.navigate(['/pages/oportunidades/listatareas']);
+    }
+
+
+    lstCantTareas(){ 
+        this.completos = 0;
+        this.pendientes = 0;
+        
+        let usuario = 0;
+        switch (constantesLocalStorage.idperfil) {
+            case 4:
+                if (this.idvendedor === 0) {
+                    usuario = 0;
+                } else {
+                    usuario = this.idvendedor;
+                }
+                break;
+            default:
+                usuario = constantesLocalStorage.idusuario;
+                break;
+        }
+
+        const objeto = {
+            annio : this.annio.getFullYear(),
+            idusuario : usuario
+        };
+        const lstCantTareas = this.listaKanbanService.lstCantTareas(objeto)
+            .subscribe({
+                next: (rpta:any) => {
+                    console.log("lstCantTareas : ", rpta);
+                    this.completos = rpta[0].completo;
+                    this.pendientes = rpta[1].completo;
+                },
+                error:(err)=>{
+                    console.error('error : ',err)                    
+                },
+                complete:() => { }
+            });
+        this.$listSubcription.push(lstCantTareas)
+    }
+
+    
 }

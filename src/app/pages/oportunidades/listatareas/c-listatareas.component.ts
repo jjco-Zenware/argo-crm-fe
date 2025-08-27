@@ -14,6 +14,7 @@ import { SharedAppService } from '@sharedAppService';
 import { CListadoFileComponent } from '../listaoportunidades/c-listado-file/c-listado-file.component';
 import { DialogService } from 'primeng/dynamicdialog';
 import { ActivatedRoute } from '@angular/router';
+import { Users } from '@interfaces';
 
 @Component({
     selector: 'app-listatareas',
@@ -38,6 +39,10 @@ export class ListatareasComponent implements OnInit, OnDestroy {
     tituloDetalle!: string;
     dataPrc: any;
     lstOportunidad: any[] = [];
+    idperfil: number = 0;
+    Vendedor: Users[] = [];
+    idvendedor: number = 0;
+    Usuario!: Users;
 
     constructor(
         private fb: FormBuilder,
@@ -46,7 +51,9 @@ export class ListatareasComponent implements OnInit, OnDestroy {
         private utilitariosService: UtilitariosService,
         private serviceSharedApp: SharedAppService,
          public dialogService: DialogService
-    ) {}
+    ) {
+        this.idperfil = constantesLocalStorage.idperfil;
+    }
 
     setSpinner(valor: boolean) {
         this.blockedDocument = valor;
@@ -57,6 +64,7 @@ export class ListatareasComponent implements OnInit, OnDestroy {
 
         this.createFrm();
         this.listaClientes();
+        this.listaVendedor();
         //this.getBuscar()
         this.cols = [
             { field: 'cliente', header: 'Cliente' },
@@ -123,9 +131,27 @@ export class ListatareasComponent implements OnInit, OnDestroy {
         this.setSpinner(true);
         this.mensajeSpinner = mensajesSpinner.msjRecuperaLista;
 
+        let usuario = 0;
+        switch (constantesLocalStorage.idperfil) {
+            case 4:
+                if (this.idvendedor === 0) {
+                    usuario = 0;
+                } else {
+                    usuario = this.idvendedor;
+                }
+                break;
+            default:
+                usuario = constantesLocalStorage.idusuario;
+                break;
+        }
+        const objeto ={
+            ...this.frmDatos.getRawValue(),
+            idusuario: usuario
+        }
+
         this.btnBuscar = true;
         const $listaTareas = this.listatareasService
-            .listaTareas(this.frmDatos.getRawValue())
+            .listaTareas(objeto)
             .subscribe({
                 next: (rpta: any) => {
                     this.setSpinner(false);
@@ -343,5 +369,30 @@ export class ListatareasComponent implements OnInit, OnDestroy {
         this.$listSubcription.push($getClientes);
         }
         
+    }
+
+    listaVendedor() {
+        this.listatareasService.listarUsuariosxPerfil(2).subscribe({
+            next: (rpta: any) => {
+                //console.info('next : ', rpta);
+                this.Vendedor = rpta;
+                this.Vendedor.unshift(
+                    (this.Usuario = {
+                        idusuario: 0,
+                        name: 'TODOS',
+                    })
+                );
+            },
+            error: (err) => {
+                console.info('error : ', err);
+                this.messageService.clear();
+                this.messageService.add({
+                    severity: 'error',
+                    summary: 'Error',
+                    detail: mensajesQuestion.msgErrorGenerico,
+                });
+            },
+            complete: () => { },
+        });
     }
 }

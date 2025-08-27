@@ -320,7 +320,7 @@ export class CPagesComponent implements OnInit  {
                     console.log("listarNotificaciones : ", rpta);
                     this.lstNotificacion = rpta;
                     for (let i = 0; i < this.lstNotificacion.length; i++) {
-                        this.messageService.add({ sticky: true, severity: 'info', summary: this.lstNotificacion[i].msjnoti, key: 'toast', life: 0 });
+                        this.messageService.add({ sticky: true, severity: 'info', summary: this.lstNotificacion[i].msjnoti, key: 'toast', life: 5000 });
                     }
                 },
                 error:(err)=>{

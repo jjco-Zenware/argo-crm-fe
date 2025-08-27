@@ -16,10 +16,17 @@
                     </ng-template>
                 </p-timeline>
             </div>
-            <div class="mb-2 py-3 h-3rem flex border-round p-2 w-full text-base">
-                <span class="font-semibold text-blue-600">OPORTUNIDADES</span>
-                <i class="pi pi-external-link font-semibold text-blue-600 cursor-pointer" style="margin-left: 10px; font-size: 1.2rem" (click)="showDialog()" pTooltip="Maximizar Tabla" tooltipPosition="bottom"></i>
-                <i class="pi pi-file-excel font-semibold text-green-600 cursor-pointer" style="margin-left: 10px; font-size: 1.2rem" (click)="exportExcel()" pTooltip="Exportar Excel" tooltipPosition="bottom"></i>
+            <div class="mb-2 py-3 h-3rem flex border-round p-2 w-full text-base justify-content-between">
+                <div>
+                    <span class="font-semibold text-blue-600">OPORTUNIDADES</span>
+                    <i class="pi pi-external-link font-semibold text-blue-600 cursor-pointer" style="margin-left: 10px; font-size: 1.2rem" (click)="showDialog()" pTooltip="Maximizar Tabla" tooltipPosition="bottom"></i>
+                    <i class="pi pi-file-excel font-semibold text-green-600 cursor-pointer" style="margin-left: 10px; font-size: 1.2rem" (click)="exportExcel()" pTooltip="Exportar Excel" tooltipPosition="bottom"></i>
+                </div>
+                <div>
+                    <span class="font-semibold text-green-600">OPOR. EN PROVEEDOR</span>
+                    <i class="pi pi-file-excel font-semibold text-green-600 cursor-pointer" style="margin-left: 10px; font-size: 1.2rem" (click)="oportunidadextList()" pTooltip="Exportar Excel" tooltipPosition="bottom"></i>
+                </div>
+               
             </div>
         </div>
         <p-dialog styleClass="testDialog" [resizable]="false" [maximizable]="true" appendTo="body" [(visible)]="dialogVisible">
@@ -30,64 +37,64 @@
                 >
                 <ng-template pTemplate="header">
                     <tr>    
-                        <th class="surface-200">
+                        <th class="bg-teal-50 border-1">
                             <div class="flex justify-content-between align-items-center">
                                 N°
                             </div>
                         </th>                   
-                        <th class="surface-200" >
+                        <th class="bg-teal-50 border-1" >
                             <div class="justify-content-between align-items-center">
                                 VENDEDOR 
                             </div>
                         </th>
-                        <th  class="surface-200" >
+                        <th  class="bg-teal-50 border-1" >
                             <div class="justify-content-between align-items-center">
                                 N° OPOR
                             </div>
                         </th>
-                        <th  class="surface-200" >
+                        <th  class="bg-teal-50 border-1" >
                             <div class="justify-content-between align-items-center">
                                 TITULO
                             </div>
                         </th>
-                        <th class="surface-200" >
+                        <th class="bg-teal-50 border-1" >
                             <div class="justify-content-between align-items-center">
                                 CLIENTE
                             </div>
                         </th>
-                        <th class="surface-200" >
+                        <th class="bg-teal-50 border-1" >
                             <div class="justify-content-between align-items-center">
                                 PROVEEDOR
                             </div>
                         </th>
-                        <th class="surface-200" >
+                        <th class="bg-teal-50 border-1" >
                             <div class="justify-content-between align-items-center">
                                 ESTADO
                             </div>
                         </th>
-                        <th class="surface-200" >
+                        <th class="bg-teal-50 border-1" >
                             <div class="justify-content-between align-items-center">
                                 MONEDA
                             </div>
                         </th>
-                        <th class="surface-200" >
+                        <th class="bg-teal-50 border-1" >
                             <div class="justify-content-between align-items-center">
                                 MONTO
                             </div>
                         </th>
-                        <th class="surface-200" >
+                        <th class="bg-teal-50 border-1" >
                             Q
                         </th>
-                        <th class="surface-200" >
+                        <th class="bg-teal-50 border-1" >
                             MES CIERRE
                         </th>
-                        <th class="surface-200" >
+                        <th class="bg-teal-50 border-1" >
                             %
                         </th>
-                        <th class="surface-200" >
+                        <th class="bg-teal-50 border-1" >
                             PY A CERRAR
                         </th>
-                        <th class="surface-200">
+                        <th class="bg-teal-50 border-1">
                             <div class="flex justify-content-between align-items-center">
                                 ACCIONES
                             </div>
@@ -202,69 +209,69 @@
              (onRowSelect)="onRowSelect($event)">
             <ng-template pTemplate="header">
                 <tr>
-                    <th class="surface-200">
+                    <th class="bg-teal-50 border-1">
                         <div class="flex justify-content-between align-items-center">
                             N°
                         </div>
                     </th>
-                    <th class="surface-200" >
+                    <th class="bg-teal-50 border-1" >
                         <div class="justify-content-between align-items-center">
                             VENDEDOR
                         </div>
                     </th>
-                    <th class="surface-200" >
+                    <th class="bg-teal-50 border-1" >
                         <div class="justify-content-between align-items-center">
                             N° OPOR
                         </div>
                     </th>                    
-                    <th  class="surface-200" >
+                    <th  class="bg-teal-50 border-1" >
                         <div class="justify-content-between align-items-center">
                             TITULO
                         </div>
                     </th>
-                    <th class="surface-200" >
+                    <th class="bg-teal-50 border-1" >
                         <div class="justify-content-between align-items-center">
                             PREVENTA
                         </div>
                     </th>
-                    <th class="surface-200" >
+                    <th class="bg-teal-50 border-1" >
                         <div class="justify-content-between align-items-center">
                             CLIENTE
                         </div>
                     </th>
-                    <th class="surface-200" >
+                    <th class="bg-teal-50 border-1" >
                         <div class="justify-content-between align-items-center">
                             PROVEEDOR
                         </div>
                     </th>
-                    <th class="surface-200" >
+                    <th class="bg-teal-50 border-1" >
                         <div class="justify-content-between align-items-center">
                             ESTADO
                         </div>
                     </th>
-                    <th class="surface-200" >
+                    <th class="bg-teal-50 border-1" >
                         <div class="justify-content-between align-items-center">
                             MONEDA
                         </div>
                     </th>
-                    <th class="surface-200" >
+                    <th class="bg-teal-50 border-1" >
                         <div class="justify-content-between align-items-center">
                             MONTO
                         </div>
                     </th>
-                    <th class="surface-200" >
+                    <th class="bg-teal-50 border-1" >
                         Q
                     </th>
-                    <th class="surface-200" >
+                    <th class="bg-teal-50 border-1" >
                         MES CIERRE
                     </th>
-                    <th class="surface-200" [ngStyle]="{'width':'80px'}">
+                    <th class="bg-teal-50 border-1" [ngStyle]="{'width':'80px'}">
                         %
                     </th>
-                    <th class="surface-200" >
+                    <th class="bg-teal-50 border-1" >
                         PY A CERRAR
                     </th>
-                    <th class="surface-200">
+                    <th class="bg-teal-50 border-1">
                         <div class="flex justify-content-between align-items-center">
                             ACCIONES
                         </div>

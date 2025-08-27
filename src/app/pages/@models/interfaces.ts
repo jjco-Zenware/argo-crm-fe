@@ -121,6 +121,8 @@ export interface KanbanCard {
     preventas?: Assignees[];
     idnotifica?: number;
     codigoproyecto?: string;
+    fecampliacion: string;
+    justificacion?: string;
 }
 
 export interface RegOportunidadExt{
@@ -184,6 +186,8 @@ export interface Tasks {
     nroorden: number;
     fechaini: string;
     nomasignados?: string;
+    horafin: string;
+    horaini: string;
 }
 
 export interface Assignees {

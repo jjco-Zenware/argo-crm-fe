@@ -42,6 +42,8 @@ export class CLstOportunidadComponent implements OnInit, OnDestroy{
   lstExportar: any[] = [];
   dataOpo:any
   sidebarVisible: boolean = false;
+  lstExportarProvee: any[] = [];
+    lstExportarEXCEL: any;
 
 constructor(
     private serviceSharedApp: SharedAppService,
@@ -275,14 +277,14 @@ editarRegistro(data: any) {
             'PREVENTA': this.cardList[i].nompreventa,
             'TEAM PREVENTA': this.cardList[i].nomasignados,
             'CLIENTE': this.cardList[i].nomcomercial,
-            'PROVEEDOR': this.cardList[i].nomproveedor,
+            'PROVEEDOR': this.cardList[i].lst_regoportuext,
             'ESTADO': this.cardList[i].nomlista,
             'MONEDA': this.cardList[i].nommoneda,
             'MONTO': this.cardList[i].monto,
             'Q': this.cardList[i].Q,
             'FEC REGISTRO': this.cardList[i].startDate,
             'MES CIERRE' : this.cardList[i].mescierre.substring(0,2) + '/' + this.cardList[i].mescierre.substring(2,6),
-            'OPOR EN MARCA': this.cardList[i].lst_regoportuext,
+            //'OPOR EN MARCA': this.cardList[i].lst_regoportuext,
             // 'N° OPO MARCA': (oportuexter === null || oportuexter === undefined) ?  '' : oportuexter[0].numregoportunidad,
             // 'FEC VEN MARCA': (oportuexter === null || oportuexter === undefined) ? '' : oportuexter[0].fechavence
             
@@ -341,6 +343,7 @@ editarRegistro(data: any) {
         this.dataOpo = event.data;
         this.sidebarVisible = true;
         this.setSpinner2(true);
+        this.mensajeSpinner = "Cargando...!";
 
         this.kanbanService.onCardSeleccionar(event.data.id, event.data.idlista).subscribe({
                         next: (rpta: any) => {
@@ -380,4 +383,63 @@ editarRegistro(data: any) {
             this.verCotizacion.emit(data);
 
         }
+
+        oportunidadextList() {
+    this.lstExportarProvee = [];
+            const $getListakanban = this.listaKanbanService.oportunidadextList(this.IA_data.annio)
+        .subscribe({
+            next: (rpta:any) => {
+                console.log("rpta getListakanban : ", rpta);
+                this.lstExportarProvee = rpta;
+                this.exportExcelExt();
+            },
+            error:(err)=>{
+                console.error('error : ',err);
+                this.messageService.clear();
+                this.messageService.add({
+                    severity: 'error',
+                    summary: 'Error',
+                    detail: mensajesQuestion.msgErrorGenerico
+                })
+            },
+            complete:() => { }
+        });
+        this.$listSubcription.push($getListakanban);
+        }
+
+    exportExcelExt() {
+this.lstExportarEXCEL = [];
+    for (let i = 0; i < this.lstExportarProvee.length; i++) {
+
+        
+        const objeto = {
+            'N°': i + 1,
+            'FEC REGISTRO': this.lstExportarProvee[i].fecreg,
+            'PROVEEDOR': this.lstExportarProvee[i].razonsocial,
+            'MARCA': this.lstExportarProvee[i].nommarca,
+            'N° OPORT EN MARCA': this.lstExportarProvee[i].numregoportunidad,
+            'FEC VENCIMIENTO': this.lstExportarProvee[i].fechavence,
+            'N° OPORTUNIDAD': this.lstExportarProvee[i].idoportunidad,
+            'OPORTUNIDAD': this.lstExportarProvee[i].titulo,
+            
+        }
+        this.lstExportarEXCEL.push(objeto);
+    }
+
+    import('xlsx').then((xlsx) => {
+        const worksheet = xlsx.utils.json_to_sheet(this.lstExportarEXCEL);
+        const workbook = { Sheets: { data: worksheet }, SheetNames: ['data'] };
+        const excelBuffer: any = xlsx.write(workbook, { bookType: 'xlsx', type: 'array' });
+        this.saveAsExcelFile2(excelBuffer, 'Oportunidades en Proveedor');
+        });
+    }
+
+    saveAsExcelFile2(buffer: any, fileName: string): void {
+        let EXCEL_TYPE = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=UTF-8';
+        let EXCEL_EXTENSION = '.xlsx';
+        const data: Blob = new Blob([buffer], {
+            type: EXCEL_TYPE
+        });
+        FileSaver.saveAs(data, fileName + '_export_'+ EXCEL_EXTENSION);
+    }
 }

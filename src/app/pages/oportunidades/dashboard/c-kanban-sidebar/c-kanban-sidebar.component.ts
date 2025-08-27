@@ -25,8 +25,8 @@ export class CKanbanSidebarOportunidadComponent implements OnDestroy {
     @Output() actualizarKanban = new EventEmitter<string>();
     @Output() verCotizacion = new EventEmitter<any>();
     @Output() verBussines = new EventEmitter<any>();
-    card: KanbanCard = {id:'0', idlista:1 , monto: 0, tipocambio:0, dueDate:'', taskList: {title: 'Lista de tareas sin título', tasks: []}};
-    formValue: KanbanCard = {id:'0', idlista:1 , monto: 0, tipocambio:0, dueDate:'', taskList: {title: 'Lista de tareas sin título', tasks: []}};
+    card: KanbanCard = {id:'0', idlista:1 , monto: 0, tipocambio:0, dueDate:'', taskList: {title: 'Lista de tareas sin título', tasks: []}, fecampliacion:''};
+    formValue: KanbanCard = {id:'0', idlista:1 , monto: 0, tipocambio:0, dueDate:'', taskList: {title: 'Lista de tareas sin título', tasks: []}, fecampliacion:''};
     listId: string = '';
     headerTitle: string = '';
     filteredAssignees: Assignees[] = [];
@@ -41,7 +41,7 @@ export class CKanbanSidebarOportunidadComponent implements OnDestroy {
     //lstclientes: any[] = [];
     filteredClientes: any[] = [];
     newComment: Comments = { idcomentario:0, name: constantesLocalStorage.nombreUsuario, text: '', image: constantesLocalStorage.imagen, fechareg:'' };
-    newTask: Tasks = { idtarea:0,sidtarea:'', text: '', completed: false, fechafin: '',fechaini: '', nroorden:0,  asignados: []};
+    newTask: Tasks = { idtarea:0,sidtarea:'', text: '', completed: false, fechafin: '',fechaini: '',horafin: '00:00',horaini: '00:00', nroorden:0,  asignados: []};
     comment: string = '';
     taskContent: string = '';
     timeout: any = null;
@@ -75,6 +75,8 @@ export class CKanbanSidebarOportunidadComponent implements OnDestroy {
 
     filteredPreventas: Assignees[] = [];
     preventas: Assignees[] = [];
+    verjustificacion: boolean = false;
+    verfecAmplia: boolean = false;
 
     @ViewChild('inputTitle') inputTitle!: ElementRef;
     @ViewChild('inputTaskListTitle') inputTaskListTitle!: ElementRef;
@@ -105,7 +107,7 @@ export class CKanbanSidebarOportunidadComponent implements OnDestroy {
     IdRegistro: any;
     paramRegistro: string = "";
     data:any;
-
+ minimaFechaAmpli!: Date;
 
     listaRegistroInicial: any = undefined;
     regoportunidadesext: RegOportunidadExt ={ idregoportunidadext: 0, numregoportunidad: '', idoportunidad: '0', fechavence: '', idusuario: 0, idmarca:0, idproveedor:0, nommarca: '', nomproveedor: '' };
@@ -173,6 +175,16 @@ export class CKanbanSidebarOportunidadComponent implements OnDestroy {
                     this.formValue.nomcreador = constantesLocalStorage.nombreUsuario;
                 }else{
                     this.cambioDolaresK(data.idmoneda);
+                    this.minimaFechaAmpli = new Date(this.utilitariosService.formatFecha(this.formValue.dueDate));
+                    console.log('this.minimaFechaAmpli...', this.minimaFechaAmpli );
+                    if (this.formValue.fecampliacion === '01/01/1900' || this.formValue.fecampliacion === null) {
+                        this.formValue.fecampliacion = '';
+                        this.verjustificacion = true;
+                        this.verfecAmplia = false;
+                    }else{
+                        this.verfecAmplia = true;
+                        this.verjustificacion = true;
+                    }
                 }
                 console.log('this.formValue...', this.formValue );
             }
@@ -536,6 +548,15 @@ export class CKanbanSidebarOportunidadComponent implements OnDestroy {
                 console.log('oportunidadTraerUno', rpta);
                 this.formValue = { ...rpta };
                 this.cambioDolaresK(rpta.idmoneda);
+                this.minimaFechaAmpli = new Date(this.utilitariosService.formatFecha(this.formValue.dueDate));
+                if (this.formValue.fecampliacion === '01/01/1900' || this.formValue.fecampliacion === null) {
+                        this.formValue.fecampliacion = '';
+                        this.verjustificacion = true;
+                        this.verfecAmplia = false;
+                    }else{
+                        this.verfecAmplia = true;
+                        this.verjustificacion = true;
+                    }
             },
                 error: (err) => {
                     this.setSpinner(false);
@@ -605,6 +626,7 @@ export class CKanbanSidebarOportunidadComponent implements OnDestroy {
             tipocambio:0,
             dueDate:'',
             taskList: { title: 'Lista de tareas sin título', tasks: [] },
+            fecampliacion: '',
         };
 
     }
@@ -619,7 +641,7 @@ export class CKanbanSidebarOportunidadComponent implements OnDestroy {
         const inroorden = this.formValue.taskList.tasks.length + 1;
 
         if (this.taskContent.trim().length > 10) {
-            this.newTask = { idtarea:0, sidtarea:'', text: this.taskContent, completed: false, fechafin: '',fechaini: desdeStr, nroorden:inroorden,  asignados: [ { idasignado: constantesLocalStorage.idusuario, name: constantesLocalStorage.nombreUsuario, image:constantesLocalStorage.imagen, idtarea:0 }] };
+            this.newTask = { idtarea:0, sidtarea:'', text: this.taskContent, completed: false, fechafin: '',fechaini: desdeStr,horafin: '00:00',horaini: '00:00', nroorden:inroorden,  asignados: [ { idasignado: constantesLocalStorage.idusuario, name: constantesLocalStorage.nombreUsuario, image:constantesLocalStorage.imagen, idtarea:0 }] };
             this.formValue.taskList?.tasks.unshift(this.newTask);
             this.taskContent = '';
             this.calculateProgress();
@@ -1413,5 +1435,19 @@ export class CKanbanSidebarOportunidadComponent implements OnDestroy {
 
     //     this.Clientes = filtered;
     // }
+
+    crearRegistroTarea(){
+        const desdeStr = this.utilitariosService.obtenerFechaActualFormat();
+        console.log('desdeStr...', desdeStr);
+        const inroorden = this.formValue.taskList.tasks.length + 1;
+        this.newTask = { idtarea:0, sidtarea:'', text: 'nueva tarea...!', completed: false, fechafin: desdeStr,fechaini: desdeStr,horafin: '00:00',horaini: '00:00', nroorden:inroorden,  asignados: [ { idasignado: constantesLocalStorage.idusuario, name: constantesLocalStorage.nombreUsuario, image:constantesLocalStorage.imagen, idtarea:0 }] };
+        this.formValue.taskList?.tasks.unshift(this.newTask);
+        this.calculateProgress();
+    }
+
+    changeFecha(event: Date) {
+        console.log('changeFecha event', event);
+        this.verjustificacion = false;
+    }
 }
 

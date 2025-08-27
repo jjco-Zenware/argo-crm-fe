@@ -1,7 +1,7 @@
 <div >
    
     <div class="card p-2">
-         <form [formGroup]="registerFormRegistro" class="p-fluid grid lg:col-7 col-12 border-1 border-round surface-border p-2 m-2"> 
+         <form [formGroup]="registerFormRegistro" class="p-fluid grid lg:col-7 col-12 border-1 border-round surface-border p-2 m-2">             
             <div class="sm:col-6 lg:col-5 md:col-12 col-6 justify-content-end h-4rem field">
                 <div class="flex mb-1">
                     <label class="block text-900 font-semibold">Cliente</label>    
@@ -173,10 +173,16 @@
                                     Descripción
                                 </th>
                                 <th style="width: 100px;" class="bg-teal-50 border-1">
-                                    Inicio
-                                </th>                
+                                    Fec. Inicio
+                                </th>   
                                 <th style="width: 100px;" class="bg-teal-50 border-1">
-                                    Final
+                                    Hora. Inicio
+                                </th>               
+                                <th style="width: 100px;" class="bg-teal-50 border-1">
+                                    Fec. Final
+                                </th>               
+                                <th style="width: 100px;" class="bg-teal-50 border-1">
+                                    Hora. Final
                                 </th>                   
                                 <th class="bg-teal-50 border-1">
                                     Estado
@@ -209,7 +215,7 @@
                                 <td [pEditableColumn]="data.fechaini" pEditableColumnField="fechaini" class="cursor-pointer"> 
                                     <p-cellEditor>
                                         <ng-template pTemplate="input">
-                                            <p-calendar dateFormat="dd/mm/yy" [showIcon]="true"  [(ngModel)]="data.fechaini" [showOnFocus]="false"
+                                            <p-calendar dateFormat="dd/mm/yy" [showIcon]="true" [(ngModel)]="data.fechaini" [showOnFocus]="false"
                                                 [readonlyInput]="true" appendTo="body" [inputStyle]="{'height':'2.5rem'}" class="p-inputtext-sm"
                                                 (onSelect)="editarRegistro(data,1)" >
                                             </p-calendar> 
@@ -219,10 +225,23 @@
                                         </ng-template>
                                     </p-cellEditor>
                                 </td>
+                                <td [pEditableColumn]="data.horaini" pEditableColumnField="horaini" class="cursor-pointer"> 
+                                    <p-cellEditor>
+                                        <ng-template pTemplate="input">
+                                            <p-calendar [timeOnly]="true" hourFormat="24" [showIcon]="true" [(ngModel)]="data.horaini"
+                                                [readonlyInput]="true" appendTo="body" [inputStyle]="{'height':'2.5rem'}" class="p-inputtext-sm"
+                                                (onSelect)="editarRegistro(data,1)" >
+                                            </p-calendar> 
+                                        </ng-template>
+                                        <ng-template pTemplate="output">
+                                            {{ data.horaini }}
+                                        </ng-template>
+                                    </p-cellEditor>
+                                </td>
                                 <td [pEditableColumn]="data.fechafin" pEditableColumnField="fechafin" class="cursor-pointer"> 
                                     <p-cellEditor>
                                         <ng-template pTemplate="input">
-                                            <p-calendar dateFormat="dd/mm/yy" [showIcon]="true"  [(ngModel)]="data.fechafin" [showOnFocus]="false"
+                                            <p-calendar dateFormat="dd/mm/yy" [showIcon]="true" [(ngModel)]="data.fechafin" [showOnFocus]="false"
                                                 [readonlyInput]="true" appendTo="body" [inputStyle]="{'height':'2.5rem'}" class="p-inputtext-sm"
                                                 (onSelect)="editarRegistro(data,1)" [readonlyInput]="true">
                                             </p-calendar> 
@@ -232,10 +251,23 @@
                                         </ng-template>
                                     </p-cellEditor>
                                 </td>
+                                <td [pEditableColumn]="data.horafin" pEditableColumnField="horafin" class="cursor-pointer"> 
+                                    <p-cellEditor>
+                                        <ng-template pTemplate="input">
+                                            <p-calendar [timeOnly]="true" hourFormat="24" [showIcon]="true" [(ngModel)]="data.horafin"
+                                                [readonlyInput]="true" appendTo="body" [inputStyle]="{'height':'2.5rem'}" class="p-inputtext-sm"
+                                                (onSelect)="editarRegistro(data,1)" [ngModelOptions]="{standalone: true}">
+                                            </p-calendar> 
+                                        </ng-template>
+                                        <ng-template pTemplate="output">
+                                            {{ data.horafin }}
+                                        </ng-template>
+                                    </p-cellEditor>
+                                </td>
                                 <td >
                                     <p-tag [style]="{'width':'100%'}" [value]="data.estado_s" [severity]="getSeverity(data.estado_s)"></p-tag>                                    
                                 </td>
-                                <td class="gap-3" >
+                                <td class="gap-2" >
                                     <!-- <button pButton pRipple type="button" icon="pi pi-trash" tooltipPosition="bottom" pTooltip="Eliminar" class="p-button-rounded p-button-text text-red-500" (click)="eliminarRegistro(data)"></button>
                                     <button pButton pRipple type="button" icon="pi pi-comment" tooltipPosition="bottom" pBadge pTooltip="Comentarios" class="p-button-rounded p-button-text" (click)="agregarComentario(data)"></button>
                                     <button pButton pRipple type="button" icon="pi pi-paperclip" tooltipPosition="bottom" pTooltip="Anexos" class="p-button-rounded p-button-text z-3 ml-auto sm:ml-0" (click)="anexos(data, 'B')"></button> -->

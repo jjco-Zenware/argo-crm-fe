@@ -13,8 +13,7 @@ export class ListaKanbanService {
     }
 
     updateKanban(objeto: any) {
-        const url = `${constantesApiWeb.ListakanbanEdit}`;
-        console.log("updateKanban : ", url);
+        const url = `${constantesApiWeb.ListakanbanEdit}`;     
         return this.http.post<any>(url, objeto)
     }
 
@@ -26,5 +25,15 @@ export class ListaKanbanService {
      ListarNotificacion(codigo:number) {
         const url = `${constantesApiWeb.ListarNotificacion}${codigo}`;
         return  this.http.get<any>(url)
+    }
+
+    oportunidadextList(codigo:number) {
+        const url = `${constantesApiWeb.oportunidadextList}${codigo}`;
+        return this.http.get<any>(url)
+    }
+
+    lstCantTareas(objeto: any) {
+        const url = `${constantesApiWeb.lstCantTareas}`;
+        return this.http.post<any>(url, objeto)
     }
 }

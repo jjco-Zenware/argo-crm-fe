@@ -165,18 +165,34 @@
 
                     <div class="col-12 flex gap-5 -mb-3 block">
                         <div class="flex flex-column field w-full">
-                            <label class="block text-900 font-semibold">Fecha de Registro</label>
-                            <span class="p-input-icon-left w-full" style="height: 3.5rem">
-                                <i class="pi pi-clock z-1" style="left: 1.5rem"></i>
-                                <p-calendar name="startDate" [appendTo]="sidebar" dataType="string"
-                                    dateFormat="dd/mm/yy" [showTime]="false" [showIcon]="true" [required]="true"
-                                    inputId="start" inputStyleClass="w-full pl-7 cursor-pointer" styleClass="w-full"
-                                    [inputStyle]="{ height: '3.5rem' }" [(ngModel)]="formValue.startDate"
-                                    [disabled]="true" [maxDate]="maxDateValue"
-                                    (onSelect)="setFechaMin($event)"></p-calendar>
-                            </span>
+                            <label class="text-900 font-semibold">Fecha de Registro</label>
+                            <div class="w-full surface-border border-1 border-round justify-content-between flex p-2 align-items-center" style="height: 3.5rem"> 
+                                <div>
+                                    <i class="pi pi-clock"></i>
+                                </div>                                                           
+                                <div>
+                                    <span>{{formValue.startDate}}</span>
+                                </div>
+                                <div>
+                                    <i class="pi pi-calendar"></i>
+                                </div>
+                            </div>
                         </div>
-                        <div class="flex flex-column field w-full">
+                        <div *ngIf="formValue.id !== '0'" class="flex flex-column field w-full">
+                            <label class="text-900 font-semibold">Fec. de Cierre Oport.</label>
+                            <div class="w-full surface-border border-1 border-round justify-content-between flex p-2 align-items-center" style="height: 3.5rem"> 
+                                <div>
+                                    <i class="pi pi-clock"></i>
+                                </div>                                                           
+                                <div>
+                                    <span>{{formValue.dueDate}}</span>
+                                </div>
+                                <div>
+                                    <i class="pi pi-calendar"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div *ngIf="formValue.id === '0'" class="flex flex-column field w-full">
                             <label for="due" class="block text-900 font-semibold">Fec. de Cierre Oport.</label>
                             <span class="p-input-icon-left w-full" style="height: 3.5rem">
                                 <i class="pi pi-clock z-1" style="left: 1.5rem"></i>
@@ -184,15 +200,43 @@
                                     [showIcon]="true" [required]="true" inputId="due"
                                     inputStyleClass="w-full pl-7 cursor-pointer" styleClass="w-full"
                                     [inputStyle]="{ height: '3.5rem' }" [(ngModel)]="formValue.dueDate"
-                                    [minDate]="minDateValue" (onSelect)="setFechaMax($event)"></p-calendar>
+                                    [readonlyInput]="true"></p-calendar>
+                            </span>
+                        </div>
+                        <!-- <div *ngIf="formValue.fecampliacion !== ''" class="flex flex-column field w-full">
+                            <label class="text-900 font-semibold">Fec. Ampliación Oport.</label>
+                            <div class="w-full surface-border border-1 border-round justify-content-between flex p-2 align-items-center" style="height: 3.5rem"> 
+                                <div>
+                                    <i class="pi pi-clock"></i>
+                                </div>                                                           
+                                <div>
+                                    <span>{{formValue.fecampliacion}}</span>
+                                </div>
+                                <div>
+                                    <i class="pi pi-calendar"></i>
+                                </div>
+                            </div>
+                        </div>-->
+                        <div class="flex flex-column field w-full">
+                            <label for="due" class="block text-900 font-semibold">Fec. Ampliación Oport.</label>
+                            <span class="p-input-icon-left w-full" style="height: 3.5rem">
+                                <i class="pi pi-clock z-1" style="left: 1.5rem"></i>                                
+                                <p-calendar [disabled]="verfecAmplia" name="fecampliacion" [appendTo]="sidebar" dateFormat="dd/mm/yy" [showTime]="false"
+                                    [showIcon]="true" inputId="fecampliacion" inputStyleClass="w-full pl-7 cursor-pointer" styleClass="w-full" [minDate]="minimaFechaAmpli"
+                                    [inputStyle]="{ height: '3.5rem' }" [(ngModel)]="formValue.fecampliacion" [readonlyInput]="true" (onSelect)="changeFecha($event)"></p-calendar>
                             </span>
                         </div>
                     </div>
+                    <div class="col-12 field">
+                        <label class="block text-900 font-semibold">Justificación de Ampliación</label>
+                        <textarea [disabled]="verjustificacion" id="justificacion" name="justificacion" type="text" pInputTextarea [rows]="3"
+                            [(ngModel)]="formValue.justificacion" style="resize: none" class="w-full"></textarea>
+                    </div>
                 </p-fieldset>
 
-                <p-fieldset legend="Registro de Oportunidades en Proveedor" [toggleable]="true" [collapsed]="true"
+                <p-fieldset legend="Registro de Oportunidad en Proveedor" [toggleable]="true" [collapsed]="true"
                     class="px-5 m-1">
-                    <div class="-mt-4 flex justify-content-end flex-wrap">
+                    <div class="-mt-2 flex flex-wrap">
                         <button pButton pRipple pTooltip="Nuevo Registro" tooltipPosition="left" type="button"
                             (click)="crearRegistro()" icon="pi pi-plus" class="p-button-primary"></button>
                     </div>
@@ -204,20 +248,33 @@
                         <div class="justify-content-between flex field gap-2">
                             <div class="flex flex-column flex-wrap">
                                 <div class="flex-wrap text-sm">
-                                    <span class="font-semibold text-sm">Código: </span>
-                                    <span class="text-sm">{{ register.numregoportunidad }}</span>
+                                    <span class="font-semibold text-sm">Código:
+                                    </span>
+                                    <span class="text-sm">{{
+                                        register.numregoportunidad
+                                        }}</span>
+                                </div>
+                                <div class="flex flex-wrap">
+                                    <span class="font-semibold text-sm">Vencimiento:
+                                    </span>
+                                    <span class="text-sm">{{
+                                        register.fechavence
+                                        }}</span>
+                                </div>
+                            </div>
+                            <div class="flex flex-column flex-wrap">
+                                <div class="flex-wrap text-sm">
+                                    <span class="font-semibold text-sm">Proveedor:
+                                    </span>
+                                    <span>{{ register.nomproveedor }}</span>
                                 </div>
                                 <div class="flex-wrap text-sm">
-                                    <span class="font-semibold text-sm">Proveedor-Marca: </span>
-                                    <span>{{ register.nomproveedor }}</span>
-                                    <span> - </span>
+                                    <span class="font-semibold text-sm">Marca:
+                                    </span>
                                     <span>{{ register.nommarca }}</span>
                                 </div>
                             </div>
-                            <div class="flex flex-wrap">
-                                <span class="font-semibold text-sm">Vencimiento: </span>
-                                <span class="text-sm">{{ register.fechavence }}</span>
-                            </div>
+
                             <div class="flex">
                                 <button pRipple pButton type="button" icon="pi pi-pencil text-700"
                                     (click)="editarRegistro(register, i)" pTooltip="Editar" tooltipPosition="left"
@@ -245,9 +302,17 @@
                         'Tareas ' + '(' + formValue.taskList.tasks.length + ')'
                     }}" [toggleable]="true" [collapsed]="true" class="px-5 mt-5">
                     <div class="col-12 flex flex-column">
-                        <textarea type="text" pInputTextarea name="taskContent" [(ngModel)]="taskContent"
+
+                        <div class="-mt-4 flex flex-wrap">
+                            <button pButton pRipple pTooltip="Nueva Tarea" tooltipPosition="left" type="button"
+                                (click)="crearRegistroTarea()" icon="pi pi-plus" class="p-button-success"></button>
+                        </div>
+
+                        <!-- <textarea type="text" pInputTextarea name="taskContent" [(ngModel)]="taskContent"
                             style="resize: none" class="w-full -mt-3 mb-3" placeholder="Agregar Tarea"
-                            (keydown.enter)="addTask($event)"></textarea>
+                            (keydown.enter)="addTask($event)"></textarea> -->
+
+                        
 
                         <div class="w-full align-items-start gap-3 h-auto surface-border border-2 border-round p-4 mt-2"
                             pDraggable="ouch" *ngFor="
@@ -259,37 +324,24 @@
                                 <!-- <i  class="pi pi-sign-out cursor-pointer mt-2 text-green-600"
                                     pTooltip="Gestionar Tarea" tooltipPosition="bottom" (click)="gestionarTarea(task)"></i> -->
 
-
                                 <i *ngIf="!task.completed" class="pi pi-users cursor-pointer mt-2"
                                     pTooltip="Asignar Tarea" tooltipPosition="left" (click)="AsignarTarea(task)"></i>
 
-                                <div class="w-full flex-column">
+                                <div class="w-full flex-column">                                           
+                                    <label class="text-900 font-bold">Tarea</label>
                                     <p-inplace [disabled]="task.completed" #inplace3 [closable]="true"
                                         closeIcon="pi pi-check" (onActivate)="focus(3)" styleClass="white-space-nowrap">
                                         <ng-template pTemplate="display">
                                             <span style="white-space: pre-line" pTooltip="Click para Editar" [ngClass]="{
                                                     'text-600': task.completed,
                                                     'text-900': !task.completed
-                                                }">
+                                                }" class="cursor-pointer w-full">
                                                 {{ task.text }}
                                             </span>
                                         </ng-template>
                                         <ng-template pTemplate="content">
-                                            <!-- <textarea
-                                                #inputTaskList
-                                                pInputTextarea
-                                                type="text"
-                                                name="text"
-                                                [rows]="3"
-                                                [(ngModel)]="task.text"
-                                                style="resize: none"
-                                                (keydown.enter)="
-                                                    inplace3.deactivate()
-                                                "
-                                                class="p-inputtext-sm text-lg w-auto"
-                                            ></textarea> -->
-                                            <input #inputTaskList type="text" [value]="task.text" name="text"
-                                                [(ngModel)]="task.text" pInputText class="w-full text-900 text-lg"
+                                            <input #inputTaskList type="text" [value]="task.text" name="text" row="3"
+                                                [(ngModel)]="task.text" pInputText class="w-full text-900 text-lg h-full"
                                                 (keydown.enter)="
                                                     inplace3.deactivate()
                                                 " />
@@ -309,17 +361,17 @@
                                         (click)="anexosT(task, 'T')"></button>
                                 </div>
                             </div>
-                            <div class="flex gap-3 justify-content-between">
-                                <div></div>
+                            <div class="flex gap-3 justify-content-between col-12">
                                 <p-avatarGroup>
                                     <p-avatar *ngFor="
                                             let assignee of formValue.taskList
                                                 .tasks[i].asignados
                                                 | slice : 0 : 3
                                         " image="{{ assignee.image }}" shape="circle"
-                                        styleClass="border-2 surface-border" class="cursor-pointer"
-                                        pTooltip="{{formValue.taskList.tasks[i].nomasignados | uppercase}}"
-                                        tooltipPosition="left"></p-avatar>
+                                        styleClass="border-2 surface-border" class="cursor-pointer" pTooltip="{{
+                                            formValue.taskList.tasks[i]
+                                                .nomasignados | uppercase
+                                        }}" tooltipPosition="left" tooltipPosition="bottom"></p-avatar>
                                     <p-avatar *ngIf="
                                             formValue.taskList.tasks[i]
                                                 .asignados &&
@@ -331,41 +383,80 @@
                                         }}" shape="circle"
                                         styleClass="border-2 surface-border mb-1 surface-ground"></p-avatar>
                                 </p-avatarGroup>
-                                <div class="justify-content-end flex gap-5">
-                                    <div class="flex -mt-2">
-                                        <span class="p-input-icon-left surface-ground -ml-9" style="height: 3rem"
-                                            pTooltip="Fecha Inicial de Tarea" tooltipPosition="left">
-                                            <i class="pi pi-calendar z-1" style="left: 2.5rem"></i>
-                                            <p-calendar [disabled]="task.completed" [name]="task.fechaini + i"
-                                                dataType="string" dateFormat="dd/mm/yy" [showTime]="false"
-                                                [required]="true" [inputId]="task.fechaini"
-                                                inputStyleClass="w-full pl-7 text-600 border-0 cursor-pointer"
-                                                styleClass="w-full myClass" [inputStyle]="{
-                                                    height: '3rem'
-                                                }" [(ngModel)]="task.fechaini" [ngModelOptions]="{
-                                                    standalone: true
-                                                }" appendTo="body" [maxDate]="maxDateValueTarea" (onSelect)="
-                                                    setFechaMinTarea($event)
-                                                "></p-calendar>
-                                        </span>
+                                
+                                <div class="justify-content-end flex gap-1">
+                                    <div class="flex flex-column"> 
+                                        <label class="text-900 font-semibold">Fecha Inicio</label>
+                                        <div class="flex surface-border border-1 border-round mt-1">
+                                            <span class="p-input-icon-left" style="height: 3rem"
+                                                pTooltip="Fecha Inicial de Tarea" tooltipPosition="bottom">
+                                                <i class="pi pi-calendar z-1 text-green-700" style="left: 1rem"></i>
+                                                <p-calendar [disabled]="task.completed" [name]="task.fechaini + i"
+                                                    dataType="string" dateFormat="dd/mm/yy" [showTime]="false"
+                                                    [required]="true" [inputId]="task.fechaini"
+                                                    inputStyleClass="w-full pl-7 border-0 cursor-pointer"
+                                                    styleClass="w-full myClass" [inputStyle]="{
+                                                        height: '3rem'
+                                                    }" [(ngModel)]="task.fechaini" [ngModelOptions]="{
+                                                        standalone: true
+                                                    }" appendTo="body" [maxDate]="maxDateValueTarea" (onSelect)="
+                                                        setFechaMinTarea($event)
+                                                    "></p-calendar>
+                                            </span>
+                                        </div>
                                     </div>
-                                    <div class="flex -mt-2">
-                                        <span class="p-input-icon-left surface-ground -ml-5" style="height: 3rem"
-                                            pTooltip="Fecha final de Tarea" tooltipPosition="left">
-                                            <i class="pi pi-calendar z-1" style="left: 2.5rem"></i>
-                                            <p-calendar [disabled]="task.completed" [name]="task.fechafin + i"
-                                                dataType="string" dateFormat="dd/mm/yy" [showTime]="false"
-                                                [required]="true" [inputId]="task.fechafin"
-                                                inputStyleClass="w-full pl-7 text-600 border-0 cursor-pointer"
-                                                styleClass="w-full myClass" [inputStyle]="{
-                                                    height: '3rem'
-                                                }" [(ngModel)]="task.fechafin" [ngModelOptions]="{
-                                                    standalone: true
-                                                }" appendTo="body" [minDate]="minDateValueTarea" (onSelect)="
-                                                    setFechaMaxTarea($event)
-                                                "></p-calendar>
-                                        </span>
+                                    <!-- <div class="flex flex-column">
+                                        <label class="text-900 font-semibold">Hora Inicio</label>
+                                        <div class="flex surface-border border-1 border-round mt-1">
+                                            <span class="p-input-icon-left" style="height: 3rem"
+                                                pTooltip="Hora Inicial" tooltipPosition="bottom">
+                                                <i class="pi pi-clock z-1 text-green-700" style="left: 1rem"></i>
+                                                <p-calendar [timeOnly]="true" hourFormat="24" [disabled]="task.completed" [name]="task.horaini + i"
+                                                    [required]="true" [inputId]="task.horaini" dataType="string"
+                                                    inputStyleClass="w-full pl-6 border-0 cursor-pointer"
+                                                    styleClass="w-full myClass" [inputStyle]="{
+                                                        height: '3rem'
+                                                    }" [(ngModel)]="task.horaini" [ngModelOptions]="{
+                                                        standalone: true
+                                                    }" appendTo="body" ></p-calendar>
+                                            </span>
+                                        </div>
+                                    </div>  -->
+                                    <div class="flex flex-column"> 
+                                        <label class="text-900 font-semibold">Fecha Final</label>
+                                        <div class="flex surface-border border-1 border-round mt-1">
+                                            <span class="p-input-icon-left" style="height: 3rem"
+                                                pTooltip="Fecha Final de Tarea" tooltipPosition="bottom">
+                                                <i class="pi pi-calendar z-1 text-red-700" style="left: 1rem"></i>
+                                                <p-calendar [disabled]="task.completed" [name]="task.fechafin + i"
+                                                    dataType="string" dateFormat="dd/mm/yy" [showTime]="false"
+                                                    [required]="true" [inputId]="task.fechafin"
+                                                    inputStyleClass="w-full pl-7 border-0 cursor-pointer"
+                                                    styleClass="w-full myClass" [inputStyle]="{
+                                                        height: '3rem'
+                                                    }" [(ngModel)]="task.fechafin" [ngModelOptions]="{
+                                                        standalone: true
+                                                    }" appendTo="body" ></p-calendar>
+                                            </span>
+                                        </div>
                                     </div>
+                                    <!-- <div class="flex flex-column">
+                                        <label class="text-900 font-semibold">Hora Final</label>
+                                        <div class="flex surface-border border-1 border-round mt-1">
+                                            <span class="p-input-icon-left" style="height: 3rem"
+                                                pTooltip="Hora Final" tooltipPosition="bottom">
+                                                <i class="pi pi-clock z-1 text-red-700" style="left: 1rem"></i>
+                                                <p-calendar [timeOnly]="true" hourFormat="24" [disabled]="task.completed" [name]="task.horafin + i"
+                                                    [required]="true" [inputId]="task.horafin" dataType="string"
+                                                    inputStyleClass="w-full pl-6 border-0 cursor-pointer"
+                                                    styleClass="w-full myClass" [inputStyle]="{
+                                                        height: '3rem'
+                                                    }" [(ngModel)]="task.horafin" [ngModelOptions]="{
+                                                        standalone: true
+                                                    }" appendTo="body" ></p-calendar>
+                                            </span>
+                                        </div>
+                                    </div>  -->
                                 </div>
                             </div>
                         </div>
@@ -871,7 +962,7 @@
             <form [formGroup]="registerFormRegistro" (ngSubmit)="guardarRegistro()">
                 <div class="p-fluid mb-3 border-round m-2 grid">
                     <span [hidden]="true"> {{ IdRegistro }} </span>
-                    <div class="col-6 field h-4rem">
+                    <div class="col-6 field h-5rem">
                         <div class="flex">
                             <label class="block text-900 font-semibold mb-1">Proveedor</label>
                         </div>
@@ -884,7 +975,7 @@
                             * Debe Seleccionar Proveedor
                         </p>
                     </div>
-                    <div class="col-6 field h-4rem">
+                    <div class="col-6 field h-5rem">
                         <div class="flex">
                             <label class="block text-900 font-semibold mb-1">Marca</label>
                         </div>
@@ -897,7 +988,7 @@
                             * Debe Seleccionar Marca
                         </p>
                     </div>
-                    <div class="col-6 field h-4rem">
+                    <div class="col-6 field h-5rem">
                         <div class="flex">
                             <label class="block text-900 font-semibold mb-1">N° Registro</label>
                         </div>
@@ -911,7 +1002,7 @@
                             * Debe Ingresar N° Registro
                         </p>
                     </div>
-                    <div class="col-6 field h-4rem">
+                    <div class="col-6 field h-5rem">
                         <div class="flex">
                             <label class="block text-900 font-semibold mb-1">Vencimiento</label>
                         </div>

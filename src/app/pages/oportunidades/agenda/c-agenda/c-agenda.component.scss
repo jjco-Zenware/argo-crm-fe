@@ -19,7 +19,7 @@
 
 /* Hover sobre eventos */
 ::ng-deep .fc-event:hover {
-  background-color: #8cabce !important;
+  background-color: #598fcc !important;
   cursor: pointer;
 }
 
@@ -30,7 +30,7 @@
 }
 
 ::ng-deep .fin-semana-style {
-  background-color: #e2ebc8; /* Fondo suave verde */
+  background-color: #f1f1ec; /* Fondo suave verde */
   //color: #b30000; /* Texto rojo */
   //font-weight: bold;
 }
@@ -49,3 +49,21 @@
       }
     }
   }
+
+::ng-deep .fc-col-header-cell-cushion {
+  text-transform: uppercase;   /* Convierte a MAYÚSCULAS */
+  font-weight: bold;           /* Opcional: resaltar */
+}
+
+
+::ng-deep .fc-scroller {
+  max-height: 600px !important;
+  overflow-y: auto !important;
+}
+
+
+/* Altura mínima de cada cuadro */
+::ng-deep .fc-daygrid-day-frame {
+  min-height: 40px !important; /* por defecto ~100px */
+  height: 40px !important;
+}

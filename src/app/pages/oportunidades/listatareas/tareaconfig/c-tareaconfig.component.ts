@@ -1,6 +1,6 @@
 import { Component, Input, OnDestroy, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
-import { constantesLocalStorage } from '@constantes';
+import { constantesLocalStorage, mensajesQuestion } from '@constantes';
 import { Subscription } from 'rxjs';
 import { ConfirmationService, MessageService } from 'primeng/api';
 import { SharedAppService } from '@sharedAppService';
@@ -9,6 +9,7 @@ import { DialogService } from 'primeng/dynamicdialog';
 import { ListatareasService } from '../service/listatareas.service';
 import { CModalComentarioComponent } from '../modalComentario/c-modalcoment.component';
 import { CListadoFileComponent } from '../../listaoportunidades/c-listado-file/c-listado-file.component';
+import { Users } from '@interfaces';
 
 @Component({
     selector: 'app-c-tareaconfig',
@@ -56,7 +57,9 @@ export class CTareaConfigComponent implements OnInit, OnDestroy {
         public dialogService: DialogService,
         private listatareasService: ListatareasService,
         private confirmationService: ConfirmationService
-    ) {}
+    ) {
+        
+    }
 
     ngOnInit(): void {
         console.log('ngOnInit CTareaConfigComponent', this.IA_data);
@@ -156,6 +159,8 @@ export class CTareaConfigComponent implements OnInit, OnDestroy {
             progreso: 0,
             completo: false,
             indvig: true,
+            horaini:'00:00',
+            horafin:'00:00'
         };
         console.log('agregarSubTarea', objeto);
 
@@ -262,12 +267,24 @@ export class CTareaConfigComponent implements OnInit, OnDestroy {
         let fechafin;
         fechaini = data.fechaini;
         fechafin = data.fechafin;
+        let horaini = data.horaini;
+        let horafin = data.horafin;
+        console.log('horaini...', horaini);
+        console.log('horafin...', horafin);
 
         if (fechaini.toString().length === 10) {
             fechaini = new Date(this.serviceUtilitario.formatFecha(fechaini));
         }
         if (fechafin.toString().length === 10) {
             fechafin = new Date(this.serviceUtilitario.formatFecha(fechafin));
+        }
+
+        if (horaini.toString().length > 5) {
+            horaini = data.horaini.getHours() + ':' + data.horaini.getMinutes();
+        }
+
+        if (horafin.toString().length > 5) {
+            horafin = data.horafin.getHours() + ':' + data.horafin.getMinutes();
         }
 
         const objeto = {
@@ -279,9 +296,11 @@ export class CTareaConfigComponent implements OnInit, OnDestroy {
             progreso: 0,
             completo: data.completo,
             indvig: vigente,
+            horaini: horaini,
+            horafin: horafin,
         };
 
-        console.log('objeto...', objeto);
+        console.log('objeto editar...', objeto);
 
         this.listatareasService.tareaPrc(objeto).subscribe({
             next: (rpta: any) => {
@@ -442,4 +461,6 @@ export class CTareaConfigComponent implements OnInit, OnDestroy {
                 return 'info';
         }
     }
+
+    
 }

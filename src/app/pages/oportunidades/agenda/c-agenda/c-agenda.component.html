@@ -3,24 +3,24 @@
     <div class="h-2rem flex border-round fonthead w-full align-items-center">
         <span class="text-base font-semibold ml-2">DETALLE DE AGENDA</span>
     </div>     
-    <div class="grid align-items-center m-2 lg:col-10 sm:col-12 md:col-12 h-5rem -mt-2">
-        <div class="md:col-6 sm:col-12 lg:col-2 col-6 field ">
-            <label class="font-semibold text-blue-600 text-base">Periodo</label>
+    <div class="grid align-items-center lg:col-8 sm:col-12 md:col-12 h-5rem -mt-6">
+        <div class="md:col-6 sm:col-12 lg:col-2 col-6 field h-3rem">
+            <label class="font-semibold text-blue-600 text-base">Mes</label>
             <p-calendar view="month" dateFormat="mm/yy" [showIcon]="true" inputId="periodo" [(ngModel)]="periodo" (onSelect)="changePeriodo($event)"
                 [readonlyInput]="true" appendTo="body" class="p-inputtext-sm" [inputStyle]="{'height':'2.5rem'}"></p-calendar>
         </div>
-        <div class="sm:col-6 lg:col-3 md:col-12 field">
+        <div *ngIf="verVendedor" class="sm:col-6 lg:col-4 md:col-12 field h-3rem">
             <label class="font-semibold text-blue-600 text-base">Vendedor</label>
             <span class="p-fluid">
                 <p-dropdown [options]="Vendedor" [(ngModel)]="idvendedor" id="idvendedor" placeholder="Seleccionar Vendedor" optionLabel="name"
                     [ngModelOptions]="{standalone: true}" optionValue="idusuario" class="p-inputtext-sm" appendTo="body"></p-dropdown>
             </span>                                      
         </div>                 
-        <div class="lg:col-2">
-            <button pButton type="button" pTooltip="Consultar" icon="pi pi-search" class="p-inputtext-sm" (click)="getBuscar()"></button>
+        <div class="lg:col-2 h-3rem field mt-6">
+            <button pButton type="button" pTooltip="Consultar" icon="pi pi-search" class="p-inputtext-sm h-3rem w-3rem" (click)="getBuscar()"></button>
         </div>
     </div>
-    <div class="col-12 p-2 mt-4">
+    <div class="col-12 p-2 mt-6">
         <div class="card">
             <full-calendar [options]="calendarOptions" [events]="events" #calendar></full-calendar>
         </div>

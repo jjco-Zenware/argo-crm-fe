@@ -38,7 +38,7 @@ export class LayoutService {
     config: AppConfig = {
         ripple: true,
         inputStyle: 'outlined',
-        menuMode: 'drawer',
+        menuMode: 'static',
         //menuMode: 'static',
         colorScheme: 'light',
         componentTheme: 'indigo',

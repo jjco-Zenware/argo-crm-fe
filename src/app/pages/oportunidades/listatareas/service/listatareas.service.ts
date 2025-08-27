@@ -95,4 +95,9 @@ export class ListatareasService {
     const url = `${constantesApiWeb.listaGestionAgenda}`;
       return  this.http.post<any>(url, objeto)
   }
+
+  listarUsuariosxPerfil(idperfil:any) {
+        const url = `${constantesApiWeb.kanbanListaUsuarioxPerfil}${idperfil}`;
+        return this.http.get<any>(url);
+    }
 }

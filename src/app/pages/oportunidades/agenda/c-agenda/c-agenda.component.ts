@@ -17,15 +17,6 @@ import { DialogService } from 'primeng/dynamicdialog';
 import { CModalAgendaComponent } from '../modalagenda/c-modalagenda.component';
 import { FullCalendarComponent } from '@fullcalendar/angular';
 
-interface DailyTask {
-    id: number;
-    checked: boolean;
-    label: string;
-    description: string;
-    avatar: string;
-    borderColor: string
-}
-
 @Component({
     selector: 'app-c-agenda',
     templateUrl: './c-agenda.component.html',
@@ -36,7 +27,6 @@ export class CAgendaComponent implements OnInit {
 
     @ViewChild('calendar') calendarComponent!: FullCalendarComponent;
     
-    //tareasDias:any;
     $listSubcription: Subscription[] = [];
     Vendedor: Users []=[];
     Usuario!: Users;
@@ -49,6 +39,7 @@ export class CAgendaComponent implements OnInit {
     hasta: any;
     periodo: any = new Date();
     lstTareas: any[]= [];
+    verVendedor: boolean = true;
 
   calendarOptions: CalendarOptions = {
     initialDate: new Date(),
@@ -70,13 +61,21 @@ export class CAgendaComponent implements OnInit {
     eventClick: (info) => {
       this.mostrarTarea(info.event._def.extendedProps['description']);
     },
-    dayCellClassNames: (arg) => {
-        if (arg.date.getDay() === 0 || arg.date.getDay() === 6) { // 0 = Domingo, 6 = Sábado
-        return ['fin-semana-style'];
-        }
-        return [];
+    // dayCellClassNames: (arg) => {
+    //     if (arg.date.getDay() === 0 || arg.date.getDay() === 6) { // 0 = Domingo, 6 = Sábado
+    //     return ['fin-semana-style'];
+    //     }
+    //     return [];
+    // },
+    firstDay: 1, // 0=Domingo, 1=Lunes
+    dayHeaderFormat: { weekday: 'long' },
+    dayHeaderDidMount: (arg) => {
+    // arg.date → fecha de la cabecera
+    // arg.el → <th> del header (la cabecera del día)
+
+    const day = arg.date.getDay(); // 0=Dom, 1=Lun, ..., 6=Sáb
     },
-    firstDay: 0, // 0=Domingo, 1=Lunes
+    //dateClick: this.handleDateClick.bind(this),  //crear evento desde la celda
 
   };
 
@@ -87,9 +86,7 @@ export class CAgendaComponent implements OnInit {
         private listatareasService: ListatareasService,
         public dialogService: DialogService,
         ) {
-
     }
-
 
     ngOnInit(): void {
         this.desde = this.utilitariosService.obtenerFechaInicioMes();
@@ -139,6 +136,11 @@ export class CAgendaComponent implements OnInit {
             let _eventos: any[]=[];
             this.lstTareas = [];
 
+            if (constantesLocalStorage.idperfil !== 4) {
+                this.verVendedor = false;
+                this.idvendedor = constantesLocalStorage.idusuario;
+            }
+
             const objeto ={
                 fechaini: this.desde,
                 fechafin: this.hasta,
@@ -158,10 +160,12 @@ export class CAgendaComponent implements OnInit {
                         rpta.forEach((element: any) => {
                             _eventos.push({
                                 title: element.descripcion,
-                                start:  element.fechaini,
+                                start:  element.fechainicial,
+                                //end:  element.fechafin,
+
                                 //end:  element.fechafin,
                                 description: element.idtarea,
-                                color: element.completo ? 'green' : 'red'
+                                color: element.completo ? 'green' : 'blue'
                             });
                         });
 
@@ -206,13 +210,27 @@ export class CAgendaComponent implements OnInit {
         let objeto = this.lstTareas.filter((item: any) => item.idtarea === data);
         const refMensaje = this.dialogService.open(CModalAgendaComponent, {
             data: objeto,
-            header: 'Detalle de Tarea',
-            styleClass: 'testDialogAge',
+            header: objeto[0].descripcion,
+            styleClass: 'testDialog',
             closeOnEscape: false,
             closable: true,
-            width: '40%',
+            width: '25%',
         });
       
     }
+
+    handleDateClick(arg: any) {
+    const titulo = prompt('Ingrese el título del evento:');
+    if (titulo) {
+      this.calendarOptions.events = [
+        ...(this.calendarOptions.events as any[]),
+        {
+          title: titulo,
+          start: arg.date,
+          allDay: true
+        }
+      ];
+    }
+  }
 
 }

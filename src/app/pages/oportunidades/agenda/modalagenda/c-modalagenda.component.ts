@@ -44,6 +44,8 @@ export class CModalAgendaComponent implements OnInit, OnDestroy {
     fin :  [{ value: null, disabled: false }],
     nomusuario:  [{ value: null, disabled: false }],
     descripcion:  [{ value: null, disabled: false }],
+    horaini :  [{ value: null, disabled: false }],
+    horafin :  [{ value: null, disabled: false }],
     });
 }
  
