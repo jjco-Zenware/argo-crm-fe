@@ -130,6 +130,7 @@ export class CKanbanListComponent implements OnInit, OnDestroy{
                                if (event.container.id === '2') {                        
                                     let msg = '100#' + lstData[i].idpreventa +'#' + lstData[i].id ;
                                     this.wsService.sendMessage(msg);
+                                    
                                 }
                             }
                             this.actualizarKanban.emit();

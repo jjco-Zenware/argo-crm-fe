@@ -339,6 +339,7 @@ export class AppTopbarComponent implements OnInit, OnDestroy {
             acceptButtonStyleClass:'modalBtnGreen',
             accept: () => {
                 this.prcNotificacion(data);
+                this.listarNotificaciones();
             }
         });
     }
