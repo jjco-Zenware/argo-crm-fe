@@ -21,6 +21,7 @@ import { CKanbanSolicitudComponent } from './c-kanban-solicitud/c-kanban-solicit
 import { ListaoportunidadesModule } from '../listaoportunidades/listaoportunidades.module';
 import { ListatareasModule } from '../listatareas/listatareas.module';
 import { WebSocketService } from './service/WebSocketService.service';
+import { AutoFocusModule } from 'primeng/autofocus';
 
 
 @NgModule({
@@ -34,7 +35,8 @@ import { WebSocketService } from './service/WebSocketService.service';
         DragDropModule,
         InputNumberModule,
         ListaoportunidadesModule,
-        ListatareasModule
+        ListatareasModule,
+        AutoFocusModule 
     ],
     declarations: [
         CKanbanAppComponent,

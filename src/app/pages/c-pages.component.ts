@@ -14,6 +14,7 @@ import { AppTopbarComponent } from '../@core/topbar/app.topbar.component';
 import { constantesLocalStorage } from '@constantes';
 import { LocalStorageService } from '@localStorage';
 import { MessageService } from 'primeng/api';
+import { WebSocketService } from './oportunidades/kanban/service/WebSocketService.service';
 
 @Component({
     selector: 'app-c-pages',
@@ -43,13 +44,16 @@ export class CPagesComponent implements OnInit  {
         private cd: ChangeDetectorRef,
         private localStorageService: LocalStorageService,
         private messageService: MessageService,
+        private wsService: WebSocketService
     ) {
+        this.wsService.connect();
         constantesLocalStorage.nombreUsuario = localStorageService.obtenerUsuario();
         constantesLocalStorage.login = localStorageService.obtenerDataGeneral().login;
         constantesLocalStorage.idusuario = localStorageService.obtenerDataGeneral().idusuario;
         constantesLocalStorage.imagen = localStorageService.obtenerDataGeneral().imagen;
         constantesLocalStorage.idperfil = localStorageService.obtenerDataGeneral().idperfil;
         constantesLocalStorage.nomperfil = localStorageService.obtenerDataGeneral().nomperfil;
+        
 
         this.nombreUsuario = constantesLocalStorage.nombreUsuario;
 
@@ -281,6 +285,7 @@ export class CPagesComponent implements OnInit  {
 
         this.applyScale();
         this.listarNotificaciones();
+        
         /*
         this.changeTheme(this.layoutService.config.componentTheme)
         this.changeTopbarTheme(this.layoutService.config.topbarTheme)

@@ -228,10 +228,7 @@
                                 <td [pEditableColumn]="data.horaini" pEditableColumnField="horaini" class="cursor-pointer"> 
                                     <p-cellEditor>
                                         <ng-template pTemplate="input">
-                                            <p-calendar [timeOnly]="true" hourFormat="24" [showIcon]="true" [(ngModel)]="data.horaini"
-                                                [readonlyInput]="true" appendTo="body" [inputStyle]="{'height':'2.5rem'}" class="p-inputtext-sm"
-                                                (onSelect)="editarRegistro(data,1)" >
-                                            </p-calendar> 
+                                            <input type="time" [(ngModel)]="data.horaini" (keydown.enter)="editarRegistro(data,1)" (blur)="editarRegistro(data,1)"/>
                                         </ng-template>
                                         <ng-template pTemplate="output">
                                             {{ data.horaini }}
@@ -254,10 +251,7 @@
                                 <td [pEditableColumn]="data.horafin" pEditableColumnField="horafin" class="cursor-pointer"> 
                                     <p-cellEditor>
                                         <ng-template pTemplate="input">
-                                            <p-calendar [timeOnly]="true" hourFormat="24" [showIcon]="true" [(ngModel)]="data.horafin"
-                                                [readonlyInput]="true" appendTo="body" [inputStyle]="{'height':'2.5rem'}" class="p-inputtext-sm"
-                                                (onSelect)="editarRegistro(data,1)" [ngModelOptions]="{standalone: true}">
-                                            </p-calendar> 
+                                            <input type="time" [(ngModel)]="data.horafin" (keydown.enter)="editarRegistro(data,1)" (blur)="editarRegistro(data,1)"/>
                                         </ng-template>
                                         <ng-template pTemplate="output">
                                             {{ data.horafin }}

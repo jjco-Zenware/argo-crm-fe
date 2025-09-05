@@ -100,4 +100,9 @@ export class ListatareasService {
         const url = `${constantesApiWeb.kanbanListaUsuarioxPerfil}${idperfil}`;
         return this.http.get<any>(url);
     }
+
+  listaTareasExcel(objeto:any) {
+    const url = `${constantesApiWeb.listaTareasExcel}`;
+      return  this.http.post<any>(url, objeto)
+  }
 }

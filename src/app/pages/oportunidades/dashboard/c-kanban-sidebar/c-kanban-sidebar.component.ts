@@ -107,7 +107,9 @@ export class CKanbanSidebarOportunidadComponent implements OnDestroy {
     IdRegistro: any;
     paramRegistro: string = "";
     data:any;
- minimaFechaAmpli!: Date;
+    minimaFechaAmpli!: Date;
+    isMoneda: boolean = false;
+    verTeamPreventa: boolean = false;
 
     listaRegistroInicial: any = undefined;
     regoportunidadesext: RegOportunidadExt ={ idregoportunidadext: 0, numregoportunidad: '', idoportunidad: '0', fechavence: '', idusuario: 0, idmarca:0, idproveedor:0, nommarca: '', nomproveedor: '' };
@@ -173,6 +175,9 @@ export class CKanbanSidebarOportunidadComponent implements OnDestroy {
                     this.etiquetaMonto="Monto Dolares";
                     this.formValue.montodolar = 0;
                     this.formValue.nomcreador = constantesLocalStorage.nombreUsuario;
+                    this.verjustificacion = true;
+                    this.verfecAmplia = true;
+                    this.isMoneda = false;
                 }else{
                     this.cambioDolaresK(data.idmoneda);
                     this.minimaFechaAmpli = new Date(this.utilitariosService.formatFecha(this.formValue.dueDate));
@@ -185,6 +190,7 @@ export class CKanbanSidebarOportunidadComponent implements OnDestroy {
                         this.verfecAmplia = true;
                         this.verjustificacion = true;
                     }
+                    this.isMoneda = true;
                 }
                 console.log('this.formValue...', this.formValue );
             }
@@ -215,6 +221,12 @@ export class CKanbanSidebarOportunidadComponent implements OnDestroy {
         this.createFormContacto();
         this.createFormCliente();
         this.createFormRegistro();
+
+        if (constantesLocalStorage.idperfil === 2) {
+            this.verTeamPreventa = true;
+        }else{
+            this.verTeamPreventa = false;
+        }
     }
 
     createFormContacto() {
@@ -1437,12 +1449,12 @@ export class CKanbanSidebarOportunidadComponent implements OnDestroy {
     // }
 
     crearRegistroTarea(){
-        const desdeStr = this.utilitariosService.obtenerFechaActualFormat();
-        console.log('desdeStr...', desdeStr);
+        //const desdeStr = this.utilitariosService.obtenerFechaActualFormat();
+        //console.log('desdeStr...', desdeStr);
         const inroorden = this.formValue.taskList.tasks.length + 1;
-        this.newTask = { idtarea:0, sidtarea:'', text: 'nueva tarea...!', completed: false, fechafin: desdeStr,fechaini: desdeStr,horafin: '00:00',horaini: '00:00', nroorden:inroorden,  asignados: [ { idasignado: constantesLocalStorage.idusuario, name: constantesLocalStorage.nombreUsuario, image:constantesLocalStorage.imagen, idtarea:0 }] };
+        this.newTask = { idtarea:0, sidtarea:'', text: 'nueva tarea...!', completed: false, fechafin: '',fechaini: '',horafin: '00:00',horaini: '00:00', nroorden:inroorden,  asignados: [ { idasignado: constantesLocalStorage.idusuario, name: constantesLocalStorage.nombreUsuario, image:constantesLocalStorage.imagen, idtarea:0 }] };
         this.formValue.taskList?.tasks.unshift(this.newTask);
-        this.calculateProgress();
+        this.calculateProgress();        
     }
 
     changeFecha(event: Date) {

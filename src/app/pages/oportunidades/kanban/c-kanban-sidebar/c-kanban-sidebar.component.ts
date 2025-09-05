@@ -110,7 +110,8 @@ export class CKanbanSidebarComponent implements OnDestroy {
     paramRegistro: string = "";
     usuario: number = constantesLocalStorage.idusuario;
     minimaFechaAmpli!: Date;
-
+    isMoneda: boolean = false;
+    verTeamPreventa: boolean = false;
 
     listaRegistroInicial: any = undefined;
     regoportunidadesext: RegOportunidadExt ={ idregoportunidadext: 0, numregoportunidad: '', idoportunidad: '0', fechavence: '', idusuario: 0, idmarca:0, idproveedor:0, nommarca: '', nomproveedor: '' };
@@ -177,7 +178,8 @@ export class CKanbanSidebarComponent implements OnDestroy {
                     this.formValue.montodolar = 0;
                     this.formValue.nomcreador = constantesLocalStorage.nombreUsuario;
                     this.verjustificacion = true;
-                        this.verfecAmplia = true;
+                    this.verfecAmplia = true;
+                    this.isMoneda = false;
                 }else{
                     this.cambioDolaresK(data.idmoneda);
                     this.minimaFechaAmpli = new Date(this.utilitariosService.formatFecha(this.formValue.dueDate));
@@ -190,6 +192,8 @@ export class CKanbanSidebarComponent implements OnDestroy {
                         this.verfecAmplia = true;
                         this.verjustificacion = true;
                     }
+                    this.isMoneda = true;
+                    
                 }
                 console.log('this.formValue...', this.formValue );
             }
@@ -219,6 +223,12 @@ export class CKanbanSidebarComponent implements OnDestroy {
         this.createFormContacto();
         this.createFormCliente();
         this.createFormRegistro();
+
+        if (constantesLocalStorage.idperfil === 2) {
+            this.verTeamPreventa = true;
+        }else{
+            this.verTeamPreventa = false;
+        }
         
     }
 
@@ -516,7 +526,7 @@ export class CKanbanSidebarComponent implements OnDestroy {
             this.confirmationService.confirm({
             key: 'confirm1',
             header: 'Confirmación',
-            message: '¿Estás seguro de Grabar la Oportunidad con esta Fecha de Cierre ' + fecampliacion + '?',
+            message: '¿Estás seguro de Grabar la Oportunidad con esta Fecha de Cierre ' + fecampliacion + ' y con esta Moneda' +  ' ?',
             acceptLabel: 'Si',
             rejectLabel: 'No',
             accept: () => {
@@ -673,7 +683,7 @@ export class CKanbanSidebarComponent implements OnDestroy {
         const inroorden = this.formValue.taskList.tasks.length + 1;
 
         if (this.taskContent.trim().length > 10) {
-            this.newTask = { idtarea:0, sidtarea:'', text: this.taskContent, completed: false, fechafin: '',fechaini: desdeStr,horafin: '00:00',horaini: '00:00', nroorden:inroorden,  asignados: [ { idasignado: constantesLocalStorage.idusuario, name: constantesLocalStorage.nombreUsuario, image:constantesLocalStorage.imagen, idtarea:0 }] };
+            this.newTask = { idtarea:0, sidtarea:'', text: this.taskContent, completed: false, fechafin: '',fechaini: '',horafin: '00:00',horaini: '00:00', nroorden:inroorden,  asignados: [ { idasignado: constantesLocalStorage.idusuario, name: constantesLocalStorage.nombreUsuario, image:constantesLocalStorage.imagen, idtarea:0 }] };
             this.formValue.taskList?.tasks.unshift(this.newTask);
             this.taskContent = '';
             this.calculateProgress();
@@ -1528,8 +1538,12 @@ export class CKanbanSidebarComponent implements OnDestroy {
         const desdeStr = this.utilitariosService.obtenerFechaActualFormat();
         console.log('desdeStr...', desdeStr);
         const inroorden = this.formValue.taskList.tasks.length + 1;
-        this.newTask = { idtarea:0, sidtarea:'', text: 'nueva tarea...!', completed: false, fechafin: desdeStr,fechaini: desdeStr,horafin: '00:00',horaini: '00:00', nroorden:inroorden,  asignados: [ { idasignado: constantesLocalStorage.idusuario, name: constantesLocalStorage.nombreUsuario, image:constantesLocalStorage.imagen, idtarea:0 }] };
+        this.newTask = { idtarea:0, sidtarea:'', text: 'nueva tarea...!', completed: false, fechafin: '',fechaini: '',horafin: '00:00',horaini: '00:00', nroorden:inroorden,  asignados: [ { idasignado: constantesLocalStorage.idusuario, name: constantesLocalStorage.nombreUsuario, image:constantesLocalStorage.imagen, idtarea:0 }] };
         this.formValue.taskList?.tasks.unshift(this.newTask);
+        this.timeout = setTimeout(
+                () => this.inputTitle.nativeElement.focus(),
+                1
+            );
         this.calculateProgress();
     }
 

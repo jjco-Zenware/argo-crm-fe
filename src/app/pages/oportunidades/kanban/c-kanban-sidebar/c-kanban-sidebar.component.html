@@ -55,7 +55,7 @@
                             <div class="mt-1 w-full">
                                 <p-dropdown [options]="Monedas" [(ngModel)]="formValue.idmoneda"
                                     optionLabel="simbmoneda" [ngModelOptions]="{ standalone: true }"
-                                    optionValue="idmoneda" (onChange)="cambioDolares($event.value)"></p-dropdown>
+                                    optionValue="idmoneda" (onChange)="cambioDolares($event.value)" [readonly]="isMoneda"></p-dropdown>
                             </div>
                         </div>
                         <div class="flex-1">
@@ -110,10 +110,10 @@
                             <i class="pi pi-users" style="margin-left: 10px"></i>
                         </div>
 
-                        <p-autoComplete [appendTo]="sidebar" name="preventas" [(ngModel)]="formValue.preventas"
+                        <p-autoComplete [appendTo]="sidebar" name="preventas" [(ngModel)]="formValue.preventas" [disabled]="verTeamPreventa"
                             [suggestions]="filteredPreventas" (completeMethod)="filterPreventas($event)" field="name"
                             [multiple]="true" [showEmptyMessage]="true" emptyMessage="No se han encontrado resultados"
-                            placeholder="Elegir Pre-Ventas" [inputStyle]="{ height: '2.5rem' }">
+                            placeholder="Asignar Pre-Venta" [inputStyle]="{ height: '2.5rem' }">
                             <ng-template let-preventa pTemplate="selectedItem">
                                 <div class="flex align-items-center gap-3 border-round">
                                     <img src="{{ preventa.image }}" [alt]="preventa.name" (click)="op1.toggle($event)"
@@ -179,16 +179,16 @@
                             </div>
                         </div>
                         <div *ngIf="formValue.id !== '0'" class="flex flex-column field w-full">
-                            <label class="text-900 font-semibold">Fec. de Cierre Oport.</label>
+                            <label class="text-500 font-semibold">Fec. de Cierre Oport.</label>
                             <div class="w-full surface-border border-1 border-round justify-content-between flex p-2 align-items-center" style="height: 3.5rem"> 
                                 <div>
-                                    <i class="pi pi-clock"></i>
+                                    <i class="text-500 pi pi-clock"></i>
                                 </div>                                                           
                                 <div>
-                                    <span>{{formValue.dueDate}}</span>
+                                    <span class="text-500">{{formValue.dueDate}}</span>
                                 </div>
                                 <div>
-                                    <i class="pi pi-calendar"></i>
+                                    <i class="text-500 pi pi-calendar"></i>
                                 </div>
                             </div>
                         </div>
@@ -217,14 +217,28 @@
                                 </div>
                             </div>
                         </div>-->
-                        <div class="flex flex-column field w-full">
+                        <div *ngIf="!verfecAmplia" class="flex flex-column field w-full">
                             <label for="due" class="block text-900 font-semibold">Fec. Ampliación Oport.</label>
                             <span class="p-input-icon-left w-full" style="height: 3.5rem">
-                                <i class="pi pi-clock z-1" style="left: 1.5rem"></i>                                
+                                <i class="pi pi-clock z-1 text-red-900 font-semibold" style="left: 1.5rem"></i>
                                 <p-calendar [disabled]="verfecAmplia" name="fecampliacion" [appendTo]="sidebar" dateFormat="dd/mm/yy" [showTime]="false"
-                                    [showIcon]="true" inputId="fecampliacion" inputStyleClass="w-full pl-7 cursor-pointer" styleClass="w-full" [minDate]="minimaFechaAmpli"
+                                    [showIcon]="true" inputId="fecampliacion" inputStyleClass="w-full pl-7 cursor-pointer text-900 font-bold" [minDate]="minimaFechaAmpli"
                                     [inputStyle]="{ height: '3.5rem' }" [(ngModel)]="formValue.fecampliacion" [readonlyInput]="true" (onSelect)="changeFecha($event)"></p-calendar>
                             </span>
+                        </div>
+                         <div *ngIf="verfecAmplia" class="flex flex-column field w-full">
+                            <label class="text-900 font-semibold">Fec. Ampliación Oport.</label>
+                            <div class="w-full surface-border border-1 border-round justify-content-between flex p-2 align-items-center" style="height: 3.5rem"> 
+                                <div>
+                                    <i class="text-900 font-semibold pi pi-clock"></i>
+                                </div>                                                           
+                                <div>
+                                    <span class="text-900 font-semibold">{{formValue.fecampliacion}}</span>
+                                </div>
+                                <div>
+                                    <i class="text-900 font-semibold pi pi-calendar"></i>
+                                </div>
+                            </div>
                         </div>
                     </div>
                     <div class="col-12 field">
@@ -604,10 +618,9 @@
                         </ng-template>
                     </p-autoComplete>
                 </div>
-                <div *ngIf="formValue.id !== '0'" class="col-12 flex flex-column row-gap-4 px-5 mb-6">
+                <!-- <div *ngIf="formValue.id !== '0'" class="col-12 flex flex-column row-gap-4 px-5 mb-6">
                     <span class="block text-900 font-semibold">Comentarios de la Oportunidad</span>
                     <div class="flex align-items-center">
-                        <!-- <p-avatar icon="pi pi-user" class="mr-3" shape="circle" size="large"></p-avatar> -->
                         <textarea type="text" pInputTextarea name="comment" [(ngModel)]="comment" style="resize: none"
                             class="w-full" placeholder="Escribir un comentario..."
                             (keydown.enter)="onComment($event)"></textarea>
@@ -637,7 +650,7 @@
                             </div>
                         </div>
                     </div>
-                </div>
+                </div> -->
             </div>
             <div class="flex w-full justify-content-end border-top-0 surface-border p-5 gap-2 mt-2 align-content-end">
                 <!-- <button pButton pRipple *ngIf="formValue.id !== '1' && formValue.idlista !== 1" pTooltip="Solicitar Orden de Compra" tooltipPosition="left" type="button" icon="pi pi-dollar" class="p-button-success  w-3rem h-3rem" (click)="solicitarOC(formValue)"></button> -->

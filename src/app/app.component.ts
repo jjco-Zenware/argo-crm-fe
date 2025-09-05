@@ -1,7 +1,8 @@
 import { Component, Inject, OnInit } from '@angular/core';
 import { FormControl, Validators } from '@angular/forms';
-import { PrimeNGConfig } from 'primeng/api';
+import { MessageService, PrimeNGConfig } from 'primeng/api';
 import { Subject } from 'rxjs';
+import { WebSocketService } from './pages/oportunidades/kanban/service/WebSocketService.service';
 
 @Component({
     selector: 'app-root',
@@ -15,11 +16,14 @@ export class AppComponent implements OnInit {
     isLoading: boolean = false;
 
     constructor(
-        private primengConfig: PrimeNGConfig
+        private primengConfig: PrimeNGConfig,
+        private wsService: WebSocketService,
+        private messageService: MessageService
     ) { }
 
     ngOnInit(): void {
         this.primengConfig.ripple = true;
+        this.wsService.connect();
 
         this.primengConfig.setTranslation({
             monthNames: [

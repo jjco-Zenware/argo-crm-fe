@@ -23,6 +23,7 @@ export const mensajesSpinner = {
   msjInactivar: "Eliminando registro...!",
   msjActivar: "Activando registro...!",
   msjProcesando: "Procesando, por favor espere...!",
+  msjExportando: "Exportando, por favor espere...!",
 }
 
 export const mensajesToast = {

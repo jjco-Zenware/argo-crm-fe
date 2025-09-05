@@ -47,7 +47,7 @@
             <div class="field sm:col-3 md:col-2 lg:col-1 -mt-4 gap-2 ">
                 <button pButton type="button" (click)="getBuscar()" pTooltip="Buscar Registros" tooltipPosition="bottom" 
                     class="font-semibold mt-2 justify-content-center h-3rem w-3rem" icon="pi pi-search"></button>
-                    <button pButton type="button" (click)="getExportarExcel(dt1)" pTooltip="Exportar Excel" tooltipPosition="bottom" 
+                    <button pButton type="button" (click)="getBuscarExportar()" pTooltip="Exportar Excel" tooltipPosition="bottom" 
                 class="font-semibold mt-3 justify-content-center h-3rem w-3rem bg-green-500 ml-2" icon="pi pi-file-excel"></button>
             </div>
     </form> 
@@ -77,7 +77,7 @@
                     OPORTUNIDAD
                 </th> -->
                 <th class="bg-teal-50 border-1">
-                    DESCRIPCIÓN DE LA TAREA
+                    DETALLE
                 </th>
                 <th style="width: 100px;" class="bg-teal-50 border-1">
                     INICIO
@@ -177,5 +177,5 @@
 <p-confirmDialog header="Confirmation" key="confirm1" [style]="{width: '450px'}"
 acceptButtonStyleClass="p-button p-button-info surface-border" rejectButtonStyleClass="p-button p-button-outlined surface-border text-900 "></p-confirmDialog> 
 
-
+<p-toast></p-toast>
 
