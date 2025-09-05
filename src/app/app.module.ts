@@ -9,7 +9,6 @@ import { MsalInterceptor, MsalBroadcastService, MsalInterceptorConfiguration, Ms
 import { environment } from 'src/environments/environment';
 import { HTTP_INTERCEPTORS, HttpClientModule } from '@angular/common/http';
 import { CommonModule, HashLocationStrategy, LocationStrategy, PathLocationStrategy } from '@angular/common';
-import { WebSocketService } from './pages/oportunidades/kanban/service/WebSocketService.service';
 import { MessageService } from 'primeng/api';
 
 export function loggerCallback(logLevel: LogLevel, message: string) {
@@ -93,7 +92,6 @@ export function MSALGuardConfigFactory(): MsalGuardConfiguration {
     MsalService,
     //MsalGuard,
     MsalBroadcastService,
-    WebSocketService,
     MessageService,
     { provide: LocationStrategy, useClass: PathLocationStrategy }
   ],

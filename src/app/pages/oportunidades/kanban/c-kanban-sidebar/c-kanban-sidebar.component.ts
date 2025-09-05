@@ -877,6 +877,11 @@ export class CKanbanSidebarComponent implements OnDestroy {
                 _error = true;
            }
 
+            if (!_error && (this.formValue.regoportunidadesext?.length ?? 0) === 0) {
+               this.errorMensaje = "Ingresar Registro en la Marca...!";
+               _error = true;
+           }
+
            if (!_error) {
 
             console.log('utilitariosService', this.utilitariosService.obtenerFechaFormateado(this.formValue.dueDate));

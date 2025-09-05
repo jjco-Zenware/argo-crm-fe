@@ -11,7 +11,6 @@ import { TokenInterceptor } from '../services/token-interceptor';*/
 import { MessageService } from 'primeng/api';
 import { AuthService } from '../auth/auth.service';
 import { ToastModule } from 'primeng/toast';
-import { WebSocketService } from './oportunidades/kanban/service/WebSocketService.service';
 
 
 @NgModule({
@@ -34,7 +33,6 @@ import { WebSocketService } from './oportunidades/kanban/service/WebSocketServic
     },*/
     MessageService,
     AuthService,
-    WebSocketService
   ]
 
 })

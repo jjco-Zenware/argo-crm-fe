@@ -16,8 +16,8 @@ export class WebSocketService {
 
   connect() {
     // Cambia la URL a la de tu servidor WS (ws:// o wss:// para SSL) ws://sigzenware.com/sok
-    this.socket = new WebSocket('ws://sigzenware.com/sok');
-    //this.socket = new WebSocket('ws://zenwareadmin-001-site3.rtempurl.com/sok');
+    //this.socket = new WebSocket('ws://sigzenware.com/sok');
+    this.socket = new WebSocket('ws://zenwareadmin-001-site3.rtempurl.com/sok');
     //this.socket = new WebSocket('wss://localhost:7241/');
 
     // Evento cuando se abre la conexión
