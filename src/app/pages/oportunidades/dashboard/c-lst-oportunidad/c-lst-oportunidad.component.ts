@@ -385,8 +385,13 @@ editarRegistro(data: any) {
         }
 
         oportunidadextList() {
+
+            let usuario = 0;
+            if(constantesLocalStorage.idperfil !== 4){
+                usuario = constantesLocalStorage.idusuario;
+            }
     this.lstExportarProvee = [];
-            const $getListakanban = this.listaKanbanService.oportunidadextList(this.IA_data.annio)
+            const $getListakanban = this.listaKanbanService.oportunidadextList(this.IA_data.annio, usuario)
         .subscribe({
             next: (rpta:any) => {
                 console.log("rpta getListakanban : ", rpta);
@@ -419,7 +424,9 @@ this.lstExportarEXCEL = [];
             'MARCA': this.lstExportarProvee[i].nommarca,
             'N° OPORT EN MARCA': this.lstExportarProvee[i].numregoportunidad,
             'FEC VENCIMIENTO': this.lstExportarProvee[i].fechavence,
+            'VENDEDOR': this.lstExportarProvee[i].nomusuario,
             'N° OPORTUNIDAD': this.lstExportarProvee[i].idoportunidad,
+            'ESTADO': this.lstExportarProvee[i].nomlista,
             'OPORTUNIDAD': this.lstExportarProvee[i].titulo,
             
         }

@@ -27,8 +27,8 @@ export class ListaKanbanService {
         return  this.http.get<any>(url)
     }
 
-    oportunidadextList(codigo:number) {
-        const url = `${constantesApiWeb.oportunidadextList}${codigo}`;
+    oportunidadextList(codigo:number, usuario:number) {
+        const url = `${constantesApiWeb.oportunidadextList}${codigo}/${usuario}`;
         return this.http.get<any>(url)
     }
 

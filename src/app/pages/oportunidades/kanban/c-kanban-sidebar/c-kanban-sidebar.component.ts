@@ -506,15 +506,17 @@ export class CKanbanSidebarComponent implements OnDestroy {
 
         let fecampliacion = this.formValue.fecampliacion;
         let dueDate = this.formValue.dueDate;
+        let prcannio = 0;
 
         if (fecampliacion.length > 10) {
             fecampliacion = this.utilitariosService.obtenerFechaFormateadoDMA(fecampliacion);
+            prcannio = parseInt(fecampliacion.substring(6,10));
         }
         if (dueDate.length > 10) {
             dueDate = this.utilitariosService.obtenerFechaFormateadoDMA(dueDate);
         }
 
-        this.card = { ...this.formValue, fecampliacion , dueDate };
+        this.card = { ...this.formValue, fecampliacion , dueDate, prcannio};
         this.card.priority = objectPriority;
         this.card.idlista = parseInt(this.listId);
 
@@ -827,7 +829,7 @@ export class CKanbanSidebarComponent implements OnDestroy {
     validarDatos():boolean{
         let _error = false;
         this.errorMensaje="";
-        console.log('this.formValue...', this.formValue.idcliente);
+        console.log('this.formValue...', this.formValue);
 
            if (this.formValue.title === "" || this.formValue.title === " " || this.formValue.title === undefined)
            {
@@ -880,6 +882,13 @@ export class CKanbanSidebarComponent implements OnDestroy {
             if (!_error && (this.formValue.regoportunidadesext?.length ?? 0) === 0) {
                this.errorMensaje = "Ingresar Registro en la Marca...!";
                _error = true;
+           }
+
+           if ( !_error && (this.formValue.fecampliacion !== "" )) {
+               if (this.formValue.justificacion === null || this.formValue.justificacion === " " ) {
+                   this.errorMensaje="Ingresar Justificación...!";
+                   _error = true;
+               }
            }
 
            if (!_error) {

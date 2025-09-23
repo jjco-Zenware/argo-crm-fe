@@ -45,11 +45,11 @@ export class CKanbanCardComponent implements OnInit, OnDestroy {
         }
     }
 
-    parseDate(dueDate: string) {
-        //console.log(dueDate);
-        let mes = dueDate.substring(3,5);
-        let dia = dueDate.substring(0,2);
-        let anio = dueDate.substring(6,10);
+    parseDate(fechacierre: string) {
+        //console.log(fechacierre);
+        let mes = fechacierre.substring(3,5);
+        let dia = fechacierre.substring(0,2);
+        let anio = fechacierre.substring(6,10);
 
         let fecha = mes+'/'+dia+'/'+anio;
         //console.log(fecha);

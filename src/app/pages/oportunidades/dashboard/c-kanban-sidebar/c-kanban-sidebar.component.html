@@ -822,7 +822,7 @@
             <p-header styleClass="testDialog"> <i class="pi pi-folder-open" style="margin-right: 10px;"></i>{{ headerTitle }} </p-header>
 
                 <form [formGroup]="registerFormRegistro" (ngSubmit)="guardarRegistro()">
-                    <div class="p-fluid border-1 surface-border mb-3 bg-blue-50 p-2 border-round m-2 grid">
+                    <div class="p-fluid mb-3 border-round m-2 grid">
                         <span [hidden]="true"> {{ IdRegistro }} </span>
                         <div class="col-6 field ">
                             <div class="flex">
@@ -861,14 +861,14 @@
                                 <i class="pi pi-clock z-1" style="left: 1.5rem;"></i>
                                 <p-calendar name="fechavence" dataType="string" dateFormat="dd/mm/yy" [showTime]="false" [showIcon]="true" [required]="true" inputId="fechavence"
                                 inputStyleClass="w-full pl-7 cursor-pointer" styleClass="w-full" formControlName="fechavence"
-                                [maxDate]="maxDateValue" (onSelect)="setFechaMin($event)"></p-calendar>
+                                [maxDate]="maxDateValue" (onSelect)="setFechaMin($event)" appendTo="body"></p-calendar>
                             </span>
                             <p class="text-red-600" *ngIf="submitted && formRegistro.fechavence.errors">* Debe Ingresar Fecha</p>
                         </div>
 
                     </div>
                     <div class="flex justify-content-end">
-                        <button pButton icon="pi pi-check" label="Guardar" type="submit" class="p-button-primary"></button>
+                        <button pButton icon="pi pi-check" label="Guardar" type="submit" class="p-button-primary w-auto"></button>
                     </div>
                 </form>
 

@@ -123,6 +123,8 @@ export interface KanbanCard {
     codigoproyecto?: string;
     fecampliacion: string;
     justificacion?: string;
+    fechacierre?: string;
+    prcannio?: number;
 }
 
 export interface RegOportunidadExt{

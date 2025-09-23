@@ -103,18 +103,24 @@ export class CKanbanListComponent implements OnInit, OnDestroy{
     }
 
     dropCard(event: CdkDragDrop<KanbanCard[]>): void {   
+            console.log('dropCard', event.container); 
+            console.log('event', event);
 
-        this.setSpinner(true);
-        this.mensajeSpinner = mensajesSpinner.msjProcesando;
+        
 
-        if (event.previousContainer === event.container) {
+        if (event.previousContainer.id === event.container.id) {
+            console.log('entro');
             moveItemInArray(event.container.data, event.previousIndex, event.currentIndex);
         } else {
             transferArrayItem(event.previousContainer.data, event.container.data, event.previousIndex, event.currentIndex);            
             let lstData = event.container.data;
+            console.log('lstData', lstData);
             for (let i = 0; i < lstData.length; i++) {
                 
                 if (i === event.currentIndex) {
+
+                    this.setSpinner(true);
+                    this.mensajeSpinner = mensajesSpinner.msjProcesando;
 
                     const objeto = {
                         idusuario: constantesLocalStorage.idusuario,
