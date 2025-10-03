@@ -514,6 +514,7 @@ export class CKanbanSidebarComponent implements OnDestroy {
         }
         if (dueDate.length > 10) {
             dueDate = this.utilitariosService.obtenerFechaFormateadoDMA(dueDate);
+            prcannio = parseInt(dueDate.substring(6,10));
         }
 
         this.card = { ...this.formValue, fecampliacion , dueDate, prcannio};

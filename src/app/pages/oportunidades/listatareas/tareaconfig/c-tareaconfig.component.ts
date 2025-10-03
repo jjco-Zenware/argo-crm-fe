@@ -238,6 +238,18 @@ export class CTareaConfigComponent implements OnInit, OnDestroy {
                     this.setSpinner(false);
                     console.log('obtenerSubTareas...', rpta);
                     this.lstSubTareas = rpta;
+
+                    // let lstActividades: any[] = [];
+                    // let lista = rpta;
+                    // lista.forEach((element: any) => {
+                    //     if (element.actividades !== null) {
+                    //         lstActividades = element.actividades;
+                    //         console.log('lstActividades[i]...', lstActividades);
+                    //     }
+                    // });
+
+                    //console.log('this.lstSubTareas...', this.lstSubTareas);
+                    
                 },
                 error: (err) => {
                     this.setSpinner(false);
