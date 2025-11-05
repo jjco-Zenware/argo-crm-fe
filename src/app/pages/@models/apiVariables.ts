@@ -113,6 +113,8 @@ export const constantesApiWeb = {
     oportunidadextList: controllerCRM + '/oportunidadextlist/',
     lstCantTareas: controllerCRM + '/listcanttareas',
     listaTareasExcel: controllerCRM + '/tareaslistexcel',
+    tareaPrcActividad: controllerCRM + '/tareaprcactividad',
+    tareaAsignadoPrc: controllerCRM + '/tareaasignadoprc',
 
 }
 

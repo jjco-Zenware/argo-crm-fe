@@ -14,6 +14,9 @@
                     <ng-template pTemplate="opposite" let-event>
                         {{event.title}}
                     </ng-template>
+                    <!-- <ng-template pTemplate="content" let-event>
+                        <span class="font-bold" [style.color]="event.bgcolor">{{event.porcentaje}}</span>                        
+                    </ng-template> -->
                 </p-timeline>
             </div>
             <div class="mb-2 py-3 h-3rem flex border-round p-2 w-full text-base justify-content-between">
@@ -89,7 +92,8 @@
                             MES CIERRE
                         </th>
                         <th class="bg-teal-50 border-1" >
-                            %
+                            PROBABILIDAD <br>
+                            DE CIERRE %
                         </th>
                         <th class="bg-teal-50 border-1" >
                             PY A CERRAR
@@ -154,7 +158,12 @@
                                 {{data.Q }}
                             </div>
                         </td>
-                        <td [pEditableColumn]="data.mescierre" pEditableColumnField="mescierre">
+                        <td>
+                            <div [ngStyle]="{'width':'40px'}">
+                                {{data.mescierre }}
+                            </div>
+                        </td>
+                        <!-- <td [pEditableColumn]="data.mescierre" pEditableColumnField="mescierre">
                             <p-cellEditor>
                                 <ng-template pTemplate="input">
                                     <input pInputText type="text" [(ngModel)]="data.mescierre" required
@@ -164,8 +173,8 @@
                                     {{ data.mescierre  }}
                                 </ng-template>
                             </p-cellEditor>
-                        </td>
-                        <td [pEditableColumn]="data.porcentaje" pEditableColumnField="porcentaje">
+                        </td> -->
+                        <!-- <td [pEditableColumn]="data.porcentaje" pEditableColumnField="porcentaje">
                             <p-cellEditor>
                                 <ng-template pTemplate="input">
 
@@ -175,13 +184,17 @@
                                     {{ data.porcentaje  }}
                                 </ng-template>
                             </p-cellEditor>
+                        </td> -->
+                        <td>
+                            <div [ngStyle]="{'width':'40px'}">
+                                {{data.porcentaje| number: '0.2'}}
+                            </div>
                         </td>
                         <td>
                             <div [ngStyle]="{'width':'40px'}">
                                 {{data.proyectoacerrar| number: '0.2'}}
                             </div>
                         </td>
-
                         <td>
                             <div class="flex align-items-center m:justify-content-end gap-0" [ngStyle]="{'width':'60px'}">
                                 <button pButton pRipple type="button" icon="pi pi-eye" tooltipPosition="bottom" pTooltip="ver Detalle" class="p-button-rounded p-button-text z-3 ml-auto sm:ml-0 " (click)="onVer(data)"></button>
@@ -265,9 +278,10 @@
                     <th class="bg-teal-50 border-1" >
                         MES CIERRE
                     </th>
-                    <th class="bg-teal-50 border-1" [ngStyle]="{'width':'80px'}">
-                        %
-                    </th>
+                    <th class="bg-teal-50 border-1" >
+                            PROBABILIDAD <br>
+                            DE CIERRE %
+                        </th>
                     <th class="bg-teal-50 border-1" >
                         PY A CERRAR
                     </th>
@@ -336,7 +350,12 @@
                             {{data.Q }}
                         </div>
                     </td>
-                    <td [pEditableColumn]="data.mescierre" pEditableColumnField="mescierre" [ngStyle]="{'width':'80px'}">
+                    <td>
+                        <div [ngStyle]="{'width':'40px'}">
+                            {{data.mescierre }}
+                        </div>
+                    </td>
+                    <!-- <td [pEditableColumn]="data.mescierre" pEditableColumnField="mescierre" [ngStyle]="{'width':'80px'}">
                         <p-cellEditor>
                             <ng-template pTemplate="input">
 
@@ -347,8 +366,8 @@
                                 {{ data.mescierre }}
                             </ng-template>
                         </p-cellEditor>
-                    </td>
-                    <td [pEditableColumn]="data.porcentaje" pEditableColumnField="porcentaje" [ngStyle]="{'width':'80px'}">
+                    </td> -->
+                    <!-- <td [pEditableColumn]="data.porcentaje" pEditableColumnField="porcentaje" [ngStyle]="{'width':'80px'}">
                         <p-cellEditor>
                             <ng-template pTemplate="input">
                                 <input pInputText type="number" [ngStyle]="{'width':'60px'}"[(ngModel)]="data.porcentaje" (blur)="editarRegistro(data)" (keydown.enter)="editarRegistro(data)"/>
@@ -357,6 +376,11 @@
                                 {{ data.porcentaje  }}
                             </ng-template>
                         </p-cellEditor>
+                    </td> -->
+                    <td>
+                        <div [ngStyle]="{'width':'40px'}">
+                            {{data.porcentaje }}
+                        </div>
                     </td>
                     <td>
                         <div [ngStyle]="{'width':'40px'}">

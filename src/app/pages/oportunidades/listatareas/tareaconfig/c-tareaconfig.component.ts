@@ -2,14 +2,15 @@ import { Component, Input, OnDestroy, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { constantesLocalStorage, mensajesQuestion } from '@constantes';
 import { Subscription } from 'rxjs';
-import { ConfirmationService, MessageService } from 'primeng/api';
+import { ConfirmationService, MessageService, TreeNode } from 'primeng/api';
 import { SharedAppService } from '@sharedAppService';
 import { UtilitariosService } from 'src/app/services/utilitarios.service';
 import { DialogService } from 'primeng/dynamicdialog';
 import { ListatareasService } from '../service/listatareas.service';
 import { CModalComentarioComponent } from '../modalComentario/c-modalcoment.component';
 import { CListadoFileComponent } from '../../listaoportunidades/c-listado-file/c-listado-file.component';
-import { Users } from '@interfaces';
+import { CModalTareaComponent } from '../c-model-tarea/c-modaltarea.component';
+import { Assignees, TareaAsignado, Tasks } from '@interfaces';
 
 @Component({
     selector: 'app-c-tareaconfig',
@@ -17,6 +18,7 @@ import { Users } from '@interfaces';
     styleUrls: ['./c-tareaconfig.component.scss'],
 })
 export class CTareaConfigComponent implements OnInit, OnDestroy {
+
     @Input() IA_data: any;
 
     $listSubcription: Subscription[] = [];
@@ -46,7 +48,33 @@ export class CTareaConfigComponent implements OnInit, OnDestroy {
     };
     totalcomentarios: number = 0;
     totaladjuntos: any;    
-    verporPerfil: boolean = false;
+    verPreventa: boolean = false;
+    verComercial: boolean = false;
+    cols:any[] = [];
+    expandedRows: { [key: string]: boolean } = {};
+    files!: TreeNode[];
+    Descripcion: any;    
+    asignadosTareaVisible: boolean = false;
+    headerTarea?: string;
+    headerTitle: string = '';
+    asignadosTareas: TareaAsignado[] = [];
+    assigneesTarea: TareaAsignado[] = [];    
+    filteredAsignadosTareas: TareaAsignado[] = [];
+    idtarea: number = 0;
+    assignees: Assignees[] = [];
+    Tarea!: Tasks;
+    idUsuarioAsignado: number = 0;
+    taskSettings: any = {
+      id: 'TaskID',
+      name: 'TaskName',
+      startDate: 'StartDate',
+      duration: 'Duration',
+      progress: 'Progress',
+      child: 'subtasks'
+    };
+    timelineSettings: any = {
+      timelineViewMode: 'Week'
+    };
 
     constructor(
         private fb: FormBuilder,
@@ -65,10 +93,24 @@ export class CTareaConfigComponent implements OnInit, OnDestroy {
         console.log('ngOnInit CTareaConfigComponent', this.IA_data);
         this.idTarea = this.IA_data.data.idtarea;
         this.createFormRegistro();
+         this.cols = [
+            { field: 'completo', header: 'Completo' },
+            { field: 'descripcion', header: 'Descripción' },
+            { field: 'fechaini', header: 'Fecha Inicio' },
+            { field: 'horaini', header: 'Hora Inicio' },
+            { field: 'fechafin', header: 'Fecha Fin' },
+            { field: 'horafin', header: 'Hora Fin' },
+            { field: 'estado_s', header: 'Estado' },
+            { field: '', header: '' }
+        ];
 
-        if (constantesLocalStorage.idperfil === 4) {
-          this.verporPerfil = true;
-        }else{this.verporPerfil = false;}
+
+        if (constantesLocalStorage.idperfil === 3) {
+          this.verPreventa = true;
+        }
+         if (constantesLocalStorage.idperfil === 2) {
+          this.verComercial = true;
+        }
 
         if (this.idTarea > 0) {
             if (this.IA_data.paramReg === 'V') {
@@ -137,7 +179,11 @@ export class CTareaConfigComponent implements OnInit, OnDestroy {
     }
 
 
-    agregarSubTarea() {
+    agregarEtapa() {
+
+        this.setSpinner(true);
+        this.mensajeSpinner = 'Cargando...';
+
         let fechaini;
         let fechafin;
         fechaini = this.registerFormRegistro.value.fechaini;
@@ -153,22 +199,29 @@ export class CTareaConfigComponent implements OnInit, OnDestroy {
         const objeto = {
             idtarea: 0,
             idtarea_origen: this.idTarea,
-            descripcion: '',
+            descripcion: this.Descripcion,
             fechaini: fechaini,
             fechafin: fechafin,
             progreso: 0,
             completo: false,
             indvig: true,
             horaini:'00:00',
-            horafin:'00:00'
+            horafin:'00:00',
+            idtarea_acti: 0
         };
-        console.log('agregarSubTarea', objeto);
+        console.log('agregarEtapa', objeto);
 
         const $agregarSubTarea = this.listatareasService
             .tareaPrc(objeto)
             .subscribe({
                 next: (rpta: any) => {
-                    this.obtenerSubTareas();
+                    console.log('tareaPrc', rpta);
+                    objeto.idtarea_acti = parseInt(rpta.resultProceso);
+
+
+                    //damos de baja la tarea
+                    this.eliminarEtapa(objeto);
+                   
                 },
                 error: (err) => {
                     this.serviceSharedApp.messageToast();
@@ -237,18 +290,36 @@ export class CTareaConfigComponent implements OnInit, OnDestroy {
                 next: (rpta: any) => {
                     this.setSpinner(false);
                     console.log('obtenerSubTareas...', rpta);
-                    this.lstSubTareas = rpta;
+                    this.lstSubTareas = rpta.subtareas;
+                    
+                    this.lstSubTareas.forEach((p) => {
+                        this.expandedRows[p.descripcion] = true;
+                    });
 
                     // let lstActividades: any[] = [];
-                    // let lista = rpta;
-                    // lista.forEach((element: any) => {
+                    // //let lista : any[] = rpta;
+                    // this.lstSubTareas.forEach((element: any) => {
                     //     if (element.actividades !== null) {
                     //         lstActividades = element.actividades;
-                    //         console.log('lstActividades[i]...', lstActividades);
+                    //         lstActividades.forEach((act: any) => {
+                    //             this.lstSubTareas.push(act);
+                    //         });
                     //     }
                     // });
 
-                    //console.log('this.lstSubTareas...', this.lstSubTareas);
+                    // this.nodes = this.lstSubTareas.map((item: any) => {
+                    //     return {
+                    //         data: item,
+                    //         children: item.actividades ? item.actividades.map((act: any) => {
+                    //             return { data: act };
+                    //         }) : []
+                    //     };
+                    // });
+
+                    // console.log('this.lstSubTareas...', this.lstSubTareas);
+                    this.files = this.lstSubTareas;
+                    console.log('this.files...', this.files);
+                    
                     
                 },
                 error: (err) => {
@@ -277,19 +348,28 @@ export class CTareaConfigComponent implements OnInit, OnDestroy {
 
         let fechaini;
         let fechafin;
+        let fechanvafin;
         fechaini = data.fechaini;
         fechafin = data.fechafin;
+        fechanvafin = data.fechanvafin;
         let horaini = data.horaini;
         let horafin = data.horafin;
         console.log('horaini...', horaini);
-        console.log('horafin...', horafin);
+        console.log('fechanvafin...', fechanvafin);
 
+        console.log('horafin...', horafin);
         if (fechaini.toString().length === 10) {
             fechaini = new Date(this.serviceUtilitario.formatFecha(fechaini));
         }
         if (fechafin.toString().length === 10) {
             fechafin = new Date(this.serviceUtilitario.formatFecha(fechafin));
         }
+
+        if (fechanvafin !== undefined) {
+            if (fechanvafin.toString().length === 10) {
+                fechanvafin = new Date(this.serviceUtilitario.formatFecha(fechanvafin));
+            }
+       }
 
         if (horaini.toString().length > 5) {
             horaini = data.horaini.getHours() + ':' + data.horaini.getMinutes();
@@ -305,11 +385,13 @@ export class CTareaConfigComponent implements OnInit, OnDestroy {
             descripcion: data.descripcion,
             fechaini: fechaini,
             fechafin: fechafin,
+            fechanvafin: fechanvafin,
             progreso: 0,
             completo: data.completo,
             indvig: vigente,
             horaini: horaini,
             horafin: horafin,
+            idtarea_acti: data.idtarea_acti
         };
 
         console.log('objeto editar...', objeto);
@@ -474,5 +556,200 @@ export class CTareaConfigComponent implements OnInit, OnDestroy {
         }
     }
 
-    
+    agregarTarea(data: any, id:number) {
+    console.log('CItemCotizacionComponent', data, id);
+    let titulo = '';
+
+        if (id === 1) {
+            data.idtarea = 0;
+            data.idtarea_origen = this.idTarea;
+            data.idtarea_acti = 0;
+            titulo =  "AGREGAR ETAPA";           
+        }else{
+             titulo =  data.destarea_acti + " - AGREGAR TAREA";
+        }
+
+    const refItem = this.dialogService.open(CModalTareaComponent, {
+      data: data,
+      header:  titulo,
+      closeOnEscape: false,
+      styleClass: 'testDialog',
+      width: ' 40%',
+    });
+    refItem.onClose.subscribe((rpta: any) => {      
+      console.log('onClose',rpta);
+        if (rpta != undefined) {
+            this.Descripcion = rpta.objeto.descripcion;
+            console.log('this.Descripcion...', this.Descripcion);
+            if (id == 1) {
+                //agregar etapa
+                this.agregarEtapa();
+            }else{
+                this.obtenerSubTareas();
+            }
+        }
+    });
+  }
+
+    agregarActividad(data: any) {
+        console.log('agregarActividad', data);
+
+        let fechaini;
+        let fechafin;
+        fechaini = this.registerFormRegistro.value.fechaini;
+        fechafin = this.registerFormRegistro.value.fechafin;
+
+        if (fechaini.toString().length === 10) {
+            fechaini = new Date(this.serviceUtilitario.formatFecha(fechaini));
+        }
+        if (fechafin.toString().length === 10) {
+            fechafin = new Date(this.serviceUtilitario.formatFecha(fechafin));
+        }
+
+        const objeto = {
+            idtarea: 0,
+            idtarea_origen: this.idTarea,
+            idtarea_acti: data.idtarea_acti,
+            descripcion: 'describir la tarea',
+            fechaini: fechaini,
+            fechafin: fechafin,
+            progreso: 0,
+            completo: false,
+            indvig: true,
+            horaini:'00:00',
+            horafin:'00:00'
+        };
+        console.log('agregarSubTarea', objeto);
+
+        const $agregarSubTarea = this.listatareasService
+            .tareaPrcActividad(objeto)
+            .subscribe({
+                next: (rpta: any) => {  
+                    this.obtenerSubTareas();  
+                },
+                error: (err) => {
+                    this.serviceSharedApp.messageToast();
+                },
+                complete: () => {},
+            });
+        this.$listSubcription.push($agregarSubTarea);
+    }
+
+    eliminarEtapa(objeto: any) {
+        console.log('eliminarEtapa', objeto);
+        objeto.indvig = false;
+        objeto.idtarea = objeto.idtarea_acti;
+
+
+        const $agregarSubTarea = this.listatareasService
+            .tareaPrc(objeto)
+            .subscribe({
+                next: (rpta: any) => {
+                    console.log('resultado...', rpta);
+                     this.agregarActividad(objeto);
+                },
+                error: (err) => {
+                    this.serviceSharedApp.messageToast();
+                },
+                complete: () => {},
+            });
+        this.$listSubcription.push($agregarSubTarea);
+    }
+
+    asignarTarea(task: Tasks) {
+        this.listaAsignados();
+        this.Tarea = task;
+        console.log('task...' ,task);
+        this.asignadosTareas=[];
+        this.idtarea = task.idtarea;
+        this.asignadosTareas = task.asignados;
+        this.headerTitle= 'Asignados de la Tarea';
+        this.headerTarea= 'Tarea: ' + task.descripcion;
+        this.asignadosTareaVisible = true;
+    }
+
+    filterAsignadoTarea(event: any) {
+        let filtered: TareaAsignado[] = [];
+        let query = event.query;
+
+        for (let i = 0; i < this.assigneesTarea.length; i++) {
+            let asignadotar = this.assigneesTarea[i];
+            if (
+                asignadotar.name &&
+                asignadotar.name.toLowerCase().indexOf(query.toLowerCase()) == 0
+            ) {
+                filtered.push(asignadotar);
+            }
+        }
+        this.filteredAsignadosTareas = filtered;
+    }
+
+    aceptarAsignado()  {
+        console.log(' this.asignadosTareas.length....', this.asignadosTareas.length);
+        if (this.asignadosTareas.length > 1) {
+            this.messageService.add({severity: 'info', detail: "la tarea debe tener solo un Asignado" });
+            return;
+        }
+        for (let x = 0; x < this.lstSubTareas.length; x++) {
+            if (this.lstSubTareas[x].idtarea == this.idtarea)
+             {    //identificamos la tarea
+                this.lstSubTareas[x].asignados=[]; //limpiamos array de asigandos de la tarea
+                for (let z = 0; z < this.asignadosTareas.length; z++) {
+                    this.idUsuarioAsignado = this.asignadosTareas[z].idasignado;
+                    this.lstSubTareas[x].asignados.unshift(this.asignadosTareas[z]); //agregamos asignados a la tarea
+                }
+            }
+        }
+        this.editarAsignadoTarea();
+        console.log('this.lstSubTareas....',this.lstSubTareas);
+        this.asignadosTareaVisible = false;
+    }
+
+    listaAsignados() {
+        this.listatareasService.listaPreVentas().subscribe({
+            next: (rpta: any) => {
+                this.assignees = rpta;
+                this.assigneesTarea = rpta;
+            },
+            error: (err) => {
+            console.info('error : ', err);
+            this.messageService.clear();
+            this.messageService.add({
+                severity: 'error',
+                summary: 'Error',
+                detail: mensajesQuestion.msgErrorGenerico,
+            });
+            },
+            complete: () => {
+            },
+        });
+    }
+
+    editarAsignadoTarea() {
+
+        this.mensajeSpinner = 'Procesando Asignado...';
+        this.setSpinner(true);
+
+
+        const objeto = {
+            idtarea: this.idtarea,
+            idusuario: this.idUsuarioAsignado,
+        };
+
+        console.log('objeto editar...', objeto);
+
+        this.listatareasService.tareaAsignadoPrc(objeto).subscribe({
+            next: (rpta: any) => {
+                this.setSpinner(false);
+                console.log('rpta...', rpta);
+                this.obtenerSubTareas();
+            },
+            error: (err) => {
+                this.setSpinner(false);
+                this.serviceSharedApp.messageToast();
+            },
+            complete: () => {},
+        });
+    }
+
 }

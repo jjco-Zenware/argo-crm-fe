@@ -1,0 +1,57 @@
+  <form [formGroup]="registerFormRegistro" class="p-fluid grid lg:col-12 col-12 border-round p-2 m-2">             
+             
+            <div class="sm:col-6 lg:col-12 md:col-12 col-6 justify-content-end h-4rem field">
+                <div class="flex mb-1">
+                    <label class="block text-900 font-semibold">Descripción</label>    
+                </div>
+                <span >
+                    <input type="text" pInputText formControlName="descripcion" class="p-inputtext-sm" rows="2"
+                    style="text-transform: uppercase;"/>                           
+                </span>
+            </div>                     
+            <div *ngIf="verControl" class="sm:col-6 lg:col-3 md:col-12 justify-content-end h-4rem field">
+                <div class="flex mb-1">
+                    <label class="block text-900 font-semibold">Fecha Inicio</label>    
+                    <i class="pi pi-calendar text-orange-600" style="margin-left: 5px;" ></i> 
+                </div>
+                <span >
+                    <p-calendar formControlName="fechaini" dateFormat="dd/mm/yy" [showTime]="false" [showIcon]="true" [required]="true" inputId="start"
+                    inputStyleClass="w-full cursor-pointer" appendTo="body" class="p-inputtext-sm" [readonlyInput]="true"
+                    [minDate]="minimaFechaDesde" [maxDate]="maximaFechaDesde" (onSelect)="changeFechaDesde($event)"></p-calendar>                          
+                </span>
+            </div> 
+            <div *ngIf="verControl" class="sm:col-6 lg:col-3 md:col-12 justify-content-end h-4rem field">
+                <div class="flex mb-1">
+                    <label class="block text-900 font-semibold">Fecha Fin</label>    
+                    <i class="pi pi-calendar text-orange-600" style="margin-left: 5px;" ></i> 
+                </div>
+                <span >
+                    <p-calendar formControlName="fechafin" dateFormat="dd/mm/yy" [showTime]="false" [showIcon]="true" [required]="true" inputId="start"
+                    inputStyleClass="w-full cursor-pointer" appendTo="body" class="p-inputtext-sm" [minDate]="minimaFechaHasta" [maxDate]="maximaFechaHasta" [readonlyInput]="true"
+                    (onSelect)="changeFechaHasta($event)"></p-calendar>                          
+                </span>
+            </div>       
+            <div *ngIf="verControl" class="sm:col-6 lg:col-3 md:col-12 justify-content-end h-4rem field">
+                <div class="flex mb-1">
+                    <label class="block text-900 font-semibold">Hora Inicio</label>    
+                </div>
+                <span >
+                    <input type="time" formControlName="horaini" inputStyleClass="w-full cursor-pointer"/>
+                        
+                </span>
+            </div> 
+            <div *ngIf="verControl" class="sm:col-6 lg:col-3 md:col-12 justify-content-end h-4rem field">
+                <div class="flex mb-1">
+                    <label class="block text-900 font-semibold">Hora Fin</label>    
+                </div>
+                <span >
+                    <input type="time" formControlName="horafin" inputStyleClass="w-full cursor-pointer"/>
+                </span>
+            </div> 
+                        
+        </form>
+        <div class="flex justify-content-end ">
+            <button pButton icon="pi pi-save" label="Grabar" (click)="grabarTarea()"
+            class="w-full sm:w-auto flex-order-0 sm:flex-order-0 p-button-primary mt-2"></button> 
+        </div> 
+        <app-c-progress-spinner *ngIf="blockedDocument" [IS_mensaje]="mensajeSpinner"></app-c-progress-spinner>

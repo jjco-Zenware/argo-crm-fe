@@ -125,6 +125,15 @@ export interface KanbanCard {
     justificacion?: string;
     fechacierre?: string;
     prcannio?: number;
+    desproblema?: string;
+    despersona?: string;
+    desproyecto?: string;
+    despresupuesto?: string;
+    desprioridad?: string;
+    desplazos?: string;
+    desproceso?: string;
+    descompetencia?: string;
+    planes?: Plan[];
 }
 
 export interface RegOportunidadExt{
@@ -150,6 +159,7 @@ export interface KanbanList {
     bgcolor: string;
     bgicon: string;
     creaOportunidad: number;
+    porcentaje?: string;
 }
 
 export interface Acciones {
@@ -190,6 +200,7 @@ export interface Tasks {
     nomasignados?: string;
     horafin: string;
     horaini: string;
+    descripcion?: string;
 }
 
 export interface Assignees {
@@ -500,5 +511,15 @@ export interface Notificacion{
     idusuario: string;
     msgnotifica: string;
     msjnoti: string;
+}
+
+export interface Plan{
+    idplan: number;
+    idoportunidad: number;
+    descripcion?: string;
+    fecha: string;
+    indvig?: boolean;
+    completo?: boolean;
+    codplan?: number;
 }
 

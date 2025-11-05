@@ -105,4 +105,24 @@ export class ListatareasService {
     const url = `${constantesApiWeb.listaTareasExcel}`;
       return  this.http.post<any>(url, objeto)
   }
+
+  tareaPrcActividad(objeto:any) {
+    const url = `${constantesApiWeb.tareaPrcActividad}`;
+      return  this.http.post<any>(url, objeto)
+  }
+
+   obtenerUsuarios() {
+        const url = `${constantesApiWeb.kanbanListaUsuarios}`;
+        return this.http.get<any>(url);
+    }
+
+     listaPreVentas() {
+        const url = `${constantesApiWeb.kanbanListaPreVenta}`;
+        return this.http.get<any>(url);
+    }
+
+    tareaAsignadoPrc(objeto:any) {
+    const url = `${constantesApiWeb.tareaAsignadoPrc}`;
+      return  this.http.post<any>(url, objeto)
+  }
 }

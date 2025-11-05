@@ -55,7 +55,7 @@ export class CDistOportunidadComponent implements OnInit, OnDestroy {
             this.verVendedor = false;
             this.verCliente = false;
             this.verProducto = false;
-            this.tipoChart = "pie";
+            this.tipoChart = "doughnut";
             this.verSemiFull = true;
         break;
         case 1:

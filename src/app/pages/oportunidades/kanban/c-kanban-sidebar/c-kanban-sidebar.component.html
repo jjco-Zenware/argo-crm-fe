@@ -618,6 +618,81 @@
                         </ng-template>
                     </p-autoComplete>
                 </div>
+                 <p-fieldset legend="7 Ps + C" [toggleable]="true" [collapsed]="true" class="px-4 m-1">
+                    
+                    <div class="col-12 field -mb-3">
+                        <div class="flex">
+                            <label for="contac" class="text-900 font-semibold mb-3">Problema </label>
+                            <i class="pi pi-calendar-plus cursor-pointer text-green-500" style="margin-left: 10px" pTooltip="Agregar Acciones"
+                                tooltipPosition="right" (click)="listarAcciones(1, $event)"></i>
+                        </div>                        
+                        <textarea id="desproblema" name="desproblema" type="text" pInputTextarea [rows]="2"
+                            [(ngModel)]="formValue.desproblema" style="resize: none" class="w-full" placeholder="Descripción del problema"></textarea>
+                    </div>
+                    <div class="col-12 field -mb-3">
+                        <div class="flex">
+                            <label for="contac" class="text-900 font-semibold mb-3">Persona </label>
+                            <i class="pi pi-calendar-plus cursor-pointer text-green-500" style="margin-left: 10px" pTooltip="Agregar Acciones"
+                                tooltipPosition="right" (click)="listarAcciones(2, $event)"></i>
+                        </div>                        
+                        <textarea id="despersona" name="despersona" type="text" pInputTextarea [rows]="2"
+                            [(ngModel)]="formValue.despersona" style="resize: none" class="w-full" placeholder="Descripción de la persona"></textarea>
+                    </div>
+                    <div class="col-12 field -mb-3">
+                        <div class="flex">
+                            <label for="contac" class="text-900 font-semibold mb-3">Proyecto </label>
+                            <i class="pi pi-calendar-plus cursor-pointer text-green-500" style="margin-left: 10px" pTooltip="Agregar Acciones"
+                                tooltipPosition="right" (click)="listarAcciones(3, $event)"></i>
+                        </div> 
+                        <textarea id="description" name="description" type="text" pInputTextarea [rows]="2"
+                            [(ngModel)]="formValue.desproyecto" style="resize: none" class="w-full" placeholder="Descripción del proyecto"></textarea>
+                    </div>
+                   <div class="col-12 field -mb-3">
+                        <div class="flex">
+                            <label for="contac" class="text-900 font-semibold mb-3">Presupuesto </label>
+                            <i class="pi pi-calendar-plus cursor-pointer text-green-500" style="margin-left: 10px" pTooltip="Agregar Acciones"
+                                tooltipPosition="right" (click)="listarAcciones(4, $event)"></i>
+                        </div> 
+                        <textarea id="despresupuesto" name="despresupuesto" type="text" pInputTextarea [rows]="2"
+                            [(ngModel)]="formValue.despresupuesto" style="resize: none" class="w-full" placeholder="Descripción del presupuesto"></textarea>
+                    </div>
+                    <div class="col-12 field -mb-3">
+                        <div class="flex">
+                            <label for="contac" class="text-900 font-semibold mb-3">Prioridad </label>
+                            <i class="pi pi-calendar-plus cursor-pointer text-green-500" style="margin-left: 10px" pTooltip="Agregar Acciones"
+                                tooltipPosition="right" (click)="listarAcciones(5, $event)"></i>
+                        </div> 
+                        <textarea id="desprioridad" name="desprioridad" type="text" pInputTextarea [rows]="2"
+                            [(ngModel)]="formValue.desprioridad" style="resize: none" class="w-full" placeholder="Descripción de la prioridad"></textarea>
+                    </div>
+                    <div class="col-12 field -mb-3">
+                        <div class="flex">
+                            <label for="contac" class="text-900 font-semibold mb-3">Plazos </label>
+                            <i class="pi pi-calendar-plus cursor-pointer text-green-500" style="margin-left: 10px" pTooltip="Agregar Acciones"
+                                tooltipPosition="right" (click)="listarAcciones(6, $event)"></i>
+                        </div> 
+                        <textarea id="desplazos" name="desplazos" type="text" pInputTextarea [rows]="2"
+                            [(ngModel)]="formValue.desplazos" style="resize: none" class="w-full" placeholder="Descripción de los plazos"></textarea>
+                    </div>
+                    <div class="col-12 field -mb-3">
+                        <div class="flex">
+                            <label for="contac" class="text-900 font-semibold mb-3">Proceso </label>
+                            <i class="pi pi-calendar-plus cursor-pointer text-green-500" style="margin-left: 10px" pTooltip="Agregar Acciones"
+                                tooltipPosition="right" (click)="listarAcciones(7, $event)"></i>
+                        </div> 
+                        <textarea id="desproceso" name="desproceso" type="text" pInputTextarea [rows]="2"
+                            [(ngModel)]="formValue.desproceso" style="resize: none" class="w-full" placeholder="Descripción del proceso"></textarea>
+                    </div>
+                    <div class="col-12 field -mb-3">
+                        <div class="flex">
+                            <label for="contac" class="text-red-500 font-semibold mb-3">Competencia </label>
+                            <i class="pi pi-calendar-plus cursor-pointer text-red-500" style="margin-left: 10px" pTooltip="Agregar Acciones"
+                                tooltipPosition="right" (click)="listarAcciones(8, $event)"></i>
+                        </div> 
+                        <textarea id="descompetencia" name="descompetencia" type="text" pInputTextarea [rows]="2"
+                            [(ngModel)]="formValue.descompetencia" style="resize: none" class="w-full" placeholder="Descripción de la competencia"></textarea>
+                    </div>
+                </p-fieldset>
                 <!-- <div *ngIf="formValue.id !== '0'" class="col-12 flex flex-column row-gap-4 px-5 mb-6">
                     <span class="block text-900 font-semibold">Comentarios de la Oportunidad</span>
                     <div class="flex align-items-center">
@@ -652,6 +727,8 @@
                     </div>
                 </div> -->
             </div>
+
+           
             <div class="flex w-full justify-content-end border-top-0 surface-border p-5 gap-2 mt-2 align-content-end">
                 <!-- <button pButton pRipple *ngIf="formValue.id !== '1' && formValue.idlista !== 1" pTooltip="Solicitar Orden de Compra" tooltipPosition="left" type="button" icon="pi pi-dollar" class="p-button-success  w-3rem h-3rem" (click)="solicitarOC(formValue)"></button> -->
                 <button pButton pRipple type="button" *ngIf="
@@ -1036,6 +1113,89 @@
                     <button pButton icon="pi pi-check" label="Guardar" type="submit" class="p-button-primary"></button>
                 </div>
             </form>
+        </p-dialog>
+
+        <p-dialog [(visible)]="accionVisible" [modal]="true" [closeOnEscape]="false" showEffect="fade" scrollHeight="400px">
+            <p-header styleClass="testDialog">
+                <i class="pi pi-calendar-plus" style="margin-right: 10px"></i>{{ headerTitle }}
+            </p-header>
+             <p-table #dt1 [value]="lstAccionfilter" 
+                        [showCurrentPageReport]="true"  responsiveLayout="scroll" selectionMode="single" 
+                        styleClass="p-datatable-sm" class="p-fluid grid col-12" >
+                        <ng-template pTemplate="caption">
+                            <div class="flex p-2">
+                                <button pButton pRipple type="button" icon="pi pi-plus" label="Agregar"
+                                class="p-button-primary w-auto" (click)="agregarAccion()"></button>
+                            </div>
+
+                        </ng-template>
+                        <ng-template pTemplate="header">
+                            <tr>
+                                <th style="width: 40px;" class="bg-teal-50 border-1">
+                                    <div class="flex justify-content-between align-items-center">
+                                        N°
+                                    </div>
+                                </th>
+                                <th style="width: 100px;" class="bg-teal-50 border-1">
+                                    Fecha
+                                </th> 
+                                <th style="width: 300px;" class="bg-teal-50 border-1">
+                                    Descripción
+                                </th>  
+                                <th style="width: 60px; align-items: center;" class="bg-teal-50 border-1">
+                                    Acciones
+                                </th>
+                            </tr>
+                        </ng-template>
+                        <ng-template pTemplate="body" let-data let-rowIndex="rowIndex">
+                            <tr>
+                                <td >{{rowIndex + 1}}</td>
+                                <td [pEditableColumn]="data.fecha" pEditableColumnField="fecha" class="cursor-pointer"> 
+                                    <p-cellEditor>
+                                        <ng-template pTemplate="input">
+                                            <p-calendar dateFormat="dd/mm/yy" [showIcon]="true" [(ngModel)]="data.fecha" [showOnFocus]="false"
+                                                [readonlyInput]="true" appendTo="body" [inputStyle]="{'height':'2.5rem'}" class="p-inputtext-sm"
+                                                (onSelect)="editaraccion(data,rowIndex)" >
+                                            </p-calendar> 
+                                        </ng-template>
+                                        <ng-template pTemplate="output">
+                                            {{ data.fecha }}
+                                        </ng-template>
+                                    </p-cellEditor>
+                                </td>
+                                 <td [pEditableColumn]="data.descripcion | uppercase" pEditableColumnField="descripcion" class="cursor-pointer">
+                                    <p-cellEditor>
+                                        <ng-template pTemplate="input">
+                                            <input pInputText type="text" [(ngModel)]="data.descripcion" required placeholder="Descripción del Plan"
+                                            (blur)="editaraccion(data,rowIndex)" (keydown.enter)="editaraccion(data,rowIndex)"/>
+                                        </ng-template>
+                                        <ng-template pTemplate="output">
+                                            <div [ngStyle]="{'width':'300px'}">
+                                                {{ data.descripcion | uppercase }}
+                                            </div>
+                                            
+                                        </ng-template>
+                                    </p-cellEditor>
+                                </td>                                
+                                <td class="gap-2" >
+                                     <i class="pi pi-trash text-red-600 cursor-pointer" tooltipPosition="bottom" pTooltip="Eliminar" style="margin-left: 8px;font-size: 1rem"  
+                                     (click)="eliminaraccion(rowIndex)"></i>
+
+
+                                </td>
+                            </tr>
+                        </ng-template>
+                        <ng-template pTemplate="emptymessage">
+                            <tr>
+                                <td colspan="4">No se encontró resultados</td>
+                            </tr>
+                        </ng-template>
+                        <ng-template pTemplate="loadingbody">
+                            <tr>
+                                <td colspan="4">Leyendo data. Por favor espere.</td>
+                            </tr>
+                        </ng-template>
+                    </p-table>            
         </p-dialog>
     </ng-template>
 </p-sidebar>

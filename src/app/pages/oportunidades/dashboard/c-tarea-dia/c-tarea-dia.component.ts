@@ -21,10 +21,12 @@ export class CTareaDiaComponent implements OnDestroy {
   constructor(private serviceDashboard: DashboardService,
     private utilitariosService: UtilitariosService,
     private serviceSharedApp: SharedAppService) {
-    this.listaTareasDia();
+    
   }
 
-  ngOnInit(): void { }
+  ngOnInit(): void { 
+    this.listaTareasDia();
+  }
 
 //   ngOnChanges(changes: SimpleChanges): void {
 //     if (changes['dataTareaDias']) {
@@ -41,8 +43,8 @@ export class CTareaDiaComponent implements OnDestroy {
   listaTareasDia() {
     const objeto = {
         idusuario: constantesLocalStorage.idusuario,
-        fechaini: this.utilitariosService.obtenerFechaInicioMes(),
-        fechafin: this.utilitariosService.obtenerFechaFinMes()
+        fechaini: new Date(), // this.utilitariosService.obtenerFechaInicioMes(),
+        fechafin: new Date() //this.utilitariosService.obtenerFechaFinMes()
       }
 
     const $listaTareasDia = this.serviceDashboard.listaTareasDia(objeto).subscribe({

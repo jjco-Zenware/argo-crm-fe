@@ -1,5 +1,5 @@
 import { Component, OnDestroy, ViewChild, ElementRef, Output, EventEmitter } from '@angular/core';
-import { KanbanCard, Comments, ListName, Tasks, Contacto, Cliente, Moneda, Assignees, Users, TareaAsignado, TaskList, Marca, RegOportunidadExt } from '@interfaces';
+import { KanbanCard, Comments, ListName, Tasks, Contacto, Cliente, Moneda, Assignees, Users, TareaAsignado, TaskList, Marca, RegOportunidadExt, Plan } from '@interfaces';
 import { CKanbanAppComponent } from '../c-kanban.component';
 import { Subscription } from 'rxjs';
 import {  ConfirmationService, MenuItem, Message, MessageService } from 'primeng/api';
@@ -14,6 +14,7 @@ import { CKanbanSolicitudComponent } from '../c-kanban-solicitud/c-kanban-solici
 import { OportunidadService } from '../../listaoportunidades/service/oportunidad.service';
 import { SharedAppService } from '@sharedAppService';
 import { Router } from '@angular/router';
+import { co, s } from '@fullcalendar/core/internal-common';
 
 @Component({
     selector: 'c-kanban-sidebar',
@@ -43,6 +44,7 @@ export class CKanbanSidebarComponent implements OnDestroy {
     filteredClientes: any[] = [];
     newComment: Comments = { idcomentario:0, name: constantesLocalStorage.nombreUsuario, text: '', image: constantesLocalStorage.imagen, fechareg:'' };
     newTask: Tasks = { idtarea:0,sidtarea:'', text: '', completed: false, fechafin: '',fechaini: '', nroorden:0,  asignados: [], horafin: '00:00',horaini: '00:00'};
+    newPlan: any;
     comment: string = '';
     taskContent: string = '';
     timeout: any = null;
@@ -79,6 +81,8 @@ export class CKanbanSidebarComponent implements OnDestroy {
     preventas: Assignees[] = [];    
     verjustificacion: boolean = false;
     verfecAmplia: boolean = false;
+    lstAcciones: Plan[] = [];
+    lstAccionfilter: Plan[] = [];
 
     @ViewChild('inputTitle') inputTitle!: ElementRef;
     @ViewChild('inputTaskListTitle') inputTaskListTitle!: ElementRef;
@@ -111,11 +115,13 @@ export class CKanbanSidebarComponent implements OnDestroy {
     usuario: number = constantesLocalStorage.idusuario;
     minimaFechaAmpli!: Date;
     isMoneda: boolean = false;
-    verTeamPreventa: boolean = false;
+    verTeamPreventa: boolean = false;    
+    accionVisible: boolean = false;
 
     listaRegistroInicial: any = undefined;
     regoportunidadesext: RegOportunidadExt ={ idregoportunidadext: 0, numregoportunidad: '', idoportunidad: '0', fechavence: '', idusuario: 0, idmarca:0, idproveedor:0, nommarca: '', nomproveedor: '' };
     nroindex!: number;
+    codigoplan!: number;
 
     setSpinner(valor: boolean) {
         this.blockedDocumentk = valor;
@@ -196,6 +202,7 @@ export class CKanbanSidebarComponent implements OnDestroy {
                     
                 }
                 console.log('this.formValue...', this.formValue );
+                this.lstAcciones = this.formValue.planes ? this.formValue.planes : [ ];
             }
         );
         this.listSubscription = this.kanbanService.selectedListId$.subscribe(
@@ -517,12 +524,11 @@ export class CKanbanSidebarComponent implements OnDestroy {
             prcannio = parseInt(dueDate.substring(6,10));
         }
 
-        this.card = { ...this.formValue, fecampliacion , dueDate, prcannio};
+        this.card = { ...this.formValue, fecampliacion , dueDate, prcannio, planes: this.lstAcciones };
         this.card.priority = objectPriority;
         this.card.idlista = parseInt(this.listId);
 
         console.log("card xxxx: ", this.card);
-
         
 
         if (this.card.id === '0') {
@@ -1567,5 +1573,69 @@ export class CKanbanSidebarComponent implements OnDestroy {
         this.verjustificacion = false;
     }
 
+    listarAcciones(arg: number, event: Event) {
+        this.codigoplan = arg;
+        this.lstAccionfilter = this.lstAcciones.filter(accion => accion.codplan === this.codigoplan);
+        event.preventDefault();
+        switch (arg) {
+            case 1:
+                this.headerTitle = "Plan de Acción para Problema";
+            break;
+            case 2:
+                this.headerTitle = "Plan de Acción para Persona";
+            break;  
+            case 3:
+                this.headerTitle = "Plan de Acción para Proyecto";
+            break;
+            case 4:
+                this.headerTitle = "Plan de Acción para Presupuesto";
+            break;
+            case 5:
+                this.headerTitle = "Plan de Acción para Prioridad";
+            break;  
+            case 6:
+                this.headerTitle = "Plan de Acción para Plazos";
+            break;   
+            case 7:
+                this.headerTitle = "Plan de Acción para Proceso";
+            break;      
+            case 8:
+                this.headerTitle = "Plan de Acción para Competencia";
+            break; 
+        }
+        this.accionVisible = true;
+    }
+
+    agregarAccion(){        
+
+        const desdeStr = this.utilitariosService.obtenerFechaActualFormat();        
+        this.newPlan = { 
+            idplan:0, 
+            idoportunidad: Number(this.formValue.id),
+            descripcion:'',
+            fecha: desdeStr,
+            codplan: this.codigoplan
+         };
+        //this.formValue.planes?.unshift(this.newPlan);
+        this.lstAcciones.push(this.newPlan);
+        this.lstAccionfilter = this.lstAcciones.filter(accion => accion.codplan === this.codigoplan);
+        console.log('lstAcciones...', this.lstAcciones);
+        console.log('lstAccionfilter...', this.lstAccionfilter);
+    }
+
+    editaraccion(data:any, index:number){
+        console.log('editaraccion...', data, index);     
+        for (let i = 0; i < this.lstAccionfilter.length; i++) {
+            if (i == index) {
+
+                this.lstAccionfilter[i].fecha = data.fecha.toString().length > 10 ? this.utilitariosService.obtenerFechaFormateadoDMA(data.fecha) : data.fecha;
+                this.lstAccionfilter[i].descripcion = data.descripcion;
+            }
+        }
+    }
+
+    eliminaraccion(index:number){
+        this.lstAccionfilter.splice(index, 1);
+    }
 }
 

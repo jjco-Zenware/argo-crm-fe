@@ -116,7 +116,7 @@
                                         </div>
                                     </div>
                                     <div class="m-2">
-                                        <img [draggable]="false" src="assets/layout/images/dashboard/tareaspen.png" alt="Image" height="150" width="90">
+                                        <img [draggable]="false" src="assets/layout/images/dashboard/tareaspen.png" alt="Image" height="140" width="80">
                                     </div>
                                     <div>
                                         <i class="pi pi-angle-double-right cursor-pointer text-blue-500 text-2xl" pTooltip="Ir a Tareas" 
@@ -136,12 +136,12 @@
                                 <div class="col-12 md:col-8">
                                     <app-c-lst-oportunidad (OB_back)="getOportunidadKanban($event)" [IA_data]="dataCT" (verCotizacion)="verQuote($event)" (verBussines)="verBussines($event)"/>
                                 </div>
-                                <div class="col-12 md:col-4" >
+                                <!-- <div class="col-12 md:col-4" >
                                     <app-c-dist-oportunidad [IS_codigo]=1 [IA_data]="dataCT"/>
                                 </div>
-                                <div class="col-12 md:col-4">
+                                <div class="col-12 md:col-8">
                                     <app-c-dist-oportunidad [IS_codigo]=2 [IA_data]="dataCT"/>
-                                </div>
+                                </div> -->
                             </div>
                         </div>
                     </div>
@@ -156,19 +156,33 @@
                                 <span class="text-lg font-semibold text-600">Espacio de Trabajo</span>
                             </div>
                             <div class="grid">
-                                <div class="col-12 md:col-4" style="height: 500px; overflow: auto">
+                                <div class="col-12 md:col-4" style="height: 350px; overflow: auto">
                                     <app-c-meta />
                                 </div>
-                                <div class="col-12 md:col-4" style="height: 500px; overflow: auto">
+                                <div class="col-12 md:col-4" style="height: 350px; overflow: auto">
                                     <app-c-tarea-dia/>
                                 </div>
-                                <div class="col-12 md:col-4" style="height: 500px; overflow: auto">
+                                <div class="col-12 md:col-4" style="height: 350px; overflow: auto">
                                     <app-c-reunion />
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div> -->
+                <div class="col-12">
+                    <div class="flex justify-content-between align-items-center">
+                        <div class=" h-full w-full flex flex-column justify-content-between">
+                            <div class="grid m-2">                              
+                                <div class="col-12 md:col-4" >
+                                    <app-c-dist-oportunidad [IS_codigo]=1 [IA_data]="dataCT"/>
+                                </div>
+                                <div class="col-12 md:col-8">
+                                    <app-c-dist-oportunidad [IS_codigo]=2 [IA_data]="dataCT"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </p-card>
         </div>     
     </div>

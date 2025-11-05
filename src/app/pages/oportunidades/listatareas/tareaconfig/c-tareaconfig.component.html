@@ -22,7 +22,7 @@
             </div>   
             <div class="sm:col-6 lg:col-8 md:col-12 col-6 justify-content-end h-4rem field">
                 <div class="flex mb-1">
-                    <label class="block text-900 font-semibold">Tarea</label>    
+                    <label class="block text-900 font-semibold">Tarea en Gestión</label>    
                 </div>
                 <span >
                     <input type="text" pInputText formControlName="descripcion" rows="2" class="surface-100 p-inputtext-sm" readonly="true"
@@ -91,8 +91,8 @@
                 <app-c-adjuntos *ngIf="verAdjunto" [IA_data]="dataAdjunto" ></app-c-adjuntos>        
             </p-fieldset>
         </div>  -->
-                
-        <p-tabView >
+
+        <p-tabView *ngIf="verPreventa" class="p-fluid lg:col-12">
             <!-- <p-tabPanel >
                 <ng-template pTemplate="header">
                     <div class="flex align-items-center gap-2">
@@ -140,25 +140,229 @@
             <p-tabPanel>
                 <ng-template pTemplate="header">
                     <div class="flex align-items-center gap-2">
-                        <i class="pi pi-list"></i>
+                        <i class="pi pi-spin pi-cog"></i>
                         <span class="font-bold white-space-nowrap m-0">
-                            Sub Tareas
+                            Etapas y Tareas
                         </span>
                     </div>
                 </ng-template>
-                <div class="grid col-12 flex gap-2">                   
-                    <p-table #dt1 [value]="lstSubTareas" [rows]="10" [rowHover]="true" [paginator]="true"
-                        [showCurrentPageReport]="true" [rowsPerPageOptions]="[10,25,50]" responsiveLayout="scroll" selectionMode="single"
-                        currentPageReportTemplate="Mostrando {first} al {last} de {totalRecords} Registros"
-                        styleClass="p-datatable-sm" 
-                        class="p-fluid grid lg:col-9 col-12 border-1 border-round surface-border m-2"
-                        scrollHeight="400px" >
-                         <!-- rowGroupMode="subheader" groupRowsBy="descripcion" -->
+                                 
+                     <p-table #dt1 [value]="lstSubTareas" 
+                        [showCurrentPageReport]="true"  responsiveLayout="scroll" selectionMode="single" [expandedRowKeys]="expandedRows"
+                        styleClass="p-datatable-sm"
+                        class="p-fluid grid col-12 border-1 border-round surface-border m-2"
+                        scrollHeight="400px"
+                        sortField="idtarea_acti" 
+                        sortMode="single" 
+                        dataKey="idtarea_acti" 
+                        rowGroupMode="subheader" 
+                        groupRowsBy="idtarea_acti" >
                         <ng-template pTemplate="caption">
                             <div class="flex">
+                                <button pButton pRipple type="button" icon="pi pi-plus"
+                                 tooltipPosition="bottom" pTooltip="Agregar Etapas" label="Agregar Etapas"
+                                class="p-button-success w-auto" (click)="agregarTarea([],1)"></button>
+                            </div>
+
+                        </ng-template>
+                        <ng-template pTemplate="header">
+                            <tr>
+                                <th style="width: 40px;" class="bg-teal-50 border-1">
+                                    <div class="flex justify-content-between align-items-center">
+                                        N°
+                                    </div>
+                                </th>
+                                <th [ngStyle]="{'width':'50px'}" class="bg-teal-50 border-1">Completo</th>
+                                <th style="width: 250px;" class="bg-teal-50 border-1">
+                                    Descripción
+                                </th>
+                                <th style="width: 100px;" class="bg-teal-50 border-1">
+                                    Fec. Inicio
+                                </th>   
+                                <th style="width: 100px;" class="bg-teal-50 border-1">
+                                    Hora. Inicio
+                                </th>               
+                                <th style="width: 100px;" class="bg-teal-50 border-1">
+                                    Fec. Final
+                                </th>               
+                                <th style="width: 100px;" class="bg-teal-50 border-1">
+                                    Hora. Final
+                                </th>                 
+                                <th style="width: 100px;" class="bg-teal-50 border-1">
+                                    Nueva Fec. Final
+                                </th>                 
+                                <th class="bg-teal-50 border-1">
+                                    Estado
+                                </th>  
+                                <th style="width: 130px; align-items: center;" class="bg-teal-50 border-1">
+                                    Acciones
+                                </th>
+                            </tr>
+                        </ng-template>
+                        <ng-template pTemplate="groupheader" let-data let-rowIndex="rowIndex" let-expanded="expanded">
+                            <tr>
+                                <td colspan="10">
+                                    <div class="justify-content-start flex align-items-center">
+                                        <button type="button" pButton pRipple [pRowToggler]="data" class="p-button-text p-button-rounded p-button-plain mr-2 " [icon]="expanded ? 'pi pi-chevron-down' : 'pi pi-chevron-right'"></button>
+                                        
+                                        <span class="font-bold ml-2 text-blue-600 text-lg">{{data.destarea_acti | uppercase}}</span>
+                                        <button pButton pRipple type="button" icon="pi pi-plus font-bold" 
+                                        tooltipPosition="bottom" pTooltip="Agregar Tareas"
+                                        class="ml-3 w-auto p-button-primary" (click)="agregarTarea(data, 0)"></button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </ng-template>
+                        <ng-template pTemplate="rowexpansion" let-data let-rowIndex="rowIndex">
+                            <tr>
+                                <td >{{rowIndex + 1}}</td>
+                                <td>
+                                    <input type="checkbox" [(ngModel)]="data.completo"
+                                        [ngModelOptions]="{standalone: true}"
+                                        style="width:15px; height:15px; cursor:pointer"
+                                        (ngModelChange)="editarRegistro(data,1)">
+                                </td>
+                                 <td [pEditableColumn]="data.descripcion | uppercase" pEditableColumnField="descripcion" class="cursor-pointer">
+                                    <p-cellEditor>
+                                        <ng-template pTemplate="input">
+                                            <input pInputText type="text" [(ngModel)]="data.descripcion" required
+                                            (blur)="editarRegistro(data,1)" (keydown.enter)="editarRegistro(data,1)"/>
+                                        </ng-template>
+                                        <ng-template pTemplate="output">
+                                            {{ data.descripcion | uppercase }}
+                                        </ng-template>
+                                    </p-cellEditor>
+                                </td>
+                                <td [pEditableColumn]="data.fechaini" pEditableColumnField="fechaini" class="cursor-pointer"> 
+                                    <p-cellEditor>
+                                        <ng-template pTemplate="input">
+                                            <p-calendar dateFormat="dd/mm/yy" [showIcon]="true" [(ngModel)]="data.fechaini" [showOnFocus]="false"
+                                                [readonlyInput]="true" appendTo="body" [inputStyle]="{'height':'2.5rem'}" class="p-inputtext-sm"
+                                                (onSelect)="editarRegistro(data,1)" >
+                                            </p-calendar> 
+                                        </ng-template>
+                                        <ng-template pTemplate="output">
+                                            {{ data.fechaini }}
+                                        </ng-template>
+                                    </p-cellEditor>
+                                </td>
+                                <td [pEditableColumn]="data.horaini" pEditableColumnField="horaini" class="cursor-pointer"> 
+                                    <p-cellEditor>
+                                        <ng-template pTemplate="input">
+                                            <input type="time" [(ngModel)]="data.horaini" (keydown.enter)="editarRegistro(data,1)" (blur)="editarRegistro(data,1)"/>
+                                        </ng-template>
+                                        <ng-template pTemplate="output">
+                                            {{ data.horaini }}
+                                        </ng-template>
+                                    </p-cellEditor>
+                                </td>
+                                <td [pEditableColumn]="data.fechafin" pEditableColumnField="fechafin" class="cursor-pointer"> 
+                                    <p-cellEditor>
+                                        <ng-template pTemplate="input">
+                                            <p-calendar dateFormat="dd/mm/yy" [showIcon]="true" [(ngModel)]="data.fechafin" [showOnFocus]="true"
+                                                [readonlyInput]="true" appendTo="body" [inputStyle]="{'height':'2.5rem'}" class="p-inputtext-sm"
+                                                (onSelect)="editarRegistro(data,1)" [readonlyInput]="true">
+                                            </p-calendar> 
+                                        </ng-template>
+                                        <ng-template pTemplate="output">
+                                            {{ data.fechafin }}
+                                        </ng-template>
+                                    </p-cellEditor>
+                                </td>
+                                <td [pEditableColumn]="data.horafin" pEditableColumnField="horafin" class="cursor-pointer"> 
+                                    <p-cellEditor>
+                                        <ng-template pTemplate="input">
+                                            <input type="time" [(ngModel)]="data.horafin" (keydown.enter)="editarRegistro(data,1)" (blur)="editarRegistro(data,1)"/>
+                                        </ng-template>
+                                        <ng-template pTemplate="output">
+                                            {{ data.horafin }}
+                                        </ng-template>
+                                    </p-cellEditor>
+                                </td>
+                                <td [pEditableColumn]="data.fechanvafin" pEditableColumnField="fechanvafin" class="cursor-pointer"> 
+                                    <p-cellEditor>
+                                        <ng-template pTemplate="input">
+                                            <p-calendar dateFormat="dd/mm/yy" [showIcon]="true" [(ngModel)]="data.fechanvafin" [showOnFocus]="true"
+                                                [readonlyInput]="true" appendTo="body" [inputStyle]="{'height':'2.5rem'}" class="p-inputtext-sm"
+                                                (onSelect)="editarRegistro(data,1)" [readonlyInput]="true">
+                                            </p-calendar> 
+                                        </ng-template>
+                                        <ng-template pTemplate="output">
+                                            {{ data.fechanvafin }}
+                                        </ng-template>
+                                    </p-cellEditor>
+                                </td>
+                                <td >
+                                    <p-tag [style]="{'width':'100%'}" [value]="data.estado_s" [severity]="getSeverity(data.estado_s)"></p-tag>                                    
+                                </td>
+                                <td class="gap-2" >
+                                    <i class="pi pi-trash text-red-600 cursor-pointer" tooltipPosition="bottom" pTooltip="Eliminar" style="margin-left: 8px;font-size: 1rem"  (click)="eliminarRegistro(data)"></i>
+                                    <i class="pi pi-comments text-green-600 ml-4 cursor-pointer" tooltipPosition="bottom" pTooltip="Comentarios"  pBadge style="margin-left: 8px;font-size: 1rem" severity="success" value="{{data.tot_comentarios}}" (click)="agregarComentario(data)"></i>
+                                    <i class="pi pi-paperclip text-blue-600 ml-4 cursor-pointer" tooltipPosition="bottom" pTooltip="Anexos" pBadge style="margin-left: 8px;font-size: 1rem"  value="{{data.tot_adjuntos}}" (click)="anexos(data, 'B')"></i>
+                                    <i class="pi pi-user-plus text-blue-600 ml-4 cursor-pointer" tooltipPosition="bottom" pTooltip="Asignar" style="margin-left: 8px;font-size: 1rem"  (click)="asignarTarea(data)"></i>
+                                </td>
+                            </tr>
+                        </ng-template>
+                        <ng-template pTemplate="emptymessage">
+                            <tr>
+                                <td colspan="8">No se encontró resultados</td>
+                            </tr>
+                        </ng-template>
+                        <ng-template pTemplate="loadingbody">
+                            <tr>
+                                <td colspan="8">Leyendo data. Por favor espere.</td>
+                            </tr>
+                        </ng-template>
+                    </p-table>
+
+<!-- PrimeNG Gantt is not available in this module. 
+     To enable the Gantt view, import GanttModule from 'primeng/gantt' in the NgModule that declares this component:
+     
+     import { GanttModule } from 'primeng/gantt';
+     @NgModule({
+       imports: [ ..., GanttModule, ... ],
+       ...
+     })
+     
+     If you prefer not to use Gantt, the following fallback will be shown instead.
+-->
+<div class="p-3 surface-100 border-round" style="min-height:120px;">
+    <div class="text-900 font-semibold">Gantt view unavailable</div>
+    <div class="text-600">Install and import PrimeNG's como instalar GanttModule in the feature module that declares this component to enable the timeline view.</div>
+</div>
+
+
+                    
+            </p-tabPanel>
+        </p-tabView> 
+
+         <p-tabView *ngIf="verComercial" class="p-fluid lg:col-12">
+            <p-tabPanel>
+                <ng-template pTemplate="header">
+                    <div class="flex align-items-center gap-2">
+                        <i class="pi pi-spin pi-cog"></i>
+                        <span class="font-bold white-space-nowrap m-0">
+                            Actividades
+                        </span>
+                    </div>
+                </ng-template>
+                                 
+                    <p-table #dt1 [value]="lstSubTareas" 
+                        [showCurrentPageReport]="true"  responsiveLayout="scroll" selectionMode="single" 
+                        styleClass="p-datatable-sm"
+                        class="p-fluid grid col-12 border-1 border-round surface-border m-2"
+                        scrollHeight="400px"
+                        sortField="idtarea_acti" 
+                        sortMode="single" 
+                        dataKey="idtarea_acti" 
+                        rowGroupMode="subheader" 
+                        groupRowsBy="idtarea_acti" >
+                         <!-- rowGroupMode="subheader" groupRowsBy="descripcion" -->
+                        <ng-template pTemplate="caption">
+                            <div class="flex m-2">
                                 <!-- <span class="font-semibold text-blue-500">Actividades</span> -->
-                                <button pButton pRipple type="button" icon="pi pi-plus" tooltipPosition="bottom" pTooltip="Agregar Sub Tarea" 
-                                class="p-button-primary" (click)="agregarSubTarea()"></button>
+                                <button pButton pRipple type="button" icon="pi pi-plus" label="Agregar"
+                                class="p-button-primary w-auto" (click)="agregarEtapa()"></button>
                             </div>
 
                         </ng-template>
@@ -193,13 +397,20 @@
                                 </th>
                             </tr>
                         </ng-template>
-                        <!-- <ng-template pTemplate="groupheader" let-data>
-                            <tr pRowGroupHeader>
-                                <td colspan="9">
-                                    <span class="font-bold ml-2">{{data.descripcion}}</span>
+                        <!-- <ng-template pTemplate="groupheader" let-data let-rowIndex="rowIndex" let-expanded="expanded">
+                            <tr>
+                                <td colspan="10">
+                                    <div class="justify-content-start flex align-items-center">
+                                        <button type="button" pButton pRipple [pRowToggler]="data" class="p-button-text p-button-rounded p-button-plain mr-2 " [icon]="expanded ? 'pi pi-chevron-down' : 'pi pi-chevron-right'"></button>
+                                        
+                                        <span class="font-bold ml-2 text-blue-600 text-lg">{{data.destarea_acti | uppercase}}</span>
+                                        <button pButton pRipple type="button" icon="pi pi-plus font-bold" 
+                                        tooltipPosition="bottom" pTooltip="Agregar Tareas"
+                                        class="ml-3 w-auto p-button-success" (click)="agregarTarea(data, 0)"></button>
+                                    </div>
                                 </td>
                             </tr>
-                        </ng-template>-->
+                        </ng-template> -->
                         <ng-template pTemplate="body" let-data let-rowIndex="rowIndex">
                             <tr>
                                 <td >{{rowIndex + 1}}</td>
@@ -246,7 +457,7 @@
                                 <td [pEditableColumn]="data.fechafin" pEditableColumnField="fechafin" class="cursor-pointer"> 
                                     <p-cellEditor>
                                         <ng-template pTemplate="input">
-                                            <p-calendar dateFormat="dd/mm/yy" [showIcon]="true" [(ngModel)]="data.fechafin" [showOnFocus]="false"
+                                            <p-calendar dateFormat="dd/mm/yy" [showIcon]="true" [(ngModel)]="data.fechafin" [showOnFocus]="true"
                                                 [readonlyInput]="true" appendTo="body" [inputStyle]="{'height':'2.5rem'}" class="p-inputtext-sm"
                                                 (onSelect)="editarRegistro(data,1)" [readonlyInput]="true">
                                             </p-calendar> 
@@ -270,10 +481,7 @@
                                     <p-tag [style]="{'width':'100%'}" [value]="data.estado_s" [severity]="getSeverity(data.estado_s)"></p-tag>                                    
                                 </td>
                                 <td class="gap-2" >
-                                    <!-- <button pButton pRipple type="button" icon="pi pi-trash" tooltipPosition="bottom" pTooltip="Eliminar" class="p-button-rounded p-button-text text-red-500" (click)="eliminarRegistro(data)"></button>
-                                    <button pButton pRipple type="button" icon="pi pi-comment" tooltipPosition="bottom" pBadge pTooltip="Comentarios" class="p-button-rounded p-button-text" (click)="agregarComentario(data)"></button>
-                                    <button pButton pRipple type="button" icon="pi pi-paperclip" tooltipPosition="bottom" pTooltip="Anexos" class="p-button-rounded p-button-text z-3 ml-auto sm:ml-0" (click)="anexos(data, 'B')"></button> -->
-                                    <i class="pi pi-trash text-red-600 cursor-pointer" tooltipPosition="bottom" pTooltip="Eliminar" style="margin-left: 8px;font-size: 1rem"  (click)="eliminarRegistro(data)"></i>
+                                     <i class="pi pi-trash text-red-600 cursor-pointer" tooltipPosition="bottom" pTooltip="Eliminar" style="margin-left: 8px;font-size: 1rem"  (click)="eliminarRegistro(data)"></i>
                                     <i class="pi pi-comments text-green-600 ml-4 cursor-pointer" tooltipPosition="bottom" pTooltip="Comentarios"  pBadge style="margin-left: 8px;font-size: 1rem" severity="success" value="{{data.tot_comentarios}}" (click)="agregarComentario(data)"></i>
                                     <i class="pi pi-paperclip text-blue-600 ml-4 cursor-pointer" tooltipPosition="bottom" pTooltip="Anexos" pBadge style="margin-left: 8px;font-size: 1rem"  value="{{data.tot_adjuntos}}" (click)="anexos(data, 'B')"></i>
 
@@ -283,33 +491,78 @@
                         </ng-template>
                         <ng-template pTemplate="emptymessage">
                             <tr>
-                                <td colspan="6">No se encontró resultados</td>
+                                <td colspan="8">No se encontró resultados</td>
                             </tr>
                         </ng-template>
                         <ng-template pTemplate="loadingbody">
                             <tr>
-                                <td colspan="6">Leyendo data. Por favor espere.</td>
+                                <td colspan="8">Leyendo data. Por favor espere.</td>
                             </tr>
                         </ng-template>
                     </p-table>
-                </div>
-
-                
-                
-            </p-tabPanel>               
-            <!-- <p-tabPanel >
-                <ng-template pTemplate="header">
-                    <div class="flex align-items-center gap-2">
-                        <i class="pi pi-paperclip"></i>
-                        <span class="font-bold white-space-nowrap m-0">
-                            Adjuntos
-                        </span>
-                    </div>
-                </ng-template>             
-                <app-c-adjuntos *ngIf="verAdjunto" [IA_data]="dataAdjunto" ></app-c-adjuntos>  
-            </p-tabPanel> -->
+            </p-tabPanel>
         </p-tabView> 
     </div>
-</div>
 
 <app-c-progress-spinner *ngIf="blockedDocument" [IS_mensaje]="mensajeSpinner"></app-c-progress-spinner>
+
+<p-dialog [(visible)]="asignadosTareaVisible" [modal]="true" [closeOnEscape]="false" showEffect="fade"
+            [style]="{ width: '40vw' }" [breakpoints]="{ '960px': '85vw' }">
+            <p-header styleClass="testDialog">
+                <i class="pi pi-users" style="margin-right: 10px"></i>
+                {{ headerTitle }}
+            </p-header>
+            <div class="p-fluid mt-2">
+                <span class="text-lg font-semibold">{{ headerTarea }}</span>
+            </div>
+            <div class="p-fluid mt-2">
+                <p-autoComplete  name="assignees" [(ngModel)]="asignadosTareas" appendTo="body"
+                    [suggestions]="filteredAsignadosTareas" (completeMethod)="filterAsignadoTarea($event)" field="name"
+                    [multiple]="true" [showEmptyMessage]="true" emptyMessage="No se han encontrado resultados"
+                    placeholder="Elegir Asignados" [inputStyle]="{ height: '2.5rem' }">
+                    <ng-template let-assignee pTemplate="selectedItem">
+                        <div class="flex align-items-center gap-3 border-round">
+                            <img src="{{ assignee.image }}" [alt]="assignee.name" (click)="op1.toggle($event)"
+                                class="h-2rem w-2rem border-2 border-circle surface-border mr-2 cursor-pointer" />
+                            <span class="text-900">{{ assignee.name }}</span>
+                            <p-overlayPanel #op1>
+                                <div class="flex">
+                                    <img src="{{ assignee.image }}" [alt]="assignee.name"
+                                        class="h-3rem w-3rem border-2 border-circle surface-border mr-2" />
+                                    <div style="margin-left: 10px">
+                                        <span class="text-900 font-semibold">{{
+                                            assignee.name
+                                            }}</span>
+                                        <br />
+                                        <span>Gerente Financiero</span>
+                                    </div>
+                                </div>
+                                <br />
+                                <div class="flex align-items-center text-900">
+                                    <i class="pi pi-phone font-semibold" style="left: 3.5rem; margin-left: 15px"></i>
+                                    <span style="margin-left: 10px">993 050 988</span>
+                                </div>
+                                <br />
+                                <div class="flex align-items-center text-900">
+                                    <i class="pi pi-envelope font-semibold" style="left: 1.5rem; margin-left: 15px"></i>
+                                    <span style="margin-left: 10px">democorreo&#64;mail.com</span>
+                                </div>
+                                <br />
+                            </p-overlayPanel>
+                        </div>
+                    </ng-template>
+                    <ng-template let-assignee pTemplate="item">
+                        <div class="flex align-items-center border-round">
+                            <img src="{{ assignee.image }}" [alt]="assignee.name"
+                                class="h-2rem w-2rem border-2 border-circle surface-border mr-2" />
+                            <span class="text-900">{{ assignee.name }}</span>
+                        </div>
+                    </ng-template>
+                </p-autoComplete>
+
+                <div class="flex justify-content-end flex-wrap mt-2">
+                    <button pButton icon="pi pi-check" label="Aceptar" (click)="aceptarAsignado()"
+                        class="w-full sm:w-auto flex-order-0 sm:flex-order-0 p-button-primary"></button>
+                </div>
+            </div>
+        </p-dialog>

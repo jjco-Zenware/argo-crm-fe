@@ -14,6 +14,11 @@ import { ListaoportunidadesModule } from '../listaoportunidades/listaoportunidad
 import { CAdjuntosComponent } from './c-adjuntos/c-adjuntos.component';
 import { BadgeModule } from 'primeng/badge';
 import { TagModule } from 'primeng/tag';
+import { TreeTableModule } from 'primeng/treetable';
+import { CModalTareaComponent } from './c-model-tarea/c-modaltarea.component';
+import { MessageService } from 'primeng/api';
+import { UtilitariosService } from 'src/app/services/utilitarios.service';
+import { DialogService } from 'primeng/dynamicdialog';
 
 @NgModule({
     imports: [
@@ -24,19 +29,22 @@ import { TagModule } from 'primeng/tag';
         FormsModule,
         SharedAppModule,
         ListaoportunidadesModule,
-        BadgeModule ,
-        TagModule
+        BadgeModule,
+        TagModule,
+        TreeTableModule
       ],
     declarations: [
         ListatareasComponent,
         CTareaConfigComponent,
         CModalComentarioComponent,
-        CAdjuntosComponent
+        CAdjuntosComponent,
+        CModalTareaComponent
     ],
     exports: [
         ListatareasComponent,
-        CTareaConfigComponent
+        CTareaConfigComponent,
+        
     ],
-    providers: [ListatareasService, SharedAppService]
+    providers: [ListatareasService, SharedAppService, MessageService, UtilitariosService, DialogService]
   })
   export class ListatareasModule { }
