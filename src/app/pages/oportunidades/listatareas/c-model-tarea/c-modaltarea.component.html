@@ -1,15 +1,24 @@
   <form [formGroup]="registerFormRegistro" class="p-fluid grid lg:col-12 col-12 border-round p-2 m-2">             
-             
-            <div class="sm:col-6 lg:col-12 md:col-12 col-6 justify-content-end h-4rem field">
+             <div *ngIf="!verControl"class="col-6 sm:col-5 lg:col-12 md:col-6 -mt-3">                            
+                <div class="flex">
+                        <label class="block text-900 font-semibold">Etapas: </label>
+                        <i class="pi pi-plus cursor-pointer font-bold text-blue-600" style="margin-left: 10px;" pTooltip="Nueva Etapa"
+                            tooltipPosition="right" (click)="NuevaEtapa();"></i>
+                    </div>                        
+                <span>
+                    <p-dropdown [options]="lstEtapas" placeholder="Seleccionar Etapa..."  formControlName="idetapa" 
+                    optionLabel="nometapa" optionValue="idetapa" appendTo="body" class="p-inputtext-sm" (onChange)="seleccionarEtapa($event.value)"></p-dropdown>            
+                </span>
+            </div> 
+            <div *ngIf="verControl" class="sm:col-6 lg:col-12 md:col-12 justify-content-end h-4rem field">
                 <div class="flex mb-1">
                     <label class="block text-900 font-semibold">Descripción</label>    
                 </div>
                 <span >
-                    <input type="text" pInputText formControlName="descripcion" class="p-inputtext-sm" rows="2"
-                    style="text-transform: uppercase;"/>                           
+                    <input type="text" pInputText formControlName="descripcion" class="p-inputtext-sm" style="text-transform: uppercase;"/>                         
                 </span>
             </div>                     
-            <div *ngIf="verControl" class="sm:col-6 lg:col-3 md:col-12 justify-content-end h-4rem field">
+            <div *ngIf="verControl" class="sm:col-6 lg:col-4 md:col-12 justify-content-end h-4rem field">
                 <div class="flex mb-1">
                     <label class="block text-900 font-semibold">Fecha Inicio</label>    
                     <i class="pi pi-calendar text-orange-600" style="margin-left: 5px;" ></i> 
@@ -17,21 +26,21 @@
                 <span >
                     <p-calendar formControlName="fechaini" dateFormat="dd/mm/yy" [showTime]="false" [showIcon]="true" [required]="true" inputId="start"
                     inputStyleClass="w-full cursor-pointer" appendTo="body" class="p-inputtext-sm" [readonlyInput]="true"
-                    [minDate]="minimaFechaDesde" [maxDate]="maximaFechaDesde" (onSelect)="changeFechaDesde($event)"></p-calendar>                          
+                    [minDate]="minimaFechaDesde" (onSelect)="changeFechaDesde($event)"></p-calendar>                          
                 </span>
             </div> 
-            <div *ngIf="verControl" class="sm:col-6 lg:col-3 md:col-12 justify-content-end h-4rem field">
+            <div *ngIf="verControl" class="sm:col-6 lg:col-4 md:col-12 justify-content-end h-4rem field">
                 <div class="flex mb-1">
                     <label class="block text-900 font-semibold">Fecha Fin</label>    
                     <i class="pi pi-calendar text-orange-600" style="margin-left: 5px;" ></i> 
                 </div>
                 <span >
                     <p-calendar formControlName="fechafin" dateFormat="dd/mm/yy" [showTime]="false" [showIcon]="true" [required]="true" inputId="start"
-                    inputStyleClass="w-full cursor-pointer" appendTo="body" class="p-inputtext-sm" [minDate]="minimaFechaHasta" [maxDate]="maximaFechaHasta" [readonlyInput]="true"
+                    inputStyleClass="w-full cursor-pointer" appendTo="body" class="p-inputtext-sm" [minDate]="minimaFechaHasta" [readonlyInput]="true"
                     (onSelect)="changeFechaHasta($event)"></p-calendar>                          
                 </span>
             </div>       
-            <div *ngIf="verControl" class="sm:col-6 lg:col-3 md:col-12 justify-content-end h-4rem field">
+            <!-- <div *ngIf="verControl" class="sm:col-6 lg:col-3 md:col-12 justify-content-end h-4rem field">
                 <div class="flex mb-1">
                     <label class="block text-900 font-semibold">Hora Inicio</label>    
                 </div>
@@ -47,7 +56,7 @@
                 <span >
                     <input type="time" formControlName="horafin" inputStyleClass="w-full cursor-pointer"/>
                 </span>
-            </div> 
+            </div>  -->
                         
         </form>
         <div class="flex justify-content-end ">
@@ -55,3 +64,17 @@
             class="w-full sm:w-auto flex-order-0 sm:flex-order-0 p-button-primary mt-2"></button> 
         </div> 
         <app-c-progress-spinner *ngIf="blockedDocument" [IS_mensaje]="mensajeSpinner"></app-c-progress-spinner>
+
+         <p-dialog [(visible)]="etapaVisible" [modal]="true" [closeOnEscape]="false" showEffect="fade" [style]="{width: '20vw'}" [breakpoints]="{'960px': '75vw'}">
+            <p-header > {{ headerTitle }} </p-header>
+            <form [formGroup]="registerFormEtapa" (ngSubmit)="guardarEtapa()">            
+                <div class="field flex flex-column col-12 field h-4rem">
+                    <label class="font-semibold">Descripción </label>
+                    <input pInputText type="text" formControlName="nometapa" id="nommarca" class="p-inputtext-sm"
+                        [ngClass]="{'p-invalid': registerFormEtapa.get('nometapa')?.invalid && (registerFormEtapa.get('nometapa')?.dirty || registerFormEtapa.get('nometapa')?.touched)}"/>
+                </div>            
+                <div class="flex justify-content-end mt-4 mr-3">
+                    <button pButton icon="pi pi-check" label="Guardar" type="submit" class="p-button-primary"></button>
+                </div>
+            </form>
+        </p-dialog>

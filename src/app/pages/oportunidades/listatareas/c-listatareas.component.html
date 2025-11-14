@@ -11,7 +11,62 @@
             </div>           
         </div>
     </div>
-    <form [formGroup]="frmDatos" class="p-fluid p-formgrid grid md:col-12 sm:col-12 lg:col-12 text-sm">                 
+    <div class="grid -mt-4 p-2">
+        <div class="flex justify-content-between col-12 gap-2">                    
+            <div class="mb-1 w-full align-items-center flex grid h-5rem">
+                <div class="col-10">
+                    <form [formGroup]="frmDatos" class="p-fluid grid">                 
+                        <div *ngIf="idperfil === 4" class="sm:col-6 lg:col-2 md:col-6">
+                            <label class="font-semibold mb-1 text-blue-600 text-base">Vendedor</label>
+                            <span class="p-fluid">
+                                <p-dropdown [options]="Vendedor" [(ngModel)]="idvendedor" id="idvendedor" placeholder="Seleccionar Vendedor" optionLabel="name"
+                                    [ngModelOptions]="{standalone: true}" optionValue="idusuario" class="p-inputtext-sm" appendTo="body"></p-dropdown>
+                            </span>
+                        </div>
+                        <div class="sm:col-6 lg:col-2 md:col-6">                            
+                            <label class=" font-semibold text-blue-600 text-base">Cliente</label>                            
+                            <span>
+                                <p-dropdown [options]="lstProveedores"  formControlName="idcliente" class="p-inputtext-sm"
+                                optionLabel="nomcomercial" optionValue="idcliente" appendTo="body" [filter]="true" (onChange)="listarOportunidades()"></p-dropdown>            
+                            </span>
+                        </div> 
+                        <div class="sm:col-6 lg:col-3 md:col-6">                            
+                            <label class=" font-semibold text-blue-600 text-base">Oportunidad</label>                            
+                            <span>
+                                <p-dropdown [options]="lstOportunidad"  formControlName="idoportunidad" class="p-inputtext-sm"
+                                optionLabel="titulo" optionValue="id" appendTo="body" [filter]="true" ></p-dropdown>            
+                            </span>
+                        </div>
+                        <div class="md:col-6 sm:col-3 lg:col-2">
+                            <label class="font-semibold text-blue-600 text-base">Año</label>
+                            <p-calendar view="year" dateFormat="yy" [showIcon]="true" inputId="fechaini" formControlName="fechaini" [showOnFocus]="false"
+                                [readonlyInput]="true" appendTo="body" [inputStyle]="{'height':'2.5rem'}" class="p-inputtext-sm">
+                            </p-calendar>                    
+                        </div>
+                        <div class="field sm:col-3 md:col-2 lg:col-2">
+                            <button pButton type="button" (click)="getBuscar()" pTooltip="Buscar Registros" tooltipPosition="bottom" 
+                                class="font-semibold mt-2 justify-content-center h-3rem w-3rem" icon="pi pi-search"></button>
+                                <button pButton type="button" (click)="getBuscarExportar()" pTooltip="Exportar Excel" tooltipPosition="bottom" 
+                            class="font-semibold mt-3 justify-content-center h-3rem w-3rem bg-green-500 ml-2" icon="pi pi-file-excel"></button>
+                        </div>
+                </form>
+                </div>
+                <div *ngIf="verPreventa" class="col-2">
+                    <div class="justify-content-end align-items-end flex flex-column">            
+                        <div class="gap-2">
+                            <span class="text-lg text-blue-400 font-bold"># Tareas:</span>
+                            <span class="ml-2 text-lg font-bold">{{listaTareas.length}}</span>
+                        </div>
+                        <div class="gap-2">
+                            <span class="text-lg text-blue-400 font-bold">% Progreso:</span>
+                            <span class="ml-2 text-lg font-bold">{{promedio}} %</span>
+                        </div>
+                    </div> 
+                </div>
+            </div>           
+        </div>
+    </div>
+    <!-- <form [formGroup]="frmDatos" class="p-fluid p-formgrid grid md:col-12 sm:col-12 lg:col-12 text-sm h-5rem">                 
             <div *ngIf="idperfil === 4" class="sm:col-6 lg:col-2 md:col-6 col-12 -mt-3">
                 <label class="font-semibold mb-1 text-blue-600 text-base">Vendedor</label>
                 <span class="p-fluid">
@@ -33,28 +88,23 @@
                     optionLabel="titulo" optionValue="id" appendTo="body" [filter]="true" ></p-dropdown>            
                 </span>
             </div>
-            <div class="md:col-6 sm:col-3 lg:col-2 col-6 -mt-4">
+            <div class="md:col-6 sm:col-3 lg:col-2 col-6 -mt-3">
                 <label class="font-semibold text-blue-600 text-base">Año</label>
                 <p-calendar view="year" dateFormat="yy" [showIcon]="true" inputId="fechaini" formControlName="fechaini" [showOnFocus]="false"
                     [readonlyInput]="true" appendTo="body" [inputStyle]="{'height':'2.5rem'}" class="p-inputtext-sm">
                 </p-calendar>                    
             </div>
-            <!-- <div class="md:col-6 sm:col-3 lg:col-2 col-6 -mt-3">
-                <label class="font-semibold text-blue-600 text-base">Hasta</label>
-                <p-calendar dateFormat="dd/mm/yy" [showIcon]="true" inputId="fechaFin" formControlName="fechafin"
-                    [readonlyInput]="true" appendTo="body" class="p-inputtext-sm" [inputStyle]="{'height':'2.5rem'}"></p-calendar>
-            </div> -->
-            <div class="field sm:col-3 md:col-2 lg:col-1 -mt-4 gap-2 ">
+            <div class="field sm:col-3 md:col-2 lg:col-1 -mt-3 gap-2 ">
                 <button pButton type="button" (click)="getBuscar()" pTooltip="Buscar Registros" tooltipPosition="bottom" 
                     class="font-semibold mt-2 justify-content-center h-3rem w-3rem" icon="pi pi-search"></button>
                     <button pButton type="button" (click)="getBuscarExportar()" pTooltip="Exportar Excel" tooltipPosition="bottom" 
                 class="font-semibold mt-3 justify-content-center h-3rem w-3rem bg-green-500 ml-2" icon="pi pi-file-excel"></button>
             </div>
-    </form> 
+    </form>  -->
 
-    <p-table #dt1 [value]="listaTareas" 
+    <p-table *ngIf="verComercial" #dt1 [value]="listaTareas" 
         [showCurrentPageReport]="true"  responsiveLayout="scroll" selectionMode="single"
-        currentPageReportTemplate="Mostrando {first} al {last} de {totalRecords} Registros" styleClass="p-datatable-sm card border-1 border-round surface-border"
+        currentPageReportTemplate="Mostrando {first} al {last} de {totalRecords} Registros" styleClass="p-datatable-sm card border-1 border-round surface-border mt-3"
         sortField="oportunidad" 
         sortMode="single" 
         dataKey="oportunidad" 
@@ -127,7 +177,7 @@
                 <td > {{data.fechaini}}</td>
                 <td > {{data.fechafin}}</td>
                 <td > 
-                    <p-progressBar [value]="data.progreso" [showValue]="false" />
+                    <p-progressBar [value]="data.progreso" [showValue]="true" [style]="{'height':'10px'}"/>
                 </td>
                 <td > 
                     <i class="pi" [ngClass]="{ 'text-green-500 pi-thumbs-up': data.completo, 'text-red-500 pi-thumbs-down': !data.completo }"></i>
@@ -151,7 +201,83 @@
         </ng-template>
     </p-table>
 
-  
+    
+
+  <p-table *ngIf="verPreventa" #dt1 [value]="listaTareas" [showCurrentPageReport]="true"  
+  responsiveLayout="scroll" selectionMode="single">
+    
+    <ng-template pTemplate="header">
+        <tr>
+            <th style="width: 40px;" class="bg-teal-50 border-1">
+                <div class="flex justify-content-between align-items-center">
+                    N°
+                </div>
+            </th>
+            <th style="width: 120px;" class="bg-teal-50 border-1">
+                CLIENTE
+            </th>
+            <th style="width: 80px;" class="bg-teal-50 border-1">
+                N° OPORT.
+            </th>
+            <th style="width: 250px;" class="bg-teal-50 border-1">
+                DESCRIPCIÓN
+            </th>
+            <th class="bg-teal-50 border-1">
+                TAREA
+            </th>
+            <th style="width: 100px;" class="bg-teal-50 border-1">
+                FEC INICIO
+            </th>                
+            <th style="width: 100px;" class="bg-teal-50 border-1">
+                FEC. LIMITE
+            </th>               
+            <th style="width: 100px;" class="bg-teal-50 border-1">
+                AVANCE %
+            </th>
+            <th style="width: 100px; align-items: center;" class="bg-teal-50 border-1">
+                GESTIÓN
+            </th>
+        </tr>
+    </ng-template>
+    <ng-template pTemplate="body" let-data let-rowIndex="rowIndex">
+        <tr>
+            <td >{{rowIndex + 1}}</td>
+            <td >{{data.cliente | uppercase}}</td>
+            <td >{{data.idoportunidad}}</td>
+            <td >{{data.oportunidad}}</td>
+            <td >{{data.descripcion}}</td> 
+            <td > {{data.fechamin}}</td>
+            <td > {{data.fechalimite}}</td>
+            <td > 
+                <p-progressBar [value]="data.progreso" [showValue]="true" [style]="{'height':'10px'}"/>
+            </td>
+            <td >
+                <button pButton pRipple type="button" icon="pi pi-spin pi-cog" tooltipPosition="bottom" pTooltip="Gestionar Tarea" class="p-button-rounded p-button-text text-gray-700" (click)="onEditar(data)"></button>
+            </td>
+        </tr>
+    </ng-template>
+    <ng-template pTemplate="emptymessage">
+        <tr>
+            <td colspan="9">No se encontró resultados</td>
+        </tr>
+    </ng-template>
+    <ng-template pTemplate="loadingbody">
+        <tr>
+            <td colspan="9">Leyendo data. Por favor espere.</td>
+        </tr>
+    </ng-template>
+</p-table>
+
+<!-- <div *ngIf="verPreventa" class="flex flex-column justify-content-end align-items-end mt-2 mr-4">            
+    <div class="gap-2">
+        <span class="text-xl text-blue-500 font-bold"># Tareas:</span>
+        <span class="ml-2 text-lg font-bold">{{listaTareas.length}}</span>
+    </div>
+    <div class="gap-2">
+        <span class="text-xl text-blue-500 font-bold">% Progreso:</span>
+        <span class="ml-2 text-lg font-bold">{{promedio}} %</span>
+    </div>
+</div>  -->
 </div>
 </ng-container>
 

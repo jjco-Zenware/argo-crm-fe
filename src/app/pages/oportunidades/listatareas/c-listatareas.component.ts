@@ -43,6 +43,9 @@ export class ListatareasComponent implements OnInit, OnDestroy {
     Vendedor: Users[] = [];
     idvendedor: number = 0;
     Usuario!: Users;
+    verPreventa: boolean = false;
+    verComercial: boolean = false;
+    promedio: number = 0;
 
     constructor(
         private fb: FormBuilder,
@@ -60,6 +63,12 @@ export class ListatareasComponent implements OnInit, OnDestroy {
     }
 
     ngOnInit(): void {
+        if (constantesLocalStorage.idperfil === 3) {
+          this.verPreventa = true;
+        }
+         if (constantesLocalStorage.idperfil === 2 || constantesLocalStorage.idperfil === 4) {
+          this.verComercial = true;
+        }
         console.log('ngOnInit : ', this.IA_data);
 
         this.createFrm();
@@ -157,6 +166,8 @@ export class ListatareasComponent implements OnInit, OnDestroy {
                     this.setSpinner(false);
                     console.log('rpta listaTareas', rpta);
                     this.listaTareas = rpta;
+                    this.promedio = Number((this.listaTareas.reduce((acc:any, item:any) => acc + item.progreso, 0) / this.listaTareas.length).toFixed(2));
+
                 },
                 error: (err) => {
                     this.setSpinner(false);

@@ -523,3 +523,8 @@ export interface Plan{
     codplan?: number;
 }
 
+export interface Column {
+    field: string;
+    header: string;
+}
+

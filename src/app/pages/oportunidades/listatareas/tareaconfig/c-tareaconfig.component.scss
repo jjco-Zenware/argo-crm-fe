@@ -1,4 +1,7 @@
 
+:host ::ng-deep .custom-progress .p-progressbar-value {
+  background: #2ead4e !important; /* color de la barra */
+}
 
   :host ::ng-deep {
     .p-autocomplete {
@@ -71,3 +74,4 @@
         }
 
 }
+

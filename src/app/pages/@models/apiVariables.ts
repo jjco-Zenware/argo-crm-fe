@@ -116,6 +116,10 @@ export const constantesApiWeb = {
     tareaPrcActividad: controllerCRM + '/tareaprcactividad',
     tareaAsignadoPrc: controllerCRM + '/tareaasignadoprc',
 
+    subtareasRDLC: controllerMain + '/subtareasrdlc',
+    listaetapas: controllerComercial + '/etapalist',
+    prcEtapa: controllerComercial + '/etapaprc',
+
 }
 
 

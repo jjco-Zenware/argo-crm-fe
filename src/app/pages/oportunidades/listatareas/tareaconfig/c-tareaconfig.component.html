@@ -21,8 +21,11 @@
                 </span>
             </div>   
             <div class="sm:col-6 lg:col-8 md:col-12 col-6 justify-content-end h-4rem field">
-                <div class="flex mb-1">
-                    <label class="block text-900 font-semibold">Tarea en Gestión</label>    
+                <div *ngIf="verPreventa" class="flex mb-1">
+                    <label class="block text-900 font-semibold">Gestión PreVenta</label>    
+                </div>
+                <div *ngIf="verComercial" class="flex mb-1">
+                    <label class="block text-900 font-semibold">Gestión Comercial</label>    
                 </div>
                 <span >
                     <input type="text" pInputText formControlName="descripcion" rows="2" class="surface-100 p-inputtext-sm" readonly="true"
@@ -92,7 +95,7 @@
             </p-fieldset>
         </div>  -->
 
-        <p-tabView *ngIf="verPreventa" class="p-fluid lg:col-12">
+        <p-tabView *ngIf="verPreventa" class="p-fluid lg:col-12 h-full">
             <!-- <p-tabPanel >
                 <ng-template pTemplate="header">
                     <div class="flex align-items-center gap-2">
@@ -148,52 +151,63 @@
                 </ng-template>
                                  
                      <p-table #dt1 [value]="lstSubTareas" 
-                        [showCurrentPageReport]="true"  responsiveLayout="scroll" selectionMode="single" [expandedRowKeys]="expandedRows"
+                        [showCurrentPageReport]="true"  
+                        responsiveLayout="scroll" 
+                        selectionMode="single" 
+                        [expandedRowKeys]="expandedRows"
                         styleClass="p-datatable-sm"
-                        class="p-fluid grid col-12 border-1 border-round surface-border m-2"
-                        scrollHeight="400px"
+                        class="p-fluid grid col-12 border-1 border-round surface-border m-2 h-full"
+                        scrollHeight="600px"
                         sortField="idtarea_acti" 
                         sortMode="single" 
                         dataKey="idtarea_acti" 
                         rowGroupMode="subheader" 
                         groupRowsBy="idtarea_acti" >
                         <ng-template pTemplate="caption">
-                            <div class="flex">
-                                <button pButton pRipple type="button" icon="pi pi-plus"
-                                 tooltipPosition="bottom" pTooltip="Agregar Etapas" label="Agregar Etapas"
-                                class="p-button-success w-auto" (click)="agregarTarea([],1)"></button>
+                            <div class="flex m-2 gap-2">
+                                <button pButton pRipple type="button" icon="pi pi-plus" label="AGREGAR ETAPA"
+                                class="h-2rem w-auto p-button-outlined text-xs" (click)="agregarTarea([],1)"></button>
                             </div>
 
                         </ng-template>
-                        <ng-template pTemplate="header">
+                        <ng-template pTemplate="header"> 
                             <tr>
                                 <th style="width: 40px;" class="bg-teal-50 border-1">
                                     <div class="flex justify-content-between align-items-center">
-                                        N°
+                                        Sel
                                     </div>
                                 </th>
-                                <th [ngStyle]="{'width':'50px'}" class="bg-teal-50 border-1">Completo</th>
-                                <th style="width: 250px;" class="bg-teal-50 border-1">
-                                    Descripción
-                                </th>
-                                <th style="width: 100px;" class="bg-teal-50 border-1">
-                                    Fec. Inicio
-                                </th>   
-                                <th style="width: 100px;" class="bg-teal-50 border-1">
-                                    Hora. Inicio
-                                </th>               
-                                <th style="width: 100px;" class="bg-teal-50 border-1">
-                                    Fec. Final
-                                </th>               
-                                <th style="width: 100px;" class="bg-teal-50 border-1">
-                                    Hora. Final
+                                <!-- <th [ngStyle]="{'width':'20px'}" class="bg-teal-50 border-1"></th> -->
+                                <th style="width: 250px;" class="bg-teal-50 border-1" colspan="2">
+                                    Tareas en Proceso
                                 </th>                 
-                                <th style="width: 100px;" class="bg-teal-50 border-1">
-                                    Nueva Fec. Final
-                                </th>                 
+                                <th style="width: 120px;" class="bg-teal-50 border-1">
+                                    Responsable
+                                </th> 
                                 <th class="bg-teal-50 border-1">
                                     Estado
+                                </th> 
+                                <th style="width: 80px;" class="bg-teal-50 border-1">
+                                    Fecha <br> Inicio
+                                </th>   
+                                <!-- <th style="width: 80px;" class="bg-teal-50 border-1">
+                                    Hora. Inicio
+                                </th>                -->
+                                <th style="width: 80px;" class="bg-teal-50 border-1">
+                                    Fecha <br> Límite
+                                </th>               
+                                <!-- <th style="width: 80px;" class="bg-teal-50 border-1">
+                                    Hora. Final
+                                </th>                  -->
+                                <th style="width: 80px;" class="bg-teal-50 border-1">
+                                    Fecha<br>Finalización
+                                </th> 
+                                <th style="width: 50px;" class="bg-teal-50 border-1">
+                                    Días <br> (Atraso)
                                 </th>  
+                                <th style="width: 100px; align-items: center;" class="bg-teal-50 border-1">
+                                    Avance %
+                                </th>
                                 <th style="width: 130px; align-items: center;" class="bg-teal-50 border-1">
                                     Acciones
                                 </th>
@@ -201,37 +215,65 @@
                         </ng-template>
                         <ng-template pTemplate="groupheader" let-data let-rowIndex="rowIndex" let-expanded="expanded">
                             <tr>
-                                <td colspan="10">
+                                <td colspan="9">
                                     <div class="justify-content-start flex align-items-center">
                                         <button type="button" pButton pRipple [pRowToggler]="data" class="p-button-text p-button-rounded p-button-plain mr-2 " [icon]="expanded ? 'pi pi-chevron-down' : 'pi pi-chevron-right'"></button>
-                                        
-                                        <span class="font-bold ml-2 text-blue-600 text-lg">{{data.destarea_acti | uppercase}}</span>
-                                        <button pButton pRipple type="button" icon="pi pi-plus font-bold" 
-                                        tooltipPosition="bottom" pTooltip="Agregar Tareas"
-                                        class="ml-3 w-auto p-button-primary" (click)="agregarTarea(data, 0)"></button>
+                                        <span class="ml-2 text-blue-600 text-lg font-semibold">{{data.destarea_acti | uppercase}}</span>
+
+                                        <i class="pi pi-plus ml-4 text-blue-400 text-xs cursor-pointer font-bold" pTooltip="Agregar Tareas" (click)="agregarTarea(data, 0)"></i>
+                                        <i class="pi pi-question ml-3 text-blue-400 text-xs cursor-pointer font-bold" pTooltip="Información de Ayuda" (click)="mostrarAyuda(data)"></i> 
+
+                                      <!-- <button pButton pRipple type="button" icon="pi pi-plus text-xs m-1" tooltipPosition="top" pTooltip="Agregar Tareas"
+                                            class="ml-3 text-white h-2rem w-auto" (click)="agregarTarea(data, 0)" ></button>
+                                         <button pButton pRipple type="button" icon="pi pi-question" tooltipPosition="top" pTooltip="Información de Ayuda"
+                                            class="ml-3 text-white h-2rem w-auto" (click)="mostrarAyuda(data)"></button>             -->
                                     </div>
+                                </td>
+                                <td colspan="1">                                    
+                                    <div class="-mt-1 flex flex-column">
+                                        <!-- <span>{{data.porcentaje}}%</span> -->
+                                        <div *ngIf="data.porcentaje < 100">
+                                            <p-progressBar [value]="data.porcentaje" [showValue]="true"  [style]="{'height':'20px'}"/> 
+                                        </div> 
+                                        <div *ngIf="data.porcentaje === 100">
+                                            <p-progressBar [value]="data.porcentaje" [showValue]="true" [styleClass]="'custom-progress'" [style]="{'height':'20px'}"/> 
+                                        </div> 
+                                    </div> 
                                 </td>
                             </tr>
                         </ng-template>
                         <ng-template pTemplate="rowexpansion" let-data let-rowIndex="rowIndex">
                             <tr>
-                                <td >{{rowIndex + 1}}</td>
                                 <td>
                                     <input type="checkbox" [(ngModel)]="data.completo"
                                         [ngModelOptions]="{standalone: true}"
                                         style="width:15px; height:15px; cursor:pointer"
                                         (ngModelChange)="editarRegistro(data,1)">
                                 </td>
-                                 <td [pEditableColumn]="data.descripcion | uppercase" pEditableColumnField="descripcion" class="cursor-pointer">
+                                <td >{{rowIndex + 1}}</td>
+                                 <td [pEditableColumn]="data.descripcion " pEditableColumnField="descripcion" class="cursor-pointer">
                                     <p-cellEditor>
                                         <ng-template pTemplate="input">
                                             <input pInputText type="text" [(ngModel)]="data.descripcion" required
                                             (blur)="editarRegistro(data,1)" (keydown.enter)="editarRegistro(data,1)"/>
                                         </ng-template>
                                         <ng-template pTemplate="output">
-                                            {{ data.descripcion | uppercase }}
+                                            {{ data.descripcion }}
                                         </ng-template>
                                     </p-cellEditor>
+                                </td>
+                                <td >                                    
+                                    <div class="flex gap-1 align-items-center">
+                                        <i class="pi pi-user-plus text-green-500 cursor-pointer font-bold mr-3" tooltipPosition="top" pTooltip="Asignar Responsable" 
+                                        style="margin-left: 8px;font-size: 1rem"  (click)="asignarTarea(data)"></i>
+                                        <div [ngStyle]="{'width':'100px', 'text-align':'left'}" >
+                                            {{ data.nomasignado }} 
+                                        </div>
+                                        
+                                    </div>                         
+                                </td>
+                                <td>
+                                    <p-tag [style]="{'width':'100%','border-radius': '0'}" [value]="data.estado_s" [severity]="getSeverity(data.estado_s)"></p-tag>                                    
                                 </td>
                                 <td [pEditableColumn]="data.fechaini" pEditableColumnField="fechaini" class="cursor-pointer"> 
                                     <p-cellEditor>
@@ -246,7 +288,7 @@
                                         </ng-template>
                                     </p-cellEditor>
                                 </td>
-                                <td [pEditableColumn]="data.horaini" pEditableColumnField="horaini" class="cursor-pointer"> 
+                                <!-- <td [pEditableColumn]="data.horaini" pEditableColumnField="horaini" class="cursor-pointer"> 
                                     <p-cellEditor>
                                         <ng-template pTemplate="input">
                                             <input type="time" [(ngModel)]="data.horaini" (keydown.enter)="editarRegistro(data,1)" (blur)="editarRegistro(data,1)"/>
@@ -255,7 +297,7 @@
                                             {{ data.horaini }}
                                         </ng-template>
                                     </p-cellEditor>
-                                </td>
+                                </td> -->
                                 <td [pEditableColumn]="data.fechafin" pEditableColumnField="fechafin" class="cursor-pointer"> 
                                     <p-cellEditor>
                                         <ng-template pTemplate="input">
@@ -269,7 +311,7 @@
                                         </ng-template>
                                     </p-cellEditor>
                                 </td>
-                                <td [pEditableColumn]="data.horafin" pEditableColumnField="horafin" class="cursor-pointer"> 
+                                <!-- <td [pEditableColumn]="data.horafin" pEditableColumnField="horafin" class="cursor-pointer"> 
                                     <p-cellEditor>
                                         <ng-template pTemplate="input">
                                             <input type="time" [(ngModel)]="data.horafin" (keydown.enter)="editarRegistro(data,1)" (blur)="editarRegistro(data,1)"/>
@@ -278,7 +320,7 @@
                                             {{ data.horafin }}
                                         </ng-template>
                                     </p-cellEditor>
-                                </td>
+                                </td> -->
                                 <td [pEditableColumn]="data.fechanvafin" pEditableColumnField="fechanvafin" class="cursor-pointer"> 
                                     <p-cellEditor>
                                         <ng-template pTemplate="input">
@@ -291,15 +333,23 @@
                                             {{ data.fechanvafin }}
                                         </ng-template>
                                     </p-cellEditor>
-                                </td>
-                                <td >
-                                    <p-tag [style]="{'width':'100%'}" [value]="data.estado_s" [severity]="getSeverity(data.estado_s)"></p-tag>                                    
+                                </td>   
+                                <td>
+                                    {{data.dias_vencidos}}
+                                </td>                            
+                                
+                                <td>
+                                    <div *ngIf="!data.completo" class="-mt-1">
+                                        <p-progressBar [value]="5" [showValue]="false"  [style]="{'height':'10px'}"/> 
+                                    </div> 
+                                    <div *ngIf="data.completo" class="-mt-1">
+                                        <p-progressBar [value]="100" [showValue]="false" [styleClass]="'custom-progress'" [style]="{'height':'10px'}"/> 
+                                    </div> 
                                 </td>
                                 <td class="gap-2" >
                                     <i class="pi pi-trash text-red-600 cursor-pointer" tooltipPosition="bottom" pTooltip="Eliminar" style="margin-left: 8px;font-size: 1rem"  (click)="eliminarRegistro(data)"></i>
                                     <i class="pi pi-comments text-green-600 ml-4 cursor-pointer" tooltipPosition="bottom" pTooltip="Comentarios"  pBadge style="margin-left: 8px;font-size: 1rem" severity="success" value="{{data.tot_comentarios}}" (click)="agregarComentario(data)"></i>
                                     <i class="pi pi-paperclip text-blue-600 ml-4 cursor-pointer" tooltipPosition="bottom" pTooltip="Anexos" pBadge style="margin-left: 8px;font-size: 1rem"  value="{{data.tot_adjuntos}}" (click)="anexos(data, 'B')"></i>
-                                    <i class="pi pi-user-plus text-blue-600 ml-4 cursor-pointer" tooltipPosition="bottom" pTooltip="Asignar" style="margin-left: 8px;font-size: 1rem"  (click)="asignarTarea(data)"></i>
                                 </td>
                             </tr>
                         </ng-template>
@@ -313,26 +363,135 @@
                                 <td colspan="8">Leyendo data. Por favor espere.</td>
                             </tr>
                         </ng-template>
-                    </p-table>
+                    </p-table>  
 
-<!-- PrimeNG Gantt is not available in this module. 
-     To enable the Gantt view, import GanttModule from 'primeng/gantt' in the NgModule that declares this component:
-     
-     import { GanttModule } from 'primeng/gantt';
-     @NgModule({
-       imports: [ ..., GanttModule, ... ],
-       ...
-     })
-     
-     If you prefer not to use Gantt, the following fallback will be shown instead.
--->
-<div class="p-3 surface-100 border-round" style="min-height:120px;">
-    <div class="text-900 font-semibold">Gantt view unavailable</div>
-    <div class="text-600">Install and import PrimeNG's como instalar GanttModule in the feature module that declares this component to enable the timeline view.</div>
-</div>
+            </p-tabPanel>
+         
 
+            <p-tabPanel>
+                <ng-template pTemplate="header">
+                    <div class="flex align-items-center gap-2">
+                        <i class="pi pi-list"></i>
+                        <span class="font-bold white-space-nowrap m-0">
+                            Resumen 
+                        </span>
+                    </div>
+                </ng-template>
 
-                    
+                <p-table #dt1 [value]="lstSubTareas" 
+                        [showCurrentPageReport]="true"  responsiveLayout="scroll" selectionMode="single" [expandedRowKeys]="expandedRows"
+                        styleClass="p-datatable-sm"
+                        class="p-fluid grid col-12 border-1 border-round surface-border m-2"
+                        scrollHeight="400px"
+                        sortField="idtarea_acti" 
+                        sortMode="single" 
+                        dataKey="idtarea_acti" 
+                        rowGroupMode="subheader" 
+                        groupRowsBy="idtarea_acti" >
+                        
+                        <ng-template pTemplate="header">
+                            <tr>
+                                <th style="width: 300px;" class="bg-teal-50 border-1" >
+                                    Nombre de la Etapa
+                                </th>  
+                                <th style="width: 100px; align-items: center;" class="bg-teal-50 border-1">
+                                    Fec. Inicio
+                                </th>
+                                <th style="width: 100px; align-items: center;" class="bg-teal-50 border-1">
+                                    Fec. Final
+                                </th>
+                                <th style="width: 50px; align-items: center;" class="bg-teal-50 border-1">
+                                    Días
+                                </th>
+                                <th style="width: 100px; align-items: center;" class="bg-teal-50 border-1">
+                                    Avance %
+                                </th>
+                                <th style="width: 100px; align-items: center;" class="bg-teal-50 border-1">
+                                    Gantt
+                                </th>
+                                
+                            </tr>
+                        </ng-template>
+                        <ng-template pTemplate="groupheader" let-data let-rowIndex="rowIndex" let-expanded="expanded">
+                            <tr>
+                                <td colspan="1">
+                                    <div class="justify-content-start flex align-items-center">
+                                        <span class=" ml-2  text-lg">{{data.destarea_acti | uppercase}}</span>                                        
+                                    </div>
+                                </td>
+                                <td colspan="1">                                    
+                                    <div class="-mt-1 flex flex-column">
+                                        <span >{{data.fechaini}}</span>
+                                    </div> 
+                                </td>   <td colspan="1">                                    
+                                    <div class="-mt-1 flex flex-column">
+                                        <span >{{data.fechafinal}}</span>
+                                    </div> 
+                                </td>    
+                                <td>{{data.duracion}}</td>                          
+                                <td colspan="1">                                    
+                                    <div class="-mt-1">
+                                        <span class="font-semibold">{{data.porcentaje}}%</span>
+                                    </div> 
+                                </td>
+                                <td colspan="1">                                    
+                                    <div class="-mt-1">
+                                        <p-progressBar [value]="data.porcentaje" [showValue]="false" [style]="{'height':'15px'}"/> 
+                                    </div> 
+                                </td>
+                            </tr>
+                        </ng-template>
+                        
+                    </p-table>  
+
+            </p-tabPanel>
+
+            
+
+               <p-tabPanel>
+                <ng-template pTemplate="header">
+                    <div class="flex align-items-center gap-2">
+                        <i class="pi pi-chart-bar"></i>
+                        <span class="font-bold white-space-nowrap m-0">
+                            Gantt
+                        </span>
+                    </div>
+                </ng-template>
+
+                <p-table [value]="lstSubTareas" dataKey="idtarea_acti" rowGroupMode="subheader" groupRowsBy="idtarea_acti" [scrollable]="true" scrollHeight="600px" styleClass="p-datatable-sm">
+                    <ng-template pTemplate="caption">
+                            <div class="flex m-2 gap-2">
+                               <button pButton icon="pi pi-file" label="Vista Preliminar" class="p-button-outlined w-auto h-2rem" (click)="vistaPreliminar()"></button> 
+                            </div>
+                        </ng-template>
+                    <ng-template pTemplate="header">
+                        <tr>
+                        <th class="bg-teal-50 border-1" style="width: 300px;" pFrozenColumn>Tareas en Proceso</th>
+                        <th class="bg-teal-50 border-1" *ngFor="let dia of dias">{{ dia | date:'dd/MM' }}</th>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="groupheader" let-data let-expanded="expanded">
+                            <tr>
+                                <td colspan="1" pFrozenColumn>
+                                    <div class="justify-content-start flex align-items-center">
+                                        <span class="font-bold">{{data.destarea_acti | uppercase}}</span>
+
+                                    </div>
+                                </td>
+                            </tr>
+                        </ng-template>
+                    <ng-template pTemplate="body" let-tarea let-rowIndex="rowIndex">
+                        <tr>
+                        <td pFrozenColumn class="text-lg">
+                            <div [ngStyle]="{'width':'300px'}" class="ml-4" >
+                                {{ tarea.descripcion }}
+                            </div>
+                        </td>
+                        <td *ngFor="let dia of dias" [ngStyle]="getEstiloCelda(tarea, dia)"></td>
+                        </tr>
+                    </ng-template>
+                </p-table>
+
             </p-tabPanel>
         </p-tabView> 
 
@@ -500,6 +659,7 @@
                             </tr>
                         </ng-template>
                     </p-table>
+
             </p-tabPanel>
         </p-tabView> 
     </div>
@@ -507,13 +667,13 @@
 <app-c-progress-spinner *ngIf="blockedDocument" [IS_mensaje]="mensajeSpinner"></app-c-progress-spinner>
 
 <p-dialog [(visible)]="asignadosTareaVisible" [modal]="true" [closeOnEscape]="false" showEffect="fade"
-            [style]="{ width: '40vw' }" [breakpoints]="{ '960px': '85vw' }">
+            [style]="{ width: '30vw' }" [breakpoints]="{ '960px': '85vw' }">
             <p-header styleClass="testDialog">
-                <i class="pi pi-users" style="margin-right: 10px"></i>
+                <i class="pi pi-users" style="margin-right: 15px"></i>
                 {{ headerTitle }}
             </p-header>
             <div class="p-fluid mt-2">
-                <span class="text-lg font-semibold">{{ headerTarea }}</span>
+                <span class="text-lg">{{ headerTarea }}</span>
             </div>
             <div class="p-fluid mt-2">
                 <p-autoComplete  name="assignees" [(ngModel)]="asignadosTareas" appendTo="body"
@@ -566,3 +726,70 @@
                 </div>
             </div>
         </p-dialog>
+
+        
+    <p-dialog 
+    [header]="tituloAyuda"
+        [modal]="true"
+        [(visible)]="verayuda" 
+        [style]="{ width: '35rem' }" [position]="'top'" >
+            
+            <!-- <h6 *ngIf="this.idEtapa === 1" class="m-2">1. ETAPA DE DESCUBRIMIENTO</h6> -->
+            <p *ngIf="this.idEtapa === 1" class="text-xs text-grey-500">
+                Objetivo: Comprender el entorno del cliente, sus necesidades y objetivos<br>
+                    · Reunión inicial con el cliente agendada y realizada<br>
+                    · Stakeholders técnicos y de negocio identificados<br>
+                    · Objetivos del negocio y del proyecto entendidos<br>
+                    · Requerimientos funcionales levantados (¿qué quiere lograr el cliente?)<br>
+                    · Requerimientos no funcionales identificados (seguridad, disponibilidad, rendimiento)<br>
+                    · Restricciones identificadas (presupuesto, tiempo, tecnologías, normativas)<br>
+                    · Inventario de la infraestructura y sistemas actuales solicitado o recibido<br>
+                    · Revisión de documentación técnica del cliente (si la hay)<br>
+                    · Registro en CRM u otra plataforma completado
+            </p>
+            <!-- <h6 *ngIf="this.idEtapa === 2" class="m-2">2. ETAPA DE ANÁLISIS</h6> -->
+            <p *ngIf="this.idEtapa === 2" class="text-xs text-grey-500">
+                Objetivo: Evaluar la situación actual, identificar brechas y definir criterios de diseño<br>
+                    · Arquitectura actual (AS-IS) comprendida y documentada<br>
+                    · Diagrama de sistemas y flujos actuales elaborado (si no lo tiene el cliente)<br>
+                    · Identificación de dependencias técnicas y de negocio<br>
+                    · Identificación de sistemas legados o incompatibles<br>
+                    · Análisis de brechas entre el estado actual y los requerimientos (gap analysis)<br>
+                    · Riesgos técnicos identificados y documentados<br>
+                    · Estimación preliminar de recursos y costos validada<br>
+                    · Validación del análisis con el cliente (alineación técnica)
+            </p>
+            <!-- <h6 *ngIf="this.idEtapa === 3" class="m-2">3. ETAPA DE DISEÑO</h6> -->
+            <p *ngIf="this.idEtapa == 3" class="text-xs text-grey-500">
+                Objetivo: Definir la solución técnica que cubre los requerimientos, mitigando riesgos<br>
+                    · Arquitectura propuesta (TO-BE) diseñada y documentada<br>
+                        o Diagrama lógico<br>
+                        o Diagrama físico<br>
+                        o Flujos de datos y servicios<br>
+                    · Tecnología y herramientas seleccionadas y justificadas<br>
+                    · Consideraciones de seguridad integradas (acceso, cifrado, cumplimiento)<br>
+                    · Diseño pensando en escalabilidad y resiliencia<br>
+                    · Definición de integraciones (APIs, middleware, conectores, etc.)<br>
+                    · Dimensionamiento de infraestructura (cómputo, red, almacenamiento)<br>
+                    · Estimación detallada de recursos y costos (CAPEX/OPEX)<br>
+                    · Definición de entregables, alcance y exclusiones técnicas<br>
+                    · Documento de propuesta técnica redactado<br>
+                    · Cronograma tentativo de implementación propuesto<br>
+                    · Validación técnica interna (revisión con arquitectura, infraestructura, etc.)
+            </p>
+            <!-- <h6 *ngIf="this.idEtapa === 4" class="m-2">4. ETAPA DE CIERRE TÉCNICO</h6> -->
+            <p *ngIf="this.idEtapa === 4" class="text-sm text-grey-500">
+                Objetivo: Obtener aprobación técnica y preparar la transición al equipo de delivery<br>
+                    · Presentación técnica de la solución al cliente realizada<br>
+                    · Feedback técnico del cliente recopilado y atendido<br>
+                    · Ajustes finales a la propuesta incorporados (si aplica)<br>
+                    · Prueba de concepto (PoC) planificada o ejecutada (si requerida)<br>
+                    · Documentación final aprobada por el cliente<br>
+                    · Traspaso técnico al equipo de delivery planificado y ejecutado<br>
+                    · Kick-off de proyecto preparado (si la venta se concreta)<br>
+                    · Lecciones aprendidas registradas (para mejora continua del proceso preventa)
+            </p>
+           
+    </p-dialog>
+
+   

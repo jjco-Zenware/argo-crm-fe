@@ -19,6 +19,7 @@ import { CModalTareaComponent } from './c-model-tarea/c-modaltarea.component';
 import { MessageService } from 'primeng/api';
 import { UtilitariosService } from 'src/app/services/utilitarios.service';
 import { DialogService } from 'primeng/dynamicdialog';
+import { TreeModule } from 'primeng/tree';
 
 @NgModule({
     imports: [
@@ -29,9 +30,10 @@ import { DialogService } from 'primeng/dynamicdialog';
         FormsModule,
         SharedAppModule,
         ListaoportunidadesModule,
-        BadgeModule,
+        BadgeModule ,
         TagModule,
-        TreeTableModule
+        TreeTableModule,
+        TreeModule
       ],
     declarations: [
         ListatareasComponent,

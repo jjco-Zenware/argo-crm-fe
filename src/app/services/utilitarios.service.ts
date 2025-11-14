@@ -312,5 +312,4 @@ obtenerFechaInicioMesPeriodo(fecha: Date): Date {
     );
   }
 
- 
 }

@@ -256,7 +256,7 @@
                     </div>
                     <div class="w-full align-items-start gap-3 h-5rem surface-border border-2 border-round p-4 mt-2"
                         *ngFor="
-                            let register of formValue?.regoportunidadesext;
+                            let register of formValue.regoportunidadesext;
                             let i = index
                         ">
                         <div class="justify-content-between flex field gap-2">
@@ -330,7 +330,7 @@
 
                         <div class="w-full align-items-start gap-3 h-auto surface-border border-2 border-round p-4 mt-2"
                             pDraggable="ouch" *ngFor="
-                                let task of formValue.taskList?.tasks;
+                                let task of formValue.taskList.tasks;
                                 let i = index
                             " (onDragStart)="dragStart(task, i)" (onDragEnd)="dragEnd()" pDroppable="ouch"
                             (onDrop)="drop($event, i)">
@@ -618,7 +618,7 @@
                         </ng-template>
                     </p-autoComplete>
                 </div>
-                 <p-fieldset legend="7 Ps + C" [toggleable]="true" [collapsed]="true" class="px-4 m-1">
+                 <!-- <p-fieldset legend="7 Ps + C" [toggleable]="true" [collapsed]="true" class="px-4 m-1">
                     
                     <div class="col-12 field -mb-3">
                         <div class="flex">
@@ -692,40 +692,8 @@
                         <textarea id="descompetencia" name="descompetencia" type="text" pInputTextarea [rows]="2"
                             [(ngModel)]="formValue.descompetencia" style="resize: none" class="w-full" placeholder="Descripción de la competencia"></textarea>
                     </div>
-                </p-fieldset>
-                <!-- <div *ngIf="formValue.id !== '0'" class="col-12 flex flex-column row-gap-4 px-5 mb-6">
-                    <span class="block text-900 font-semibold">Comentarios de la Oportunidad</span>
-                    <div class="flex align-items-center">
-                        <textarea type="text" pInputTextarea name="comment" [(ngModel)]="comment" style="resize: none"
-                            class="w-full" placeholder="Escribir un comentario..."
-                            (keydown.enter)="onComment($event)"></textarea>
-                    </div>
-                    <div *ngFor="let comment of formValue.comments" class="flex align-items-center border-round">
-                        <p-avatar *ngIf="comment.image" image="{{ comment.image }}" class="mb-4" shape="circle"
-                            size="large"></p-avatar>
-                        <p-avatar *ngIf="!comment.image" icon="pi pi-user" class="mb-4" shape="circle"
-                            size="large"></p-avatar>
-
-                        <div class="ml-3 w-full">
-                            <div class="flex justify-content-between mb-2">
-                                <span class="block text-900">{{
-                                    comment.name
-                                    }}</span>
-                                <span class="block text-700">{{
-                                    comment.fechareg
-                                    }}</span>
-                            </div>
-                            <div class="flex justify-content-between mb-2">
-                                <span class="w-full text-900 border-1 surface-ground surface-border p-2 border-round"
-                                    style="word-break: break-all">{{ comment?.text }}</span>
-                                <button *ngIf="comment.idcomentario !== 0" pRipple pButton type="button"
-                                    icon="pi pi-paperclip text-700" pTooltip="Agregar Adjunto a Comentario"
-                                    tooltipPosition="left" class="p-button-rounded p-button-text"
-                                    (click)="anexosC(comment)"></button>
-                            </div>
-                        </div>
-                    </div>
-                </div> -->
+                </p-fieldset> -->
+                
             </div>
 
            
