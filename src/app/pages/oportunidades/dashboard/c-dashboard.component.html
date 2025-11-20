@@ -12,64 +12,7 @@
                                     </div>
                                 </div>
                                 <div class="grid align-items-center mt-3">
-                                    <div *ngIf="idperfil === 4" class="flex flex-column p-2 lg:col-4 md:col-6 sm:col-12 mt-2 h-4rem">
-                                        <div class="flex ml-1">
-                                            <label class="font-semibold mb-1 text-blue-600">Vendedor</label>
-                                            <i class="pi pi-user text-blue-600 font-semibold" style="margin-left: 10px;"></i>
-                                        </div>
-                                        <span class="p-fluid">
-                                            <p-dropdown [options]="Vendedor" [(ngModel)]="idvendedor" id="idvendedor" placeholder="Seleccionar Vendedor" optionLabel="name"
-                                                [ngModelOptions]="{standalone: true}" optionValue="idusuario" class="p-inputtext-sm" [filter]="true"></p-dropdown>
-                                        </span>
-                                    </div>
-                                    <div *ngIf="idperfil !== 3" class="flex flex-column col-12 lg:col-4 md:col-6 sm:col-12 p-2 mt-2 h-4rem">
-                                        <div class="flex ml-1">
-                                            <label class="font-semibold mb-1 text-blue-600">PreVenta</label>
-                                            <i class="pi pi-user text-blue-600 font-semibold" style="margin-left: 10px;"></i>
-                                        </div>
-                                        <span class="p-fluid">
-                                            <p-dropdown [options]="Preventa" [(ngModel)]="idpreventa" id="idpreventa" placeholder="Seleccionar PreVenta" optionLabel="name"
-                                                [ngModelOptions]="{standalone: true}" optionValue="idusuario" class="p-inputtext-sm" [filter]="true"></p-dropdown>
-                                        </span>
-                                    </div>
-                                    <div class="flex flex-column p-2 col-12 lg:col-4 md:col-6 sm:col-12 mt-2 h-4rem">
-                                        <div class="flex ml-1">
-                                            <label class="font-semibold mb-1 text-blue-600">Proveedor</label>
-                                        </div>
-                                        <span class="p-fluid">
-                                            <p-dropdown [options]="Proveedores" [(ngModel)]="idproveedor" id="idproveedor" placeholder="Seleccionar Proveedor" optionLabel="razonsocial"
-                                                [ngModelOptions]="{standalone: true}" optionValue="idcliente" class="p-inputtext-sm" [filter]="true"></p-dropdown>
-                                        </span>
-                                    </div>
-                                    <div class="flex flex-column p-2 col-12 lg:col-4 md:col-6 sm:col-12 h-4rem mt-2">
-                                        <div class="flex ml-1">
-                                            <label class="font-semibold mb-1 text-blue-600">Cliente</label>
-                                        </div>
-                                        <span class="p-fluid">
-                                            <p-dropdown [options]="Clientes" [(ngModel)]="idcliente" id="idcliente" placeholder="Seleccionar Cliente" optionLabel="nomcomercial"
-                                                [ngModelOptions]="{standalone: true}" optionValue="idcliente" class="p-inputtext-sm" [filter]="true"></p-dropdown>
-                                        </span>
-                                    </div>
-                                    <div class="flex flex-column p-2 col-12 lg:col-3 md:col-6 sm:col-12 h-4rem mt-2">
-                                        <div class="flex ml-1">
-                                            <label class="font-semibold mb-1 text-blue-600">Tipo</label>
-                                        </div>
-                                        <span class="p-fluid">
-                                            <p-dropdown [options]="lstEnti" [(ngModel)]="tipoentidad" id="tipoentidad" optionLabel="name"
-                                                [ngModelOptions]="{standalone: true}" optionValue="id" class="p-inputtext-sm"></p-dropdown>
-                                        </span>
-                                    </div>
-                                    <div class="flex flex-column p-2 md:col-1 col-12 lg:col-2 md:col-6 sm:col-12 h-4rem mt-1">
-                                        <div class="flex ml-1">
-                                            <label class="font-semibold mb-1 text-blue-600">Año</label>
-                                        </div>
-                                        <span class="p-fluid" style="height: 2rem">
-                                            <p-calendar [(ngModel)]="annio" view="year" dateFormat="yy" inputId="yearpicker" [showIcon]="true" class="p-inputtext-sm"></p-calendar>
-                                        </span>
-                                    </div>
-                                    <div *ngIf="idperfil !== 4" class="col-4"></div>
-                                    <div *ngIf="idperfil === 3" class="col-4"></div>
-                                    <div class="flex flex-column p-2 md:col-1 col-12 lg:col-5 md:col-6 sm:col-12 h-5rem mt-1">
+                                    <div class="flex flex-column p-2 md:col-12 lg:col-4 md:col-6 sm:col-12 h-5rem mt-1">
                                         <div class="flex ml-1">
                                             <label class="font-semibold mb-1 text-blue-600">Estado</label>
                                         </div>
@@ -83,9 +26,9 @@
                                                     [ngModelOptions]="{standalone: true}" />
                                         </span>
                                     </div>
-                                    <div class="flex flex-column p-2 md:col-1 col-12 lg:col-2 md:col-6 sm:col-12 h-5rem mt-1">
+                                    <div class="flex flex-column p-2 md:col-12 col-12 lg:col-2 md:col-6 sm:col-12 h-5rem mt-1">
                                         <div class="flex ml-1">
-                                            <label class="font-semibold mb-1 text-blue-600">Q</label>
+                                            <label class="font-semibold mb-1 text-blue-600">Quarter</label>
                                         </div>
                                         <span class="p-fluid">
 
@@ -95,34 +38,111 @@
                                                 optionLabel="desQ"  class="p-inputtext-sm" [ngModelOptions]="{standalone: true}" />
                                         </span>
                                     </div>
+                                    <div class="flex flex-column p-2 col-12 lg:col-2 md:col-6 sm:col-12 h-4rem -mt-2">
+                                        <div class="flex ml-1">
+                                            <label class="font-semibold mb-1 text-blue-600">Prob. Cierre %</label>
+                                        </div>
+                                        <span class="p-fluid">
+                                             <!-- <input pInputText type="text" class="w-full" [(ngModel)]="por_cierre" [ngModelOptions]="{ standalone: true }" 
+                                                oninput="this.value=this.value.replace(/[^0-9]/g,'');" [min]="0" [max]="100"/> -->
 
-                                    <div class="flex lg:col-1 md:col-12 h-5rem mt-1">
+                                                 <p-inputNumber [(ngModel)]="porcierre" locale="es-PE" mode="decimal"
+                                                 name="por_cierre" [min]="0" [max]="100" [ngModelOptions]="{ standalone: true }" ></p-inputNumber>
+                                        </span>
+                                    </div>
+                                    <div class="flex flex-column p-2 col-12 lg:col-2 md:col-6 sm:col-12 h-4rem -mt-2">
+                                        <div class="flex ml-1">
+                                            <label class="font-semibold mb-1 text-blue-600">Monto</label>
+                                        </div>
+                                        <span class="p-fluid">
+                                            <p-dropdown [options]="lstDesMontos" [(ngModel)]="idmonto" id="idmonto" placeholder="Seleccionar..." optionLabel="desmonto"
+                                                [ngModelOptions]="{standalone: true}" optionValue="id" [filter]="true"></p-dropdown>
+                                        </span>
+                                    </div>
+                                    <div class="flex flex-column p-2 col-12 lg:col-3 md:col-6 sm:col-12 h-4rem">
+                                        <div class="flex ml-1">
+                                            <label class="font-semibold mb-1 text-blue-600">Producto/Servicio</label>
+                                        </div>
+                                        <span class="p-fluid">
+                                            <p-dropdown [options]="lstTipoProducto" [(ngModel)]="idtipoprod"
+                                            placeholder="Seleccionar..." optionLabel="nomtipoproducto" [filter]="true"
+                                            [ngModelOptions]="{ standalone: true }" optionValue="idtipoprod"></p-dropdown>
+                                        </span>
+                                    </div>
+                                    <div class="flex flex-column p-2 col-12 lg:col-3 md:col-6 sm:col-12 h-4rem">
+                                        <div class="flex ml-1">
+                                            <label class="font-semibold mb-1 text-blue-600">Cliente</label>
+                                        </div>
+                                        <span class="p-fluid">
+                                            <p-dropdown [options]="Clientes" [(ngModel)]="idcliente" id="idcliente" placeholder="Seleccionar Cliente" optionLabel="nomcomercial"
+                                                [ngModelOptions]="{standalone: true}" optionValue="idcliente" [filter]="true"></p-dropdown>
+                                        </span>
+                                    </div>
+                                    <div class="flex flex-column p-2 col-12 lg:col-3 md:col-6 sm:col-12 h-4rem">
+                                        <div class="flex ml-1">
+                                            <label class="font-semibold mb-1 text-blue-600">Sector</label>
+                                        </div>
+                                        <span class="p-fluid">
+                                            <p-dropdown [options]="lstEnti" [(ngModel)]="tipoentidad" id="tipoentidad" optionLabel="name"
+                                                [ngModelOptions]="{standalone: true}" optionValue="id" ></p-dropdown>
+                                        </span>
+                                    </div>
+                                    <div class="flex flex-column p-2 md:col-1 lg:col-2 md:col-6 sm:col-12 h-4rem ">
+                                        <div class="flex ml-1">
+                                            <label class="font-semibold mb-1 text-blue-600">Año</label>
+                                        </div>
+                                        <span class="p-fluid" style="height: 2rem">
+                                            <p-calendar [(ngModel)]="annio" view="year" dateFormat="yy" inputId="yearpicker" [showIcon]="true"></p-calendar>
+                                        </span>
+                                    </div>
+                                    <div *ngIf="idperfil === 4" class="flex flex-column p-2 lg:col-3 md:col-6 sm:col-12 mt-2 h-4rem">
+                                        <div class="flex ml-1">
+                                            <label class="font-semibold mb-1 text-blue-600">Vendedor</label>
+                                            <i class="pi pi-user text-blue-600 font-semibold" style="margin-left: 10px;"></i>
+                                        </div>
+                                        <span class="p-fluid">
+                                            <p-dropdown [options]="Vendedor" [(ngModel)]="idvendedor" id="idvendedor" placeholder="Seleccionar Vendedor" optionLabel="name"
+                                                [ngModelOptions]="{standalone: true}" optionValue="idusuario" [filter]="true"></p-dropdown>
+                                        </span>
+                                    </div>
+                                    <div *ngIf="idperfil !== 3" class="flex flex-column col-12 lg:col-3 md:col-6 sm:col-12 p-2 mt-1 h-4rem">
+                                        <div class="flex ml-1">
+                                            <label class="font-semibold text-blue-600">PreVenta</label>
+                                            <i class="pi pi-user text-blue-600 font-semibold" style="margin-left: 10px;"></i>
+                                        </div>
+                                        <span class="p-fluid">
+                                            <p-dropdown [options]="Preventa" [(ngModel)]="idpreventa" id="idpreventa" placeholder="Seleccionar PreVenta" optionLabel="name"
+                                                [ngModelOptions]="{standalone: true}" optionValue="idusuario" [filter]="true"></p-dropdown>
+                                        </span>
+                                    </div>                       
+                                    
+                                    <div class="flex lg:col-1 md:col-12 h-5rem mt-2">
                                         <button pButton type="button" (click)="consultarData2()" pTooltip="Consultar" tooltipPosition="bottom" 
                                             class="font-semibold mt-3 justify-content-center h-3rem w-3rem w-auto bg-blue-500 ml-2" icon="pi pi-search"></button>
                                     </div>
                                 </div>
                             </div>
                             
-                             <!-- <div class="h-full flex justify-content-between lg:col-2">
-                                    <div class="flex flex-column justify-content-center gap-1">
-                                        <span class="font-bold text-blue-600 text-4xl">Tareas</span>
-                                        <div>
-                                            <h5 class="font-bold text-green-700 mt-1 text-3xl m-0">{{completos}}</h5>
-                                            <span class="font-bold text-green-700 text-sm">Completas</span>
-                                        </div>
-                                        <div>
-                                            <h5 class="font-bold text-red-500 mt-1 text-3xl m-0">{{pendientes}}</h5>
-                                            <span class="font-bold text-red-500 text-sm">Pendientes</span>
-                                        </div>
-                                    </div>
-                                    <div class="m-2">
-                                        <img [draggable]="false" src="assets/layout/images/dashboard/tareaspen.png" alt="Image" height="140" width="80">
+                             <!-- <div class="h-full flex justify-content-between lg:col-2 mt-5">
+                                <div class="flex flex-column justify-content-center gap-1">
+                                    <span class="font-bold text-blue-600 text-4xl">Tareas</span>
+                                    <div>
+                                        <h5 class="font-bold text-green-700 mt-1 text-3xl m-0">{{completos}}</h5>
+                                        <span class="font-bold text-green-700 text-sm">Completas</span>
                                     </div>
                                     <div>
-                                        <i class="pi pi-angle-double-right cursor-pointer text-blue-500 text-2xl" pTooltip="Ir a Tareas" 
-                                            tooltipPosition="top" (click)="direcTareas()"></i>
+                                        <h5 class="font-bold text-red-500 mt-1 text-3xl m-0">{{pendientes}}</h5>
+                                        <span class="font-bold text-red-500 text-sm">Pendientes</span>
                                     </div>
-                                </div> -->
+                                </div>
+                                <div class="m-2">
+                                    <img [draggable]="false" src="assets/layout/images/dashboard/tareaspen.png" alt="Image" height="140" width="80">
+                                </div>
+                                <div>
+                                    <i class="pi pi-angle-double-right cursor-pointer text-blue-500 text-2xl" pTooltip="Ir a Tareas" 
+                                        tooltipPosition="top" (click)="direcTareas()"></i>
+                                </div>
+                            </div> -->
                        
                     
                 </div>
@@ -130,10 +150,10 @@
                     <div class="flex justify-content-between align-items-center">
                         <div class=" h-full w-full flex flex-column justify-content-between">
                             <div class="grid m-2">
-                                <div class="col-12 md:col-4">
+                                <div class="col-12 md:col-3">
                                     <app-c-dist-oportunidad [IS_codigo] = 0 [IA_data]="dataCT"/>
                                 </div>
-                                <div class="col-12 md:col-8">
+                                <div class="col-12 md:col-9">
                                     <app-c-lst-oportunidad (OB_back)="getOportunidadKanban($event)" [IA_data]="dataCT" (verCotizacion)="verQuote($event)" (verBussines)="verBussines($event)"/>
                                 </div>
                                 <!-- <div class="col-12 md:col-4" >

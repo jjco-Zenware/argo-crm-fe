@@ -134,6 +134,7 @@ export interface KanbanCard {
     desproceso?: string;
     descompetencia?: string;
     planes?: Plan[];
+    idtipoprod?: number;
 }
 
 export interface RegOportunidadExt{
@@ -160,6 +161,7 @@ export interface KanbanList {
     bgicon: string;
     creaOportunidad: number;
     porcentaje?: string;
+    codigoproyecto?: string;
 }
 
 export interface Acciones {

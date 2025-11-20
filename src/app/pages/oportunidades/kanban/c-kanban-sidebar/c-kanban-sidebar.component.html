@@ -38,15 +38,30 @@
                     </span>
                 </div>
 
-                <div *ngIf="formValue.codigoproyecto !== null" class="lg:col-6 field px-5 -mb-3">
-                    <div class="flex">
-                        <label class="block text-900 font-semibold mb-3">Código Proyecto</label>
+                <div class="lg:col-12 flex">
+                    <div class="lg:col-7 field px-5 -mb-3">
+                        <div class="flex">
+                            <label class="block text-900 font-semibold mb-3">Producto/Servicio</label>
+                        </div>
+                        <span class="p-fluid">
+                            <p-dropdown [options]="lstTipoProducto" [(ngModel)]="formValue.idtipoprod"
+                                placeholder="Seleccionar..." optionLabel="nomtipoproducto" [filter]="true"
+                                [ngModelOptions]="{ standalone: true }" optionValue="idtipoprod"></p-dropdown>
+                        </span>
                     </div>
-                    <span class="p-fluid">
-                        <input [disabled]="true" pInputText type="text" class="w-full"
-                            [(ngModel)]="formValue.codigoproyecto" [ngModelOptions]="{ standalone: true }" />
-                    </span>
+
+                    <div *ngIf="formValue.codigoproyecto !== '' " class="lg:col-5 field px-5 -mb-3">
+                        <div class="flex">
+                            <label class="block text-900 font-semibold mb-3">Código Proyecto</label>
+                        </div>
+                        <span class="p-fluid">
+                            <input [disabled]="true" pInputText type="text" class="w-full"
+                                [(ngModel)]="formValue.codigoproyecto" [ngModelOptions]="{ standalone: true }" />
+                        </span>
+                    </div>
                 </div>
+
+                
 
                 <p-fieldset legend="Descripción Detallada" [toggleable]="true" [collapsed]="true" class="px-5 m-1">
                     <div class="col-12 field -px-2 -mb-3 gap-2 flex">
@@ -104,7 +119,7 @@
                         </span>
                     </div>
 
-                    <div class="col-12 field -mb-3">
+                    <!-- <div class="col-12 field -mb-3">
                         <div class="flex">
                             <label for="assignees" class="block text-900 font-semibold mb-3">Team Pre-Venta</label>
                             <i class="pi pi-users" style="margin-left: 10px"></i>
@@ -161,7 +176,7 @@
                                 </div>
                             </ng-template>
                         </p-autoComplete>
-                    </div>
+                    </div> -->
 
                     <div class="col-12 flex gap-5 -mb-3 block">
                         <div class="flex flex-column field w-full">

@@ -50,7 +50,7 @@
                         <p-chart class="p-2" #doughnut [type]="tipoChart" [data]="doughnutData" [options]="doughnutOptions"
                             [responsive]="true" height="300px"></p-chart>
 
-                        <div *ngIf="verSemiFull" class="flex flex-column gap-0 col-7">
+                        <div *ngIf="verSemiFull" class="flex flex-column gap-0 col-10">
                             <div class="flex mt-1 justify-content-between">
                                 <div class="flex flex-column border-8 border-round text-white p-1 col-4" style="background:#9C27B0;">
                                     LEAD
@@ -112,6 +112,15 @@
                                 <div class="text-indigo-500">
                                     <span class="text-lg">$ </span>
                                     <span class="text-indigo-500 ml-auto">{{totalCloLos | number: '3.2'}}</span>
+                                </div>
+                            </div>
+                            <div class="flex mt-1 justify-content-between mt-3">
+                                <div class="flex flex-column border-8 border-round p-1 col-4 font-bold">
+                                    TOTALES:
+                                </div>
+                                <div class="text-indigo-500 font-bold">
+                                    <span class="text-lg">$ </span>
+                                    <span class="text-indigo-500 ml-auto">{{totales | number: '3.2'}}</span>
                                 </div>
                             </div>
                         </div>

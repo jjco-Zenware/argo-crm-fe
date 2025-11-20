@@ -1,8 +1,35 @@
 <div >
    
     <div class="card p-2">
-         <form [formGroup]="registerFormRegistro" class="p-fluid grid lg:col-7 col-12 border-1 border-round surface-border p-2 m-2">             
-            <div class="sm:col-6 lg:col-5 md:col-12 col-6 justify-content-end h-4rem field">
+         <form [formGroup]="registerFormRegistro" class="p-fluid grid lg:col-6 col-12 border-1 border-round surface-border p-2 m-2">             
+            <div class="sm:col-6 lg:col-2 md:col-12 justify-content-end h-3rem field">
+                <div class="flex mb-1">
+                    <label class="block text-900 font-semibold">N° Oport.</label>    
+                </div>
+                <span >
+                    <input type="text" pInputText formControlName="idoportunidad" rows="2" class="surface-100 p-inputtext-sm" readonly="true"
+                        style="text-transform: uppercase;"/>                           
+                </span>
+            </div>  
+            <div class="sm:col-6 lg:col-10 md:col-12 justify-content-end h-3rem field">
+                <div class="flex mb-1">
+                    <label class="block text-900 font-semibold">Oportunidad</label>    
+                </div>
+                <span >
+                    <input type="text" pInputText formControlName="oportunidad" rows="2" class="surface-100 p-inputtext-sm" readonly="true"
+                    style="text-transform: uppercase;"/>                           
+                </span>
+            </div>   
+            <div class="sm:col-6 lg:col-12 md:col-12 justify-content-end h-3rem field mt-2">
+                <div class="flex mb-1">
+                    <label class="block text-900 font-semibold">Descripción Detallada</label>    
+                </div>
+                <span >
+                    <input type="text" pInputText formControlName="detoportunidad" rows="2" class="surface-100 p-inputtext-sm" readonly="true"
+                    style="text-transform: uppercase;"/>                           
+                </span>
+            </div>
+            <div class="sm:col-6 lg:col-12 md:col-12 col-6 justify-content-end h-3rem field mt-2">
                 <div class="flex mb-1">
                     <label class="block text-900 font-semibold">Cliente</label>    
                 </div>
@@ -10,17 +37,8 @@
                     <input type="text" pInputText formControlName="cliente" rows="2" class="surface-100 p-inputtext-sm" readonly="true"
                         style="text-transform: uppercase;"/>                           
                 </span>
-            </div>  
-            <div class="sm:col-6 lg:col-7 md:col-12 col-6 justify-content-end h-4rem field">
-                <div class="flex mb-1">
-                    <label class="block text-900 font-semibold">Oportunidad</label>    
-                </div>
-                <span >
-                    <input type="text" pInputText formControlName="s_oportunidad" rows="2" class="surface-100 p-inputtext-sm" readonly="true"
-                    style="text-transform: uppercase;"/>                           
-                </span>
-            </div>   
-            <div class="sm:col-6 lg:col-8 md:col-12 col-6 justify-content-end h-4rem field">
+            </div> 
+            <div class="sm:col-6 lg:col-8 md:col-12 col-6 justify-content-end h-3rem field mt-2">
                 <div *ngIf="verPreventa" class="flex mb-1">
                     <label class="block text-900 font-semibold">Gestión PreVenta</label>    
                 </div>
@@ -32,7 +50,7 @@
                     style="text-transform: uppercase;"/>                           
                 </span>
             </div>                     
-            <div class="sm:col-6 lg:col-2 md:col-12 col-6 justify-content-end h-4rem field">
+            <div class="sm:col-6 lg:col-2 md:col-12 col-6 justify-content-end h-3rem field mt-2">
                 <div class="flex mb-1">
                     <label class="block text-900 font-semibold">Fecha Inicio</label>    
                     <i class="pi pi-calendar text-orange-600" style="margin-left: 5px;" ></i> 
@@ -41,7 +59,7 @@
                     <input type="text" pInputText formControlName="fechaini" class="surface-100 p-inputtext-sm" readonly="true"/>                           
                 </span>
             </div> 
-            <div class="sm:col-6 lg:col-2 md:col-12 col-6 justify-content-end h-4rem field">
+            <div class="sm:col-6 lg:col-2 md:col-12 col-6 justify-content-end h-3rem field mt-2">
                 <div class="flex mb-1">
                     <label class="block text-900 font-semibold">Fecha Fin</label>    
                     <i class="pi pi-calendar text-orange-600" style="margin-left: 5px;" ></i> 
@@ -50,13 +68,20 @@
                     <input type="text" pInputText formControlName="fechafin" class="surface-100 p-inputtext-sm" readonly="true"/>                           
                 </span>
             </div> 
-            <div class="lg:col-12 flex flex-column ">
-            <div class="flex justify-content-between mb-3">
-                <span class="text-900 font-semibold">Progreso</span>
-                <span class="text-900 font-semibold">{{registerFormRegistro.value.progreso}}%</span>
-            </div>
+            <div class="lg:col-12 flex flex-column mt-2">
+                <div class="flex justify-content-between mb-1">
+                    <span class="text-900 font-semibold">Progreso</span>
+                    <span class="text-900 font-semibold">{{registerFormRegistro.value.progreso}}%</span>
+                </div>
                 <p-progressBar name="progress" [value]="registerFormRegistro.value.progreso" [showValue]="false"></p-progressBar>
-            </div>                   
+            </div>      
+            <div class="sm:col-12 lg:col-6 md:col-12">                            
+                <label class=" font-semibold text-blue-600 text-base">Responsable</label>                            
+                <span>
+                    <p-dropdown [options]="assignees"  formControlName="idresponsabletar" class="p-inputtext-sm"
+                    optionLabel="name" optionValue="idasignado" appendTo="body" [filter]="true" (onChange)="prcTreaResponsable($event.value)"></p-dropdown>            
+                </span>
+            </div>              
         </form>
         <!-- <div *ngIf="verporPerfil" class="p-fluid grid lg:col-7 col-12 border-1 border-round surface-border m-2 p-2">
             <p-fieldset [toggleable]="true" [collapsed]="true" class="lg:col-12">   
@@ -157,7 +182,6 @@
                         [expandedRowKeys]="expandedRows"
                         styleClass="p-datatable-sm"
                         class="p-fluid grid col-12 border-1 border-round surface-border m-2 h-full"
-                        scrollHeight="600px"
                         sortField="idtarea_acti" 
                         sortMode="single" 
                         dataKey="idtarea_acti" 
@@ -251,10 +275,10 @@
                                         (ngModelChange)="editarRegistro(data,1)">
                                 </td>
                                 <td >{{rowIndex + 1}}</td>
-                                 <td [pEditableColumn]="data.descripcion " pEditableColumnField="descripcion" class="cursor-pointer">
-                                    <p-cellEditor>
-                                        <ng-template pTemplate="input">
-                                            <input pInputText type="text" [(ngModel)]="data.descripcion" required
+                                 <td [pEditableColumn]="data.descripcion" pEditableColumnField="descripcion" class="cursor-pointer">
+                                    <p-cellEditor >
+                                        <ng-template pTemplate="input" >
+                                            <input pInputText type="text" [(ngModel)]="data.descripcion" required 
                                             (blur)="editarRegistro(data,1)" (keydown.enter)="editarRegistro(data,1)"/>
                                         </ng-template>
                                         <ng-template pTemplate="output">
@@ -321,7 +345,7 @@
                                         </ng-template>
                                     </p-cellEditor>
                                 </td> -->
-                                <td [pEditableColumn]="data.fechanvafin" pEditableColumnField="fechanvafin" class="cursor-pointer"> 
+                                <!-- <td [pEditableColumn]="data.fechanvafin" pEditableColumnField="fechanvafin" class="cursor-pointer"> 
                                     <p-cellEditor>
                                         <ng-template pTemplate="input">
                                             <p-calendar dateFormat="dd/mm/yy" [showIcon]="true" [(ngModel)]="data.fechanvafin" [showOnFocus]="true"
@@ -333,7 +357,10 @@
                                             {{ data.fechanvafin }}
                                         </ng-template>
                                     </p-cellEditor>
-                                </td>   
+                                </td>    -->
+                                <td>
+                                    {{ data.fechanvafin }}
+                                </td> 
                                 <td>
                                     {{data.dias_vencidos}}
                                 </td>                            
@@ -406,7 +433,10 @@
                                 <th style="width: 100px; align-items: center;" class="bg-teal-50 border-1">
                                     Avance %
                                 </th>
-                                <th style="width: 100px; align-items: center;" class="bg-teal-50 border-1">
+                                <th style="width: 80px; align-items: center;" class="bg-teal-50 border-1">
+                                    # Tareas
+                                </th>
+                                <th style="width: 70px; align-items: center;" class="bg-teal-50 border-1">
                                     Gantt
                                 </th>
                                 
@@ -428,16 +458,35 @@
                                         <span >{{data.fechafinal}}</span>
                                     </div> 
                                 </td>    
+                                <!-- <td>{{mayorDiaFinal(data.idetapa)}}</td> -->
                                 <td>{{data.duracion}}</td>                          
                                 <td colspan="1">                                    
                                     <div class="-mt-1">
                                         <span class="font-semibold">{{data.porcentaje}}%</span>
                                     </div> 
                                 </td>
+                                <td>
+                                     <div [ngStyle]="{ 'text-align': 'right' }">
+                                        {{data.tot_tareas}}
+                                    </div>
+                                    
+                                </td>  
                                 <td colspan="1">                                    
                                     <div class="-mt-1">
                                         <p-progressBar [value]="data.porcentaje" [showValue]="false" [style]="{'height':'15px'}"/> 
                                     </div> 
+                                </td>
+                            </tr>
+                        </ng-template>
+                        <ng-template pTemplate="footer">
+                            <tr>
+                                <td colspan="5" class="text-right font-bold">
+                                    Totales:
+                                </td>
+                                <td>
+                                    <div [ngStyle]="{ 'text-align': 'right' }" class="font-bold">
+                                        {{ sumtareas  }}
+                                    </div>
                                 </td>
                             </tr>
                         </ng-template>
@@ -458,7 +507,7 @@
                     </div>
                 </ng-template>
 
-                <p-table [value]="lstSubTareas" dataKey="idtarea_acti" rowGroupMode="subheader" groupRowsBy="idtarea_acti" [scrollable]="true" scrollHeight="600px" styleClass="p-datatable-sm">
+                <p-table [value]="lstSubTareas" dataKey="idtarea_acti" rowGroupMode="subheader" groupRowsBy="idtarea_acti" [scrollable]="true" styleClass="p-datatable-sm">
                     <ng-template pTemplate="caption">
                             <div class="flex m-2 gap-2">
                                <button pButton icon="pi pi-file" label="Vista Preliminar" class="p-button-outlined w-auto h-2rem" (click)="vistaPreliminar()"></button> 
@@ -483,11 +532,15 @@
                     <ng-template pTemplate="body" let-tarea let-rowIndex="rowIndex">
                         <tr>
                         <td pFrozenColumn class="text-lg">
-                            <div [ngStyle]="{'width':'300px'}" class="ml-4" >
-                                {{ tarea.descripcion }}
+                            <!-- <div [ngStyle]="{'width':'300px'}" class="ml-4" >
+                                {{(tarea.descripcion.length > 50) ? ((tarea.descripcion).slice(0, 50) + '...' ) :   tarea.descripcion }}
+                            </div> -->
+                            <div pTooltip="{{tarea.descripcion}}" [ngStyle]="{'width':'300px'}" class="ml-4" >
+                                {{(tarea.descripcion.length > 50) ? ((tarea.descripcion).slice(0, 50) + '...' ) :   tarea.descripcion }}
                             </div>
                         </td>
-                        <td *ngFor="let dia of dias" [ngStyle]="getEstiloCelda(tarea, dia)"></td>
+                        
+                        <td *ngFor="let dia of dias" [ngStyle]="getEstiloCelda(tarea, dia)" pTooltip="{{ dia | date:'dd/MM/yyyy' }}"></td>
                         </tr>
                     </ng-template>
                 </p-table>

@@ -119,7 +119,8 @@ export const constantesApiWeb = {
     subtareasRDLC: controllerMain + '/subtareasrdlc',
     listaetapas: controllerComercial + '/etapalist',
     prcEtapa: controllerComercial + '/etapaprc',
-
+    listatipoproducto: controllerCRM + '/tipoproductolist',
+    tareaResponsablePrc: controllerCRM + '/tarearesponsableprc',
 }
 
 

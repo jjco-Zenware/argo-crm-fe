@@ -37,13 +37,15 @@ export class CLstOportunidadComponent implements OnInit, OnDestroy{
     events: any;
     blockedDocumentk: boolean = false;
     blockedDocument: boolean = false;
-  mensajeSpinner: string = "Cargando...!";
-  dialogVisible: boolean = false;
-  lstExportar: any[] = [];
-  dataOpo:any
-  sidebarVisible: boolean = false;
-  lstExportarProvee: any[] = [];
+    mensajeSpinner: string = "Cargando...!";
+    dialogVisible: boolean = false;
+    lstExportar: any[] = [];
+    dataOpo:any
+    sidebarVisible: boolean = false;
+    lstExportarProvee: any[] = [];
     lstExportarEXCEL: any;
+    verPreventa: boolean = false;
+    verComercial: boolean = false;
 
 constructor(
     private serviceSharedApp: SharedAppService,
@@ -54,6 +56,8 @@ constructor(
     private dashboardService: DashboardService,
     private kanbanService: KanbanService,
 ) { }
+
+
 
 setSpinner(valor: boolean) {
     this.blockedDocumentk = valor;
@@ -74,6 +78,13 @@ ngOnInit(): void {
     //console.log('this.IA_data...', this.IA_data);
     this.getListakanban();
     //this.cargarOportunidades(this.IA_data);
+
+    if (constantesLocalStorage.idperfil === 3) {
+          this.verPreventa = true;
+        }
+         if (constantesLocalStorage.idperfil === 2 || constantesLocalStorage.idperfil === 4) {
+          this.verComercial = true;
+        }
  }
 
 ngOnDestroy() {
@@ -180,28 +191,27 @@ cargarOportunidades(datos:any){
     this.setSpinner(true);
     //console.log('cargarOportunidades', datos);
 
-      const $listarOportunidad = this.oportunidadService.obtenerDataDasboard(datos)
-        .subscribe({
-            next: (rpta:any) => {
-                this.cardList = rpta;
-                this.lstExportar = rpta;
-                console.log('cardList', rpta);
-                this.setSpinner(false);
-            },
-            error:(err)=>{
-                console.error('error : ',err)
-                this.messageService.clear();
-                this.messageService.add({
-                    severity: 'error',
-                    summary: 'Error',
-                    detail: mensajesQuestion.msgErrorGenerico
-                })
-            },
-            complete:() => {
-             }
-        });
-        this.$listSubcription.push($listarOportunidad);
-
+    const $listarOportunidad = this.oportunidadService.obtenerDataDasboard(datos)
+    .subscribe({
+        next: (rpta:any) => {
+            this.cardList = rpta;
+            this.lstExportar = rpta;
+            console.log('cardList', rpta);
+            this.setSpinner(false);
+        },
+        error:(err)=>{
+            console.error('error : ',err)
+            this.messageService.clear();
+            this.messageService.add({
+                severity: 'error',
+                summary: 'Error',
+                detail: mensajesQuestion.msgErrorGenerico
+            })
+        },
+        complete:() => {
+            }
+    });
+    this.$listSubcription.push($listarOportunidad);
 }
 
 getListakanban(){

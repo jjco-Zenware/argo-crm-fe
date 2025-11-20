@@ -50,7 +50,6 @@ export class CTareaConfigComponent implements OnInit, OnDestroy {
     totaladjuntos: any;    
     verPreventa: boolean = false;
     verComercial: boolean = false;
-    cols:any[] = [];
     expandedRows = {};
     Descripcion: any;    
     asignadosTareaVisible: boolean = false;
@@ -70,6 +69,9 @@ export class CTareaConfigComponent implements OnInit, OnDestroy {
     totpendientes: any ;
     tituloAyuda: any;
     dias!: any[];
+    sumtareas: number = 0;
+    detOportunidad: any;
+    lstpreventas: any[] = [];
     
 
     constructor(
@@ -90,17 +92,10 @@ export class CTareaConfigComponent implements OnInit, OnDestroy {
     ngOnInit(): void {
         console.log('ngOnInit CTareaConfigComponent', this.IA_data);
         this.idTarea = this.IA_data.data.idtarea;
+        this.detOportunidad = this.IA_data.data.descripcion;
         this.createFormRegistro();
-         this.cols = [
-            { field: 'descripcion', header: 'Descripción' },
-            { field: 'fechaini', header: 'Fecha Inicio' },
-            { field: 'horaini', header: 'Hora Inicio' },
-            { field: 'fechafin', header: 'Fecha Fin' },
-            { field: 'horafin', header: 'Hora Fin' },
-            { field: 'estado_s', header: 'Estado' },
-            { field: '', header: '' }
-        ];
-
+        this.listaAsignados();
+         
 
         if (constantesLocalStorage.idperfil === 3) {
           this.verPreventa = true;
@@ -191,6 +186,9 @@ export class CTareaConfigComponent implements OnInit, OnDestroy {
             tot_comentarios:[{ value: 0, disabled: false }],
             tot_adjuntos:[{ value: 0, disabled: false }],
             idetapa: [{ value: 0, disabled: false }],
+            oportunidad: [{ value: false, disabled: false }],
+            detoportunidad: [{ value: null, disabled: false }],
+            idresponsabletar: [{ value: '', disabled: false }],
         });
     }
 
@@ -342,7 +340,9 @@ export class CTareaConfigComponent implements OnInit, OnDestroy {
                 next: (rpta: any) => {
                     this.setSpinner(false);
                     console.log('obtenerSubTareas...', rpta);
-                    this.lstSubTareas = rpta.subtareas;                    
+                    this.lstSubTareas = rpta.subtareas;     
+                    
+                    this.sumtareas = this.lstSubTareas[0].sum_tareas;
                     
                 },
                 error: (err) => {
@@ -350,7 +350,7 @@ export class CTareaConfigComponent implements OnInit, OnDestroy {
                     this.serviceSharedApp.messageToast();
                 },
                 complete: () => {
-                    this.calculateProgress();
+                    //this.calculateProgress();
                     this.expandAll();
                 },
             });
@@ -359,25 +359,38 @@ export class CTareaConfigComponent implements OnInit, OnDestroy {
 
     editarRegistro(data: any, value: number) {
 
-        if (data.completo) {
-            this.obtenerSubTareas();
-            let cantAsignados = data.asignados.length;
-            if (cantAsignados === 0) {  
-                this.messageService.add({
-                    severity: 'warn',
-                    summary: 'Advertencia',
-                    detail: 'No se puede marcar como completo porque no hay asignados.'
-                });
-                return;
-            }
+        let fechaini;
+        let fechafin;
+        let fechanvafin;
+        fechaini = data.fechaini;
+        fechafin = data.fechafin;
+        fechanvafin = data.fechanvafin;
+        let horaini = data.horaini;
+        let horafin = data.horafin;
 
-            if (data.tot_comentarios === 0 || data.tot_adjuntos === 0) {  
-                this.messageService.add({
-                    severity: 'warn',
-                    summary: 'Advertencia',
-                    detail: 'No se puede marcar como completo porque no hay comentarios o adjuntos.'
-                });
-                return;
+        if (this.verPreventa) {          
+        
+            if (data.completo) {
+                this.obtenerSubTareas();
+                let cantAsignados = data.asignados.length;
+                if (cantAsignados === 0) {  
+                    this.messageService.add({
+                        severity: 'warn',
+                        summary: 'Advertencia',
+                        detail: 'No se puede marcar como completo porque no hay asignados.'
+                    });
+                    return;
+                }
+
+                if (data.tot_comentarios === 0 || data.tot_adjuntos === 0) {  
+                    this.messageService.add({
+                        severity: 'warn',
+                        summary: 'Advertencia',
+                        detail: 'No se puede marcar como completo porque no hay comentarios o adjuntos.'
+                    });
+                    return;
+                }
+                fechanvafin = new Date();
             }
         }
 
@@ -394,18 +407,12 @@ export class CTareaConfigComponent implements OnInit, OnDestroy {
         console.log('editarRegistro...', data);
         this.setSpinner(true);
 
-        let fechaini;
-        let fechafin;
-        let fechanvafin;
-        fechaini = data.fechaini;
-        fechafin = data.fechafin;
-        fechanvafin = data.fechanvafin;
-        let horaini = data.horaini;
-        let horafin = data.horafin;
-        console.log('horaini...', horaini);
-        console.log('fechanvafin...', fechanvafin);
+        
+        
+        // console.log('horaini...', horaini);
+        // console.log('fechanvafin...', fechanvafin);
 
-        console.log('horafin...', horafin);
+        // console.log('horafin...', horafin);
         if (fechaini.toString().length === 10) {
             fechaini = new Date(this.serviceUtilitario.formatFecha(fechaini));
         }
@@ -629,7 +636,7 @@ export class CTareaConfigComponent implements OnInit, OnDestroy {
         let nuevaFecha = new Date(fecha);
         nuevaFecha.setDate(nuevaFecha.getDate() + 1);
         console.log('this.nuevaFecha...', nuevaFecha);
-        data.fechaini = this.serviceUtilitario.obtenerFechaFormateadoDMA(nuevaFecha);
+        data.fechaininva = this.serviceUtilitario.obtenerFechaFormateadoDMA(nuevaFecha);
     }
            
 
@@ -756,7 +763,7 @@ export class CTareaConfigComponent implements OnInit, OnDestroy {
     }
 
     asignarTarea(task: Tasks) {
-        this.listaAsignados();
+        
         this.Tarea = task;
         console.log('task...' ,task);
         this.asignadosTareas=[];
@@ -807,8 +814,16 @@ export class CTareaConfigComponent implements OnInit, OnDestroy {
     listaAsignados() {
         this.listatareasService.listaPreVentas().subscribe({
             next: (rpta: any) => {
+                console.log('listaAsignados...', rpta)
                 this.assignees = rpta;
                 this.assigneesTarea = rpta;
+                this.lstpreventas = rpta;
+
+                const objet = {
+                    idasignado: 0,
+                    name: 'SIN RESPONSABLE'
+                }
+                this.lstpreventas.unshift(objet);
             },
             error: (err) => {
             console.info('error : ', err);
@@ -946,17 +961,95 @@ export class CTareaConfigComponent implements OnInit, OnDestroy {
     return dias;
     }
 
-    getEstiloCelda(tarea: any, dia: Date) {
-        // console.log('tarea...', tarea.fechaini, tarea.fechafin);
-        // console.log('new Date(tarea.fechaini)...', new Date(this.serviceUtilitario.formatFecha(tarea.fechaini)));
-        // console.log('new Date(tarea.fechafin)...', new Date(this.serviceUtilitario.formatFecha(tarea.fechafinal)));
-        // console.log('dia...', dia);
-    return (dia >= new Date(this.serviceUtilitario.formatFecha(tarea.fechaini)) && dia <= new Date(this.serviceUtilitario.formatFecha(tarea.fechafinal)))
-        ? { backgroundColor: '#0288d1', borderRadius: '4px', border: '1px solid #ffffff'}
-        : {};
-        //, border: '1px solid #b5c3ccff', borderRadius: '3px' 
+    getEstiloCelda(tarea: any, dia: Date) {        
+
+        switch (tarea.estado_s) {
+            case 'COMPLETADO':
+                return (dia >= new Date(this.serviceUtilitario.formatFecha(tarea.fechaini)) && dia <= new Date(this.serviceUtilitario.formatFecha(tarea.fechafinal)))
+                ? { backgroundColor: '#36aa3fff'}
+            : {};
+            case 'PROCESO':
+                return (dia >= new Date(this.serviceUtilitario.formatFecha(tarea.fechaini)) && dia <= new Date(this.serviceUtilitario.formatFecha(tarea.fechafinal)))
+                ? { backgroundColor: '#ce9428ff'}
+                : {};
+            case 'VENCIDO':
+                return (dia >= new Date(this.serviceUtilitario.formatFecha(tarea.fechaini)) && dia <= new Date(this.serviceUtilitario.formatFecha(tarea.fechafinal)))
+                ? { backgroundColor: '#e72214ff'}
+                : {};
+            case 'PENDIENTE':
+                return (dia >= new Date(this.serviceUtilitario.formatFecha(tarea.fechaini)) && dia <= new Date(this.serviceUtilitario.formatFecha(tarea.fechafinal)))
+                ? { backgroundColor: '#0288d1'}
+                : {};
+            default:
+                return (dia >= new Date(this.serviceUtilitario.formatFecha(tarea.fechaini)) && dia <= new Date(this.serviceUtilitario.formatFecha(tarea.fechafinal)))
+                ? { backgroundColor: '#ffffff'}
+                : {};
+        }
+    
     }
 
-     
+    mayorDiaFinal(idetapa: any) {
+        /**/
+        console.log('this.idetapa...', idetapa);
+        let listaetapa = this.lstSubTareas.filter((item:any) => item.idetapa === idetapa)
+        const fechasMax = listaetapa.map(d => d.fechafinal);
+        console.log('this.fechasIni...', fechasMax);
+        // Convertir las fechas (formato dd/mm/yyyy) a objetos Date
+        const fechasConvertidas = fechasMax.map(f => {
+        const [dia, mes, anio] = f.split('/').map(Number);
+        return new Date(anio, mes - 1, dia);
+        });
+        const fecha = new Date(Math.max(...fechasConvertidas.map((date: any) => new Date(date).getTime())));
+        //console.log('this.fechasMax...', fecha);
+        let fechafinal = new Date(fecha);
+
+        console.log('this.dias...', fechafinal);
+    }
   
+        prcTreaResponsable(event:any){
+            this.setSpinner(true);
+            this.mensajeSpinner = 'Agregando Responsable de la Gestión';
+
+            console.log('prcTreaResponsable...', event);
+
+            let fechaini;
+            let fechafin;
+            fechaini = this.registerFormRegistro.value.fechaini;
+            fechafin = this.registerFormRegistro.value.fechafin;
+
+            if (fechaini.toString().length === 10) {
+                fechaini = new Date(this.serviceUtilitario.formatFecha(fechaini));
+            }
+            if (fechafin.toString().length === 10) {
+                fechafin = new Date(this.serviceUtilitario.formatFecha(fechafin));
+            }
+
+            const objeto = {
+                ...this.registerFormRegistro.value,
+                idusuario:event,
+                fechaini: fechaini,
+                fechafin: fechafin,
+            };
+
+            console.log('objeto...', objeto);
+
+            this.listatareasService.tareaResponsablePrc(objeto).subscribe({
+                next: (rpta: any) => {
+                    this.setSpinner(false);
+                    console.log('rpta...', rpta);
+                    if (rpta.procesoSwitch === 0) {
+                        this.messageService.add({
+                            severity: 'success',
+                            summary: 'OK...',
+                            detail: rpta.mensaje,
+                        });                    
+                    } 
+                },
+                error: (err) => {
+                    this.setSpinner(false);
+                    this.serviceSharedApp.messageToast();
+                },
+                complete: () => {},
+            });
+        }
 }

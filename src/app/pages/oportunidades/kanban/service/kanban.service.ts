@@ -56,7 +56,7 @@ export class KanbanService {
 
     addCard(listId: string) {
         const cardId = "0";
-        const newCard = {id: cardId, idlista:1,  idcliente: 0, description: '', monto: 0,tipocambio: 0, progress: 0, assignees: [], attachments: 0, comments: [], contactos:[], regoportunidadesext:[], preventas: [], startDate: '', dueDate: '', fecampliacion: '', completed: false, taskList: {title:'Untitled Task List', tasks: []}};
+        const newCard = {id: cardId, idlista:1,  idcliente: 0, description: '', monto: 0,tipocambio: 0, progress: 0, assignees: [], attachments: 0, comments: [], contactos:[], regoportunidadesext:[], preventas: [], startDate: '', dueDate: '', fecampliacion: '', codigoproyecto:'', completed: false, taskList: {title:'Untitled Task List', tasks: []}};
 
         let lists = [];
         lists = this._lists.map(l => l.listId === listId ? ({...l, cards: [...l.cards || [], newCard]}) : l);
@@ -259,5 +259,10 @@ export class KanbanService {
     gettipocambiodia(objeto:any) {
         const url = `${constantesApiWeb.gettipocambiodia}`;
             return  this.http.post<any>(url, objeto)
+    }
+
+    listarTipoProducto() {
+        const url = `${constantesApiWeb.listatipoproducto}`;
+        return this.http.get<any>(url);
     }
 }

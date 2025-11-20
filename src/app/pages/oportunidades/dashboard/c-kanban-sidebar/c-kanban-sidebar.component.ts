@@ -114,6 +114,7 @@ export class CKanbanSidebarOportunidadComponent implements OnDestroy {
     listaRegistroInicial: any = undefined;
     regoportunidadesext: RegOportunidadExt ={ idregoportunidadext: 0, numregoportunidad: '', idoportunidad: '0', fechavence: '', idusuario: 0, idmarca:0, idproveedor:0, nommarca: '', nomproveedor: '' };
     nroindex!: number;
+lstTipoProducto: any[] = [];
 
     setSpinner(valor: boolean) {
         this.blockedDocumentk = valor;
@@ -217,6 +218,7 @@ export class CKanbanSidebarOportunidadComponent implements OnDestroy {
         this.listaMonedas();
         this.listarMarcas();
         this.listarItemsTabla();
+        this.listaTipoProducto();
 
         this.createFormContacto();
         this.createFormCliente();
@@ -272,6 +274,7 @@ export class CKanbanSidebarOportunidadComponent implements OnDestroy {
         idpersona: [{ value: 0, disabled: false }],
         tipocambio: [{ value: 0, disabled: false }],
         tipoentidad: [{ value: null, disabled: false }, [Validators.required]],
+        idtipoprod: [{ value: null, disabled: false }]
         });
     }
 
@@ -810,6 +813,12 @@ export class CKanbanSidebarOportunidadComponent implements OnDestroy {
                 this.errorMensaje="Ingresar Cliente...!";
                 _error = true;
            }
+
+           if (!_error && (this.formValue.idtipoprod === 0 || this.formValue.idtipoprod === null))
+            {
+                this.errorMensaje="Seleccionat Producto/Servicio...";
+                _error = true;
+            }
 
            if (!_error && (this.formValue.monto === 0 || this.formValue.monto === null))
             {
@@ -1465,6 +1474,27 @@ export class CKanbanSidebarOportunidadComponent implements OnDestroy {
     changeFecha(event: Date) {
         console.log('changeFecha event', event);
         this.verjustificacion = false;
+    }
+
+    listaTipoProducto() {
+        this.kanbanService.listarTipoProducto().subscribe({
+            next: (rpta: any) => {
+            //console.info('next : ', rpta);
+            this.lstTipoProducto = rpta;
+
+            },
+            error: (err) => {
+            console.info('error : ', err);
+            this.messageService.clear();
+            this.messageService.add({
+                severity: 'error',
+                summary: 'Error',
+                detail: mensajesQuestion.msgErrorGenerico,
+            });
+            },
+            complete: () => {
+            },
+        });
     }
 }
 

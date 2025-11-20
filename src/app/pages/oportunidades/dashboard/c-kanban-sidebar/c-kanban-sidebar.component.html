@@ -32,7 +32,30 @@
                     </span>
                 </div>
 
-                <div *ngIf="formValue.codigoproyecto !== null " class="col-6 field px-5 -mb-3">
+                <div class="lg:col-12 flex">
+                    <div class="lg:col-7 field px-5 -mb-3">
+                        <div class="flex">
+                            <label class="block text-900 font-semibold mb-3">Producto/Servicio</label>
+                        </div>
+                        <span class="p-fluid">
+                            <p-dropdown [options]="lstTipoProducto" [(ngModel)]="formValue.idtipoprod"
+                                placeholder="Seleccionar..." optionLabel="nomtipoproducto" [filter]="true"
+                                [ngModelOptions]="{ standalone: true }" optionValue="idtipoprod"></p-dropdown>
+                        </span>
+                    </div>
+
+                    <div *ngIf="formValue.codigoproyecto !== '' " class="lg:col-5 field px-5 -mb-3">
+                        <div class="flex">
+                            <label class="block text-900 font-semibold mb-3">Código Proyecto</label>
+                        </div>
+                        <span class="p-fluid">
+                            <input [disabled]="true" pInputText type="text" class="w-full"
+                                [(ngModel)]="formValue.codigoproyecto" [ngModelOptions]="{ standalone: true }" />
+                        </span>
+                    </div>
+                </div>
+
+                <!-- <div *ngIf="formValue.codigoproyecto !== null " class="col-6 field px-5 -mb-3">
                     <div class="flex">
                         <label class="block text-900 font-semibold mb-3">Código Proyecto</label>
                     </div>
@@ -40,7 +63,7 @@
                         <input [disabled]="true" pInputText type="text" class="w-full" [(ngModel)]="formValue.codigoproyecto"
                         [ngModelOptions]="{standalone: true}"/>
                     </span>
-                </div>
+                </div> -->
 
                 <p-fieldset legend="Descripción Detallada" [toggleable]="true" [collapsed]="true" class="px-5 m-1">
                     <div class="col-12 field -px-2 -mb-3 gap-2 flex">
@@ -250,7 +273,7 @@
                     </div>
                     <div class="w-full align-items-start gap-3 h-5rem surface-border border-2 border-round p-4 mt-2"
                         *ngFor="
-                            let register of formValue?.regoportunidadesext;
+                            let register of formValue.regoportunidadesext;
                             let i = index
                         ">
                         <div class="justify-content-between flex field gap-2">
@@ -324,7 +347,7 @@
 
                         <div class="w-full align-items-start gap-3 h-auto surface-border border-2 border-round p-4 mt-2"
                             pDraggable="ouch" *ngFor="
-                                let task of formValue.taskList?.tasks;
+                                let task of formValue.taskList.tasks;
                                 let i = index
                             " (onDragStart)="dragStart(task, i)" (onDragEnd)="dragEnd()" pDroppable="ouch"
                             (onDrop)="drop($event, i)">

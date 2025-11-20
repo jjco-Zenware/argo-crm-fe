@@ -38,6 +38,7 @@ export class CDistOportunidadComponent implements OnInit, OnDestroy {
   verSemiFull: boolean = false;
   tipoChart: string = "";
   chartOptionscolor: string[] = [];
+  totales: number = 0;
 
   constructor(
     private serviceDashboard: DashboardService,
@@ -125,6 +126,7 @@ export class CDistOportunidadComponent implements OnInit, OnDestroy {
     this.totalCloUps=0
     this.totalCloStr=0
     this.totalCloCom=0
+    this.totales = data.reduce((acc:any, item:any) => acc + item.y, 0)
     this.chartOptionsLabel = [];
     this.chartOptionsData = [];
     this.chartOptionscolor = [];

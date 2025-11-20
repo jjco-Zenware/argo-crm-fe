@@ -72,9 +72,23 @@ export class CDashboardComponent implements OnInit {
         { id: 6, title: 'WON' },
         { id: 7, title: 'LOST' },
     ];
+
+    lstDesMontos = [
+        { id: 0, desmonto: 'TODOS' },
+        { id: 1, desmonto: '0K - 20K' },
+        { id: 2, desmonto: '21K - 50K' },
+        { id: 3, desmonto: '51k - 100k' },
+        { id: 4, desmonto: '101k - 500k' },
+        { id: 5, desmonto: '501k - 1M...' },
+    ];
+
     lstNotificacion: any;
-completos: number = 0;
-pendientes: number = 0;
+    completos: number = 0;
+    pendientes: number = 0;
+    porcierre: number = 0;
+    idtipoprod: number = 0;
+    lstTipoProducto: any[] = [];
+    idmonto: number = 0;
 
     constructor(
         private route: ActivatedRoute,
@@ -112,6 +126,7 @@ pendientes: number = 0;
         this.listaProveedor();
         this.listaVendedor();
         this.listaPreventa();
+        this.listaTipoProducto();
 
         this.lstEnti = [
             { id: 'T', name: 'TODOS' },
@@ -293,7 +308,7 @@ pendientes: number = 0;
             idusuario: constantesLocalStorage.idusuario,
             idvendedor: this.idvendedor,
             idpreventa: this.idpreventa,
-            idtipoprod: 0,
+            idtipoprod: this.idtipoprod,
             idcliente: this.idcliente,
             idlista: this.idestado,
             annio: this.annio.getFullYear(),
@@ -302,6 +317,8 @@ pendientes: number = 0;
             tipoentidad: this.tipoentidad,
             estadoString: lstEstado.toString(),
             qString: lstQ.toString(),
+            porcierre: this.porcierre === null ? 0 : this.porcierre,
+            idmonto: this.idmonto
         };
         console.log('consultarData', objeto);
 
@@ -318,6 +335,8 @@ pendientes: number = 0;
             tipoentidad,
             estadoString,
             qString,
+            porcierre,
+            idmonto
         } = objeto;
         this.dataCT = {
             idusuario,
@@ -332,6 +351,8 @@ pendientes: number = 0;
             tipoentidad,
             estadoString,
             qString,
+            porcierre,
+            idmonto
         };
 
         
@@ -380,7 +401,7 @@ pendientes: number = 0;
             idusuario: constantesLocalStorage.idusuario,
             idvendedor: this.idvendedor,
             idpreventa: this.idpreventa,
-            idtipoprod: 0,
+            idtipoprod: this.idtipoprod,
             idcliente: this.idcliente,
             idlista: this.idestado,
             annio: this.annio.getFullYear(),
@@ -389,6 +410,8 @@ pendientes: number = 0;
             tipoentidad: this.tipoentidad,
             estadoString: lstEstado.toString(),
             qString: lstQ.toString(),
+            porcierre: this.porcierre === null ? 0 : this.porcierre,
+            idmonto : this.idmonto
         };
         console.log('consultarData', objeto);
 
@@ -405,6 +428,8 @@ pendientes: number = 0;
             tipoentidad,
             estadoString,
             qString,
+            porcierre,
+            idmonto
         } = objeto;
         this.dataCT = {
             idusuario,
@@ -419,6 +444,8 @@ pendientes: number = 0;
             tipoentidad,
             estadoString,
             qString,
+            porcierre,
+            idmonto
         };
     }
 
@@ -536,5 +563,30 @@ pendientes: number = 0;
         this.$listSubcription.push(lstCantTareas)
     }
 
-    
+    listaTipoProducto() {
+        this.kanbanService.listarTipoProducto().subscribe({
+            next: (rpta: any) => {
+            //console.info('next : ', rpta);
+            this.lstTipoProducto = rpta;
+             this.lstTipoProducto.unshift(
+                    ({
+                        idtipoprod: 0,
+                        nomtipoproducto: 'TODOS',
+                    })
+                );
+
+            },
+            error: (err) => {
+            console.info('error : ', err);
+            this.messageService.clear();
+            this.messageService.add({
+                severity: 'error',
+                summary: 'Error',
+                detail: mensajesQuestion.msgErrorGenerico,
+            });
+            },
+            complete: () => {
+            },
+        });
+    }
 }

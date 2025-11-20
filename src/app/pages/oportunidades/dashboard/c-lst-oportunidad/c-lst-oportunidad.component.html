@@ -39,188 +39,6 @@
                 currentPageReportTemplate="Mostrando {first} al {last} de {totalRecords} Registros" dataKey="id" stateStorage="session" styleClass="p-datatable-sm"
                 >
                 <ng-template pTemplate="header">
-                    <tr>    
-                        <th class="bg-teal-50 border-1">
-                            <div class="flex justify-content-between align-items-center">
-                                N°
-                            </div>
-                        </th>                   
-                        <th class="bg-teal-50 border-1" >
-                            <div class="justify-content-between align-items-center">
-                                VENDEDOR 
-                            </div>
-                        </th>
-                        <th  class="bg-teal-50 border-1" >
-                            <div class="justify-content-between align-items-center">
-                                N° OPOR
-                            </div>
-                        </th>
-                        <th  class="bg-teal-50 border-1" >
-                            <div class="justify-content-between align-items-center">
-                                TITULO
-                            </div>
-                        </th>
-                        <th class="bg-teal-50 border-1" >
-                            <div class="justify-content-between align-items-center">
-                                CLIENTE
-                            </div>
-                        </th>
-                        <th class="bg-teal-50 border-1" >
-                            <div class="justify-content-between align-items-center">
-                                PROVEEDOR
-                            </div>
-                        </th>
-                        <th class="bg-teal-50 border-1" >
-                            <div class="justify-content-between align-items-center">
-                                ESTADO
-                            </div>
-                        </th>
-                        <th class="bg-teal-50 border-1" >
-                            <div class="justify-content-between align-items-center">
-                                MONEDA
-                            </div>
-                        </th>
-                        <th class="bg-teal-50 border-1" >
-                            <div class="justify-content-between align-items-center">
-                                MONTO
-                            </div>
-                        </th>
-                        <th class="bg-teal-50 border-1" >
-                            Q
-                        </th>
-                        <th class="bg-teal-50 border-1" >
-                            MES CIERRE
-                        </th>
-                        <th class="bg-teal-50 border-1" >
-                            PROBABILIDAD <br>
-                            DE CIERRE %
-                        </th>
-                        <th class="bg-teal-50 border-1" >
-                            PY A CERRAR
-                        </th>
-                        <th class="bg-teal-50 border-1">
-                            <div class="flex justify-content-between align-items-center">
-                                ACCIONES
-                            </div>
-                        </th>
-                    </tr>
-                </ng-template>
-                <ng-template pTemplate="body" let-data let-rowIndex="rowIndex">
-                    <tr >    
-                        <td>
-                            {{rowIndex + 1}}
-                        </td>                   
-                        <td>
-                            <div [ngStyle]="{'width':'100px'}">
-                                {{data.nomcreador | uppercase}}
-                            </div>
-                        </td>
-                        <td>
-                            <div [ngStyle]="{'width':'30px'}" >
-                                {{ data.id }}
-                            </div>
-                        </td>
-                        <td>
-                            <div pTooltip="{{data.title | uppercase}}">
-                                {{(data.title.length > 40) ? ((data.title).slice(0, 40) + '...' | uppercase) : data.title | uppercase}}
-                            </div>                            
-                        </td>
-                        <td>
-                            <div [ngStyle]="{'width':'100px'}">
-                                {{data.nomcomercial | uppercase}}
-                            </div>
-                        </td>
-                        <td>
-                            <div [ngStyle]="{'width':'100px'}">
-                                {{data.lst_regoportuext}}
-                            </div>
-                        </td>
-                        <td>
-                            <div [ngStyle]="{'width':'120px'}" class="justify-content-start align-items-center flex">
-                                <span class="custom-marker shadow-2 mr-2" [style.backgroundColor]="data.bgcolor">
-                                    <i [ngClass]="data.bgicon"></i>
-                                </span>
-                                <span>{{ data.nomlista | uppercase}}</span>
-                            </div>
-                        </td>
-                        <td>
-                            <div [ngStyle]="{'width':'20px'}">
-                                {{data.simbmoneda | uppercase}}
-                            </div>
-                        </td>
-                        <td>
-                            <div [ngStyle]="{'width':'80px'}">
-                                {{data.monto | number: '0.2'}}
-                            </div>
-                        </td>
-                        <td>
-                            <div [ngStyle]="{'width':'40px'}">
-                                {{data.Q }}
-                            </div>
-                        </td>
-                        <td>
-                            <div [ngStyle]="{'width':'40px'}">
-                                {{data.mescierre }}
-                            </div>
-                        </td>
-                        <!-- <td [pEditableColumn]="data.mescierre" pEditableColumnField="mescierre">
-                            <p-cellEditor>
-                                <ng-template pTemplate="input">
-                                    <input pInputText type="text" [(ngModel)]="data.mescierre" required
-                                    (blur)="editarRegistro(data)" (keydown.enter)="editarRegistro(data)"/>
-                                </ng-template>
-                                <ng-template pTemplate="output">
-                                    {{ data.mescierre  }}
-                                </ng-template>
-                            </p-cellEditor>
-                        </td> -->
-                        <!-- <td [pEditableColumn]="data.porcentaje" pEditableColumnField="porcentaje">
-                            <p-cellEditor>
-                                <ng-template pTemplate="input">
-
-                                    <input pInputText type="number" [ngStyle]="{'width':'60px'}" [(ngModel)]="data.porcentaje" [max]="100" (blur)="editarRegistro(data)" (keydown.enter)="editarRegistro(data)"/>
-                                </ng-template>
-                                <ng-template pTemplate="output">
-                                    {{ data.porcentaje  }}
-                                </ng-template>
-                            </p-cellEditor>
-                        </td> -->
-                        <td>
-                            <div [ngStyle]="{'width':'40px'}">
-                                {{data.porcentaje| number: '0.2'}}
-                            </div>
-                        </td>
-                        <td>
-                            <div [ngStyle]="{'width':'40px'}">
-                                {{data.proyectoacerrar| number: '0.2'}}
-                            </div>
-                        </td>
-                        <td>
-                            <div class="flex align-items-center m:justify-content-end gap-0" [ngStyle]="{'width':'60px'}">
-                                <button pButton pRipple type="button" icon="pi pi-eye" tooltipPosition="bottom" pTooltip="ver Detalle" class="p-button-rounded p-button-text z-3 ml-auto sm:ml-0 " (click)="onVer(data)"></button>
-                                <button pButton pRipple type="button" icon="pi pi-chart-line" tooltipPosition="bottom" pTooltip="Business Case" class=" p-button-text z-3 ml-auto sm:ml-0" (click)="businessCase(data)"></button>
-                                <button pButton pRipple type="button" icon="pi pi-money-bill" tooltipPosition="bottom" pTooltip="Ir a Quote" class="p-button-rounded p-button-text z-3 ml-auto sm:ml-0" (click)="quote(data)"></button>
-                            </div>
-                        </td>
-                    </tr>
-                </ng-template>
-                <ng-template pTemplate="emptymessage">
-                    <tr>
-                        <td colspan="8">No se encontraron registros.</td>
-                    </tr>
-                </ng-template>
-                <ng-template pTemplate="loadingbody">
-                    <tr>
-                        <td colspan="8">Cargando datos. Espere por favor.</td>8
-                    </tr>
-                </ng-template>
-            </p-table>
-        </p-dialog>
-        <p-table #dt1 [value]="cardList" [rows]="10" [rowHover]="true" responsiveLayout="stack" [tableStyle]="{'min-width': '50rem'}"
-            [paginator]="true" [showCurrentPageReport]="true" [resizableColumns]="true" [rowsPerPageOptions]="[10,25,50]" selectionMode="single"
-            currentPageReportTemplate="Mostrando {first} al {last} de {totalRecords} Registros" dataKey="id" stateStorage="session" styleClass="p-datatable-sm"
-             (onRowSelect)="onRowSelect($event)">
-            <ng-template pTemplate="header">
                 <tr>
                     <th class="bg-teal-50 border-1">
                         <div class="flex justify-content-between align-items-center">
@@ -229,61 +47,66 @@
                     </th>
                     <th class="bg-teal-50 border-1" >
                         <div class="justify-content-between align-items-center">
-                            VENDEDOR
+                            FEC. REGISTRO
                         </div>
-                    </th>
-                    <th class="bg-teal-50 border-1" >
+                    </th>   
+                    <th pSortableColumn="id" style="width:25%" class="bg-teal-50 border-1">
                         <div class="justify-content-between align-items-center">
-                            N° OPOR
-                        </div>
-                    </th>                    
+                            N° OPOR <p-sortIcon field="id" />
+                        </div> 
+                    </th>                 
                     <th  class="bg-teal-50 border-1" >
                         <div class="justify-content-between align-items-center">
                             TITULO
                         </div>
                     </th>
-                    <th class="bg-teal-50 border-1" >
+                     <th class="bg-teal-50 border-1" >
                         <div class="justify-content-between align-items-center">
-                            PREVENTA
+                            MONEDA
                         </div>
                     </th>
-                    <th class="bg-teal-50 border-1" >
+                    <th pSortableColumn="monto" style="width:25%" class="bg-teal-50 border-1">
                         <div class="justify-content-between align-items-center">
-                            CLIENTE
-                        </div>
+                            MONTO <p-sortIcon field="monto" />
+                        </div> 
                     </th>
-                    <th class="bg-teal-50 border-1" >
+                    <th pSortableColumn="nomcomercial" style="width:25%" class="bg-teal-50 border-1">
                         <div class="justify-content-between align-items-center">
-                            PROVEEDOR
-                        </div>
+                            CLIENTE <p-sortIcon field="nomcomercial" />
+                        </div> 
                     </th>
                     <th class="bg-teal-50 border-1" >
                         <div class="justify-content-between align-items-center">
                             ESTADO
                         </div>
                     </th>
+                   
                     <th class="bg-teal-50 border-1" >
-                        <div class="justify-content-between align-items-center">
-                            MONEDA
-                        </div>
-                    </th>
-                    <th class="bg-teal-50 border-1" >
-                        <div class="justify-content-between align-items-center">
-                            MONTO
-                        </div>
-                    </th>
-                    <th class="bg-teal-50 border-1" >
-                        Q
+                        QUARTER
                     </th>
                     <th class="bg-teal-50 border-1" >
                         MES CIERRE
                     </th>
                     <th class="bg-teal-50 border-1" >
-                            PROBABILIDAD <br>
-                            DE CIERRE %
+                            % PROB. CIERRE 
                         </th>
                     <th class="bg-teal-50 border-1" >
-                        PY A CERRAR
+                        V. PROB. CIERRE
+                    </th>
+                    <th *ngIf="!verPreventa" class="bg-teal-50 border-1" >
+                        <div class="justify-content-between align-items-center">
+                            PREVENTA
+                        </div>
+                    </th>
+                    <th *ngIf="!verComercial" class="bg-teal-50 border-1" >
+                        <div class="justify-content-between align-items-center">
+                            VENDEDOR
+                        </div>
+                    </th>
+                    <th class="bg-teal-50 border-1" >
+                        <div class="justify-content-between align-items-center">
+                            PROVEEDOR
+                        </div>
                     </th>
                     <th class="bg-teal-50 border-1">
                         <div class="flex justify-content-between align-items-center">
@@ -298,8 +121,8 @@
                         {{rowIndex + 1}}
                     </td>
                     <td>
-                        <div [ngStyle]="{'width':'100px'}">
-                            {{data.nomcreador | uppercase}}
+                        <div [ngStyle]="{'width':'30px'}" >
+                            {{ data.startDate }}
                         </div>
                     </td>
                     <td>
@@ -312,29 +135,6 @@
                             {{(data.title.length > 40) ? ((data.title).slice(0, 40) + '...' | uppercase) : data.title | uppercase}}
                         </div>                            
                     </td>
-                     <td>
-                        <div [ngStyle]="{'width':'100px'}">
-                            {{data.nompreventa | uppercase}}
-                        </div>
-                    </td>
-                    <td>
-                        <div [ngStyle]="{'width':'100px'}">
-                            {{data.nomcomercial | uppercase}}
-                        </div>
-                    </td>
-                    <td>
-                        <div [ngStyle]="{'width':'100px'}">
-                            {{data.lst_regoportuext}}
-                        </div>
-                    </td>
-                    <td>
-                        <div [ngStyle]="{'width':'120px'}" class="justify-content-start align-items-center flex">
-                            <span class="custom-marker shadow-2 mr-2" [style.backgroundColor]="data.bgcolor">
-                                <i [ngClass]="data.bgicon"></i>
-                            </span>
-                            <span>{{ data.nomlista | uppercase}}</span>
-                        </div>
-                    </td>
                     <td>
                         <div [ngStyle]="{'width':'20px'}">
                             {{data.simbmoneda | uppercase}}
@@ -344,9 +144,22 @@
                         <div [ngStyle]="{'width':'80px'}">
                             {{data.monto | number: '0.2'}}
                         </div>
+                    </td>                   
+                    <td>
+                        <div [ngStyle]="{'width':'100px'}">
+                            {{data.lst_regoportuext}}
+                        </div>
                     </td>
                     <td>
-                        <div [ngStyle]="{'width':'40px'}">
+                        <div [ngStyle]="{'width':'80px'}" class="justify-content-start align-items-center flex">
+                            <span class="custom-marker shadow-2 mr-2" [style.backgroundColor]="data.bgcolor">
+                                <i [ngClass]="data.bgicon"></i>
+                            </span>
+                            <span>{{ data.nomlista | uppercase}}</span>
+                        </div>
+                    </td>                    
+                    <td>
+                        <div [ngStyle]="{'width':'50px'}">
                             {{data.Q }}
                         </div>
                     </td>
@@ -355,28 +168,6 @@
                             {{data.mescierre }}
                         </div>
                     </td>
-                    <!-- <td [pEditableColumn]="data.mescierre" pEditableColumnField="mescierre" [ngStyle]="{'width':'80px'}">
-                        <p-cellEditor>
-                            <ng-template pTemplate="input">
-
-                                <input pInputText type="text"  [(ngModel)]="data.mescierre" required
-                                (blur)="editarRegistro(data)" (keydown.enter)="editarRegistro(data)"/>
-                            </ng-template>
-                            <ng-template pTemplate="output">
-                                {{ data.mescierre }}
-                            </ng-template>
-                        </p-cellEditor>
-                    </td> -->
-                    <!-- <td [pEditableColumn]="data.porcentaje" pEditableColumnField="porcentaje" [ngStyle]="{'width':'80px'}">
-                        <p-cellEditor>
-                            <ng-template pTemplate="input">
-                                <input pInputText type="number" [ngStyle]="{'width':'60px'}"[(ngModel)]="data.porcentaje" (blur)="editarRegistro(data)" (keydown.enter)="editarRegistro(data)"/>
-                            </ng-template>
-                            <ng-template pTemplate="output">
-                                {{ data.porcentaje  }}
-                            </ng-template>
-                        </p-cellEditor>
-                    </td> -->
                     <td>
                         <div [ngStyle]="{'width':'40px'}">
                             {{data.porcentaje }}
@@ -387,7 +178,201 @@
                             {{data.proyectoacerrar | number: '0.2'}}
                         </div>
                     </td>
-
+                     <td *ngIf="!verPreventa">
+                        <div [ngStyle]="{'width':'100px'}">
+                            {{data.nompreventa | uppercase}}
+                        </div>
+                    </td>
+                    <td *ngIf="!verComercial">
+                        <div [ngStyle]="{'width':'100px'}">
+                            {{data.nomcreador | uppercase}}
+                        </div>
+                    </td>
+                    <td>
+                        <div [ngStyle]="{'width':'100px'}">
+                            {{data.nomcomercial | uppercase}}
+                        </div>
+                    </td>
+                    <td>
+                        <div class="flex align-items-center m:justify-content-end gap-0" [ngStyle]="{'width':'60px'}">
+                            <button pButton pRipple type="button" icon="pi pi-eye" tooltipPosition="bottom" pTooltip="ver Detalle" class="p-button-rounded p-button-text z-3 ml-auto sm:ml-0 " (click)="onVer(data)"></button>
+                            <button pButton pRipple type="button" icon="pi pi-chart-line" tooltipPosition="bottom" pTooltip="Business Case" class=" p-button-text z-3 ml-auto sm:ml-0" (click)="businessCase(data)"></button>
+                            <button pButton pRipple type="button" icon="pi pi-money-bill" tooltipPosition="bottom" pTooltip="Ir a Quote" class="p-button-rounded p-button-text z-3 ml-auto sm:ml-0" (click)="quote(data)"></button>
+                        </div>
+                    </td>
+                </tr>
+            </ng-template>
+                <ng-template pTemplate="emptymessage">
+                    <tr>
+                        <td colspan="8">No se encontraron registros.</td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="loadingbody">
+                    <tr>
+                        <td colspan="8">Cargando datos. Espere por favor.</td>8
+                    </tr>
+                </ng-template>
+            </p-table>
+        </p-dialog>
+        <p-table #dt1 [value]="cardList" [rows]="10" [rowHover]="true" responsiveLayout="stack" [tableStyle]="{'min-width': '50rem'}" dataKey="idoportunidad"
+            [paginator]="true" [showCurrentPageReport]="true" [resizableColumns]="true" [rowsPerPageOptions]="[10,25,50]" selectionMode="single"
+            currentPageReportTemplate="Mostrando {first} al {last} de {totalRecords} Registros" dataKey="id" stateStorage="session" styleClass="p-datatable-sm"
+             (onRowSelect)="onRowSelect($event)">
+            <ng-template pTemplate="header">
+                <tr>
+                    <th class="bg-teal-50 border-1">
+                        <div class="flex justify-content-between align-items-center">
+                            N°
+                        </div>
+                    </th>
+                    <th class="bg-teal-50 border-1" >
+                        <div class="justify-content-between align-items-center">
+                            FEC. REGISTRO
+                        </div>
+                    </th>   
+                    <th pSortableColumn="id"  style="width:25%" class="bg-teal-50 border-1">
+                        <div class="justify-content-between align-items-center">
+                            N° OPOR <p-sortIcon field="id" />
+                        </div> 
+                    </th>                 
+                    <th  class="bg-teal-50 border-1" >
+                        <div class="justify-content-between align-items-center">
+                            TITULO
+                        </div>
+                    </th>
+                     <th class="bg-teal-50 border-1" >
+                        <div class="justify-content-between align-items-center">
+                            MONEDA
+                        </div>
+                    </th>
+                    <th pSortableColumn="monto" style="width:25%" class="bg-teal-50 border-1">
+                        <div class="justify-content-between align-items-center">
+                            MONTO <p-sortIcon field="monto" />
+                        </div> 
+                    </th>
+                    <th pSortableColumn="nomcomercial" style="width:25%" class="bg-teal-50 border-1">
+                        <div class="justify-content-between align-items-center">
+                            CLIENTE <p-sortIcon field="nomcomercial" />
+                        </div> 
+                    </th>
+                    <th class="bg-teal-50 border-1" >
+                        <div class="justify-content-between align-items-center">
+                            ESTADO
+                        </div>
+                    </th>
+                   
+                    <th class="bg-teal-50 border-1" >
+                        QUARTER
+                    </th>
+                    <th class="bg-teal-50 border-1" >
+                        MES CIERRE
+                    </th>
+                    <th class="bg-teal-50 border-1" >
+                            % PROB. CIERRE 
+                        </th>
+                    <th class="bg-teal-50 border-1" >
+                        V. PROB. CIERRE
+                    </th>
+                    <th *ngIf="!verPreventa" class="bg-teal-50 border-1" >
+                        <div class="justify-content-between align-items-center">
+                            PREVENTA
+                        </div>
+                    </th>
+                    <th *ngIf="!verComercial" class="bg-teal-50 border-1" >
+                        <div class="justify-content-between align-items-center">
+                            VENDEDOR
+                        </div>
+                    </th>
+                    <th class="bg-teal-50 border-1" >
+                        <div class="justify-content-between align-items-center">
+                            PROVEEDOR
+                        </div>
+                    </th>
+                    <th class="bg-teal-50 border-1">
+                        <div class="flex justify-content-between align-items-center">
+                            ACCIONES
+                        </div>
+                    </th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-data let-rowIndex="rowIndex" >
+                <tr [pSelectableRow]="data">
+                    <td>
+                        {{rowIndex + 1}}
+                    </td>
+                    <td>
+                        <div [ngStyle]="{'width':'30px'}" >
+                            {{ data.startDate }}
+                        </div>
+                    </td>
+                    <td>
+                        <div [ngStyle]="{'width':'30px'}" >
+                            {{ data.id }}
+                        </div>
+                    </td>
+                    <td>
+                        <div pTooltip="{{data.title | uppercase}}">
+                            {{(data.title.length > 40) ? ((data.title).slice(0, 40) + '...' | uppercase) : data.title | uppercase}}
+                        </div>                            
+                    </td>
+                    <td>
+                        <div [ngStyle]="{'width':'20px'}">
+                            {{data.simbmoneda | uppercase}}
+                        </div>
+                    </td>
+                    <td>
+                        <div [ngStyle]="{'width':'80px'}">
+                            {{data.monto | number: '0.2'}}
+                        </div>
+                    </td>                   
+                    <td>
+                        <div [ngStyle]="{'width':'100px'}">
+                            {{data.lst_regoportuext}}
+                        </div>
+                    </td>
+                    <td>
+                        <div [ngStyle]="{'width':'80px'}" class="justify-content-start align-items-center flex">
+                            <span class="custom-marker shadow-2 mr-2" [style.backgroundColor]="data.bgcolor">
+                                <i [ngClass]="data.bgicon"></i>
+                            </span>
+                            <span>{{ data.nomlista | uppercase}}</span>
+                        </div>
+                    </td>                    
+                    <td>
+                        <div [ngStyle]="{'width':'50px'}">
+                            {{data.Q }}
+                        </div>
+                    </td>
+                    <td>
+                        <div [ngStyle]="{'width':'40px'}">
+                            {{data.mescierre }}
+                        </div>
+                    </td>
+                    <td>
+                        <div [ngStyle]="{'width':'40px'}">
+                            {{data.porcentaje }}
+                        </div>
+                    </td>
+                    <td>
+                        <div [ngStyle]="{'width':'40px'}">
+                            {{data.proyectoacerrar | number: '0.2'}}
+                        </div>
+                    </td>
+                     <td *ngIf="!verPreventa">
+                        <div [ngStyle]="{'width':'100px'}">
+                            {{data.nompreventa | uppercase}}
+                        </div>
+                    </td>
+                    <td *ngIf="!verComercial">
+                        <div [ngStyle]="{'width':'100px'}">
+                            {{data.nomcreador | uppercase}}
+                        </div>
+                    </td>
+                    <td>
+                        <div [ngStyle]="{'width':'100px'}">
+                            {{data.nomcomercial | uppercase}}
+                        </div>
+                    </td>
                     <td>
                         <div class="flex align-items-center m:justify-content-end gap-0" [ngStyle]="{'width':'60px'}">
                             <button pButton pRipple type="button" icon="pi pi-eye" tooltipPosition="bottom" pTooltip="ver Detalle" class="p-button-rounded p-button-text z-3 ml-auto sm:ml-0 " (click)="onVer(data)"></button>

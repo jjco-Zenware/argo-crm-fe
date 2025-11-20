@@ -58,13 +58,13 @@ etapaVisible: any;
         idtarea_origen: this.param.idtarea_origen,
         idtarea_acti: this.param.idtarea_acti,
         idetapa: this.param.idetapa,
-        fechaini: this.param.fechaini,
+        fechaini: this.param.fechaininva,
     });
 
     if (this.idTarea > 0) {
         this.verControl = true;
-        this.minimaFechaHasta = new Date( this.serviceUtilitario.formatFecha( this.param.fechaini ) );
-        this.minimaFechaDesde = new Date( this.serviceUtilitario.formatFecha( this.param.fechaini ) );
+        this.minimaFechaHasta = new Date( this.serviceUtilitario.formatFecha( this.param.fechaininva ) );
+        this.minimaFechaDesde = new Date( this.serviceUtilitario.formatFecha( this.param.fechaininva ) );
         //this.maximaFechaDesde = new Date( this.serviceUtilitario.formatFecha( this.param.fechafin ) );
         this.maximaFechaHasta = new Date( this.serviceUtilitario.formatFecha( this.param.fechafin ) );
     }else{

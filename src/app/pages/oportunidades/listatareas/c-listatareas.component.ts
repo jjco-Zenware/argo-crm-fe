@@ -105,7 +105,7 @@ export class ListatareasComponent implements OnInit, OnDestroy {
         this.frmDatos = this.fb.group({
             fechaini: [
                 {
-                    value: this.utilitariosService.getPrimerDiaDelMes(),
+                    value: this.utilitariosService.obtenerFechaInicioMes(),
                     disabled: false,
                 },
             ],

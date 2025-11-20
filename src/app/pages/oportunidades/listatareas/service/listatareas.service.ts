@@ -148,4 +148,9 @@ export class ListatareasService {
         const url = `${constantesApiWeb.prcEtapa}`;
             return  this.http.post<any>(url, objeto)
     }
+
+    tareaResponsablePrc(objeto:any) {
+    const url = `${constantesApiWeb.tareaResponsablePrc}`;
+      return  this.http.post<any>(url, objeto)
+  }
 }
