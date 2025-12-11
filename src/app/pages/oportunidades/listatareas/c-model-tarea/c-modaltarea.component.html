@@ -26,7 +26,7 @@
                 <span >
                     <p-calendar formControlName="fechaini" dateFormat="dd/mm/yy" [showTime]="false" [showIcon]="true" [required]="true" inputId="start"
                     inputStyleClass="w-full cursor-pointer" appendTo="body" class="p-inputtext-sm" [readonlyInput]="true"
-                    [minDate]="minimaFechaDesde" (onSelect)="changeFechaDesde($event)"></p-calendar>                          
+                    [minDate]="minimaFechaDesde" [maxDate]="maximaFechaHasta"(onSelect)="changeFechaDesde($event)"></p-calendar>                          
                 </span>
             </div> 
             <div *ngIf="verControl" class="sm:col-6 lg:col-4 md:col-12 justify-content-end h-4rem field">
@@ -36,7 +36,7 @@
                 </div>
                 <span >
                     <p-calendar formControlName="fechafin" dateFormat="dd/mm/yy" [showTime]="false" [showIcon]="true" [required]="true" inputId="start"
-                    inputStyleClass="w-full cursor-pointer" appendTo="body" class="p-inputtext-sm" [minDate]="minimaFechaHasta" [readonlyInput]="true"
+                    inputStyleClass="w-full cursor-pointer" appendTo="body" class="p-inputtext-sm" [minDate]="minimaFechaHasta" [maxDate]="maximaFechaHasta" [readonlyInput]="true"
                     (onSelect)="changeFechaHasta($event)"></p-calendar>                          
                 </span>
             </div>       

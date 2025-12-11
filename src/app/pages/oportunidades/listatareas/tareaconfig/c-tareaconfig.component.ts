@@ -72,7 +72,12 @@ export class CTareaConfigComponent implements OnInit, OnDestroy {
     sumtareas: number = 0;
     detOportunidad: any;
     lstpreventas: any[] = [];
-    
+    fecdesde:any;
+    fechasta:any;
+     minimaFechaDesde!: Date;
+    //maximaFechaDesde!: Date ;
+    minimaFechaHasta!: Date;
+    maximaFechaHasta!: Date;
 
     constructor(
         private fb: FormBuilder,
@@ -208,6 +213,13 @@ export class CTareaConfigComponent implements OnInit, OnDestroy {
         this.totaladjuntos = this.registerFormRegistro.value.tot_adjuntos;
         this.obtenerSubTareas();
         this.listarComentarios();      
+        this.fecdesde = this.IA_data.data.fechaini;
+        this.fechasta = this.IA_data.data.fechafin;
+
+         this.minimaFechaHasta = new Date( this.serviceUtilitario.formatFecha( this.fechasta ) );
+        this.minimaFechaDesde = new Date( this.serviceUtilitario.formatFecha( this.fecdesde ) );
+        //this.maximaFechaDesde = new Date( this.serviceUtilitario.formatFecha( this.param.fechasta ) );
+        this.maximaFechaHasta = new Date( this.serviceUtilitario.formatFecha( this.fechasta ) );
     }
 
 
@@ -350,7 +362,7 @@ export class CTareaConfigComponent implements OnInit, OnDestroy {
                     this.serviceSharedApp.messageToast();
                 },
                 complete: () => {
-                    //this.calculateProgress();
+                    this.calculateProgress();
                     this.expandAll();
                 },
             });
@@ -651,6 +663,9 @@ export class CTareaConfigComponent implements OnInit, OnDestroy {
              titulo =  data.destarea_acti + " - AGREGAR TAREA";
         }
 
+        data.fecdesde = this.fecdesde;
+        data.fechasta = this.fechasta;
+
     const refItem = this.dialogService.open(CModalTareaComponent, {
       data: data,
       header:  titulo,
@@ -821,7 +836,7 @@ export class CTareaConfigComponent implements OnInit, OnDestroy {
 
                 const objet = {
                     idasignado: 0,
-                    name: 'SIN RESPONSABLE'
+                    name: 'Seleccionar'
                 }
                 this.lstpreventas.unshift(objet);
             },

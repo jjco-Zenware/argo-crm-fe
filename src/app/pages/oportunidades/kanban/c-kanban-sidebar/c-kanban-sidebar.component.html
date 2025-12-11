@@ -41,7 +41,7 @@
                 <div class="lg:col-12 flex">
                     <div class="lg:col-7 field px-5 -mb-3">
                         <div class="flex">
-                            <label class="block text-900 font-semibold mb-3">Producto/Servicio</label>
+                            <label class="block text-900 font-semibold mb-3">Solución (Producto/Servicio)</label>
                         </div>
                         <span class="p-fluid">
                             <p-dropdown [options]="lstTipoProducto" [(ngModel)]="formValue.idtipoprod"
@@ -61,9 +61,13 @@
                     </div>
                 </div>
 
-                
+                <div class="col-12 field px-5 -mb-3">
+                        <label class="block text-900 font-semibold">Descripción</label>
+                        <textarea id="description" name="description" type="text" pInputTextarea [rows]="3"
+                            [(ngModel)]="formValue.description" style="resize: none" class="w-full"></textarea>
+                    </div>
 
-                <p-fieldset legend="Descripción Detallada" [toggleable]="true" [collapsed]="true" class="px-5 m-1">
+                <p-fieldset legend="Presupuesto" [toggleable]="true" [collapsed]="true" class="px-5 m-1">
                     <div class="col-12 field -px-2 -mb-3 gap-2 flex">
                         <div class="flex-1">
                             <label class="text-900 font-semibold">Moneda</label>
@@ -93,12 +97,7 @@
                             <p-inputNumber [readonly]="true" class="mt-1" [(ngModel)]="formValue.montodolar"
                                 locale="es-PE" mode="decimal" [minFractionDigits]="2" name="montodolar"></p-inputNumber>
                         </div>
-                    </div>
-                    <div class="col-12 field -mb-3">
-                        <label class="block text-900 font-semibold">Descripción</label>
-                        <textarea id="description" name="description" type="text" pInputTextarea [rows]="3"
-                            [(ngModel)]="formValue.description" style="resize: none" class="w-full"></textarea>
-                    </div>
+                    </div>                    
                     <div class="col-12 field -mb-3">
                         <div class="flex">
                             <label class="block text-900 font-semibold mb-3">Vendedor</label>
@@ -194,16 +193,16 @@
                             </div>
                         </div>
                         <div *ngIf="formValue.id !== '0'" class="flex flex-column field w-full">
-                            <label class="text-500 font-semibold">Fec. de Cierre Oport.</label>
+                            <label class="text-900 font-semibold">Fec. de Cierre Oport.</label>
                             <div class="w-full surface-border border-1 border-round justify-content-between flex p-2 align-items-center" style="height: 3.5rem"> 
                                 <div>
-                                    <i class="text-500 pi pi-clock"></i>
+                                    <i class="text-900 pi pi-clock"></i>
                                 </div>                                                           
                                 <div>
-                                    <span class="text-500">{{formValue.dueDate}}</span>
+                                    <span class="text-900">{{formValue.dueDate}}</span>
                                 </div>
                                 <div>
-                                    <i class="text-500 pi pi-calendar"></i>
+                                    <i class="text-900 pi pi-calendar"></i>
                                 </div>
                             </div>
                         </div>
@@ -233,7 +232,7 @@
                             </div>
                         </div>-->
                         <div *ngIf="!verfecAmplia" class="flex flex-column field w-full">
-                            <label for="due" class="block text-900 font-semibold">Fec. Ampliación Oport.</label>
+                            <label for="due" class="text-900 font-semibold">Fec. Ampliación Oport.</label>
                             <span class="p-input-icon-left w-full" style="height: 3.5rem">
                                 <i class="pi pi-clock z-1 text-red-900 font-semibold" style="left: 1.5rem"></i>
                                 <p-calendar [disabled]="verfecAmplia" name="fecampliacion" [appendTo]="sidebar" dateFormat="dd/mm/yy" [showTime]="false"
@@ -242,24 +241,24 @@
                             </span>
                         </div>
                          <div *ngIf="verfecAmplia" class="flex flex-column field w-full">
-                            <label class="text-900 font-semibold">Fec. Ampliación Oport.</label>
+                            <label class="text-500 font-semibold">Fec. Ampliación Oport.</label>
                             <div class="w-full surface-border border-1 border-round justify-content-between flex p-2 align-items-center" style="height: 3.5rem"> 
                                 <div>
-                                    <i class="text-900 font-semibold pi pi-clock"></i>
+                                    <i class="text-500 font-semibold pi pi-clock"></i>
                                 </div>                                                           
                                 <div>
-                                    <span class="text-900 font-semibold">{{formValue.fecampliacion}}</span>
+                                    <span class="text-500 font-semibold">{{formValue.fecampliacion}}</span>
                                 </div>
                                 <div>
-                                    <i class="text-900 font-semibold pi pi-calendar"></i>
+                                    <i class="text-500 font-semibold pi pi-calendar"></i>
                                 </div>
                             </div>
                         </div>
                     </div>
                     <div class="col-12 field">
-                        <label class="block text-900 font-semibold">Justificación de Ampliación</label>
+                        <label class="text-500 font-semibold">Justificación de Ampliación</label>
                         <textarea [disabled]="verjustificacion" id="justificacion" name="justificacion" type="text" pInputTextarea [rows]="3"
-                            [(ngModel)]="formValue.justificacion" style="resize: none" class="w-full"></textarea>
+                            [(ngModel)]="formValue.justificacion" style="resize: none text-500" class="w-full"></textarea>
                     </div>
                 </p-fieldset>
 
@@ -353,11 +352,10 @@
                                 <!-- <i  class="pi pi-sign-out cursor-pointer mt-2 text-green-600"
                                     pTooltip="Gestionar Tarea" tooltipPosition="bottom" (click)="gestionarTarea(task)"></i> -->
 
-                                <i *ngIf="!task.completed" class="pi pi-users cursor-pointer mt-2"
-                                    pTooltip="Asignar Tarea" tooltipPosition="left" (click)="AsignarTarea(task)"></i>
+                                
 
-                                <div class="w-full flex-column">                                           
-                                    <label class="text-900 font-bold">Tarea</label>
+                                <div class="w-full flex-column ml-3">                                           
+                                    <!-- <label class="text-900 font-bold">Tarea</label> -->
                                     <p-inplace [disabled]="task.completed" #inplace3 [closable]="true"
                                         closeIcon="pi pi-check" (onActivate)="focus(3)" styleClass="white-space-nowrap">
                                         <ng-template pTemplate="display">
@@ -391,7 +389,11 @@
                                 </div>
                             </div>
                             <div class="flex gap-3 justify-content-between col-12">
-                                <p-avatarGroup>
+
+                                <i *ngIf="!task.completed" class="pi pi-users cursor-pointer mt-6 "
+                                    pTooltip="Asignar Tarea" tooltipPosition="left" (click)="AsignarTarea(task)"></i>
+
+                                <p-avatarGroup class="mt-5">
                                     <p-avatar *ngFor="
                                             let assignee of formValue.taskList
                                                 .tasks[i].asignados
@@ -428,9 +430,7 @@
                                                         height: '3rem'
                                                     }" [(ngModel)]="task.fechaini" [ngModelOptions]="{
                                                         standalone: true
-                                                    }" appendTo="body" [maxDate]="maxDateValueTarea" (onSelect)="
-                                                        setFechaMinTarea($event)
-                                                    "></p-calendar>
+                                                    }" appendTo="body" [minDate]="minDateValueTarea" [maxDate]="maxDateValueTarea"></p-calendar>
                                             </span>
                                         </div>
                                     </div>
@@ -465,7 +465,7 @@
                                                         height: '3rem'
                                                     }" [(ngModel)]="task.fechafin" [ngModelOptions]="{
                                                         standalone: true
-                                                    }" appendTo="body" ></p-calendar>
+                                                    }" appendTo="body" [minDate]="minDateValueTarea" [maxDate]="maxDateValueTarea"></p-calendar>
                                             </span>
                                         </div>
                                     </div>
@@ -717,7 +717,7 @@
                 <button pButton pRipple type="button" *ngIf="
                         formValue.id !== '1' &&
                         formValue.idlista !== 1 &&
-                        formValue.codigoproyecto === null
+                        formValue.codigoproyecto === ''
                     " icon="pi pi-cog" tooltipPosition="bottom" pTooltip="Generar Código Proyecto"
                     class="p-button-outlined p-button-secondary surface-border text-900 h-3rem"
                     (click)="crearProyecto(formValue)" label="Generar Proyecto"></button>
@@ -814,67 +814,65 @@
                 {{ headerTitle }}
             </p-header>
 
-            <form [formGroup]="registerFormCliente" (ngSubmit)="guardarCliente()">
-                <div class="p-fluid py-4 border-1 border-round surface-border mb-3 bg-blue-50 mt-2">
-                    <div class="flex -mt-2 h-7rem">
-                        <div class="col-6 field">
-                            <label class="font-semibold">Tipo Persona</label>
-                            <p-dropdown [options]="dropdownItemsTipPer" formControlName="tipopersona" optionLabel="name"
-                                placeholder="Seleccionar Persona" optionValue="code"
-                                (onChange)="cambioTipoPer($event.value)"></p-dropdown>
-                        </div>
-                        <div class="col-6 field">
-                            <label class="font-semibold">Nacionalidad</label>
-                            <p-dropdown [options]="dropdownItemsNac" formControlName="indnacionalidad"
-                                optionLabel="name" placeholder="Seleccionar Nacionalidad"
-                                optionValue="code"></p-dropdown>
-                            <!-- <small class="p-error" *ngIf="submitted && !formCliente.indnacionalidad.requiered">Nacionalidad es requerido.</small> -->
-                            <p class="p-error" *ngIf="
-                                    submitted &&
-                                    formCliente.indnacionalidad.errors
-                                ">
-                                Nacionalidad es requerido.
-                            </p>
-                        </div>
+            <form [formGroup]="registerFormCliente" (ngSubmit)="guardarCliente()" 
+                class="p-fluid grid lg:col-12 border-round surface-border">                
+                    
+                    <div class="col-6 field h-4rem">
+                        <label class="font-semibold">Tipo Persona</label>
+                        <p-dropdown [options]="dropdownItemsTipPer" formControlName="tipopersona" optionLabel="name"
+                            placeholder="Seleccionar Persona" optionValue="code" class="p-inputtext-sm"
+                            (onChange)="cambioTipoPer($event.value)"></p-dropdown>
                     </div>
-                    <div class="flex h-7rem">
-                        <div class="col-4 field">
-                            <label class="font-semibold">Tipo Documento</label>
-                            <p-dropdown [options]="dropdownItemsTipNro" formControlName="idtipodoc" optionLabel="name"
-                                placeholder="Seleccionar Documento" optionValue="code"
-                                (onChange)="cambioTipoDoc($event.value)"></p-dropdown>
-                            <p class="p-error" *ngIf="
-                                    submitted && formCliente.idtipodoc.errors
-                                ">
-                                Tipo Documento es requerido.
-                            </p>
-                        </div>
-                        <div class="col-4 field">
-                            <label class="font-semibold">N° Documento</label>
-                            <input pInputText type="text" formControlName="nrodocumento" maxlength="11"
-                                oninput="this.value=this.value.replace(/[^0-9]/g,'');" />
-                            <p class="p-error" *ngIf="
-                                    submitted && formCliente.nrodocumento.errors
-                                ">
-                                N° Documento es requerido.
-                            </p>
-                        </div>
-                        <div class="col-4 field">
-                            <label class="font-semibold">Tipo Entidad</label>
-                            <p-dropdown [options]="lstEnti" formControlName="tipoentidad" optionLabel="name"
-                                placeholder="Seleccionar Entidad" optionValue="id"></p-dropdown>
-                            <p class="p-error" *ngIf="
-                                    submitted && formCliente.tipoentidad.errors
-                                ">
-                                Tipo Entidad es requerido.
-                            </p>
-                        </div>
+                    <div class="col-6 field h-4rem">
+                        <label class="font-semibold">Nacionalidad</label>
+                        <p-dropdown [options]="dropdownItemsNac" formControlName="indnacionalidad"
+                            optionLabel="name" placeholder="Seleccionar Nacionalidad" class="p-inputtext-sm"
+                            optionValue="code"></p-dropdown>
+                        <!-- <small class="p-error" *ngIf="submitted && !formCliente.indnacionalidad.requiered">Nacionalidad es requerido.</small> -->
+                        <p class="p-error" *ngIf="
+                                submitted &&
+                                formCliente.indnacionalidad.errors
+                            ">
+                            Nacionalidad es requerido.
+                        </p>
+                    </div>
+                
+                    <div class="col-4 field h-4rem">
+                        <label class="font-semibold">Tipo Documento</label>
+                        <p-dropdown [options]="dropdownItemsTipNro" formControlName="idtipodoc" optionLabel="name"
+                            placeholder="Seleccionar Documento" optionValue="code" class="p-inputtext-sm"
+                            (onChange)="cambioTipoDoc($event.value)"></p-dropdown>
+                        <p class="p-error" *ngIf="
+                                submitted && formCliente.idtipodoc.errors
+                            ">
+                            Tipo Documento es requerido.
+                        </p>
+                    </div>
+                    <div class="col-4 field h-4rem">
+                        <label class="font-semibold">N° Documento</label>
+                        <input pInputText type="text" formControlName="nrodocumento" maxlength="11" class="p-inputtext-sm"
+                            oninput="this.value=this.value.replace(/[^0-9]/g,'');" />
+                        <p class="p-error" *ngIf="
+                                submitted && formCliente.nrodocumento.errors
+                            ">
+                            N° Documento es requerido.
+                        </p>
+                    </div>
+                    <div class="col-4 field h-4rem">
+                        <label class="font-semibold">Tipo Entidad</label>
+                        <p-dropdown [options]="lstEnti" formControlName="tipoentidad" optionLabel="name"
+                            placeholder="Seleccionar Entidad" optionValue="id" class="p-inputtext-sm"></p-dropdown>
+                        <p class="p-error" *ngIf="
+                                submitted && formCliente.tipoentidad.errors
+                            ">
+                            Tipo Entidad es requerido.
+                        </p>
                     </div>
                     <ng-container *ngIf="personaNatural; else mostrarjuridico">
-                        <div class="flex h-7rem">
-                            <div class="col-4 field">
+                        
+                            <div class="col-4 field h-4rem">
                                 <label class="font-semibold">Paterno</label>
-                                <input pInputText type="text" formControlName="appaterno" />
+                                <input pInputText type="text" formControlName="appaterno" class="p-inputtext-sm"/>
                                 <p class="p-error" *ngIf="
                                         submitted &&
                                         formCliente.appaterno.errors
@@ -882,9 +880,9 @@
                                     Paterno es requerido.
                                 </p>
                             </div>
-                            <div class="col-4 field">
+                            <div class="col-4 field h-4rem">
                                 <label class="font-semibold">Materno</label>
-                                <input pInputText type="text" formControlName="apmaterno" />
+                                <input pInputText type="text" formControlName="apmaterno" class="p-inputtext-sm"/>
                                 <p class="p-error" *ngIf="
                                         submitted &&
                                         formCliente.apmaterno.errors
@@ -892,23 +890,21 @@
                                     Materno es requerido.
                                 </p>
                             </div>
-                            <div class="col-4 field">
+                            <div class="col-4 field h-4rem">
                                 <label class="font-semibold">Nombre</label>
-                                <input pInputText type="text" formControlName="nombres" />
+                                <input pInputText type="text" formControlName="nombres" class="p-inputtext-sm"/>
                                 <p class="p-error" *ngIf="
                                         submitted && formCliente.nombres.errors
                                     ">
                                     Nombre es requerido.
                                 </p>
                             </div>
-                        </div>
                     </ng-container>
 
                     <ng-template #mostrarjuridico>
-                        <div class="h-7rem">
-                            <div class="col-12 field">
+                            <div class="col-12 field h-4rem">
                                 <label class="font-semibold">Razón Social</label>
-                                <input pInputText type="text" formControlName="razonsocial" />
+                                <input pInputText type="text" formControlName="razonsocial" class="p-inputtext-sm"/>
                                 <p class="p-error" *ngIf="
                                         submitted &&
                                         formCliente.razonsocial.errors
@@ -916,33 +912,27 @@
                                     Razón Social es requerido.
                                 </p>
                             </div>
-                        </div>
-                        <div class="h-7rem">
-                            <div class="col-12 field">
+                            <div class="col-12 field h-4rem">
                                 <label class="font-semibold">Nombre Comercial</label>
-                                <input pInputText type="text" formControlName="nomcomercial" />
+                                <input pInputText type="text" formControlName="nomcomercial" class="p-inputtext-sm"/>
                             </div>
-                        </div>
                     </ng-template>
-                    <div class="flex h-6rem">
-                        <div class="col-8 field">
+                        <div class="col-8 field h-4rem">
                             <label class="font-semibold">Dirección</label>
-                            <input pInputText type="text" formControlName="direcresumen" />
+                            <input pInputText type="text" formControlName="direcresumen" class="p-inputtext-sm"/>
                             <p class="p-error" *ngIf="
                                     submitted && formCliente.direcresumen.errors
                                 ">
                                 Dirección es requerido.
                             </p>
                         </div>
-                        <div class="col-4 field">
+                        <div class="col-4 field h-4rem">
                             <label class="font-semibold">Telefono</label>
-                            <input pInputText type="text" formControlName="telefresumen" />
+                            <input pInputText type="text" formControlName="telefresumen" class="p-inputtext-sm"/>
                         </div>
-                    </div>
-                    <div class="flex h-7rem">
-                        <div class="col-6 field">
+                        <div class="col-5 field h-4rem">
                             <label class="font-semibold">Email</label>
-                            <input pInputText type="email" formControlName="email" />
+                            <input pInputText type="email" formControlName="email" class="p-inputtext-sm"/>
                             <!-- <small class="p-error" *ngIf="submitted && !cliente.email">Email es requerido.</small> -->
                             <div *ngIf="submitted && formCliente.email.errors" class="p-error">
                                 <div *ngIf="formCliente.email.errors.required">
@@ -953,16 +943,20 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="col-6 field">
+                        <div class="col-5 field h-4rem">
                             <label class="font-semibold">Pagina Web</label>
-                            <input pInputText type="text" formControlName="paginaweb" />
+                            <input pInputText type="text" formControlName="paginaweb" class="p-inputtext-sm"/>
                         </div>
-                    </div>
-                </div>
-                <div class="flex justify-content-end">
+                         <div class="field col-4 sm:col-6 lg:col-2 md:col-4 h-4rem">
+                            <label for="start" class="font-semibold">Acrónimo<span class="text-red-500 font-bold"> * </span></label>
+                            <input pInputText type="text" formControlName="proyecto_cod" class="p-inputtext-sm" maxlength="8" minlength="3"/>
+                            <p class="p-error" *ngIf="submitted && formCliente.proyecto_cod.errors">Acrónimo es requerido.</p>
+                        </div> 
+                
+            </form>
+            <div class="flex justify-content-end h-2rem align-content-end mt-2 mr-5">
                     <button pButton icon="pi pi-save" label="Grabar" type="submit" class="p-button-primary"></button>
                 </div>
-            </form>
         </p-dialog>
 
         <p-dialog [(visible)]="asignadosTareaVisible" [modal]="true" [closeOnEscape]="false" showEffect="fade"

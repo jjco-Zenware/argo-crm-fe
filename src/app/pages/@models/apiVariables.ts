@@ -121,6 +121,8 @@ export const constantesApiWeb = {
     prcEtapa: controllerComercial + '/etapaprc',
     listatipoproducto: controllerCRM + '/tipoproductolist',
     tareaResponsablePrc: controllerCRM + '/tarearesponsableprc',
+
+    oportunidadesporEstado: controllerCRM + '/oportunidadlist05',
 }
 
 

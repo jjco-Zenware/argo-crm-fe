@@ -52,7 +52,8 @@
 
                         <div *ngIf="verSemiFull" class="flex flex-column gap-0 col-10">
                             <div class="flex mt-1 justify-content-between">
-                                <div class="flex flex-column border-8 border-round text-white p-1 col-4" style="background:#9C27B0;">
+                                <div class="flex flex-column border-8 border-round text-white p-1 col-4 cursor-pointer" style="background:#9C27B0;" 
+                                    (click)="mostrarDetalle(1)">
                                     LEAD
                                 </div>
                                 <div class="text-indigo-500">
@@ -61,7 +62,8 @@
                                 </div>
                             </div>
                             <div class="flex mt-1 justify-content-between">
-                                <div class="flex flex-column border-8 border-round text-white p-1 col-4" style="background:#673AB7;">
+                                <div class="flex flex-column border-8 border-round text-white p-1 col-4 cursor-pointer" style="background:#673AB7;"
+                                (click)="mostrarDetalle(2)">
                                     PIPELINE
                                 </div>
                                 <div class="text-indigo-500">
@@ -70,7 +72,8 @@
                                 </div>
                             </div>
                             <div class="flex mt-1 justify-content-between">
-                                <div class="flex flex-column border-8 border-round text-white p-1 col-4" style="background:#27ECCB;">
+                                <div class="flex flex-column border-8 border-round text-white p-1 col-4 cursor-pointer" style="background:#27ECCB;"
+                                (click)="mostrarDetalle(3)">
                                     UPSIDE
                                 </div>
                                 <div class="text-indigo-500">
@@ -79,7 +82,8 @@
                                 </div>
                             </div>
                             <div class="flex mt-1 justify-content-between">
-                                <div class="flex flex-column border-8 border-round text-white p-1 col-4" style="background:#607D8B;">
+                                <div class="flex flex-column border-8 border-round text-white p-1 col-4 cursor-pointer" style="background:#607D8B;"
+                                (click)="mostrarDetalle(4)">
                                     STRONG
                                 </div>
                                 <div class="text-indigo-500">
@@ -88,7 +92,8 @@
                                 </div>
                             </div>
                             <div class="flex mt-1 justify-content-between">
-                                <div class="flex flex-column border-8 border-round text-white p-1 col-4" style="background:#FF9800;">
+                                <div class="flex flex-column border-8 border-round text-white p-1 col-4 cursor-pointer" style="background:#FF9800;"
+                                (click)="mostrarDetalle(5)">
                                     COMMIT
                                 </div>
                                 <div class="text-indigo-500">
@@ -97,7 +102,8 @@
                                 </div>
                             </div>
                             <div class="flex mt-1 justify-content-between">
-                                <div class="flex flex-column border-8 border-round text-white p-1 col-4" style="background:#1BA436;">
+                                <div class="flex flex-column border-8 border-round text-white p-1 col-4 cursor-pointer" style="background:#1BA436;"
+                                (click)="mostrarDetalle(6)">
                                     WON
                                 </div>
                                 <div class="text-indigo-500">
@@ -106,7 +112,8 @@
                                 </div>
                             </div>
                             <div class="flex mt-1 justify-content-between">
-                                <div class="flex flex-column border-8 border-round text-white p-1 col-4" style="background:#F32905;">
+                                <div class="flex flex-column border-8 border-round text-white p-1 col-4 cursor-pointer" style="background:#F32905;"
+                                (click)="mostrarDetalle(7)">
                                     LOST
                                 </div>
                                 <div class="text-indigo-500">
@@ -129,7 +136,7 @@
         </div>
     </div>
     <!-- <app-c-progress-spinner *ngIf="blockedDocumentk" [IS_mensaje]="mensajeSpinner"></app-c-progress-spinner> -->
-
+<app-c-progress-spinner *ngIf="blockedDocument" [IS_mensaje]="mensajeSpinner"></app-c-progress-spinner>
 </div>
 
 

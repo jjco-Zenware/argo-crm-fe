@@ -231,4 +231,9 @@ export class OportunidadService {
         const url = `${constantesApiWeb.exportarexcelOportunidades}`;
         return  this.http.post<any>(url, objeto)
     }
+
+    oportunidadesporEstado(objeto:any) {
+        const url = `${constantesApiWeb.oportunidadesporEstado}`;
+        return  this.http.post<any>(url, objeto)
+    }
 }

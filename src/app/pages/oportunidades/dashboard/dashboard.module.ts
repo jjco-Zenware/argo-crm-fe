@@ -29,6 +29,7 @@ import { CCabOportunidadComponent } from './c-cab-oportunidad/c-cab-oportunidad.
 import { ListaoportunidadesModule } from '../listaoportunidades/listaoportunidades.module';
 import { FileUploadModule } from 'primeng/fileupload';
 import { CKanbanSidebarOportunidadComponent } from './c-kanban-sidebar/c-kanban-sidebar.component';
+import { CPorcentajeOpoComponent } from './c-porcentajeopor/c-porecentajeopo.component';
 
 
 @NgModule({
@@ -43,7 +44,8 @@ import { CKanbanSidebarOportunidadComponent } from './c-kanban-sidebar/c-kanban-
     CDatoReunionComponent,
     CLstOportunidadComponent,
     CCabOportunidadComponent,
-    CKanbanSidebarOportunidadComponent
+    CKanbanSidebarOportunidadComponent,
+    CPorcentajeOpoComponent
   ],
   imports: [
     CommonModule,

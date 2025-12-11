@@ -41,7 +41,7 @@
                                 optionLabel="nomcomercial" optionValue="idcliente" appendTo="body" [filter]="true" (onChange)="listarOportunidades()"></p-dropdown>            
                             </span>
                         </div> 
-                        <div class="sm:col-6 lg:col-3 md:col-6">                            
+                        <div class="sm:col-6 lg:col-2 md:col-6">                            
                             <label class=" font-semibold text-blue-600 text-base">Oportunidad</label>                            
                             <span>
                                 <p-dropdown [options]="lstOportunidad"  formControlName="idoportunidad" class="p-inputtext-sm"
@@ -196,7 +196,7 @@
                 </td>
                 <td >
                      <!-- <button pButton pRipple type="button" icon="pi pi-file-pdf" tooltipPosition="bottom" pTooltip="Vista Preliminar" class="p-button-rounded p-button-text text-red-500" (click)="onVerDetalle(data)"></button> -->
-                        <button pButton pRipple type="button" icon="pi pi-cog" tooltipPosition="bottom" pTooltip="Gestionar Tarea" class="p-button-rounded p-button-text text-gray-700" (click)="onEditar(data)"></button>
+                        <button pButton pRipple type="button" icon="pi pi-cog" tooltipPosition="bottom" pTooltip="Gestionar Tarea" class="p-button-rounded p-button-text text-green-500" (click)="onEditar(data)"></button>
                 </td>
             </tr>
         </ng-template>
@@ -263,11 +263,11 @@
                 <td > {{data.fechamin}}</td>
                 <td > {{data.fechalimite}}</td>
                 <td > 
-                    <p-progressBar [value]="data.progreso" [showValue]="true" [style]="{'height':'10px'}"/>
+                    <p-progressBar [value]="data.progreso" [showValue]="true" [style]="{'height':'10px'}" pTooltip="{{data.progreso}}%"/>
                 </td>
                 <td > {{data.nomresponsable}}</td>
                 <td >
-                    <button pButton pRipple type="button" icon="pi pi-spin pi-cog" tooltipPosition="bottom" pTooltip="Gestionar Tarea" class="p-button-rounded p-button-text text-gray-700" (click)="onEditar(data)"></button>
+                    <button pButton pRipple type="button" icon="pi pi-spin pi-cog" tooltipPosition="bottom" pTooltip="Gestionar Tarea" class="p-button-rounded p-button-text text-green-500" (click)="onEditar(data)"></button>
                 </td>
             </tr>
         </ng-template>

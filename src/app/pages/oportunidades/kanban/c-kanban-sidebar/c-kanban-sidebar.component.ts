@@ -204,6 +204,14 @@ export class CKanbanSidebarComponent implements OnDestroy {
                 }
                 console.log('this.formValue...', this.formValue );
                 this.lstAcciones = this.formValue.planes ? this.formValue.planes : [ ];
+
+                this.minDateValueTarea = new Date(this.utilitariosService.formatFecha(this.formValue.startDate || ''));
+                if (this.formValue.fecampliacion === '') {
+                    this.maxDateValueTarea = new Date(this.utilitariosService.formatFecha(this.formValue.dueDate || ''));
+                }else{
+                    this.maxDateValueTarea = new Date(this.utilitariosService.formatFecha(this.formValue.fecampliacion || ''));
+                }
+                
             }
         );
         this.listSubscription = this.kanbanService.selectedListId$.subscribe(
@@ -1354,13 +1362,13 @@ export class CKanbanSidebarComponent implements OnDestroy {
         this.formValue.taskList?.tasks.splice(i, 0, this.draggedBlock);
     }
 
-    setFechaMinTarea(event: Date){
-        this.minDateValueTarea = event;
-    }
+    // setFechaMinTarea(event: Date){
+    //     this.minDateValueTarea = event;
+    // }
 
-    setFechaMaxTarea(event: Date){
-        this.maxDateValueTarea = event;
-    }
+    // setFechaMaxTarea(event: Date){
+    //     this.maxDateValueTarea = event;
+    // }
 
     anexosT(dato: any, param: string) {
         console.log("anexos : ", dato);

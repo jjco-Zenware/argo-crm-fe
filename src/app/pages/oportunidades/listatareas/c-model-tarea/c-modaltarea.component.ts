@@ -64,9 +64,9 @@ etapaVisible: any;
     if (this.idTarea > 0) {
         this.verControl = true;
         this.minimaFechaHasta = new Date( this.serviceUtilitario.formatFecha( this.param.fechaininva ) );
-        this.minimaFechaDesde = new Date( this.serviceUtilitario.formatFecha( this.param.fechaininva ) );
-        //this.maximaFechaDesde = new Date( this.serviceUtilitario.formatFecha( this.param.fechafin ) );
-        this.maximaFechaHasta = new Date( this.serviceUtilitario.formatFecha( this.param.fechafin ) );
+        this.minimaFechaDesde = new Date( this.serviceUtilitario.formatFecha( this.param.fecdesde ) );
+        //this.maximaFechaDesde = new Date( this.serviceUtilitario.formatFecha( this.param.fechasta ) );
+        this.maximaFechaHasta = new Date( this.serviceUtilitario.formatFecha( this.param.fechasta ) );
     }else{
         this.obtenerSubTareas();
     }

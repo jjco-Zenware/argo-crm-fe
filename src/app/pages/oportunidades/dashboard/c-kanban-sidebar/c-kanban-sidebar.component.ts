@@ -194,6 +194,13 @@ lstTipoProducto: any[] = [];
                     this.isMoneda = true;
                 }
                 console.log('this.formValue...', this.formValue );
+
+                this.minDateValueTarea = new Date(this.utilitariosService.formatFecha(this.formValue.startDate || ''));
+                if (this.formValue.fecampliacion === '') {
+                    this.maxDateValueTarea = new Date(this.utilitariosService.formatFecha(this.formValue.dueDate || ''));
+                }else{
+                    this.maxDateValueTarea = new Date(this.utilitariosService.formatFecha(this.formValue.fecampliacion || ''));
+                }
             }
         );
         this.listSubscription = this.kanbanService.selectedListId$.subscribe(
@@ -649,8 +656,8 @@ lstTipoProducto: any[] = [];
     addTask(event: Event) {
         event.preventDefault();
         const desdeStr = this.utilitariosService.obtenerFechaActualFormat();
-        this.minDateValueTarea = this.utilitariosService.obtenerFechaActual();
-        console.log('this.minDateValueTarea...', this.minDateValueTarea);
+        //this.minDateValueTarea = this.utilitariosService.obtenerFechaActual();
+        //console.log('this.minDateValueTarea...', this.minDateValueTarea);
         console.log('desdeStr...', desdeStr);
 
         const inroorden = this.formValue.taskList.tasks.length + 1;
@@ -1307,13 +1314,13 @@ lstTipoProducto: any[] = [];
         this.formValue.taskList?.tasks.splice(i, 0, this.draggedBlock);
     }
 
-    setFechaMinTarea(event: Date){
-        this.minDateValueTarea = event;
-    }
+    // setFechaMinTarea(event: Date){
+    //     this.minDateValueTarea = event;
+    // }
 
-    setFechaMaxTarea(event: Date){
-        this.maxDateValueTarea = event;
-    }
+    // setFechaMaxTarea(event: Date){
+    //     this.maxDateValueTarea = event;
+    // }
 
     anexosT(dato: any, param: string) {
         console.log("anexos : ", dato);

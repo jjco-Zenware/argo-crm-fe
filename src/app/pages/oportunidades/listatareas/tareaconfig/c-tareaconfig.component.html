@@ -75,7 +75,7 @@
                 </div>
                 <p-progressBar name="progress" [value]="registerFormRegistro.value.progreso" [showValue]="false"></p-progressBar>
             </div>      
-            <div class="sm:col-12 lg:col-6 md:col-12">                            
+            <div *ngIf="verPreventa" class="sm:col-12 lg:col-6 md:col-12">                            
                 <label class=" font-semibold text-blue-600 text-base">Responsable</label>                            
                 <span>
                     <p-dropdown [options]="assignees"  formControlName="idresponsabletar" class="p-inputtext-sm"
@@ -304,7 +304,7 @@
                                         <ng-template pTemplate="input">
                                             <p-calendar dateFormat="dd/mm/yy" [showIcon]="true" [(ngModel)]="data.fechaini" [showOnFocus]="false"
                                                 [readonlyInput]="true" appendTo="body" [inputStyle]="{'height':'2.5rem'}" class="p-inputtext-sm"
-                                                (onSelect)="editarRegistro(data,1)" >
+                                                (onSelect)="editarRegistro(data,1)" [minDate]="minimaFechaDesde" [maxDate]="maximaFechaHasta">
                                             </p-calendar> 
                                         </ng-template>
                                         <ng-template pTemplate="output">
@@ -327,7 +327,7 @@
                                         <ng-template pTemplate="input">
                                             <p-calendar dateFormat="dd/mm/yy" [showIcon]="true" [(ngModel)]="data.fechafin" [showOnFocus]="true"
                                                 [readonlyInput]="true" appendTo="body" [inputStyle]="{'height':'2.5rem'}" class="p-inputtext-sm"
-                                                (onSelect)="editarRegistro(data,1)" [readonlyInput]="true">
+                                                (onSelect)="editarRegistro(data,1)" [readonlyInput]="true" [minDate]="minimaFechaDesde" [maxDate]="maximaFechaHasta">
                                             </p-calendar> 
                                         </ng-template>
                                         <ng-template pTemplate="output">
@@ -367,7 +367,7 @@
                                 
                                 <td>
                                     <div *ngIf="!data.completo" class="-mt-1">
-                                        <p-progressBar [value]="5" [showValue]="false"  [style]="{'height':'10px'}"/> 
+                                        <p-progressBar [value]="data.porcentaje" [showValue]="false"  [style]="{'height':'10px'}"/> 
                                     </div> 
                                     <div *ngIf="data.completo" class="-mt-1">
                                         <p-progressBar [value]="100" [showValue]="false" [styleClass]="'custom-progress'" [style]="{'height':'10px'}"/> 
@@ -462,7 +462,7 @@
                                 <td>{{data.duracion}}</td>                          
                                 <td colspan="1">                                    
                                     <div class="-mt-1">
-                                        <span class="font-semibold">{{data.porcentaje}}%</span>
+                                        <span>{{data.porcentaje}}%</span>
                                     </div> 
                                 </td>
                                 <td>
@@ -788,60 +788,92 @@
         [style]="{ width: '35rem' }" [position]="'top'" >
             
             <!-- <h6 *ngIf="this.idEtapa === 1" class="m-2">1. ETAPA DE DESCUBRIMIENTO</h6> -->
-            <p *ngIf="this.idEtapa === 1" class="text-xs text-grey-500">
-                Objetivo: Comprender el entorno del cliente, sus necesidades y objetivos<br>
-                    · Reunión inicial con el cliente agendada y realizada<br>
-                    · Stakeholders técnicos y de negocio identificados<br>
-                    · Objetivos del negocio y del proyecto entendidos<br>
-                    · Requerimientos funcionales levantados (¿qué quiere lograr el cliente?)<br>
-                    · Requerimientos no funcionales identificados (seguridad, disponibilidad, rendimiento)<br>
-                    · Restricciones identificadas (presupuesto, tiempo, tecnologías, normativas)<br>
-                    · Inventario de la infraestructura y sistemas actuales solicitado o recibido<br>
-                    · Revisión de documentación técnica del cliente (si la hay)<br>
-                    · Registro en CRM u otra plataforma completado
-            </p>
+             <div *ngIf="this.idEtapa === 1" class="m-2 font-semibold">
+                <span >Objetivo: Comprender el entorno del cliente, sus necesidades y objetivos<br></span>
+             </div>
+             <div *ngIf="this.idEtapa === 1" class="m-2 font-semibold text-blue-500">
+                <span >Tareas Sugeridas:<br></span>
+             </div>
+             <div *ngIf="this.idEtapa === 1">
+                <p  class="text-grey-400 ml-3 text-sm">   
+                    1· Reunión inicial con el cliente agendada y realizada<br>
+                    2· Stakeholders técnicos y de negocio identificados<br>
+                    3· Objetivos del negocio y del proyecto entendidos<br>
+                    4· Requerimientos funcionales levantados (¿qué quiere lograr el cliente?)<br>
+                    5· Requerimientos no funcionales identificados (seguridad, disponibilidad, rendimiento)<br>
+                    6· Restricciones identificadas (presupuesto, tiempo, tecnologías, normativas)<br>
+                    7· Inventario de la infraestructura y sistemas actuales solicitado o recibido<br>
+                    8· Revisión de documentación técnica del cliente (si la hay)<br>
+                    9· Registro en CRM u otra plataforma completado
+                </p>
+             </div>
+           
             <!-- <h6 *ngIf="this.idEtapa === 2" class="m-2">2. ETAPA DE ANÁLISIS</h6> -->
-            <p *ngIf="this.idEtapa === 2" class="text-xs text-grey-500">
-                Objetivo: Evaluar la situación actual, identificar brechas y definir criterios de diseño<br>
-                    · Arquitectura actual (AS-IS) comprendida y documentada<br>
-                    · Diagrama de sistemas y flujos actuales elaborado (si no lo tiene el cliente)<br>
-                    · Identificación de dependencias técnicas y de negocio<br>
-                    · Identificación de sistemas legados o incompatibles<br>
-                    · Análisis de brechas entre el estado actual y los requerimientos (gap analysis)<br>
-                    · Riesgos técnicos identificados y documentados<br>
-                    · Estimación preliminar de recursos y costos validada<br>
-                    · Validación del análisis con el cliente (alineación técnica)
-            </p>
+              <div *ngIf="this.idEtapa === 2" class="m-2 font-semibold">
+                <span >Objetivo: Evaluar la situación actual, identificar brechas y definir criterios de diseño</span>
+             </div>
+             <div *ngIf="this.idEtapa === 2" class="m-2 font-semibold text-blue-500">
+                <span >Tareas Sugeridas:<br></span>
+             </div>
+             <div *ngIf="this.idEtapa === 2">
+                <p  class="text-grey-400 ml-3 text-sm">     
+                    1· Arquitectura actual (AS-IS) comprendida y documentada<br>
+                    2· Diagrama de sistemas y flujos actuales elaborado (si no lo tiene el cliente)<br>
+                    3· Identificación de dependencias técnicas y de negocio<br>
+                    4· Identificación de sistemas legados o incompatibles<br>
+                    5· Análisis de brechas entre el estado actual y los requerimientos (gap analysis)<br>
+                    6· Riesgos técnicos identificados y documentados<br>
+                    7· Estimación preliminar de recursos y costos validada<br>
+                    8· Validación del análisis con el cliente (alineación técnica)
+                </p>
+             </div>
+            
             <!-- <h6 *ngIf="this.idEtapa === 3" class="m-2">3. ETAPA DE DISEÑO</h6> -->
-            <p *ngIf="this.idEtapa == 3" class="text-xs text-grey-500">
-                Objetivo: Definir la solución técnica que cubre los requerimientos, mitigando riesgos<br>
-                    · Arquitectura propuesta (TO-BE) diseñada y documentada<br>
+             <div *ngIf="this.idEtapa === 3" class="m-2 font-semibold">
+                <span >Objetivo: Definir la solución técnica que cubre los requerimientos, mitigando riesgos</span>
+             </div>
+             <div *ngIf="this.idEtapa === 3" class="m-2 font-semibold text-blue-500">
+                <span >Tareas Sugeridas:<br></span>
+             </div>
+             <div *ngIf="this.idEtapa === 3">
+                 <p class="text-grey-400 ml-3 text-sm">
+                    1· Arquitectura propuesta (TO-BE) diseñada y documentada<br>
                         o Diagrama lógico<br>
                         o Diagrama físico<br>
                         o Flujos de datos y servicios<br>
-                    · Tecnología y herramientas seleccionadas y justificadas<br>
-                    · Consideraciones de seguridad integradas (acceso, cifrado, cumplimiento)<br>
-                    · Diseño pensando en escalabilidad y resiliencia<br>
-                    · Definición de integraciones (APIs, middleware, conectores, etc.)<br>
-                    · Dimensionamiento de infraestructura (cómputo, red, almacenamiento)<br>
-                    · Estimación detallada de recursos y costos (CAPEX/OPEX)<br>
-                    · Definición de entregables, alcance y exclusiones técnicas<br>
-                    · Documento de propuesta técnica redactado<br>
-                    · Cronograma tentativo de implementación propuesto<br>
-                    · Validación técnica interna (revisión con arquitectura, infraestructura, etc.)
+                    2· Tecnología y herramientas seleccionadas y justificadas<br>
+                    3· Consideraciones de seguridad integradas (acceso, cifrado, cumplimiento)<br>
+                    4· Diseño pensando en escalabilidad y resiliencia<br>
+                    5· Definición de integraciones (APIs, middleware, conectores, etc.)<br>
+                    6· Dimensionamiento de infraestructura (cómputo, red, almacenamiento)<br>
+                    7· Estimación detallada de recursos y costos (CAPEX/OPEX)<br>
+                    8· Definición de entregables, alcance y exclusiones técnicas<br>
+                    9· Documento de propuesta técnica redactado<br>
+                    10· Cronograma tentativo de implementación propuesto<br>
+                    11· Validación técnica interna (revisión con arquitectura, infraestructura, etc.)
             </p>
+             </div>
+           
             <!-- <h6 *ngIf="this.idEtapa === 4" class="m-2">4. ETAPA DE CIERRE TÉCNICO</h6> -->
-            <p *ngIf="this.idEtapa === 4" class="text-sm text-grey-500">
-                Objetivo: Obtener aprobación técnica y preparar la transición al equipo de delivery<br>
-                    · Presentación técnica de la solución al cliente realizada<br>
-                    · Feedback técnico del cliente recopilado y atendido<br>
-                    · Ajustes finales a la propuesta incorporados (si aplica)<br>
-                    · Prueba de concepto (PoC) planificada o ejecutada (si requerida)<br>
-                    · Documentación final aprobada por el cliente<br>
-                    · Traspaso técnico al equipo de delivery planificado y ejecutado<br>
-                    · Kick-off de proyecto preparado (si la venta se concreta)<br>
-                    · Lecciones aprendidas registradas (para mejora continua del proceso preventa)
-            </p>
+             <div *ngIf="this.idEtapa === 4" class="m-2 font-semibold">
+                <span >Objetivo: Obtener aprobación técnica y preparar la transición al equipo de delivery</span>
+             </div>
+             <div *ngIf="this.idEtapa === 4" class="m-2 font-semibold text-blue-500">
+                <span >Tareas Sugeridas:<br></span>
+             </div>
+             <div *ngIf="this.idEtapa == 4">
+                <p class="text-grey-400 ml-3 text-sm">
+                    1· Presentación técnica de la solución al cliente realizada<br>
+                    2· Feedback técnico del cliente recopilado y atendido<br>
+                    3· Ajustes finales a la propuesta incorporados (si aplica)<br>
+                    4· Prueba de concepto (PoC) planificada o ejecutada (si requerida)<br>
+                    5· Documentación final aprobada por el cliente<br>
+                    6· Traspaso técnico al equipo de delivery planificado y ejecutado<br>
+                    7· Kick-off de proyecto preparado (si la venta se concreta)<br>
+                    8· Lecciones aprendidas registradas (para mejora continua del proceso preventa)
+                </p>
+             </div>
+           
            
     </p-dialog>
 

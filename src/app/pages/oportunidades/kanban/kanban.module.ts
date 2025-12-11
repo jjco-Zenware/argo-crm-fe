@@ -36,7 +36,7 @@ import { AutoFocusModule } from 'primeng/autofocus';
         InputNumberModule,
         ListaoportunidadesModule,
         ListatareasModule,
-        AutoFocusModule 
+        AutoFocusModule ,
     ],
     declarations: [
         CKanbanAppComponent,
