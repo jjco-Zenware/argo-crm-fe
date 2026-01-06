@@ -184,7 +184,7 @@ export interface ListName {
 }
 
 export interface TaskList {
-    id?: string;
+    id?: number;
     title: string;
     tasks: Tasks[];    
 }
@@ -200,10 +200,11 @@ export interface Tasks {
     nroorden: number;
     fechaini: string;
     nomasignados?: string;
-    horafin: string;
-    horaini: string;
+    horafin?: string;
+    horaini?: string;
     descripcion?: string;
 }
+
 
 export interface Assignees {
     idasignado: number;
@@ -528,5 +529,78 @@ export interface Plan{
 export interface Column {
     field: string;
     header: string;
+}
+
+  export interface eventoList {
+    map?: any;
+    //listId: number;
+    listId: string;
+    title?: string;
+    cards?: eventoCard[];
+    nroorden: number;
+    indvig?: boolean;
+    bgcolor: string;
+    bgicon: string;
+    creaOportunidad?: number;
+}
+
+export interface eventoCard {
+    idevento: number;
+    title?: string;
+    description?: string;
+    fecinicio?: string;
+    fecfinal: string;
+    completed?: boolean;
+    progress?: number;
+    idcliente?:number;
+    // assignees?: Assignees[];
+    // comments?: Comments[];
+    // contactos?: Contacto[];
+    priority?: object;
+    attachments?: number;
+    //taskList: TaskList;
+    monto: number;
+    idlista?: number;
+    razonsocial?: string;
+    simbmoneda?: string;
+    idmoneda?:number;
+    nroasignados?: number;
+    nrocontactos?: number;
+    nrotareas?: number;
+    nroadjuntos?: number;
+    nomlista?: string;
+    idpreventa?:number;
+    //acciones?: Acciones[]|undefined;
+    bgcolor?: string;
+    bgicon?: string;
+    tipocambio: number;
+    nomcreador?: string;
+    tipoproducto?: undefined;
+    nommoneda?: string;
+    indestado_qu?: boolean;
+    indestado_bc?: boolean;
+    nomestado_qu?: string;
+    nomestado_bc?: string;
+    montodolar?: number;
+    nomcomercial?: string;
+    nompreventa?: string;
+    nomproveedor?: string;
+    idproveedor?:number;
+    idmarca?:number;
+    //regoportunidadesext?: RegOportunidadExt[];
+    idtrx?: number;
+    //preventas?: Assignees[];
+    idnotifica?: number;
+    horainicio?: string;
+    horafinal?: string;
+    diainicio?: string;
+    diafinal?: string;
+    dueDate?: string;
+    lugar?: string;
+}
+
+export interface TablaDetalle{
+    iditem: number;
+    valoritem: string;
 }
 

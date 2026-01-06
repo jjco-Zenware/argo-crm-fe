@@ -21,6 +21,11 @@ const routes: Routes = [
         path: 'mantenimiento',
         loadChildren: () => import('./mantenimiento/mantenimiento.module').then(m => m.MantenimientoModule),
         data: { breadcrumb: 'Mantenimiento' }
+      },
+      {
+        path: 'marketing',
+        loadChildren: () => import('./marketing/marketing.module').then(m => m.MarketingModule),
+        data: { breadcrumb: 'Marketing' }
       }
     ]
   }

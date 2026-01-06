@@ -293,7 +293,8 @@ export class CKanbanSidebarComponent implements OnDestroy {
         tipocambio: [{ value: 0, disabled: false }],
         tipoentidad: [{ value: null, disabled: false }, [Validators.required]],
         idtipoprod: [{ value: null, disabled: false }],
-        codigoproyecto: [{ value: null, disabled: false }]
+        codigoproyecto: [{ value: null, disabled: false }],
+        proyecto_cod: [{ value: null, disabled: false }]
         });
     }
 

@@ -23,6 +23,6 @@ export const environment = {
         scopes: ['user.read'],
         uri: 'https://graph.microsoft-ppe.com/v1.0/me'
     },
-    CLOUD_NAME: "walla-pe",
+    CLOUD_NAME: "zenware-la",
     UPLOAD_PRESET: "zenware",
 };

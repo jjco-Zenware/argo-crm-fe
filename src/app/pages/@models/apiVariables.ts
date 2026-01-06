@@ -10,12 +10,17 @@ const controllerComercial: string = webApi+'Comercial';
 const controllerArchivo: string = webApi+'Archivo';
 const controllerUsuario: string = webApi+'Usuario';
 const controllerContabilidad: string = webApi+'Contabilidad';
+const controllerMarketing: string = webApi +'Marketing'
+const controllerEventos: string = webApi +'Evento'
+const controllerAdministracion: string = webApi+'Administracion';
+const controllerTesoreria: string = webApi+'Tesoreria';
 
 export const constantesApiWeb = {
     validausuario: controllerLogin + '/validausuario',
     validaNombreUsuario: controllerLogin + '/validanombreusuario',
     validarloginAzure: controllerLogin + '/validarloginAzure',
     opcionesperfilusuario: controllerSeguridad + '/opcionesperfilusuario',
+    
     kanbanList: controllerCRM + '/kanban4',
     kanbanCard: controllerCRM + '/oportunidadprc',
     kanbanCardLista: controllerCRM + '/oportunidadlistaprc',
@@ -123,6 +128,59 @@ export const constantesApiWeb = {
     tareaResponsablePrc: controllerCRM + '/tarearesponsableprc',
 
     oportunidadesporEstado: controllerCRM + '/oportunidadlist05',
+
+
+    prcFondosTrimestrales: controllerMarketing + '/fondosPrc',
+    listarFondosTrimestrales: controllerMarketing + '/listarfondos',
+    prcEventos: controllerEventos + '/eventoprc',
+    listEventos: controllerEventos + '/eventolist',
+    procesarTrxEvento: controllerEventos + '/prctrxevento',
+
+       listarGastos: controllerMarketing + '/listargastos',
+    prcGastos: controllerMarketing + '/gastosprc',  
+    gastosTraeruno: controllerMarketing + '/gastostraeruno/',
+
+    listavinculados: controllerAdministracion + '/VinculadoList/',
+    listadatoslaborales: controllerAdministracion + '/LaboralPerList/',
+    delVinculado: controllerAdministracion + '/vinculadodel/',
+    delDatosLaborales: controllerAdministracion + '/LaboralDel/',
+    prcVinculado: controllerAdministracion + '/VinculadoPrc',
+    prcDatosLaborales: controllerAdministracion + '/LaboralPrc',
+    listaEstadoLab: controllerAdministracion + '/estadoLaboral/',
+    listarUsuario: controllerUsuario + '/listarUsuario02',
+    obtenerToken: controllerEventos + '/obtenertoken',
+    enviarCorreo: controllerEventos + '/send',
+    listarTrasacciones: controllerMain + '/trxmovimientolist02/',
+    exportarexcelgastos: controllerMarketing + '/exportarexcelgastos',
+    pdfDocumentoEvento: controllerMain + '/pdfdocumentoevento',
+    listarPlanContable: controllerContabilidad + '/listarPlanContable',
+    listarCentroCosto: controllerTesoreria + '/centrocostolist/',
+    obtenerConfirmados: controllerEventos + '/confirmadoseventolist/',
+    exportarexcelevento: controllerMarketing + '/exportarexcelevento',
+    ConfirmadoseventoAsiste: controllerEventos + '/confirmadosasistencia',
+    descargarInformeEmpleado: controllerMain + '/descargarinfoempleado',
+
+    ordendocumentoprc: controllerComercial + '/ordendocumentoprc',
+    ordendocumentoupd: controllerComercial + '/ordendocumentoupd',
+    ordenCompralistGasto: controllerComercial + '/ordencompralistgasto',
+    descargarInformeEvento: controllerMain + '/descargarinfoevento',
+    asientoPrc: controllerContabilidad + '/asientoprc',
+    lstCategoriasDoc: controllerContabilidad + '/listarcategoriadoc/',
+    ordenCompraTraeruno: controllerComercial + '/ordencompratrearuno',
+    buscarporRUC: controllerMain + '/personatraerunoruc',
+
+    listaritemTablaSunat: controllerContabilidad + '/listaritemtablasunat/',
+    listarTipoTransporteTablaSunat: controllerContabilidad + '/listartipotransportetablasunat',
+    listarMotivoTrasladoTablaSunat: controllerContabilidad + '/listarmotivotrasladotablasunat',
+    listarTipoDocumentoTablaSunat: controllerContabilidad + '/listartipodocumentotablasunat/',
+
+    personacuentalist: controllerComercial + '/personacuentalist/',
+    listarBanco: controllerTesoreria + '/bancolist/',
+
+    obtenerUsuario: controllerUsuario + '/traerUnoUsuario',
+
+
+
 }
 
 
