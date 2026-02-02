@@ -74,4 +74,19 @@ export class DashboardService {
         const url = `${constantesApiWeb.prcdashboard2}`;
         return  this.http.post<any>(url, objeto)
     }
+
+    obtenerOportunidadReporte(objeto:any) {
+        const url = `${constantesApiWeb.oportunidadReporte}`;
+        return  this.http.post<any>(url, objeto)
+    }
+
+    obtenerOportunidadNroMonto(objeto:any) {
+        const url = `${constantesApiWeb.obtenerOportunidadNroMonto}`;
+        return  this.http.post<any>(url, objeto)
+    }
+
+    obtenerOportunidadNroOpor(objeto:any) {
+        const url = `${constantesApiWeb.obtenerOportunidadNroOpor}`;
+        return  this.http.post<any>(url, objeto)
+    }
 }

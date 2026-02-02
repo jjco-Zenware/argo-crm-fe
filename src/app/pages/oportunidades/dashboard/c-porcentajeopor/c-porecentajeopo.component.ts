@@ -12,6 +12,8 @@ export class CPorcentajeOpoComponent implements OnInit {
   lista:any[]=[];
   btnBuscar: boolean = false;
 sumtareas: number = 0;
+totmonto: number = 0;
+totproyectado: number = 0;
 
   constructor(
     public ref: DynamicDialogRef,
@@ -24,6 +26,8 @@ sumtareas: number = 0;
     this.lista = lstPorEstado.sort((a: { porcentaje_est: number; }, b: { porcentaje_est: number; }) => b.porcentaje_est - a.porcentaje_est)
     
     this.sumtareas = Math.round(this.lista.reduce((acc: number, x: any) => acc + x.porcentaje_est, 0));
+    this.totmonto = Math.round(this.lista.reduce((acc: number, x: any) => acc + x.monto, 0));
+    this.totproyectado = Math.round(this.lista.reduce((acc: number, x: any) => acc + x.proyectoacerrar, 0));
   }
 
  

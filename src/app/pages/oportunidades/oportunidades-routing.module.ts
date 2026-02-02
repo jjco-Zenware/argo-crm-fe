@@ -31,6 +31,11 @@ const routes: Routes = [
     path: 'agenda',
     loadChildren: () => import('./agenda/agenda.module').then(m => m.AgendaModule),
     data: { breadcrumb: 'Agenda' }
+  },
+  {
+    path: 'accesosusuario',
+    loadChildren: () => import('./accesosusuario/accesosusuario.module').then(m => m.AccesoUserModule),
+    data: { breadcrumb: 'Acceso Usuario' }
   }
 
 ];

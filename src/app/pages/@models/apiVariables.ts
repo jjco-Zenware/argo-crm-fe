@@ -2,25 +2,25 @@ import { environment } from "src/environments/environment";
 
 const webApi = environment.webAPI;
 
-const controllerLogin: string = webApi+'Login';
-const controllerSeguridad: string = webApi+'Seguridad';
-const controllerCRM: string = webApi+'Crm';
-const controllerMain: string = webApi+'Main';
-const controllerComercial: string = webApi+'Comercial';
-const controllerArchivo: string = webApi+'Archivo';
-const controllerUsuario: string = webApi+'Usuario';
-const controllerContabilidad: string = webApi+'Contabilidad';
-const controllerMarketing: string = webApi +'Marketing'
-const controllerEventos: string = webApi +'Evento'
-const controllerAdministracion: string = webApi+'Administracion';
-const controllerTesoreria: string = webApi+'Tesoreria';
+const controllerLogin: string = webApi + 'Login';
+const controllerSeguridad: string = webApi + 'Seguridad';
+const controllerCRM: string = webApi + 'Crm';
+const controllerMain: string = webApi + 'Main';
+const controllerComercial: string = webApi + 'Comercial';
+const controllerArchivo: string = webApi + 'Archivo';
+const controllerUsuario: string = webApi + 'Usuario';
+const controllerContabilidad: string = webApi + 'Contabilidad';
+const controllerMarketing: string = webApi + 'Marketing'
+const controllerEventos: string = webApi + 'Evento'
+const controllerAdministracion: string = webApi + 'Administracion';
+const controllerTesoreria: string = webApi + 'Tesoreria';
 
 export const constantesApiWeb = {
     validausuario: controllerLogin + '/validausuario',
     validaNombreUsuario: controllerLogin + '/validanombreusuario',
     validarloginAzure: controllerLogin + '/validarloginAzure',
     opcionesperfilusuario: controllerSeguridad + '/opcionesperfilusuario',
-    
+
     kanbanList: controllerCRM + '/kanban4',
     kanbanCard: controllerCRM + '/oportunidadprc',
     kanbanCardLista: controllerCRM + '/oportunidadlistaprc',
@@ -86,7 +86,7 @@ export const constantesApiWeb = {
 
     prcdashboard: controllerCRM + '/prcdashboard',
     prcdashboard2: controllerCRM + '/prcdashboard2',
-    
+
     lstItemsTabla: controllerMain + '/listaritems/',
 
     fotocloudinary: controllerSeguridad + '/fotocloudinary/',
@@ -95,7 +95,7 @@ export const constantesApiWeb = {
     ListarNotificacion: controllerMain + '/notificacionlistar2/',
     NotificacionPrc: controllerMain + '/notificacionprc/',
 
-    
+
     Cambioclaveuserapp: controllerSeguridad + '/cambioclaveuserapp/',
     newProyecto: controllerComercial + '/proyectonew',
 
@@ -107,8 +107,8 @@ export const constantesApiWeb = {
     comentarioTareaPrc: controllerCRM + '/comentariotareaprc',
     listarComentariosTareas: controllerCRM + '/listarcomentariotareas/',
     comentarioTareaDel: controllerCRM + '/comentariotareadel',
-    
-    
+
+
     ListaProveedores: controllerMain + '/personalistar',
     listarOportxCliente: controllerCRM + '/oportunidadporcliente',
     enviarCorreoAsignacion: controllerCRM + '/enviarcorreoasignacion/',
@@ -136,8 +136,8 @@ export const constantesApiWeb = {
     listEventos: controllerEventos + '/eventolist',
     procesarTrxEvento: controllerEventos + '/prctrxevento',
 
-       listarGastos: controllerMarketing + '/listargastos',
-    prcGastos: controllerMarketing + '/gastosprc',  
+    listarGastos: controllerMarketing + '/listargastos',
+    prcGastos: controllerMarketing + '/gastosprc',
     gastosTraeruno: controllerMarketing + '/gastostraeruno/',
 
     listavinculados: controllerAdministracion + '/VinculadoList/',
@@ -178,9 +178,12 @@ export const constantesApiWeb = {
     listarBanco: controllerTesoreria + '/bancolist/',
 
     obtenerUsuario: controllerUsuario + '/traerUnoUsuario',
+    oportunidadReporte: controllerCRM + '/oportunidadreporte',
+    obtenerOportunidadNroMonto: controllerCRM + '/oportunidadnromonto',
+    obtenerOportunidadNroOpor: controllerCRM + '/oportunidadnroopor',
 
-
-
+    getUserSession: controllerCRM + '/usersessionlist/',
+    oportunidadesProyectadas: controllerCRM + '/oportunidadlist07',
 }
 
 

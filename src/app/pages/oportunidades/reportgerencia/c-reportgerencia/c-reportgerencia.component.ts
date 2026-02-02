@@ -7,6 +7,11 @@ import { ListaKanbanService } from '../../../configuracion/kanbanestados/service
 import { Subscription } from 'rxjs';
 import { Users } from '@interfaces';
 import { UtilitariosService } from 'src/app/services/utilitarios.service';
+import { FormBuilder, FormGroup } from '@angular/forms';
+import { DashboardService } from '../../dashboard/dashboard.service';
+import { CPorcentajeOpoComponent } from '../../dashboard/c-porcentajeopor/c-porecentajeopo.component';
+import { DialogService } from 'primeng/dynamicdialog';
+import { OportunidadService } from '../../listaoportunidades/service/oportunidad.service';
 
 interface DailyTask {
     id: number;
@@ -31,38 +36,76 @@ export class CReportGerenciaComponent implements OnInit {
     nomPerfil!: string;
 
     $listSubcription: Subscription[] = [];
-    Vendedor: Users []=[];
-    Usuario!: Users;
-    Clientes: any;
-    Proveedores: any;
-    idcliente: number = 0;
-    events: any;
-    idestado: number = 0;
-    idQ: number = 0;
-    idvendedor: number = 0;
-    Cliente: any;
-    dataCT: any;
+    Vendedor: Users[] = [];
     idperfil: number = 0;
-    annio!: Date;
-    lstQ: any[]=[];
-    tipoentidad:string="T";
     chartMonthlyData: any;
     chartMonthlyOptions: any;
     basicData: any;
-    basicOptions: any;   
+    basicOptions: any;
     chartMonthlyData2: any;
     chartMonthlyOptions2: any;
     doughnutData: any;
     doughnutOptions: any;
     blockedDocument: boolean = false;
     mensajeSpinner: string = "";
+    frmDatos!: FormGroup;
+    totalCloWon!: number;
+    totalCloLos!: number;
+    totalCloLed!: number;
+    totalCloPip!: number;
+    totalCloUps!: number;
+    totalCloStr!: number;
+    totalCloCom!: number;
+    totales: number = 0;
+    lstOportunidades: any[] = [];
+    lstNroOpor: any[] = [];
+    lstMontoOpor: any[] = [];
+    totOportunidades: number = 0;
+    totMontoOportunidades: number = 0;
+    totopormes: number = 0;
+    dailyTasks: any[] = [];
+    totusersession: number = 0;
+    lstMontoOporLead: any[] = [];
+    lstMontoOporPipe: any[] = [];
+    lstMontoOporUpsi: any[] = [];
+    lstMontoOporStro: any[] = [];
+    lstMontoOporComm: any[] = [];
+    lstMontoOporWon: any[] = [];
+    lstMontoOporLost: any[] = [];
+    selectedQ: any[] = [];
+    lstQ = [
+        { id: 1, desQ: 'Q1' },
+        { id: 2, desQ: 'Q2' },
+        { id: 3, desQ: 'Q3' },
+        { id: 4, desQ: 'Q4' },
+    ];
+
+    lstOportProyec: any[] = [];
+    totoportdic: number = 0;
+    totoportnov: number = 0;
+    totoportoct: number = 0;
+    totoportset: number = 0;
+    totoportago: number = 0;
+    totoportjul: number = 0;
+    totoportjun: number = 0;
+    totoportmay: number = 0;
+    totoportabr: number = 0;
+    totoportmar: number = 0;
+    totoportfeb: number = 0;
+    totoportene: number = 0;
+
+    lstoportNro: any[] = [];
 
     constructor(private route: ActivatedRoute,
         private messageService: MessageService,
         private listaKanbanService: ListaKanbanService,
         private kanbanService: KanbanService,
-        private utilitariosService: UtilitariosService
-        ) {
+        private utilitariosService: UtilitariosService,
+        private fb: FormBuilder,
+        private serviceDashboard: DashboardService,
+        public dialogService: DialogService,
+        private oportunidadService: OportunidadService,
+    ) {
 
         console.log('constantesLocalStorage', constantesLocalStorage);
 
@@ -74,276 +117,308 @@ export class CReportGerenciaComponent implements OnInit {
 
 
     ngOnInit(): void {
-        this.setSpinner(true);
-        this.mensajeSpinner = 'Cargando...!';
+        this.createFrm();
+        this.selectedQ = this.lstQ;
 
-        this.annio = this.utilitariosService.obtenerFechaActual();
-
-        this.listaClientes();
         this.listaVendedor();
+
         this.consultarData();
-        this.monthlyChartInit(); 
-        this.getListakanban() 
-        this.chartInit();
-        this.monthlyChartInit2(); 
-        this.doughnutChartInit();
-        this.setSpinner(false);
+        //this.monthlyChartInit2();
 
-        this.lstQ = [
-            { id: 0, desQ: 'TODOS' },
-            { id: 1, desQ: 'Q1' },
-            { id: 2, desQ: 'Q2' },
-            { id: 3, desQ: 'Q3' },
-            { id: 4, desQ: 'Q4' }
-        ];
-      }
 
-      setSpinner(valor: boolean) {
+    }
+
+    setSpinner(valor: boolean) {
         this.blockedDocument = valor;
-      }
+    }
 
-      doughnutChartInit() {
+    doughnutChartInit() {
         this.doughnutData = this.getDoughnutData();
         this.doughnutOptions = this.getDoughnutOptions();
     }
 
-      chartInit() {
-        const { limeColor, amberColor, orangeColor, blueColor, lightblueColor,
-            cyanColor, tealColor, greenColor, lightgreenColor } = this.getColors();
-
-        this.basicData = {
-            labels: ["January", "February", "March", "April", "May"],
-            datasets: [
-                {
-                    label: "Mes Anterior",
-                    data: [12, 30, 11, 33, 2],
-                    fill: false,
-                    borderColor: lightgreenColor,
-                    tension: 0.5,
-                },
-                {
-                    label: "Mes Actual",
-                    data: [22, 16, 31, 11, 30],
-                    fill: false,
-                    borderColor: greenColor,
-                    tension: 0.5,
-                },
-            ],
-        };
-        this.basicOptions = this.getBasicOptions();
-
-    }
-
-    getBasicOptions() {
-        const textColor = getComputedStyle(document.body).getPropertyValue('--text-color')
-        const surfaceLight = getComputedStyle(document.body).getPropertyValue('--surface-100')
-        return {
-            plugins: {
-                legend: {
-                    labels: {
-                        color: textColor,
-                        boxWidth: 12,
-                        boxHeight: 4,
-                    },
-                    position: "bottom",
-                },
-            },
-            elements: { point: { radius: 0 } },
-            scales: {
-                x: {
-                    ticks: {
-                        color: textColor,
-                    },
-                    grid: {
-                        color: surfaceLight,
-                    },
-                },
-                y: {
-                    ticks: {
-                        color: textColor,
-                        stepSize: 10,
-                    },
-                    grid: {
-                        color: surfaceLight,
-                    },
-                },
-            },
+    listaUserSession() {
+        const objeto = {
+            idusuario: this.frmDatos.value.idvendedor,
+            annio: (this.frmDatos.value.fecini).getFullYear()
         }
-    }
 
-    listaVendedor() {
-    this.kanbanService.listarUsuariosxPerfil(2).subscribe({
-        next: (rpta: any) => {
-        //console.info('next : ', rpta);
-        this.Vendedor = rpta;
-        this.Vendedor.unshift(this.Usuario ={
-            idusuario: 0,
-            name:"TODOS"
-        })
-
-        },
-        error: (err) => {
-        console.info('error : ', err);
-        this.messageService.clear();
-        this.messageService.add({
-            severity: 'error',
-            summary: 'Error',
-            detail: mensajesQuestion.msgErrorGenerico,
-        });
-        },
-        complete: () => {
-        },
-    });
-    }
-
-    listaClientes() {
-        let tiporol ="CLI";
-        this.kanbanService.obtenerClientes(tiporol).subscribe({
+        this.kanbanService.getUserSession(objeto).subscribe({
             next: (rpta: any) => {
-            this.Clientes = rpta;
-            this.Clientes.unshift(this.Cliente ={
-                idcliente: 0,
-                nomcomercial:"TODOS"
-            })
+                console.info('listaUserSession : ', rpta);
+                this.dailyTasks = rpta;
+                this.totusersession = this.dailyTasks.reduce((suma, item) => suma + item.total, 0);
+                ///this.frmDatos.get('idusuario')?.setValue(constantesLocalStorage.idusuario);
+
             },
             error: (err) => {
-            console.info('error : ', err);
-            this.messageService.clear();
-            this.messageService.add({
-                severity: 'error',
-                summary: 'Error',
-                detail: mensajesQuestion.msgErrorGenerico,
-            });
+                console.info('error : ', err);
+                this.messageService.clear();
+                this.messageService.add({
+                    severity: 'error',
+                    summary: 'Error',
+                    detail: mensajesQuestion.msgErrorGenerico,
+                });
             },
             complete: () => {
             },
         });
     }
 
-    ngOnDestroy() {
-    if (this.$listSubcription != undefined) {
-        this.$listSubcription.forEach((sub) => sub.unsubscribe());
-    }
-    }
-
-    getListakanban(){
-    const $getListakanban = this.listaKanbanService.ListaKanban()
-        .subscribe({
-            next: (rpta:any) => {
-                this.events = rpta;
-                const event ={
-                    listId: 0,
-                    title:"TODOS"
-                }
-                this.events.unshift(event)
+    listaVendedor() {
+        this.kanbanService.listarUsuariosxPerfil(2).subscribe({
+            next: (rpta: any) => {
+                console.info('listaVendedor : ', rpta);
+                this.Vendedor = rpta;
+                ///this.frmDatos.get('idusuario')?.setValue(constantesLocalStorage.idusuario);
             },
-            error:(err)=>{
-                console.error('error : ',err);
+            error: (err) => {
+                console.info('error : ', err);
                 this.messageService.clear();
                 this.messageService.add({
                     severity: 'error',
                     summary: 'Error',
-                    detail: mensajesQuestion.msgErrorGenerico
-                })
+                    detail: mensajesQuestion.msgErrorGenerico,
+                });
             },
-            complete:() => { }
+            complete: () => {
+            },
         });
-        this.$listSubcription.push($getListakanban);
     }
 
-    consultarData(): void{
+
+    createFrm() {
+        this.frmDatos = this.fb.group({
+            fecini: [{ value: this.utilitariosService.obtenerFechaInicioMes(), disabled: false }],
+            fecfin: [{ value: this.utilitariosService.obtenerFechaFinMes(), disabled: false }],
+            //idusuario: [{ value: constantesLocalStorage.idusuario, disabled: false }],
+            idvendedor: [{ value: 0, disabled: false }],
+        })
+    }
+
+    ngOnDestroy() {
+        if (this.$listSubcription != undefined) {
+            this.$listSubcription.forEach((sub) => sub.unsubscribe());
+        }
+    }
+
+
+    consultarData(): void {
         this.setSpinner(true);
         this.mensajeSpinner = 'Cargando...!';
-        console.log('annio xxx', this.annio);
-        if (this.annio === null)
-            {
-                this.messageService.add({severity: 'info', summary: 'Validación', detail: 'Seleccionar Año' });
-                return;
-            }
+        this.getDataFunnel();
+        this.consultarData2();
 
-        // console.log('annio xxx', this.annio);
-            console.log('annio', this.annio.getFullYear());
+        let lstQ: string[] = [];
+        this.selectedQ.forEach((item) => {
+            lstQ.push(item.id);
+        });
 
         const objeto = {
-            idusuario: constantesLocalStorage.idusuario,
-            idvendedor: this.idvendedor,
-            idpreventa: 0,
-            idtipoprod: 0,
-            idcliente: this.idcliente,
-            idlista: this.idestado,
-            annio: this.annio.getFullYear(),
-            q: this.idQ,
-            idproveedor: 0,
-            tipoentidad: this.tipoentidad
-
+            idusuario: this.frmDatos.value.idvendedor,
+            annio: (this.frmDatos.value.fecini).getFullYear(),
+            qString: lstQ.toString(),
         }
-        console.log('consultarData', objeto);
 
-        const {idusuario, idvendedor, idpreventa, idtipoprod, idcliente, idlista, annio, q, idproveedor, tipoentidad} = objeto;
-        this.dataCT = {idusuario, idvendedor, idpreventa, idtipoprod, idcliente, idlista, annio, q, idproveedor, tipoentidad};
-        this.setSpinner(false);
+        const $getListar = this.serviceDashboard.obtenerOportunidadNroMonto(objeto)
+            .subscribe({
+                next: (rpta: any) => {
+                    this.setSpinner(false);
+                    console.log('rpta getListar', rpta);
+
+                    this.lstOportunidades = rpta;
+                    this.lstMontoOpor = [];
+                    //this.lstNroOpor = [];
+                    this.lstOportunidades.forEach(element => {
+
+                        if (element.tipo === "A") {
+                            this.lstMontoOpor = [element.enero, element.febrero, element.marzo, element.abril, element.mayo, element.junio, element.julio, element.agosto, element.xxxx, element.octubre, element.noviembre, element.diciembre];
+                            this.totMontoOportunidades = element.total
+                            this.lstOportProyec = element.lstoport
+                        }
+                        if (element.tipo === "B") {
+                            this.totOportunidades = [element.enero, element.febrero, element.marzo, element.abril, element.mayo, element.junio, element.julio, element.agosto, element.xxxx, element.octubre, element.noviembre, element.diciembre].reduce((acc, val) => acc + (val ?? 0), 0);
+                        }
+                        if (element.tipo === "L") {
+                            this.lstMontoOporLead = [element.enero, element.febrero, element.marzo, element.abril, element.mayo, element.junio, element.julio, element.agosto, element.xxxx, element.octubre, element.noviembre, element.diciembre];
+
+                        }
+                        if (element.tipo === "U") {
+                            this.lstMontoOporUpsi = [element.enero, element.febrero, element.marzo, element.abril, element.mayo, element.junio, element.julio, element.agosto, element.xxxx, element.octubre, element.noviembre, element.diciembre];
+
+                        }
+                        if (element.tipo === "P") {
+                            this.lstMontoOporPipe = [element.enero, element.febrero, element.marzo, element.abril, element.mayo, element.junio, element.julio, element.agosto, element.xxxx, element.octubre, element.noviembre, element.diciembre];
+
+                        }
+                        if (element.tipo === "S") {
+                            this.lstMontoOporStro = [element.enero, element.febrero, element.marzo, element.abril, element.mayo, element.junio, element.julio, element.agosto, element.xxxx, element.octubre, element.noviembre, element.diciembre];
+
+                        }
+                        if (element.tipo === "C") {
+                            this.lstMontoOporComm = [element.enero, element.febrero, element.marzo, element.abril, element.mayo, element.junio, element.julio, element.agosto, element.xxxx, element.octubre, element.noviembre, element.diciembre];
+
+                        }
+                        if (element.tipo === "W") {
+                            this.lstMontoOporWon = [element.enero, element.febrero, element.marzo, element.abril, element.mayo, element.junio, element.julio, element.agosto, element.xxxx, element.octubre, element.noviembre, element.diciembre];
+
+                        }
+                        if (element.tipo === "LO") {
+                            this.lstMontoOporLost = [element.enero, element.febrero, element.marzo, element.abril, element.mayo, element.junio, element.julio, element.agosto, element.xxxx, element.octubre, element.noviembre, element.diciembre];
+
+                        }
+
+                    });
+                },
+                error: (err) => {
+                    this.setSpinner(false);
+                    this.messageService.clear();
+                    this.messageService.add({
+                        severity: 'error',
+                        summary: 'Error',
+                        detail: mensajesQuestion.msgErrorGenerico,
+                    });
+                },
+                complete: () => {
+                    this.monthlyChartInit();
+                    this.doughnutChartInit();
+                    //this.listaUserSession();
+                }
+            });
+        this.$listSubcription.push($getListar)
+    }
+
+    consultarData2(): void {
+        this.setSpinner(true);
+        this.mensajeSpinner = 'Cargando...!';
+
+        let lstQ: string[] = [];
+        this.selectedQ.forEach((item) => {
+            lstQ.push(item.id);
+        });
+
+        const objeto = {
+            idusuario: this.frmDatos.value.idvendedor,
+            annio: (this.frmDatos.value.fecini).getFullYear(),
+            qString: lstQ.toString(),
+        }
+
+        const $getListar = this.serviceDashboard.obtenerOportunidadNroOpor(objeto)
+            .subscribe({
+                next: (rpta: any) => {
+                    this.setSpinner(false);
+                    console.log('rpta getListar nro opor', rpta);
+
+                    let listas = rpta;
+                    this.lstNroOpor = [];
+                    listas.forEach((element: {
+                        enero: any; febrero: any; marzo: any; abril: any; mayo: any; junio: any; julio: any; agosto: any; xxxx: any; octubre: any; noviembre: any; diciembre: any; total: number;
+                        lstopor: any; 
+                    }) => {
+
+                        this.lstNroOpor = [element.enero, element.febrero, element.marzo, element.abril, element.mayo, element.junio, element.julio, element.agosto, element.xxxx, element.octubre, element.noviembre, element.diciembre];
+                        this.totopormes = element.total;
+
+                        this.lstoportNro = element.lstopor;
+
+                        this.totoportdic = element.diciembre;
+                        this.totoportnov = element.noviembre;
+                        this.totoportoct = element.octubre;
+                        this.totoportset = element.xxxx;
+                        this.totoportago = element.agosto;
+                        this.totoportjul = element.julio;
+                        this.totoportjun = element.junio;
+                        this.totoportmay = element.mayo;
+                        this.totoportabr = element.abril;
+                        this.totoportmar = element.marzo;
+                        this.totoportfeb = element.febrero;
+                        this.totoportene = element.enero;
+                    });
+                },
+                error: (err) => {
+                    this.setSpinner(false);
+                    this.messageService.clear();
+                    this.messageService.add({
+                        severity: 'error',
+                        summary: 'Error',
+                        detail: mensajesQuestion.msgErrorGenerico,
+                    });
+                },
+                complete: () => {
+                    this.monthlyChartInit2();
+                }
+            });
+        this.$listSubcription.push($getListar)
     }
 
     monthlyChartInit() {
         this.chartMonthlyData = this.getChartData();
         this.chartMonthlyOptions = this.getChartOptions();
+
+        this.setSpinner(false);
     }
 
     getChartData() {
         const { limeColor, amberColor, orangeColor, blueColor, lightblueColor,
-            cyanColor, tealColor, greenColor, lightgreenColor } = this.getColors();
+            cyanColor, tealColor, greenColor, lightgreenColor, LeadColor, PipeColor, UpsiColor, StroColor, CommColor, WonColor, LostColor } = this.getColors();
 
         return {
             labels: ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Set', 'Oct', 'Nov', 'Dic'],
-            datasets: [                
-                
-                // {
-                //     label: '2019',
-                //     data: [31, 9, 18, 76, 6, 11, 79],
-                //     borderColor: tealColor,
-                //     backgroundColor: tealColor,
-                //     borderWidth: 2,
-                //     fill: true
-                // },
-                // {
-                //     label: '2020',
-                //     data: [85, 37, 47, 29, 2, 10, 54],
-                //     borderColor: greenColor,
-                //     backgroundColor: greenColor,
-                //     borderWidth: 2,
-                //     fill: true
-                // },
-                // {
-                //     label: '2021',
-                //     data: [28, 48, 40, 19, 86, 27, 90],
-                //     borderColor: lightgreenColor,
-                //     backgroundColor: lightgreenColor,
-                //     borderWidth: 2,
-                //     fill: true
-                // },
-               
-                // {
-                //     label: '2023',
-                //     data: [18, 36, 39, 58, 41, 50, 72,50,20,30,25,30,60],
-                //     borderColor: orangeColor,
-                //     backgroundColor: orangeColor,
-                //     borderWidth: 2,
-                //     fill: true
-                // },
+            datasets: [
                 {
-                    label: '2024',
-                    data: [31, 4, 35, 74, 47, 35, 46, 4, 35, 74, 80, 50, 90],
-                    borderColor: greenColor,
-                    backgroundColor: greenColor,
-                    borderWidth: 2,
+                    type: 'bar',
+                    label: 'Lead',
+                    data: this.lstMontoOporLead,
+                    backgroundColor: LeadColor,
+                    borderWidth: 1,
                     fill: true
                 },
                 {
-                    label: '2025',
-                    data: [89, 18, 95, 18, 97, 61, 54],
-                    borderColor: orangeColor,
-                    backgroundColor: orangeColor,
-                    borderWidth: 2,
+                    type: 'bar',
+                    label: 'Pipeline',
+                    data: this.lstMontoOporPipe,
+                    backgroundColor: PipeColor,
+                    borderWidth: 1,
+                    fill: true
+                },
+                {
+                    type: 'bar',
+                    label: 'Upside',
+                    data: this.lstMontoOporUpsi,
+                    backgroundColor: UpsiColor,
+                    borderWidth: 1,
+                    fill: true
+                },
+                {
+                    type: 'bar',
+                    label: 'Strong',
+                    data: this.lstMontoOporStro,
+                    backgroundColor: StroColor,
+                    borderWidth: 1,
+                    fill: true
+                },
+                {
+                    type: 'bar',
+                    label: 'Commit',
+                    data: this.lstMontoOporComm,
+                    backgroundColor: CommColor,
+                    borderWidth: 1,
+                    fill: true
+                },
+                {
+                    type: 'bar',
+                    label: 'Won',
+                    data: this.lstMontoOporWon,
+                    backgroundColor: WonColor,
+                    borderWidth: 1,
+                    fill: true
+                },
+                {
+                    type: 'bar',
+                    label: 'Lost',
+                    data: this.lstMontoOporLost,
+                    backgroundColor: LostColor,
+                    borderWidth: 1,
                     fill: true
                 }
             ]
@@ -372,6 +447,7 @@ export class CReportGerenciaComponent implements OnInit {
             maintainAspectRatio: false,
             scales: {
                 y: {
+                    stacked: true,
                     ticks: {
                         fontFamily,
                         color: textColor
@@ -381,6 +457,7 @@ export class CReportGerenciaComponent implements OnInit {
                     }
                 },
                 x: {
+                    stacked: true,
                     categoryPercentage: .9,
                     barPercentage: .8,
                     ticks: {
@@ -413,82 +490,37 @@ export class CReportGerenciaComponent implements OnInit {
             amberColor: isLight ? '#FFCA28' : '#FFE082',
             orangeColor: isLight ? '#FFA726' : '#FFCC80',
             deeporangeColor: isLight ? '#FF7043' : '#FFAB91',
-            brownColor: isLight ? '#8D6E63' : '#BCAAA4'
+            brownColor: isLight ? '#8D6E63' : '#BCAAA4',
+            LeadColor: isLight ? '#9c27b0' : '#9c27b0',
+            PipeColor: isLight ? '#673ab7' : '#673ab7',
+            UpsiColor: isLight ? '#27eccb' : '#27eccb',
+            StroColor: isLight ? '#607d8b' : '#607d8b',
+            CommColor: isLight ? '#ff9800' : '#ff9800',
+            WonColor: isLight ? '#1ba436' : '#1ba436',
+            LostColor: isLight ? '#f32905' : '#f32905'
         };
     }
-    
-    dailyTasks: DailyTask[] = [
-    {
-        id: 1,
-        checked: true,
-        label: "Prepare personas",
-        description: "Create profiles of fictional users representing target audience for product or service.",
-        avatar: 'assets/demo/images/avatar/circle/avatar-f-6.png',
-        borderColor: 'border-pink-500'
-    },
-    {
-        id: 2,
-        checked: false,
-        label: "Prepare a user journey map",
-        description: "Visual representation of steps a user takes to accomplish a goal within product or service.",
-        avatar: 'assets/demo/images/avatar/circle/avatar-f-7.png',
-        borderColor: 'border-purple-500'
 
-    },
-    {
-        id: 3,
-        checked: false,
-        label: "Prepare wireframes for onboarding screen",
-        description: "Create low-fidelity mockups of onboarding screen. Include layout, hierarchy, functionality.",
-        avatar: 'assets/demo/images/avatar/circle/avatar-f-8.png',
-        borderColor: 'border-blue-500'
-    },
-    {
-        id: 4,
-        checked: false,
-        label: "Review benchmarks",
-        description: "Conduct research on similar products or services to understand market standards and identify opportunities.",
-        avatar: 'assets/demo/images/avatar/circle/avatar-f-9.png',
-        borderColor: 'border-green-500'
-    },
-    {
-        id: 3,
-        checked: false,
-        label: "Let a plan with UI Team",
-        description: "Collaborate with UI design team to create plan for visual design of product or service.",
-        avatar: 'assets/demo/images/avatar/circle/avatar-f-10.png',
-        borderColor: 'border-yellow-500'
-
-    },
-    ];
 
     monthlyChartInit2() {
         this.chartMonthlyData2 = this.getChartData2();
         this.chartMonthlyOptions2 = this.getChartOptions2();
     }
+
     getChartData2() {
         const { limeColor, amberColor, orangeColor, blueColor, lightblueColor,
             cyanColor, tealColor, greenColor, lightgreenColor } = this.getColors();
 
         return {
             labels: ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Set', 'Oct', 'Nov', 'Dic'],
-            datasets: [   
-               
+            datasets: [
                 {
-                    label: '2024',
-                    data: [31, 4, 35, 74, 47, 35, 46, 4, 35, 74, 80, 50, 90],
-                    borderColor: greenColor,
-                    backgroundColor: greenColor,
-                    borderWidth: 2,
-                    fill: true
-                },
-                {
-                    label: '2025',
-                    data: [89, 18, 95, 18, 97, 61, 54],
-                    borderColor: lightblueColor,
-                    backgroundColor: lightblueColor,
-                    borderWidth: 2,
-                    fill: true
+                    label: 'Oportunidades por Mes',
+                    data: this.lstNroOpor,
+                    borderColor: amberColor,
+                    backgroundColor: cyanColor,
+                    borderWidth: 1,
+                    fill: false
                 }
             ]
         };
@@ -540,17 +572,17 @@ export class CReportGerenciaComponent implements OnInit {
     }
 
     getDoughnutData() {
-        const { blueColor, lightblueColor, cyanColor, tealColor, greenColor,
+        const { blueColor, lightblueColor, cyanColor, tealColor, greenColor, deeporangeColor,
             lightgreenColor, orangeColor } = this.getColors();
         const borderColor = getComputedStyle(document.body).getPropertyValue('--surface-border') || 'rgba(160, 167, 181, .3)';
 
         return {
-            labels: ['Quota', 'Percentage'],
+            labels: ['Monto Proyectado'],
             datasets: [
                 {
-                    data: [11, 29],
-                    backgroundColor: [blueColor, orangeColor],
-                    borderColor
+                    data: [this.totMontoOportunidades],
+                    backgroundColor: [greenColor],
+                    borderColor: orangeColor,
                 }
             ]
         };
@@ -577,4 +609,205 @@ export class CReportGerenciaComponent implements OnInit {
             }
         };
     }
+
+    cargarDataChart(data: any) {
+        //console.log('cargarDataChart', data);
+        this.totalCloWon = 0;
+        this.totalCloLos = 0;
+        this.totalCloLed = 0;
+        this.totalCloPip = 0;
+        this.totalCloUps = 0;
+        this.totalCloStr = 0;
+        this.totalCloCom = 0;
+        data.forEach((item: any) => {
+
+            if (item.name === 'LEAD ') {
+                this.totalCloLed = item.y;
+            }
+            if (item.name === 'PIPELINE') {
+                this.totalCloPip = item.y;
+            }
+            if (item.name === 'UPSIDE') {
+                this.totalCloUps = item.y;
+            }
+            if (item.name === 'STRONG') {
+                this.totalCloStr = item.y;
+            }
+            if (item.name === 'COMMIT') {
+                this.totalCloCom = item.y;
+            }
+            if (item.name === 'LOST') {
+                this.totalCloLos = item.y;
+            }
+            if (item.name === 'WON') {
+                this.totalCloWon = item.y;
+            }
+
+        });
+        //this.monthlyChartInit();
+    }
+
+    getDataFunnel() {
+        if (this.frmDatos.value.idvendedor === 0) {
+            return;
+        }
+
+        let lstQ: string[] = [];
+        this.selectedQ.forEach((item) => {
+            lstQ.push(item.id);
+        });
+
+        const objeto = {
+            annio: this.frmDatos.value.fecini.getFullYear(),
+            estadoString: "1,2,3,4,5,6,7",
+            idcliente: 0,
+            idlista: 0,
+            idmonto: 0,
+            idpreventa: 0,
+            idproveedor: 0,
+            idtipoprod: 0,
+            idusuario: this.frmDatos.value.idvendedor,
+            idvendedor: this.frmDatos.value.idvendedor,
+            porcierre: 0,
+            q: 0,
+            qString: lstQ.toString(),
+            tipo: 2,
+            tipoentidad: "T"
+        }
+        console.log('getDataFunnel objeto', objeto);
+        const obtenerReporte = this.serviceDashboard
+            .obtenerOportunidadReporte(objeto)
+            .subscribe({
+                next: (rpta: any) => {
+                    console.log('getDataFunnel', rpta[0].data[0]);
+                    this.cargarDataChart(rpta[0].data[0].dataPoints);
+                },
+                error: (err) => {
+                    console.error('error : ', err);
+                    this.messageService.clear();
+                    this.messageService.add({
+                        severity: 'error',
+                        summary: 'Error',
+                        detail: mensajesQuestion.msgErrorGenerico,
+                    });
+                },
+                complete: () => { },
+            });
+    }
+
+
+    cargarOportunidades() {
+        this.setSpinner(true);
+        this.mensajeSpinner = "Cargando...";
+
+        const objeto = {
+            oportString: this.lstOportProyec
+        }
+
+        const $listarOportunidad = this.oportunidadService.oportunidadesProyectadas(objeto)
+            .subscribe({
+                next: (rpta: any) => {
+                    console.log('Porcenta de participación de Oportunidad por Estado:', rpta);
+                    if (rpta.length === 0) {
+                        this.setSpinner(false);
+                        this.messageService.add({
+                            severity: 'info',
+                            summary: 'Aviso...!',
+                            detail: 'No existen registros...',
+                        });
+                        return;
+                    }
+
+                    const total = rpta.reduce((acc: number, x: any) => acc + x.monto, 0);
+                    //  Agregar porcentaje a cada item
+                    const resultado = rpta.map((x: { monto: number; }) => ({
+                        ...x,
+                        porcentaje_est: total === 0 ? 0 : +((x.monto / total) * 100).toFixed(2)
+                    }));
+
+                    console.log(resultado);
+
+                    const refItemx = this.dialogService.open(CPorcentajeOpoComponent, {
+                        data: resultado,
+                        header: "Oportunidades Proyectadas a Cerrar y Participación (%)",
+                        closeOnEscape: false,
+                        styleClass: 'testDialog',
+                        width: '60%'
+                    });
+                    this.setSpinner(false);
+
+                },
+                error: (err) => {
+                    this.setSpinner(false);
+                    console.error('error : ', err)
+                    this.messageService.clear();
+                    this.messageService.add({
+                        severity: 'error',
+                        summary: 'Error',
+                        detail: mensajesQuestion.msgErrorGenerico
+                    })
+                },
+                complete: () => {
+                }
+            });
+        this.$listSubcription.push($listarOportunidad);
+    }
+
+    cargarOportunidadesNuevas() {
+        this.setSpinner(true);
+        this.mensajeSpinner = "Cargando...";
+
+        const objeto = {
+            oportString: this.lstoportNro
+        }
+
+        const $listarOportunidad = this.oportunidadService.oportunidadesProyectadas(objeto)
+            .subscribe({
+                next: (rpta: any) => {
+                    console.log('Porcenta de participación de Oportunidad por Estado:', rpta);
+                    if (rpta.length === 0) {
+                        this.setSpinner(false);
+                        this.messageService.add({
+                            severity: 'info',
+                            summary: 'Aviso...!',
+                            detail: 'No existen registros...',
+                        });
+                        return;
+                    }
+
+                    const total = rpta.reduce((acc: number, x: any) => acc + x.monto, 0);
+                    //  Agregar porcentaje a cada item
+                    const resultado = rpta.map((x: { monto: number; }) => ({
+                        ...x,
+                        porcentaje_est: total === 0 ? 0 : +((x.monto / total) * 100).toFixed(2)
+                    }));
+
+                    console.log(resultado);
+
+                    const refItemx = this.dialogService.open(CPorcentajeOpoComponent, {
+                        data: resultado,
+                        header: "Oportunidades Nuevas",
+                        closeOnEscape: false,
+                        styleClass: 'testDialog',
+                        width: '60%'
+                    });
+                    this.setSpinner(false);
+
+                },
+                error: (err) => {
+                    this.setSpinner(false);
+                    console.error('error : ', err)
+                    this.messageService.clear();
+                    this.messageService.add({
+                        severity: 'error',
+                        summary: 'Error',
+                        detail: mensajesQuestion.msgErrorGenerico
+                    })
+                },
+                complete: () => {
+                }
+            });
+        this.$listSubcription.push($listarOportunidad);
+    }
+
 }

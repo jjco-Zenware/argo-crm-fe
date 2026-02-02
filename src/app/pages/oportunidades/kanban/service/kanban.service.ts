@@ -265,4 +265,9 @@ export class KanbanService {
         const url = `${constantesApiWeb.listatipoproducto}`;
         return this.http.get<any>(url);
     }
+
+    getUserSession(objeto:any) {
+        const url = `${constantesApiWeb.getUserSession}`;
+            return  this.http.post<any>(url, objeto)
+    }
 }
