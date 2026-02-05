@@ -184,6 +184,9 @@ export const constantesApiWeb = {
 
     getUserSession: controllerCRM + '/usersessionlist/',
     oportunidadesProyectadas: controllerCRM + '/oportunidadlist07',
+
+    prcReporteGer: controllerMain + '/rptgerencia',
+    prcReporteGerGen: controllerMain + '/oportunidadreportegen',
 }
 
 

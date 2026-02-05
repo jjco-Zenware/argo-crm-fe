@@ -810,4 +810,113 @@ export class CReportGerenciaComponent implements OnInit {
         this.$listSubcription.push($listarOportunidad);
     }
 
+     vistaPreliminar() {
+        this.setSpinner(true);
+        this.mensajeSpinner = 'Descargando Vista Preliminar...!';
+
+        let lstQ: string[] = [];
+        this.selectedQ.forEach((item) => {
+            lstQ.push(item.id);
+        });
+
+        const objeto = {
+            idusuario: this.frmDatos.value.idvendedor,
+            annio: (this.frmDatos.value.fecini).getFullYear(),
+            qString: lstQ.toString(),
+        }
+
+        const $cargarOrdenC = this.oportunidadService
+            .prcDocumentoDet(objeto)
+            .subscribe({
+                next: (rpta: any) => {
+                    this.setSpinner(false);
+
+                    const mediaType = 'application/pdf';
+                    const blob = new Blob([rpta.body], { type: mediaType });
+                    const filename =
+                        'REP_GER - ' +(this.frmDatos.value.fecini).getFullYear();
+
+                    const url = window.URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = filename;
+                    document.body.appendChild(a);
+                    a.target = '_blank';
+                    a.click();
+
+                    window.open(url);
+
+                    setTimeout(() => {
+                        document.body.removeChild(a);
+                        window.URL.revokeObjectURL(url);
+                    }, 100);
+                },
+                error: (err) => {
+                    this.setSpinner(false);
+                    this.messageService.clear();
+                    this.messageService.add({
+                        severity: 'error',
+                        summary: 'Error',
+                        detail: mensajesQuestion.msgErrorGenerico,
+                    });
+                },
+                complete: () => {},
+            });
+        this.$listSubcription.push($cargarOrdenC);
+    }
+
+    vistaPreliminarGen() {
+        this.setSpinner(true);
+        this.mensajeSpinner = 'Descargando Vista Preliminar...!';
+
+        let lstQ: string[] = [];
+        this.selectedQ.forEach((item) => {
+            lstQ.push(item.id);
+        });
+
+        const objeto = {
+            idusuario: this.frmDatos.value.idvendedor,
+            annio: (this.frmDatos.value.fecini).getFullYear(),
+            qString: lstQ.toString(),
+        }
+
+        const $cargarOrdenC = this.oportunidadService
+            .prcDocumentoDetGen(objeto)
+            .subscribe({
+                next: (rpta: any) => {
+                    this.setSpinner(false);
+
+                    const mediaType = 'application/pdf';
+                    const blob = new Blob([rpta.body], { type: mediaType });
+                    const filename =
+                        'REP_GER - ' +(this.frmDatos.value.fecini).getFullYear();
+
+                    const url = window.URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = filename;
+                    document.body.appendChild(a);
+                    a.target = '_blank';
+                    a.click();
+
+                    window.open(url);
+
+                    setTimeout(() => {
+                        document.body.removeChild(a);
+                        window.URL.revokeObjectURL(url);
+                    }, 100);
+                },
+                error: (err) => {
+                    this.setSpinner(false);
+                    this.messageService.clear();
+                    this.messageService.add({
+                        severity: 'error',
+                        summary: 'Error',
+                        detail: mensajesQuestion.msgErrorGenerico,
+                    });
+                },
+                complete: () => {},
+            });
+        this.$listSubcription.push($cargarOrdenC);
+    }
 }

@@ -71,7 +71,7 @@
                             <p-calendar dateFormat="dd/mm/yy" [showIcon]="true" inputId="fechaFin" formControlName="fecfin"
                                 [readonlyInput]="true" appendTo="body" class="p-inputtext-sm" [inputStyle]="{'height':'2.5rem'}"></p-calendar>
                         </div> -->
-                <div class="lg:col-2 mt-4">
+                <div class="lg:col-5 mt-4">
                     <button
                         pButton
                         type="button"
@@ -81,6 +81,8 @@
                         class="p-inputtext-sm w-auto"
                         (click)="consultarData()"
                     ></button>
+                     <button pButton icon="pi pi-file-pdf" class="p-inputtext-sm w-auto p-button-danger ml-2" label="Rpt Ven" (click)="vistaPreliminar()"></button> 
+                     <button pButton icon="pi pi-file-pdf" class="p-inputtext-sm w-auto p-button-danger ml-2" label="Rpt Gen" (click)="vistaPreliminarGen()"></button> 
                 </div>
             </form>
         </div>

@@ -241,4 +241,30 @@ export class OportunidadService {
         const url = `${constantesApiWeb.oportunidadesProyectadas}`;
         return  this.http.post<any>(url, objeto)
     }
+
+     prcDocumentoDet(objeto:any) {
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json; charset=utf-8',
+          });
+
+          const url = `${constantesApiWeb.prcReporteGer}`;
+          return this.http.post(url,objeto, {
+            headers: headers,
+            observe: 'response',
+            responseType: 'blob'
+          })
+    }
+
+    prcDocumentoDetGen(objeto:any) {
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json; charset=utf-8',
+          });
+
+          const url = `${constantesApiWeb.prcReporteGerGen}`;
+          return this.http.post(url,objeto, {
+            headers: headers,
+            observe: 'response',
+            responseType: 'blob'
+          })
+    }
 }
