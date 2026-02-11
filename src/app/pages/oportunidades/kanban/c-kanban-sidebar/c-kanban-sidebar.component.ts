@@ -301,7 +301,7 @@ export class CKanbanSidebarComponent implements OnDestroy {
     createFormRegistro() {
         //Agregar validaciones de formulario
         this.registerFormRegistro = this.formBuilder.group({
-        fechavence: [{ value: new Date(), disabled: false }],
+        fechavence: [{ value: this.utilitariosService.obtenerFechaActual(), disabled: false }],
         numregoportunidad: ['', [Validators.required]],
         idproveedor: ['', [Validators.required]],
         idmarca: ['', [Validators.required]],
